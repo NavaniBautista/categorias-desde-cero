@@ -41,7 +41,9 @@ export const isomundo=escena({
  dibuja({i,j,t,s}){
   const n=LISTA[Math.round(i)],m=LISTA[Math.round(j)],A=reticula(n,[56,64,210,220],{lmax:96}),B=reticula(m,[394,64,210,220],{lmax:96}),ig=perfil(n)===perfil(m),mismo=A.nodos.length===B.nodos.length,f=ig?pareja(n,m):null;
   const TT=['X','Y','T','S','R','P','Z','Q','N','X','Y','T'];
-  let c=op(s,ig?A.nodos.map((q,k)=>{const z=B.nodos.find(w=>w.d===f(q.d));return linea([[q.p[0]+18,q.p[1]],[z.p[0]-18,z.p[1]]],C[TT[k]],1.8,'none','stroke-dasharray="3 6" opacity=".75"')}).join(''):'');
+  // Si dos parejas van a la misma altura, una línea pasa por arriba y la otra por abajo.
+  const par=ig?A.nodos.map(q=>[q.p,B.nodos.find(w=>w.d===f(q.d)).p]):[],panza=([a,b],k)=>{const o=par.find(([p],i)=>i!==k&&Math.abs(p[1]-a[1])<4);return !o?0:a[0]<o[0][0]?36:b[0]>o[1][0]?-36:0};
+  let c=op(s,par.map((q,k)=>linea(via(q[0],q[1],{ra:19,rb:19,c:panza(q,k)}).ps,C[TT[k]],2,'none','stroke-dasharray="3 6" opacity=".8"')).join(''));
   c+=pintaReticula(A,{t,r:17,T:k=>ig&&s>.5?TT[k]:'',g:2.8})+pintaReticula(B,{t,r:17,T:k=>ig&&s>.5?TT[A.nodos.findIndex(q=>f(q.d)===B.nodos[k].d)]:'',g:2.8});
   c+=fuerte(161,34,`Divisores de ${n}`,C.Xt,18)+fuerte(499,34,`Divisores de ${m}`,C.Yt,18);
   c+=op(s,juicio(96,322,mismo?1:0,`mismo número (${A.nodos.length}${mismo?'':' y '+B.nodos.length})`,{t:16.5})+juicio(388,322,ig?1:0,ig?'misma forma':'distinta forma',{t:16.5}));
@@ -84,8 +86,8 @@ export const epi=escena({
  dibuja({f,s,r,t,u}){
   const F=FE[cual(f)],X=veces(4,j=>210+j*118),TT=q=>q>.5?'Y':'X',ojo=[70,96];
   let c=rect(24,52,92,88,C.caja,C.tinta,2.6,6)+linea([[70,52],[70,140]],C.tinta,2.4)+linea([[24,96],[116,96]],C.tinta,2.4)+texto(70,164,'la ventana',C.grafito,15);
-  c+=rect(150,176,486,3,C.linea);
-  c+=X.map((x,j)=>{const ve=F.includes(j);return (ve?va([116,84],[x,93],{T:'X',ra:4,rb:5,g:3,c:14+j*9,u:fase(t,j/8,j/8+.5)}):'')+casaDe(x,122,TT(s[j]),TT(r[j]),ve?1:.55)+(ve?'':rotulo(x,84,'no se ve',C.suave,14))}).join('');
+  c+=rect(150,176,486,3,C.linea)+op(t,mat(136,58,'f',{t:24,color:C.Xt}));
+  c+=X.map((x,j)=>{const ve=F.includes(j);return (ve?va([116,84],[x,93],{T:'X',ra:4,rb:5,g:3,c:14+j*9,u:fase(t,j/8,j/8+.5)}):'')+op(ve?1:.55,casaDe(x,122,'Ns','Ns',1)+casaDe(x,122,TT(s[j]),TT(r[j]),u))+texto(x,197,String(j+1),C.grafito,15,'middle','font-weight="650"')+(ve?'':rotulo(x,84,'no se ve',C.suave,14))}).join('');
   c+=op(u,mat(150,227,'s',{t:26,color:C.tinta})+mat(150,283,'t',{t:26,color:C.tinta})+X.map((x,j)=>[[s[j],220],[r[j],276]].map(([q,y])=>punto(x,y,16,C[TT(q)],C.lamina,2.5)).join('')+(TT(s[j])===TT(r[j])?linea([[x,239],[x,257]],C.S,4):linea([[x-7,241],[x+7,255]],C.Q,3.6)+linea([[x+7,241],[x-7,255]],C.Q,3.6))).join('')
    +texto(395,320,'la mitad izquierda de cada casa la pinta s, y la derecha, t',C.grafito,15));
   return [lamina('',c,{w:660,h:340,desc:'Cuatro casas pintadas de dos maneras y una ventana desde la que se ven algunas'})];
@@ -95,7 +97,7 @@ export const epi=escena({
 });
 
 // ---------- 9.5 Secciones y retracciones ----------
-const COLU=[0,0,1,1,1,2],LET6=['a','b','c','d','e','f'],XC=[150,300,450],ALT=[0,1,0,1,2,0];
+const COLU=[0,0,1,1,1,2],LET6=['u','v','w','x','y','z'],XC=[150,300,450],ALT=[0,1,0,1,2,0];
 const lugarA=i=>[XC[COLU[i]],186-ALT[i]*54];
 export const seccion=escena({
  tam:[620,340],
@@ -131,7 +133,8 @@ export const faro=escena({
    c+=op(o,rect(x-W*.44,y-H*.44,W*.88,H*.88,tot===1?C.Ss:C.caja,tot===1?C.S:C.linea,tot===1?3:1.2,8)+d+veces(m,q=>punto(x-16*e,ya(q),3.4*Math.max(1,e*.9),C.Xt)).join('')+veces(n,q=>punto(x+16*e,yb(q),3.4*Math.max(1,e*.9),C.Yt)).join(''))});
   if(!tot)c+=texto(330,190,'no hay ninguna',C.Qt,22,'middle','font-weight="650"')+texto(330,218,'los elementos de A no tienen a dónde ir',C.grafito,16);
   if(tot===1&&m===0)c+=op(t,texto(330,300,'no hay nadie que tenga que elegir',C.grafito,16));
-  c+=mat(330,38,`[X:A] → [Y:B]`,{t:23})+texto(330,350,`${tot===0?'ninguna función':tot===1?'exactamente una función':tot+' funciones'}`,tot===1?C.St:C.tinta,18,'middle','font-weight="650"');
+  const dice=q=>q===0?'vacío':q===1?'un elemento':q+' elementos';
+  c+=mat(330,38,`[X:A] → [Y:B]`,{t:23})+texto(278,37,dice(m),C.Xt,16,'end')+texto(382,37,dice(n),C.Yt,16,'start')+texto(330,350,`${tot===0?'ninguna función':tot===1?'exactamente una función':tot+' funciones'}`,tot===1?C.St:C.tinta,18,'middle','font-weight="650"');
   return [lamina('',c,{w:660,h:360,desc:`Todas las funciones de ${m} elementos a ${n}`})];
  },
  lee({m,n}){m=Math.round(m);n=Math.round(n);const tot=n===0?(m===0?1:0):n**m;return n===1?`Si ${v('B')} tiene un solo elemento, todos van a él. <b>Hay exactamente una función</b>, sin importar cuántos sean en ${v('A')}.`:m===0?`Si ${v('A')} está vacío, <b>hay exactamente una función</b>, sin importar cómo sea ${v('B')}.`:n===0?'Si hay alguien que tiene que elegir y no hay de dónde, no hay ninguna función.':`Cada uno de los ${m} elige entre ${n}, así que hay ${Array(m).fill(n).join(' × ')}${m>1?' = '+tot:''} funciones.`},

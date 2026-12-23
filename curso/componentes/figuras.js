@@ -1,5 +1,5 @@
 // Reproductor de escenas: explicación por pasos, controles que siempre responden y un reto que se comprueba solo.
-import {xml,entre,suave,valorEn,indiceDe,cual,uno} from './dibujo.js';
+import {xml,entre,suave,valorEn,indiceDe,cual,uno,rotula} from './dibujo.js';
 import {mezclar,igual} from './guion.js';
 
 export const quietud=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -11,10 +11,10 @@ const mando=(nombre,p,S)=>{
  const id='mando-'+nombre+'-'+p.clave,color=`style="--c:var(--${p.tipo});--ct:var(--${p.tipo}t);--cs:var(--${p.tipo}s)`;
  if(p.clase==='barra'){
   const i=indiceDe(p,S[p.clave]);
-  return `<div class="barra" ${color}"><label for="${id}">${p.nombre}</label><input id="${id}" data-clave="${p.clave}" type="range" min="0" max="${p.cuenta}" step="1" value="${i}" aria-valuetext="${xml(p.ver(S[p.clave]))}" style="--lleno:${100*i/p.cuenta}%"><output for="${id}">${xml(p.ver(S[p.clave]))}</output></div>`;
+  return `<div class="barra" ${color}"><label for="${id}">${rotula(p.nombre)}</label><input id="${id}" data-clave="${p.clave}" type="range" min="0" max="${p.cuenta}" step="1" value="${i}" aria-valuetext="${xml(p.ver(S[p.clave]))}" style="--lleno:${100*i/p.cuenta}%"><output for="${id}">${xml(p.ver(S[p.clave]))}</output></div>`;
  }
  const k=cual(S[p.clave]);
- return `<div class="elige" role="group" aria-label="${xml(p.nombre.replace(/<[^>]+>/g,''))}" ${color}"><span>${p.nombre}</span><div>${p.opciones.map((o,i)=>`<button type="button" data-clave="${p.clave}" data-i="${i}" aria-pressed="${i===k}">${o}</button>`).join('')}</div></div>`;
+ return `<div class="elige" role="group" aria-label="${xml(p.nombre.replace(/<[^>]+>/g,''))}" ${color}"><span>${rotula(p.nombre)}</span><div>${p.opciones.map((o,i)=>`<button type="button" data-clave="${p.clave}" data-i="${i}" aria-pressed="${i===k}">${o}</button>`).join('')}</div></div>`;
 };
 
 // HTML inicial: muestra el paso más representativo y todo el relato se puede leer sin JavaScript.

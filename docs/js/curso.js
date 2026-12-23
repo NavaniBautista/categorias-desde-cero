@@ -38,7 +38,9 @@ const uno=(k,n)=>veces(n,i=>i===k?1:0);
 const cual=w=>w.reduce((k,x,i)=>x>w[k]?i:k,0);
 const xml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 // Letras matemáticas dentro de los textos que se leen junto a la figura.
-const v=s=>s==='𝒞'?'<i class="cal">C</i>':`<i>${s}</i>`;
+const v=s=>CAL[s]||PIZ[s]?rotula(s):`<i>${s}</i>`;
+// Las letras de categoría escritas en un nombre o en una frase, con su tipo de letra.
+const rotula=s=>String(s).replace(/[𝒜ℬ𝒞𝒟ℰ𝒫𝒢𝕀𝕁ℕℤℝℚ]/gu,c=>`<i class="${CAL[c]?'cal':'piz'}">${CAL[c]||PIZ[c]}</i>`);
 const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+(/^i|^hi/i.test(a.at(-1))?' e ':' y ')+a.at(-1);
 
 // ---------- Texto ----------
@@ -51,9 +53,11 @@ const codigo=(x,y,s,color=C.tinta,t=15,ancla='middle',extra='')=>`<text class="m
 
 // Fórmulas cortas dentro del dibujo, con la notación del curso.
 //   [Y:g]∘[X:f]   un tramo con el color de una letra      a_x, a_{xy}, C^{op}   subíndices y exponentes
-//   𝒞 𝒟 ℬ         categorías en caligráfica                𝕀 ℕ ℤ                  letras de pizarrón
+//   𝒞 𝒟 ℬ         categorías, en la letra de \mathscr        𝕀 ℕ ℤ                  letras de pizarrón
 //   <Set>         nombres en negritas                      {abc}                 letra derecha
 const CAL={'𝒜':'A','ℬ':'B','𝒞':'C','𝒟':'D','ℰ':'E','𝒫':'P','𝒢':'G'},PIZ={'𝕀':'I','𝕁':'J','ℕ':'N','ℤ':'Z','ℝ':'R','ℚ':'Q'};
+// Ancho y vuelo de esas letras, en medidas de su tipo: el vuelo es lo que se inclina sobre la letra que sigue.
+const ANCHO={A:.803,B:.908,C:.666,D:.774,E:.562,G:.61,P:1.013},VUELO={A:.229,B:.041,C:.169,D:.094,E:.186,G:.173,P:.081};
 const memoMat=new Map();
 function tramos(s){
  let v=memoMat.get(s);if(v)return v;
@@ -79,14 +83,15 @@ function tramos(s){
 }
 function mat(x,y,s,{color=C.tinta,t=22,ancla='middle',halo=false,extra=''}={}){
  let niv=0;
- const cuerpo=q=>{niv=0;return tramos(s).map(p=>{
+ const cuerpo=q=>{niv=0;let vuela=0;return tramos(s).map(p=>{
+  const dx=vuela&&p.niv>=0?vuela*t:0;vuela=p.cl==='mc'?VUELO[p.t.at(-1)]*(p.niv?.7:1):0;
   const dy=(p.niv===niv?0:(p.niv===-1?.2:p.niv===1?-.36:0)-(niv===-1?.2:niv===1?-.36:0))*t;niv=p.niv;
-  return `<tspan class="${p.cl}"${p.niv?` font-size="${n2(t*.7)}"`:''}${dy?` dy="${n2(dy)}"`:''}${p.color&&!q?` fill="${C[p.color+'t']}"`:''}>${xml(p.t)}</tspan>`}).join('')};
+  return `<tspan class="${p.cl}"${p.niv?` font-size="${n2(t*.7)}"`:''}${dx?` dx="${n2(dx)}"`:''}${dy?` dy="${n2(dy)}"`:''}${p.color&&!q?` fill="${C[p.color+'t']}"`:''}>${xml(p.t)}</tspan>`}).join('')};
  const at=`x="${n2(x)}" y="${n2(y)}" text-anchor="${ancla}" font-size="${t}"`;
  return (halo?`<text ${at} aria-hidden="true" fill="${C.lamina}" stroke="${C.lamina}" stroke-width="6" stroke-linejoin="round" paint-order="stroke">${cuerpo(true)}</text>`:'')+`<text ${at} fill="${color}"${halo?' paint-order="stroke"':''}${extra?' '+extra:''}>${cuerpo(false)}</text>`;
 }
 // Ancho aproximado de una fórmula, para acomodar fondos.
-const anchoMat=(s,t=22)=>tramos(s).reduce((w,p)=>w+[...p.t].reduce((q,c)=>q+(/[ilj.,()'′:|!]/.test(c)?.32:/[mwMW]/.test(c)?.85:/[A-Z−+=→×∘]/.test(c)?.7:/\s/.test(c)?.25:.53),0)*(p.niv?.7:1),0)*t;
+const anchoMat=(s,t=22)=>tramos(s).reduce((w,p)=>w+[...p.t].reduce((q,c)=>q+(p.cl==='mc'?ANCHO[c]+VUELO[c]:/[ilj.,()'′:|!]/.test(c)?.32:/[mwMW]/.test(c)?.85:/[A-Z−+=→×∘]/.test(c)?.7:/\s/.test(c)?.25:.53),0)*(p.niv?.7:1),0)*t;
 
 // ---------- Formas ----------
 const rect=(x,y,w,h,f=C.papel,s='none',g=1,r=0,extra='')=>w<=0||h<=0?'':`<rect x="${n2(x)}" y="${n2(y)}" width="${n2(w)}" height="${n2(h)}" rx="${n2(r)}" fill="${f}" stroke="${s}" stroke-width="${g}"${extra?' '+extra:''}/>`;
@@ -190,7 +195,7 @@ const elige=(clave,nombre,opciones,tipo='N')=>({clase:'elige',clave,nombre,opcio
 const valorEn=(p,i)=>Math.round((p.min+i*p.paso)*1e9)/1e9;
 const indiceDe=(p,v)=>entre(Math.round((v-p.min)/p.paso),0,p.cuenta);
 
-return {C,pintar,conPaleta,TIPOS,n2,entre,mezcla,punto2,suave,sale,fase,pulso,cifra,veces,junta,uno,cual,xml,v,lista,texto,fuerte,rotulo,romana,codigo,mat,anchoMat,rect,punto,ovalo,trazo,linea,op,mover,crece,medido,camino,curva,lazoDe,sobre,tramo,punta,ancho,ficha,valor,marco,si,no,juicio,llave,lamina,ejes,barra,elige,valorEn,indiceDe};
+return {C,pintar,conPaleta,TIPOS,n2,entre,mezcla,punto2,suave,sale,fase,pulso,cifra,veces,junta,uno,cual,xml,v,rotula,lista,texto,fuerte,rotulo,romana,codigo,mat,anchoMat,rect,punto,ovalo,trazo,linea,op,mover,crece,medido,camino,curva,lazoDe,sobre,tramo,punta,ancho,ficha,valor,marco,si,no,juicio,llave,lamina,ejes,barra,elige,valorEn,indiceDe};
 })();
 const m_flechas_js=(()=>{
 // Objetos, flechas y conjuntos: las piezas con las que se dibuja una categoría.
@@ -1652,7 +1657,7 @@ const funtor=escena({
   c+=op(o,va([252,190],[318,190],{T:'Z',ra:2,rb:2,g:5,n:'F',t:28,sep:16}));
   return [lamina('',c,{w:660,h:350,desc:'Un triángulo se manda a otra categoría'})];
  },
- lee({x,y,z}){const I=[x,y,z].map(cual),a=llegaD(I[0],I[1]),b=llegaD(I[1],I[2]);return !a||!b?`${v(a?'g':'f')} no tiene a dónde ir, porque en ${v('𝒟').replace('𝒟','D')} no hay flecha de ${I[a?1:0]+1} a ${I[a?2:1]+1}. <b>No es un funtor.</b>`:I[0]===I[2]?'Todo cae en el mismo objeto y las flechas se vuelven identidades. <b>Es un funtor</b>, el constante.':I[0]===I[1]||I[1]===I[2]?'Una de las flechas se convirtió en una identidad. Está permitido. <b>Es un funtor.</b>':'Cada flecha tiene su imagen y la compuesta va a dar a la compuesta. <b>Es un funtor.</b>'},
+ lee({x,y,z}){const I=[x,y,z].map(cual),a=llegaD(I[0],I[1]),b=llegaD(I[1],I[2]);return !a||!b?`${v(a?'g':'f')} no tiene a dónde ir, porque en ${v('𝒟')} no hay flecha de ${I[a?1:0]+1} a ${I[a?2:1]+1}. <b>No es un funtor.</b>`:I[0]===I[2]?'Todo cae en el mismo objeto y las flechas se vuelven identidades. <b>Es un funtor</b>, el constante.':I[0]===I[1]||I[1]===I[2]?'Una de las flechas se convirtió en una identidad. Está permitido. <b>Es un funtor.</b>':'Cada flecha tiene su imagen y la compuesta va a dar a la compuesta. <b>Es un funtor.</b>'},
  meta:({x,y,z})=>{const I=[x,y,z].map(cual);return llegaD(I[0],I[1])&&llegaD(I[1],I[2])&&I.includes(3)&&new Set(I).size===3}
 });
 
@@ -2067,7 +2072,7 @@ return {catalogo};
 })();
 const m_figuras_js=(()=>{
 // Reproductor de escenas: explicación por pasos, controles que siempre responden y un reto que se comprueba solo.
-const {xml,entre,suave,valorEn,indiceDe,cual,uno}=m_dibujo_js;
+const {xml,entre,suave,valorEn,indiceDe,cual,uno,rotula}=m_dibujo_js;
 const {mezclar,igual}=m_guion_js;
 
 const quietud=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -2079,10 +2084,10 @@ const mando=(nombre,p,S)=>{
  const id='mando-'+nombre+'-'+p.clave,color=`style="--c:var(--${p.tipo});--ct:var(--${p.tipo}t);--cs:var(--${p.tipo}s)`;
  if(p.clase==='barra'){
   const i=indiceDe(p,S[p.clave]);
-  return `<div class="barra" ${color}"><label for="${id}">${p.nombre}</label><input id="${id}" data-clave="${p.clave}" type="range" min="0" max="${p.cuenta}" step="1" value="${i}" aria-valuetext="${xml(p.ver(S[p.clave]))}" style="--lleno:${100*i/p.cuenta}%"><output for="${id}">${xml(p.ver(S[p.clave]))}</output></div>`;
+  return `<div class="barra" ${color}"><label for="${id}">${rotula(p.nombre)}</label><input id="${id}" data-clave="${p.clave}" type="range" min="0" max="${p.cuenta}" step="1" value="${i}" aria-valuetext="${xml(p.ver(S[p.clave]))}" style="--lleno:${100*i/p.cuenta}%"><output for="${id}">${xml(p.ver(S[p.clave]))}</output></div>`;
  }
  const k=cual(S[p.clave]);
- return `<div class="elige" role="group" aria-label="${xml(p.nombre.replace(/<[^>]+>/g,''))}" ${color}"><span>${p.nombre}</span><div>${p.opciones.map((o,i)=>`<button type="button" data-clave="${p.clave}" data-i="${i}" aria-pressed="${i===k}">${o}</button>`).join('')}</div></div>`;
+ return `<div class="elige" role="group" aria-label="${xml(p.nombre.replace(/<[^>]+>/g,''))}" ${color}"><span>${rotula(p.nombre)}</span><div>${p.opciones.map((o,i)=>`<button type="button" data-clave="${p.clave}" data-i="${i}" aria-pressed="${i===k}">${o}</button>`).join('')}</div></div>`;
 };
 
 // HTML inicial: muestra el paso más representativo y todo el relato se puede leer sin JavaScript.

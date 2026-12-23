@@ -1,11 +1,13 @@
 // Capítulo 2. Relaciones dibujadas como flechas.
 import {C,lamina,texto,fuerte,mat,rect,punto,linea,op,fase,pulso,mezcla,punto2,cual,entre,barra,elige,veces,junta,n2,rotulo,uno,anchoMat} from '../dibujo.js';
-import {va,vuelve,persona,enGrados} from '../flechas.js';
+import {va,vuelve,persona,enGrados,porCamino} from '../flechas.js';
 import {escena} from '../guion.js';
 import {reticula,pintaReticula,factores,primos,divisores,TPRIMO} from './comun.js';
 
 // ---------- 2.1 Una familia ----------
-const GENTE={sol:[392,318],luna:[208,318],ines:[208,196],raul:[392,196],clara:[76,196],rosa:[524,196],elena:[142,72],tomas:[274,72],carmen:[338,72],pablo:[466,72]};
+const GENTE={sol:[400,318],luna:[200,318],ines:[200,196],raul:[400,196],clara:[72,196],rosa:[528,196],elena:[134,72],tomas:[266,72],carmen:[334,72],pablo:[466,72]};
+// Cada pareja con sus hijas e hijos.
+const CASAS=[['elena','tomas',['clara','ines']],['carmen','pablo',['raul','rosa']],['ines','raul',['luna','sol']]];
 const NOMBRE={sol:'Sol',luna:'Luna',ines:'Inés',raul:'Raúl',clara:'Clara',rosa:'Rosa',elena:'Elena',tomas:'Tomás',carmen:'Carmen',pablo:'Pablo'};
 const PASO={mama:{sol:'ines',luna:'ines',ines:'elena',raul:'carmen',clara:'elena',rosa:'carmen'},papa:{sol:'raul',luna:'raul',ines:'tomas',raul:'pablo',clara:'tomas',rosa:'pablo'},hermana:{sol:'luna',luna:'sol',ines:'clara',raul:'rosa',clara:'ines'}};
 const REL=['mama','papa','hermana'],DICE=['mamá','papá','hermana'];
@@ -18,16 +20,15 @@ export const familia=escena({
  pasos:[{ms:1300,a:{t:1}},{ms:1300,a:{t:2}},{ms:1500,a:{t:3}},{ms:2600,a:{f:[0,0,1],t:u=>u<.12?3:3*(u-.12)/.88},ventana:{f:[0,.12]}},{ms:2600,a:{g:[0,0,1],t:u=>u<.12?3:3*(u-.12)/.88},ventana:{g:[0,.12]}}],
  dibuja({f,g,t}){
   let c='';const F={ra:27,rb:29};
-  const lazos=[['ines',['elena','tomas']],['clara',['elena','tomas']],['raul',['carmen','pablo']],['rosa',['carmen','pablo']],['sol',['ines','raul']],['luna',['ines','raul']]];
-  c+=lazos.map(([a,v])=>v.map(b=>linea([punto2(GENTE[a],GENTE[b],.24),punto2(GENTE[a],GENTE[b],.76)],C.linea,1.7)).join('')).join('');
-  c+=[['clara','ines'],['raul','rosa'],['luna','sol']].map(([a,b])=>linea([punto2(GENTE[a],GENTE[b],.25),punto2(GENTE[a],GENTE[b],.75)],C.linea,1.7,'none','stroke-dasharray="4 6"')).join('');
+  c+=CASAS.map(([a,b,hijos])=>{const [x,y]=GENTE[a],X=GENTE[b][0],m=(x+X)/2,q=y+63,hs=hijos.map(h=>GENTE[h]);
+   return linea([[x+24,y],[X-24,y]],C.linea,2)+linea([[m,y],[m,q]],C.linea,2)+linea([[hs[0][0],hs[0][1]-29],[hs[0][0],q],[hs[1][0],q],[hs[1][0],hs[1][1]-29]],C.linea,2)}).join('');
   const on={};let arriba='',curvas='';
   f.forEach((w,i)=>{if(w<.01)return;const m=PASO[REL[i]].sol;on[m]=Math.max(on[m]||0,w*fase(t,.8,1));
    const sube=k=>GENTE[k][1]<GENTE.sol[1]-5;
    arriba+=va(GENTE.sol,GENTE[m],{...F,rb:sube(m)?47:29,T:'X',g:4,c:flex('sol',m),u:entre(t),o:w,n:`{${DICE[i]}}`,t:19,sep:i===0?30:15,lado:i===1?-1:i===0?1:-1});
    g.forEach((v,j)=>{const q=w*v;if(q<.01)return;const z=PASO[REL[j]][m];on[z]=Math.max(on[z]||0,q*fase(t,1.8,2));
     arriba+=va(GENTE[m],GENTE[z],{...F,rb:GENTE[z][1]<GENTE[m][1]-5?47:29,T:'Y',g:4,c:flex(m,z),u:entre(t-1),o:q,n:`{${DICE[j]}}`,t:19,sep:j===2?15:26,lado:1});
-    curvas+=z==='sol'?vuelve(GENTE.sol,-8,{r:26,R:28,T:'P',g:4,u:entre(t-2),o:q}):va(GENTE.sol,GENTE[z],{ra:30,rb:GENTE[z][1]<200?54:32,T:'R',g:4,c:z==='ines'||z==='raul'?-34:GENTE[z][0]>392?-26:(z==='clara'?-20:-14),guion:true,u:entre(t-2),o:q});
+    curvas+=z==='sol'?vuelve(GENTE.sol,-8,{r:26,R:28,T:'P',g:4,u:entre(t-2),o:q}):va(GENTE.sol,GENTE[z],{ra:30,rb:GENTE[z][1]<200?54:32,T:'R',g:4,c:z==='ines'||z==='raul'?-34:GENTE[z][0]>400?-26:(z==='clara'?-20:-14),guion:true,u:entre(t-2),o:q});
    })});
   const quien=Object.keys(GENTE).map(k=>{const [x,y]=GENTE[k],o=on[k]||0;return (o>.01?op(o*.9,punto(x,y-2,26,C.Ps)):'')+persona(x,y-2,{e:.92,color:k==='sol'?C.X:o>.5?C.Rt:C.suave})+rotulo(x,y+34,NOMBRE[k],k==='sol'?C.Xt:C.tinta,15)}).join('');
   return [lamina('',c+curvas+quien+arriba,{w:600,h:370,desc:'Un árbol familiar con Sol, su hermana, sus papás, sus tías y sus abuelos'})];
@@ -37,7 +38,7 @@ export const familia=escena({
 });
 
 // ---------- 2.2 Simetrías de un triángulo ----------
-const SIM=['nada','giro','giro doble','volteo a','volteo b','volteo c'];
+const SIM=['nada','giro','giro doble','volteo vertical','volteo derecho','volteo izquierdo'];
 // Cada simetría como permutación de los lugares 0 (arriba), 1 (derecha), 2 (izquierda): perm[i] es adónde va lo que estaba en i.
 const PERM=[[0,1,2],[1,2,0],[2,0,1],[0,2,1],[2,1,0],[1,0,2]];
 const comp=(g,f)=>f.map(i=>g[i]),cualPerm=p=>PERM.findIndex(q=>q.every((x,i)=>x===p[i]));
@@ -48,10 +49,10 @@ function matriz(k,u){
  const a=EJE[k]*Math.PI/180,q=1-2*u,c=Math.cos(a),s=Math.sin(a);return [c*c+q*s*s,(1-q)*c*s,(1-q)*c*s,s*s+q*c*c];
 }
 const COL=['X','Y','T'];
-function triangulo(x,y,r,donde,k=0,u=0,o=1){
+function triangulo(x,y,r,donde,k=0,u=0,o=1,T='R'){
  // donde[i]: qué vértice está en el lugar i antes de aplicar k.
  const m=matriz(k,u),P=i=>{const g=(90-120*i)*Math.PI/180,a=Math.cos(g),b=Math.sin(g);return [x+r*(m[0]*a+m[1]*b),y-r*(m[2]*a+m[3]*b)]},ps=[0,1,2].map(P);
- return op(o,linea(ps,C.tinta,2.6,C.niebla)+(k>2&&u>0&&u<1?linea([enGrados(x,y,r*1.3,EJE[k]),enGrados(x,y,-r*.95,EJE[k])],C.suave,1.8,'none','stroke-dasharray="6 6"'):'')+ps.map((p,i)=>punto(p[0],p[1],15,C[COL[donde[i]]],C.lamina,2.5)+fuerte(p[0],p[1]+5.5,String(donde[i]+1),C.sobre,16)).join(''));
+ return op(o,linea(ps,C.tinta,2.6,C.niebla)+(k>2&&u>0?op(fase(u,0,.15),linea([enGrados(x,y,r*1.42,EJE[k]),enGrados(x,y,-r*.8,EJE[k])],C[T+'t'],2,'none','stroke-dasharray="6 6"')):k&&u>0?porCamino(veces(25,i=>enGrados(x,y,20,90-120*k*i/24)),{T,g:2.6,u:fase(u,0,.9),cabeza:9.5}):'')+ps.map((p,i)=>punto(p[0],p[1],15,C[COL[donde[i]]],C.lamina,2.5)+fuerte(p[0],p[1]+5.5,String(donde[i]+1),C.sobre,16)).join(''));
 }
 const tras=(donde,k)=>{const v=[];donde.forEach((d,i)=>{v[PERM[k][i]]=d});return v};
 export const simetrias=escena({
@@ -64,9 +65,9 @@ export const simetrias=escena({
   const i=cual(f),j=cual(g),X=[104,320,536],y=136,r=62,uno_=[0,1,2],dos=tras(uno_,i),tres=tras(dos,j),k=cualPerm(comp(PERM[j],PERM[i]));
   const u1=fase(t,.12,.92),u2=fase(t,1.12,1.92),u3=fase(t,2.1,2.9),fl={ra:76,rb:78,g:3.6,t:23};
   let c=triangulo(X[0],y,r,uno_,k,t>2&&t<3?u3:0)
-   +va([X[0],y+20],[X[1],y+20],{...fl,T:'X',n:'f',u:u1})+triangulo(X[1],y,r,uno_,i,u1,.25+.75*fase(t,0,.2))+op(u1,fuerte(X[1],y+82,SIM[i],C.Xt,16))
-   +va([X[1],y+20],[X[2],y+20],{...fl,T:'Y',n:'g',u:u2})+triangulo(X[2],y,r,dos,j,u2,fase(t,1,1.2))+op(u2,fuerte(X[2],y+82,SIM[j],C.Yt,16));
-  c+=va([X[0],y+40],[X[2],y+40],{T:'R',n:'[Y:g]∘[X:f]',c:-62,ra:66,rb:68,g:3.6,t:23,u:u3,lado:-1,sep:18})+op(u3,fuerte(X[1]+66,y+130,'= '+SIM[k],C.Rt,18,'start'));
+   +va([X[0],y+20],[X[1],y+20],{...fl,T:'X',n:'f',u:u1})+triangulo(X[1],y,r,uno_,i,u1,.25+.75*fase(t,0,.2),'X')+op(u1,fuerte(X[1],y+82,SIM[i],C.Xt,16))
+   +va([X[1],y+20],[X[2],y+20],{...fl,T:'Y',n:'g',u:u2})+triangulo(X[2],y,r,dos,j,u2,fase(t,1,1.2),'Y')+op(u2,fuerte(X[2],y+82,SIM[j],C.Yt,16));
+  c+=va([X[0],y+40],[X[2],y+40],{T:'R',n:'[Y:g]∘[X:f]',c:-62,ra:66,rb:68,g:3.6,t:23,u:u3,lado:-1,sep:18})+op(u3,fuerte(X[1]+58,y+131,'= '+SIM[k],C.Rt,18,'start'));
   return [lamina('',c,{w:640,h:320,desc:'Un triángulo con las esquinas numeradas se mueve dos veces'})];
  },
  lee({f,g}){const i=cual(f),j=cual(g),k=cualPerm(comp(PERM[j],PERM[i])),r=cualPerm(comp(PERM[i],PERM[j]));return `${SIM[i][0].toUpperCase()+SIM[i].slice(1)} y luego ${SIM[j]} es lo mismo que <b>${SIM[k]}</b>. ${k===r?'En el otro orden sale igual.':`En el otro orden sale ${SIM[r]}.`}`},

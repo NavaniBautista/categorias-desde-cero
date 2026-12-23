@@ -248,7 +248,7 @@ details[open]>summary .baja-icono{transform:rotate(180deg)}
 .panel text{font-variant-numeric:tabular-nums}
 svg .mi{font-family:KaTeX_Math,'Times New Roman',serif;font-style:italic}
 svg .mr{font-family:KaTeX_Main,'Times New Roman',serif;font-style:normal}
-svg .mc{font-family:KaTeX_Caligraphic,cursive}
+svg .mc{font-family:KaTeX_Script,cursive}
 svg .mb{font-family:KaTeX_AMS,serif}
 svg .mn{font-family:KaTeX_Main,serif;font-weight:700}
 svg .rm{font-family:var(--rm);font-weight:700}
@@ -496,4 +496,5 @@ dialog::backdrop{background:#10131f73}
 .leyenda i{height:5px;border-radius:9px;background:var(--c)}
 .leyenda i.raya{background:repeating-linear-gradient(to right,var(--c) 0 .5rem,transparent .5rem .8rem)}
 .guia+.guia{margin-top:0;border-top:0}
-.lee .cal{font-family:KaTeX_Caligraphic,cursive;font-style:normal}
+.lee .cal,.mandos .cal{font-family:KaTeX_Script,cursive;font-style:normal;font-weight:400;padding-right:.12em}
+.lee .piz,.mandos .piz{font-family:KaTeX_AMS,serif;font-style:normal;font-weight:400}

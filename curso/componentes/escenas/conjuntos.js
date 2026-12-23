@@ -17,7 +17,7 @@ export const paletas=escena({
  dibuja({m,t}){
   const A=veces(4,i=>[100,82+i*62]),B=veces(3,j=>[322,98+j*78]);
   let c=bolsa(34,48,132,266,{n:'A',T:'X',r:44})+bolsa(262,48,120,266,{n:'B',T:'Y',r:44});
-  c+=m.map((q,k)=>{const i=Math.floor(k/3),j=k%3,malo=elec(m,i).length>1;return va(A[i],B[j],{T:malo?'Q':'X',ra:36,rb:27,g:3.4,u:fase(t,i/6,i/6+.45),o:q})}).join('');
+  c+=m.map((q,k)=>{const i=Math.floor(k/3),j=k%3,malo=elec(m,i).length>1;return va(A[i],B[j],{T:malo?'Q':'X',ra:46,rb:27,g:3.4,u:fase(t,i/6,i/6+.45),o:q})}).join('');
   c+=A.map((p,i)=>persona(p[0]-20,p[1]+2,{e:.76,color:elec(m,i).length===1?C.Xt:C.Q})+texto(p[0]+1,p[1]+7,NINOS[i],C.tinta,15.5,'start','font-weight="600"')).join('')+B.map((p,j)=>paleta(p[0],p[1]-3,TS[j])).join('');
   c+=SABOR.map((s,j)=>texto(489+j*48,60,s,C.grafito,14)).join('')+NINOS.map((s,i)=>texto(458,98+i*46,s,C.grafito,15,'end')).join('');
   c+=veces(12,k=>{const i=Math.floor(k/3),j=k%3,x=466+j*48,y=70+i*46;return rect(x+1,y+1,44,42,C.caja,C.linea,1.5,8)+op(m[k],rect(x+1,y+1,44,42,C[TS[j]+'s'],C[TS[j]],2.4,8)+punto(x+23,y+22,8,C[TS[j]]))}).join('');
@@ -111,7 +111,7 @@ export const monotona=escena({
   const des=[0,0,0].map((_,i)=>{const k=I.slice(0,i).filter(q=>q===I[i]).length;return [0,14,-14][k]});
   let c=bolsa(40,46,220,256,{n:'A',T:'X',r:60})+bolsa(376,40,108,268,{n:'B',T:'Y',r:46});
   c+=va(A[0],A[2],{T:'N',ra:22,rb:23,g:3.2})+va(A[1],A[2],{T:'N',ra:22,rb:23,g:3.2})+va(B[0],B[1],{T:'N',ra:21,rb:22,g:3.2})+va(B[1],B[2],{T:'N',ra:21,rb:22,g:3.2});
-  c+=[a,b,cc].map((w,i)=>{const p=[B[0][0],pone(w)+des[i]*.6];return hilo(A[i],p,{T:'X',ra:22,rb:26,g:3,u:t,c:i===2?14:i===1?0:-10})}).join('');
+  c+=[a,b,cc].map((w,i)=>{const p=[B[0][0],pone(w)+des[i]*.6];return hilo(A[i],p,{T:'X',ra:22,rb:26,g:3,u:t,c:i===2?14:i===1?0:n2(-36*w[0]+14*w[1]+10*w[2])})}).join('');
   c+=A.map((p,i)=>bolita(p,'abc'[i],{T:'X',r:18,t:22})).join('')+B.map((p,i)=>bolita(p,NIV[i],{T:'Y',r:18,t:20})).join('');
   const ok=[I[0]<=I[2],I[1]<=I[2]],biy=new Set(I).size===3;
   c+=[0,1].map(i=>juicio(512,98+i*50,ok[i]?1:0,'',{})+mat(530,105+i*50,`f(${'ab'[i]}) ≤ f(c)`,{t:19,ancla:'start',color:ok[i]?C.tinta:C.Qt})).join('');
@@ -137,7 +137,7 @@ export const continua=escena({
   const iz=[Math.max(0,(lo-.12)*2),Math.min(.5,(hi-.12)*2)],de=[Math.max(.5,(lo-.12-s)*2),Math.min(1,(hi-.12-s)*2)],hay=[iz[1]>iz[0]+1e-9,de[1]>de[0]+1e-9];
   const toca=.37+s>lo+1e-9&&.37+s<hi-1e-9,antes=.37>lo+1e-9&&.37<hi-1e-9,rota=toca&&!antes;
   const tramoX=(a,b)=>linea([[x(a),y(0)],[x(b),y(0)]],rota?C.Q:C.S,9)+linea([[x(a),y(0)],[x(a),y(fc(a+1e-9,s))]],C.suave,1.2,'none','stroke-dasharray="3 5"')+linea([[x(b),y(0)],[x(b),y(fc(b-1e-9,s))]],C.suave,1.2,'none','stroke-dasharray="3 5"');
-  c+=op(w,(hay[0]?tramoX(iz[0],iz[1]):'')+(hay[1]?tramoX(de[0],de[1]):''));
+  c+=op(w,s<.001&&hay[0]&&hay[1]?tramoX(iz[0],de[1]):(hay[0]?tramoX(iz[0],iz[1]):'')+(hay[1]?tramoX(de[0],de[1]):''));
   c+=linea(veces(26,i=>[x(.5*i/25*entre(t*2)),y(.12+.25*i/25*entre(t*2))]),C.X,4.4)+(t>.5?linea(veces(26,i=>[x(.5+.5*i/25*entre(t*2-1)),y(.37+s+.25*i/25*entre(t*2-1))]),C.X,4.4):'');
   if(s>.001)c+=op(t,linea([[x(.5),y(.37)],[x(.5),y(.37+s)]],C.T,2,'none','stroke-dasharray="4 5"')+punto(x(.5),y(.37),6.5,C.lamina,C.X,3)+punto(x(.5),y(.37+s),6.5,C.X));
   c+=op(w,rota?punto(x(.5),y(0),8,C.Q,C.lamina,2):'');
@@ -163,6 +163,7 @@ export const matrices=escena({
   const haz=(a,b,n,T,on,u)=>veces(n,h=>va(a,b,{T:on?T:'N',c:(h-(n-1)/2)*11,ra:19,rb:20,g:on?3.2:2,cabeza:on?11:9,o:on?1:.4,u})).join('');
   let c=F.map((f,j)=>f.map((n,a)=>haz(A[a],B[j],n,'X',m>.5&&a===I&&G[K][j]>0,t)).join('')).join('')+G.map((g,z)=>g.map((n,j)=>haz(B[j],D[z],n,'Y',m>.5&&z===K&&F[j][I]>0,t)).join('')).join('');
   c+=A.map((x,a)=>bolita(x,String(a+1),{T:m>.5&&a===I?'X':'',r:16,t:18})).join('')+B.map((x,j)=>bolita(x,String(j+1),{r:16,t:18})).join('')+D.map((x,z)=>bolita(x,String(z+1),{T:m>.5&&z===K?'Y':'',r:16,t:18})).join('');
+  c+=[['salidas',50],['escalas',206],['llegadas',362]].map(([n,x])=>texto(x,38,n,C.grafito,16)).join('');
   c+=[['2',50],['3',206],['2',362]].map(([n,x])=>mat(x,322,n,{t:26,color:C.grafito})).join('')+va([50,315],[206,315],{T:'X',n:'F',ra:18,rb:19,g:2.8,t:20})+va([206,315],[362,315],{T:'Y',n:'G',ra:18,rb:19,g:2.8,t:20});
   const M=G.map(g=>[0,1].map(a=>g.reduce((z,n,j)=>z+n*F[j][a],0)));
   const tabla=(X,Y,R,T,on)=>{const w=R[0].length*32,h=R.length*32;return linea([[X+6,Y],[X,Y],[X,Y+h],[X+6,Y+h]],C.tinta,2)+linea([[X+w+4,Y],[X+w+10,Y],[X+w+10,Y+h],[X+w+4,Y+h]],C.tinta,2)+R.map((r,a)=>r.map((n,b)=>(on(a,b)?rect(X+5+b*32+1,Y+a*32+2,30,28,C[T+'s'],'none',0,6):'')+mat(X+5+b*32+16,Y+a*32+23,String(n),{t:21,color:on(a,b)?C[T+'t']:C.tinta})).join('')).join('')};

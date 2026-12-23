@@ -27,7 +27,7 @@ export const mapa=escena({
   c+=op(1-fin*.8,linea(traza(RUTA).ps,C.P,17,'none','opacity=".5"')+LINEAS.map(([T,ks])=>linea(traza(ks).ps,C.lamina,10)+linea(traza(ks).ps,C[T],6)).join(''));
   const vistas=new Set(),queda=new Set(['A1','T1','T3','B5']);
   for(const [T,ks] of LINEAS)for(const k of ks){if(vistas.has(k))continue;vistas.add(k);const [x,y]=P(k),t=k[0]==='T',o=(FIJAS.has(k)?1:paso)*(queda.has(k)?1:1-fin*.85);c+=op(o,punto(x,y,t?10:6.5,C.caja,t?C.tinta:C[T],t?3:2.6))}
-  c+=op(dist,METROS.map((m,i)=>{const a=P(RUTA[i]),b=P(RUTA[i+1]),x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),l=i===2?1:-1;return rotulo(x+dy/L*(i===2?32:i===1?14:24)*l,y-dx/L*(i===1?26:22)*l+5,m+' m',C.Pt,15)}).join(''));
+  c+=op(dist,METROS.map((m,i)=>{const a=P(RUTA[i]),b=P(RUTA[i+1]),x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),l=i===2||i===1?1:-1;return rotulo(x+dy/L*(i===2?32:i===1?8:24)*l,y-dx/L*(i===1?20:22)*l+5,m+' m',C.Pt,15)}).join(''));
   const A=P('A1'),B=P('B5');
   c+=rotulo(A[0],A[1]+28,'casa',C.tinta,16)+rotulo(B[0]+2,B[1]+(g>.5?30:29),'escuela',C.tinta,16);
   c+=op(fin,['A1','T1','T3','B5'].map((k,i,v)=>i?porCamino(traza([[v[i-1]],[k]].flat()).ps.length?recortado(P(v[i-1]),P(k)):[],{T:'R',g:4}):'').join(''));
@@ -51,9 +51,9 @@ const op4=(tipo,a,b)=>tipo?a^b:(a+b)%4;
 export const patron=escena({
  tam:[620,330],
  controles:[elige('b','Compara el reloj con',['giros de un cuadrado','volteos de un rectángulo'],'T'),elige('m','Al primer movimiento llámalo',['1','2','3'],'X')],
- inicio:{t:0,u:0,b:[1,0],m:[1,0,0],ver:0},libre:{t:1,u:1,ver:1},cartel:2,
- pasos:[{ms:2400,a:{t:1}},{ms:2400,a:{u:1}},{ms:1500,a:{ver:1}},{ms:1500,a:{m:[0,1,0]}},{ms:1700,a:{b:[0,1],m:[1,0,0]}}],
- dibuja({t,u,b,m,ver}){
+ inicio:{t:0,u:0,b:[1,0],m:[1,0,0],ver:0,ojo:0,ojo2:0},libre:{t:1,u:1,ver:1,ojo:0,ojo2:0},cartel:2,
+ pasos:[{ms:2600,a:{t:1,ojo:1},ventana:{t:[0,.78],ojo:[.8,1]}},{ms:2600,a:{u:1,ojo:0,ojo2:1},ventana:{ojo:[0,.12],u:[0,.78],ojo2:[.8,1]}},{ms:1500,a:{ver:1,ojo2:0},ventana:{ojo2:[0,.3]}},{ms:1500,a:{m:[0,1,0]}},{ms:1700,a:{b:[0,1],m:[1,0,0]}}],
+ dibuja({t,u,b,m,ver,ojo,ojo2}){
   const l=46,x0=64,y0=84,x1=372,tipo=cual(b),N=NOMBRA[cual(m)],quien=N.map((_,k)=>N.indexOf(k));
   let c=fuerte(x0+2*l,40,'Horas en un reloj de 4',C.tinta,17)+fuerte(x1+2*l,40,tipo?'Volteos de un rectángulo':'Giros de un cuadrado',C.tinta,17);
   c+=junta(4,k=>romana(x0+k*l+l/2,y0-10,String(k),C.tinta,19)+romana(x0-16,y0+k*l+l/2+6,String(k),C.tinta,19)+pieza(x1+k*l+l/2,y0-17,tipo,quien[k])+pieza(x1-23,y0+k*l+l/2,tipo,quien[k]));
@@ -62,8 +62,11 @@ export const patron=escena({
   c+=cel(x1,(i,j)=>{const v=N[op4(tipo,quien[i],quien[j])];return {T:TC[v]}},u);
   c+=op(u,junta(4,i=>junta(4,j=>pieza(x1+j*l+l/2,y0+i*l+l/2,tipo,op4(tipo,quien[i],quien[j]),21))));
   for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(N[op4(tipo,quien[i],quien[j])]!==(i+j)%4){mal++;c+=op(ver*u,rect(x1+j*l+1,y0+i*l+1,l-2,l-2,'none',C.Q,3.4,8))}
-  c+=op(ver,mal?no(304,y0+2*l,17)+texto(304,y0+2*l+44,mal+' casillas',C.Qt,15)+texto(304,y0+2*l+62,'distintas',C.Qt,15):si(304,y0+2*l,17)+texto(304,y0+2*l+44,'iguales',C.St,15));
-  c+=op(1-ver,romana(304,y0+2*l+9,'?',C.suave,30))+texto(x0+2*l,y0+4*l+30,'fila más columna',C.grafito,15)+texto(x1+2*l,y0+4*l+30,'primero la columna, luego la fila',C.grafito,15);
+  c+=op(ver,mal?no(292,y0+2*l,17)+texto(292,y0+2*l+44,mal+' casillas',C.Qt,15)+texto(292,y0+2*l+62,'distintas',C.Qt,15):si(292,y0+2*l,17)+texto(292,y0+2*l+44,'iguales',C.St,15));
+  c+=op(1-ver,romana(292,y0+2*l+9,'?',C.suave,30))+texto(x0+2*l,y0+4*l+30,'renglón más columna',C.grafito,15)+texto(x1+2*l,y0+4*l+30,'primero la columna, luego el renglón',C.grafito,15);
+  // La casilla de la que habla el paso, con su renglón y su columna.
+  const mira=(X,i,j,o)=>op(o,rect(X-2,y0+i*l-2,(j+1)*l+4,l+4,'none',C.tinta,2.2,9)+rect(X+j*l-2,y0-2,l+4,(i+1)*l+4,'none',C.tinta,2.2,9)+rect(X+j*l+1,y0+i*l+1,l-2,l-2,'none',C.tinta,4,8));
+  c+=mira(x0,2,3,ojo)+mira(x1,2,1,ojo2);
   return [lamina('',c,{w:620,h:330,desc:'Dos tablas de cuatro por cuatro coloreadas según el resultado'})];
  },
  lee({b,m}){const k=cual(m)+1;return cual(b)?`Por más nombres que pruebes, estas tablas no coinciden. Dos volteos iguales <b>siempre se cancelan</b>, y en el reloj 1 + 1 no es 0.`:k===2?`Si el giro de 90° se llama <b>2</b>, entonces 2 + 2 debería ser media vuelta. Pero en el reloj 2 + 2 = 0.`:`Si el giro de 90° se llama <b>${k}</b>, las dos tablas son la misma con otros nombres.`},

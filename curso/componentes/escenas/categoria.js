@@ -89,7 +89,7 @@ export const detective=escena({
  dibuja({q,i,ver}){
   const F=faltan(q),Q={ra:22,rb:23,t:22};
   let c=PC.map((p,k)=>vuelve(p,[215,145,35,325][k],{T:'P',r:18,R:20,u:i,g:2.6,cabeza:11})).join('');
-  c+=BASE4.map(([a,b],k)=>va(PC[a],PC[b],{...Q,T:'XYT'[k],n:'fgh'[k],g:3.4,lado:k===2?1:1})).join('');
+  c+=BASE4.map(([a,b],k)=>va(PC[a],PC[b],{...Q,T:'XYT'[k],n:'fgh'[k],g:3.4,lado:k===0?-1:1})).join('');
   const cu={'0,2':-14,'1,3':14,'0,3':0,'2,0':-14};
   c+=EXTRA.map(([a,b],k)=>va(PC[a],PC[b],{...Q,T:'R',c:cu[a+','+b],u:q[k],g:3.4})).join('');
   const cr={'0,2':-14,'1,3':14,'0,3':0,'2,0':-14,'1,0':-26,'2,1':-26,'3,0':-26,'3,1':-14,'3,2':-26};

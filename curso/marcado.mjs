@@ -4,7 +4,7 @@ import katex from './herramientas/katex.mjs';
 export const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 // Las letras de color: \X f sale azul, \Y g rosa, \R{g\circ f} morada, \T h naranja, \S k verde, \P{1_a} dorada, \Z F cian.
 const macros={'\\va':'\\xrightarrow{\\;#1\\;}',...Object.fromEntries([...'xyrtpzsqn'].map(c=>['\\a'+c,`\\htmlClass{t${c.toUpperCase()}}{\\xrightarrow{\\;#1\\;}}`])),'\\solo':'\\htmlClass{tS}{\\overset{#1}{\\dashrightarrow}}','\\nat':'\\Rightarrow',
- '\\A':'\\mathcal{A}','\\B':'\\mathcal{B}','\\C':'\\mathcal{C}','\\D':'\\mathcal{D}','\\E':'\\mathcal{E}','\\G':'\\mathcal{G}','\\Pow':'\\mathcal{P}','\\I':'\\mathbb{I}','\\J':'\\mathbb{J}','\\NN':'\\mathbb{N}','\\ZZ':'\\mathbb{Z}','\\QQ':'\\mathbb{Q}','\\RR':'\\mathbb{R}',
+ '\\A':'\\mathscr{A}','\\B':'\\mathscr{B}','\\C':'\\mathscr{C}','\\D':'\\mathscr{D}','\\E':'\\mathscr{E}','\\G':'\\mathscr{G}','\\Pow':'\\mathscr{P}','\\I':'\\mathbb{I}','\\J':'\\mathbb{J}','\\NN':'\\mathbb{N}','\\ZZ':'\\mathbb{Z}','\\QQ':'\\mathbb{Q}','\\RR':'\\mathbb{R}',
  '\\op':'^{\\mathrm{op}}','\\ob':'\\operatorname{ob}','\\mcd':'\\operatorname{mcd}','\\mcm':'\\operatorname{mcm}','\\largo':'\\operatorname{largo}',
  '\\Set':'\\mathbf{Set}','\\Mnd':'\\mathbf{Mnd}','\\Grp':'\\mathbf{Grp}','\\Pst':'\\mathbf{Pst}','\\Top':'\\mathbf{Top}','\\Cat':'\\mathbf{Cat}','\\CAT':'\\mathbf{CAT}','\\Mat':'\\mathbf{Mat}'};
 for(const T of 'XYRTSPZQN')macros['\\'+T]=`\\htmlClass{t${T}}{#1}`;

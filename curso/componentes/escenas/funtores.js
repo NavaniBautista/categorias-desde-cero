@@ -26,7 +26,7 @@ export const funtor=escena({
   c+=op(o,va([252,190],[318,190],{T:'Z',ra:2,rb:2,g:5,n:'F',t:28,sep:16}));
   return [lamina('',c,{w:660,h:350,desc:'Un triángulo se manda a otra categoría'})];
  },
- lee({x,y,z}){const I=[x,y,z].map(cual),a=llegaD(I[0],I[1]),b=llegaD(I[1],I[2]);return !a||!b?`${v(a?'g':'f')} no tiene a dónde ir, porque en ${v('𝒟').replace('𝒟','D')} no hay flecha de ${I[a?1:0]+1} a ${I[a?2:1]+1}. <b>No es un funtor.</b>`:I[0]===I[2]?'Todo cae en el mismo objeto y las flechas se vuelven identidades. <b>Es un funtor</b>, el constante.':I[0]===I[1]||I[1]===I[2]?'Una de las flechas se convirtió en una identidad. Está permitido. <b>Es un funtor.</b>':'Cada flecha tiene su imagen y la compuesta va a dar a la compuesta. <b>Es un funtor.</b>'},
+ lee({x,y,z}){const I=[x,y,z].map(cual),a=llegaD(I[0],I[1]),b=llegaD(I[1],I[2]);return !a||!b?`${v(a?'g':'f')} no tiene a dónde ir, porque en ${v('𝒟')} no hay flecha de ${I[a?1:0]+1} a ${I[a?2:1]+1}. <b>No es un funtor.</b>`:I[0]===I[2]?'Todo cae en el mismo objeto y las flechas se vuelven identidades. <b>Es un funtor</b>, el constante.':I[0]===I[1]||I[1]===I[2]?'Una de las flechas se convirtió en una identidad. Está permitido. <b>Es un funtor.</b>':'Cada flecha tiene su imagen y la compuesta va a dar a la compuesta. <b>Es un funtor.</b>'},
  meta:({x,y,z})=>{const I=[x,y,z].map(cual);return llegaD(I[0],I[1])&&llegaD(I[1],I[2])&&I.includes(3)&&new Set(I).size===3}
 });
 
@@ -113,7 +113,7 @@ export const esqueleto=escena({
   for(const [a,b] of E)for(const i of GR[a])for(const j of GR[b])c+=va(P[i],P[j],{T:'N',ra:20,rb:21,g:mezcla(1.6,3.6,u),cabeza:mezcla(8,13,u),o:(u>.97&&(i!==GR[a][0]||j!==GR[b][0])?0:mezcla(.4,1,u))*Math.min(1,.2+.8*k[i]*k[j])*t});
   c+=P.map((p,i)=>op(mezcla(.28,1,k[i])*(u>.97&&i!==GR[deGr(i)][0]?0:1),bolita(p,'abcdef'[i],{T:TG[deGr(i)],r:17,t:21}))).join('');
   const den=GR.map(g=>g.some(i=>k[i]>.5)),n=k.filter(q=>q>.5).length,x=452;
-  c+=fuerte(x,84,'Lo que se queda',C.tinta,17,'start')+texto(x,110,n===1?'1 objeto de 6':n+' objetos de 6',C.grafito,16,'start')+den.map((q,j)=>juicio(x+10,150+j*32,q?1:0,'isla '+['azul','rosa','naranja'][j],{t:16})).join('');
+  c+=fuerte(x,84,'Lo que se queda',C.tinta,17,'start')+texto(x,110,u>.6&&n===6?'cada isla, un punto':n===1?'1 objeto de 6':n+' objetos de 6',C.grafito,16,'start')+den.map((q,j)=>juicio(x+10,150+j*32,q?1:0,'isla '+['azul','rosa','naranja'][j],{t:16})).join('');
   c+=rect(x-8,250,162,44,den.every(Boolean)?C.Ss:C.Qs,'none',0,11)+texto(x+73,277,den.every(Boolean)?'equivalente':'se perdió algo',den.every(Boolean)?C.St:C.Qt,16.5,'middle','font-weight="650"');
   return [lamina('',c,{w:620,h:330,desc:'Seis objetos en tres islas de isomorfos'})];
  },
@@ -133,9 +133,12 @@ export const natural=escena({
   const cu=['X','Y','T','S'],col=x=>cu[LST.indexOf(x)],fil=(p,w,origen,o,dy=0)=>op(o,w.map((q,i)=>{const n=w.length,x=p[0]+(i-(n-1)/2)*42,T=col(origen[i]);return punto(x,p[1]+dy,18,C[T+'s'],C[T],2.6)+fuerte(x,p[1]+dy+6,String(q),C[T+'t'],17)}).join(''));
   let c=fil(P[0],l,l,1)+va([246,66],[414,66],{T:'T',ra:0,rb:0,g:3.8,u:fase(t,0,.4),n:'α_A',t:23})+fil(P[1],al,al,fase(t,.35,.5))+va([510,92],[510,222],{T:'X',ra:0,rb:0,g:3.8,u:fase(t,.5,.9),n:'Gf',t:22});
   c+=va([150,92],[150,236],{T:'X',ra:0,rb:0,g:3.8,u:fase(s,0,.4),n:'Ff',t:22,lado:-1})+fil(P[2],fl,l,fase(s,.35,.5))+va([246,262],[414,262],{T:'T',ra:0,rb:0,g:3.8,u:fase(s,.5,.9),n:'α_B',t:23,lado:-1});
+  // Lo que hace cada flecha, con palabras.
+  const dA=['voltear','los dos primeros','ordenar'][cual(a)],dF=EFE[cual(f)][0];
+  c+=op(fase(t,.1,.4),texto(330,88,dA,C.Tt,16))+op(fase(s,.6,.9),texto(330,252,dA,C.Tt,16))+op(fase(s,.1,.4),texto(162,170,dF,C.Xt,16,'start'))+op(fase(t,.6,.9),texto(498,170,dF,C.Xt,16,'end'));
   const org=A(fl).map(q=>LST[fl.indexOf(q)]);
   c+=fil(P[3],r1,al,fase(t,.88,1),-16)+fil(P[3],r2,org,fase(s,.88,1),26);
-  c+=op(Math.min(fase(t,.95,1),fase(s,.95,1)),ig?si(330,164,18)+texto(330,206,'da lo mismo',C.St,17,'middle','font-weight="650"'):no(330,164,18)+texto(330,206,'no coinciden',C.Qt,17,'middle','font-weight="650"'));
+  c+=op(Math.min(fase(t,.95,1),fase(s,.95,1)),ig?si(330,150,18)+texto(330,192,'da lo mismo',C.St,17,'middle','font-weight="650"'):no(330,150,18)+texto(330,192,'no coinciden',C.Qt,17,'middle','font-weight="650"'));
   return [lamina('',c,{w:660,h:340,desc:'Un cuadrado de listas: transformar y aplicar, o aplicar y transformar'})];
  },
  lee({a,f}){const A=ALFA[cual(a)][1],F=EFE[cual(f)][1],r1=A(LST).map(F),r2=A(LST.map(F)),ig=r1.join()===r2.join(),k=cual(a);return ig?`Por los dos caminos sale [${r1.join(', ')}]. ${k===2?`Con duplicar funciona, pero falta probar <b>con todas</b> las ${v('f')}.`:'La operación solo mira <b>lugares</b>, no lo que hay en ellos, así que da igual con qué se rellenen.'}`:`Por arriba sale [${r1.join(', ')}] y por abajo [${r2.join(', ')}]. Ordenar mira los valores, y ${v('f')} los cambió. <b>No es natural.</b>`},

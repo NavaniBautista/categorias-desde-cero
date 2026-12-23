@@ -1,11 +1,11 @@
 // Capítulos 11 y 12. Productos, coproductos, productos fibrados y sumas amalgamadas.
-import {C,lamina,texto,fuerte,romana,mat,rect,punto,linea,trazo,op,fase,pulso,mezcla,punto2,cual,entre,barra,elige,veces,junta,n2,rotulo,cifra,juicio,uno,si,no,sobre,v,lista} from '../dibujo.js';
-import {va,vuelve,obj,via,bolsa,hilo,enGrados,ronda,esquina,persona} from '../flechas.js';
+import {C,lamina,texto,fuerte,romana,mat,rect,punto,linea,trazo,op,fase,pulso,mezcla,punto2,cual,entre,barra,elige,veces,junta,n2,rotulo,cifra,juicio,uno,si,no,sobre,v,lista,camino} from '../dibujo.js';
+import {va,vuelve,obj,via,bolsa,hilo,enGrados,ronda,esquina,persona,porCamino} from '../flechas.js';
 import {escena} from '../guion.js';
 import {bolita,reticula,pintaReticula,mcd,mcm,divisores} from './comun.js';
 
 // ---------- 11.1 La comida corrida ----------
-const AGUA=['jamaica','horchata','limón'],GUISO=['mole','rajas','tinga','nopal'],TA=['Y','N','S'],TG=['T','S','Q','S'];
+const AGUA=['jamaica','horchata','limón'],GUISO=['mole','rajas','tinga','nopal'],TA=['Y','N','S'],TG=['R','P','Q','S'];
 const cx=i=>318+i*92,cy=j=>74+j*52;
 const estrella5=(x,y,r,color,o=1)=>op(o,linea(veces(10,i=>{const g=-90+36*i,q=i%2?r*.42:r;return [x+q*Math.cos(g*Math.PI/180),y+q*Math.sin(g*Math.PI/180)]}),color,1,color));
 export const comida=escena({
@@ -26,7 +26,7 @@ export const comida=escena({
   c+=op(k,rect(X-39,Y-23,78,46,'none',C.S,4,11));
   c+=op(q,persona(70,112,{e:1.1,color:C.tinta})+mat(70,158,'x',{t:24}));
   c+=op(q*(1-k*.55),va([70,130],[186,cy(J)],{T:'Y',ra:36,rb:1,c:-6,g:3.8,n:'g',t:24})+va([70,130],[X,306],{T:'X',ra:40,rb:16,c:-52,g:3.8,n:'f',t:24,lado:-1}));
-  c+=va([70,106],[X,Y],{T:'S',ra:30,rb:42,c:J===0?64:52,g:4,guion:true,u:k,n:'!k',t:25,pos:.3-.055*I});
+  c+=va([70,106],[X,Y],{T:'S',ra:30,rb:42,c:J===0?64:52,g:4,guion:true,u:k,n:'∃!k',t:25,pos:.3-.055*I});
   c+=mat(257,cy(3)+42,'[Y:b]',{t:23,halo:true});
   c+=GUISO.map((a,j)=>texto(236,cy(j)+5,a,C.tinta,15,'end',`stroke="${C.lamina}" stroke-width="5" paint-order="stroke"`)).join('');
   c+=estrella5(cx(2)+31,cy(3)-15,12,C.P,q>.5?1:0);
@@ -47,9 +47,11 @@ export const forzada=escena({
   let c=rect(236,28,268,212,C.niebla,'none',0,16);
   c+=junta(3,i=>junta(3,j=>{const h=i===2&&j===0?1-w[0]:1,d=i===1&&j===1?w[2]:0,es=i===I&&j===J,T=es?'S':'';return op(mezcla(.12,1,h),bolita([gx(i)-d*15,gy(j)],'',{r:15,T}))+(d>.01?op(d,bolita([gx(i)+15,gy(j)],'',{r:15,T})):'')+(h<.5?op(1-h,linea([[gx(i)-9,gy(j)-9],[gx(i)+9,gy(j)+9]],C.Q,3)+linea([[gx(i)+9,gy(j)-9],[gx(i)-9,gy(j)+9]],C.Q,3)):'')}));
   const x=[58,134];
-  c+=va(x,[186,gy(J)],{T:'Y',ra:17,rb:19,g:3.6,n:'g',t:24,u:t,lado:J===0?-1:1})+va(x,[gx(I),296],{T:'X',ra:17,rb:19,c:-60,g:3.6,n:'f',t:24,lado:-1,u:t});
-  if(n===1)c+=va(x,[gx(I),gy(J)],{T:'S',ra:17,rb:19,c:J===0?52+I*13:34,g:3.6,guion:true,u:fase(t,.4,1),n:'!k',t:24,pos:.32});
-  if(n===2)c+=va(x,[gx(I)-15,gy(J)],{T:'S',ra:17,rb:19,c:34,g:3.6,guion:true,n:'k',t:24})+va(x,[gx(I)+15,gy(J)],{T:'T',ra:17,rb:19,c:70,g:3.6,guion:true,n:"k'",t:24});
+  // La verde pasa entre el 1 y el 2 de b, corre por el pasillo de la cuadrícula y baja junto a la columna que le toca.
+  const pasa=(ps,q)=>{const m=ps.length-1,cerca=(a,b,r)=>punto2(a,b,r/Math.hypot(b[0]-a[0],b[1]-a[1]));return porCamino(camino([cerca(ps[0],ps[1],17),...ps.slice(1,m),cerca(ps[m],ps[m-1],19)],22).ps,{g:3.6,t:24,...q})};
+  c+=va(x,[186,gy(J)],{T:'Y',ra:17,rb:19,g:3.6,n:'g',t:24,u:t,lado:J===0?1:-1})+pasa([x,[58,329],[gx(I),329],[gx(I),296]],{T:'X',n:'f',lado:1,pos:.24,u:t});
+  if(n===1)c+=pasa([x,[186,100],[gx(I)-42,100],...(J===2?[[gx(I)-42,172]]:[]),[gx(I),gy(J)]],{T:'S',guion:true,u:fase(t,.4,1),n:'∃!k',pos:(J===2?70:62)/(150+84*I+(J===2?90:30)),sep:J?17:16,lado:J?1:-1});
+  if(n===2)c+=pasa([x,[186,106],[gx(I)-46,106],[gx(I)-15,gy(J)]],{T:'S',guion:true})+mat(318,146,'k',{t:24,color:C.St})+pasa([[58,130],[186,92],[gx(I)+15,92],[gx(I)+15,gy(J)]],{T:'T',guion:true,n:"k'",pos:.2,sep:17});
   c+=veces(3,i=>bolita([gx(i),296],String(i+1),{r:15,t:18,T:i===I?'X':''})).join('')+veces(3,j=>bolita([186,gy(j)],String(j+1),{r:15,t:18,T:j===J?'Y':''})).join('')+mat(556,302,'[X:a]',{t:24})+mat(186,254,'[Y:b]',{t:24,halo:true})+mat(534,60,'[R:v]',{t:26});
   c+=obj(x,'x',{r:17,t:23})+op(fase(t,.6,1),rect(512,112,120,66,n===1?C.Ss:C.Qs,'none',0,12)+fuerte(572,140,n===0?'no hay':n===1?'hay una':'hay dos',n===1?C.St:C.Qt,18)+texto(572,164,n===0?'falta existencia':n===1?'y es la única':'falta unicidad',C.grafito,14.5));
   return [lamina('',c,{w:640,h:340,desc:'Tres candidatos a producto, uno incompleto, uno justo y uno con repetidos'})];
@@ -71,7 +73,7 @@ export const mcdmcm=escena({
   let c=op(fase(d,0,.5),N.filter(com).map(q=>punto(...q.p,r+9,C.Ss)).join(''));
   if(D!==A&&D!==B)c+=op(d>.9?1:0,va(P(D),P(A),{T:'S',ra:r+5,rb:r+6,g:4.6})+va(P(D),P(B),{T:'S',ra:r+5,rb:r+6,g:4.6}));
   if(M!==A&&M!==B)c+=op(m,va(P(A),P(M),{T:'R',ra:r+5,rb:r+6,g:4.6})+va(P(B),P(M),{T:'R',ra:r+5,rb:r+6,g:4.6}));
-  c+=pintaReticula(R,{t,r,tam:r,g:2.4,T:i=>{const x=N[i].d;return d>.9&&x===D&&x!==A&&x!==B?'S':m>.5&&x===M&&x!==A&&x!==B?'R':x===A?'X':x===B?'Y':d>.9&&x===D?'S':''},o:i=>1,of:()=>.75});
+  c+=pintaReticula(R,{t,r,tam:r,g:2.4,T:i=>{const x=N[i].d;return d>.9&&x===D&&x!==A&&x!==B?'S':m>.5&&x===M&&x!==A&&x!==B?'R':x===A?'X':x===B?'Y':d>.9&&x===D?'S':''},o:i=>1,of:(i,j)=>{const p=N[i].d,q=N[j].d;return .75*(D!==A&&D!==B&&p===D&&(q===A||q===B)&&d>.9?0:M!==A&&M!==B&&q===M&&(p===A||p===B)?1-m:1)}});
   const x=482,f=(y,T,n,k,z,o)=>op(o,rect(x-14,y-28,164,72,C[T+'s'],'none',0,12)+texto(x,y-4,n,C[T+'t'],15.5,'start','font-weight="650"')+mat(x,y+27,k,{t:25,ancla:'start',color:C[T+'t']})+fuerte(x+138,y+27,String(z),C[T+'t'],24,'end'));
   c+=f(96,'R','coproducto','{mcm}',M,m)+f(250,'S','producto','{mcd}',D,fase(d,.6,1));
   c+=mat(56,70,`[X:a] = ${A}`,{t:24})+mat(56,102,`[Y:b] = ${B}`,{t:24});
@@ -86,12 +88,13 @@ const FRU=[['mango','P'],['uva','R'],['kiwi','S']];
 export const juntar=escena({
  tam:[640,350],
  controles:[elige('w','Juntar con',['unión','unión ajena'],'S'),elige('f','f manda la uva de A al',['rojo','azul'],'X'),elige('g','g manda la uva de B al',['rojo','azul'],'Y')],
- inicio:{w:[0,1],f:[1,0],g:[0,1],t:0,s:0,k:0},libre:{t:1,s:1,k:1},ajuste:{w:[0,1],f:[1,0],g:[0,1],t:1,s:1,k:1},
- pasos:[{ms:1700,a:{t:1}},{ms:1500,a:{s:1}},{ms:1600,a:{k:1}},{ms:1900,a:{w:[1,0]}},{ms:1600,a:{g:[1,0]}}],
- dibuja({w,f,g,t,s,k}){
-  const un=w[0],A=[[122,92],[122,150]],B=[[122,244],[122,302]],m=[[318,92],[318,mezcla(160,193,un)],[318,mezcla(226,193,un)],[318,294]],Z=[[552,130],[552,256]],fi=cual(f),gi=cual(g),mal=un>.5&&fi!==gi;
+ inicio:{w:[0,1],f:[1,0],g:[0,1],t:0,s:0,k:0,e:0},libre:{t:1,s:1,k:1,e:1},ajuste:{w:[0,1],f:[1,0],g:[0,1],t:1,s:1,k:1,e:1},
+ pasos:[{ms:1700,a:{t:1}},{ms:1500,a:{s:1}},{ms:1500,a:{e:1}},{ms:1600,a:{k:1}},{ms:1900,a:{w:[1,0]}},{ms:1600,a:{g:[1,0]}}],
+ dibuja({w,f,g,t,s,k,e}){
+  const un=w[0],A=[[130,104],[130,154]],B=[[130,264],[130,314]],m=[[318,98],[318,mezcla(164,199,un)],[318,mezcla(232,199,un)],[318,300]],Z=[[552,130],[552,256]],fi=cual(f),gi=cual(g),mal=un>.5&&fi!==gi;
   const fru=(p,i,b)=>punto(p[0],p[1],15,C[FRU[i][1]+'s'],C[FRU[i][1]],2.6)+punto(p[0],p[1],7,C[FRU[i][1]])+(b?texto(p[0]+(b<0?-24:24),p[1]+5,FRU[i][0],C.grafito,14.5,b<0?'end':'start'):'');
-  let c=bolsa(36,58,120,128,{T:'X',r:36})+bolsa(36,210,120,128,{T:'Y',r:36})+bolsa(262,50,112,288,{T:'S',r:50})+bolsa(504,82,96,222,{T:'N',r:44})+mat(20,84,'A',{t:24,color:C.Xt})+mat(20,236,'B',{t:24,color:C.Yt})+mat(318,38,un>.5?'A ∪ B':'A ⊔ B',{t:24,color:C.St})+mat(552,70,'x',{t:25});
+  let c=bolsa(18,54,146,128,{T:'X',r:30})+bolsa(18,214,146,128,{T:'Y',r:30})+bolsa(262,54,112,288,{T:'S',r:50})+bolsa(504,82,96,222,{T:'N',r:44})+mat(91,46,'A',{t:24,color:C.Xt})+mat(91,206,'B',{t:24,color:C.Yt})
+   +op(e,mat(42,80,'f',{t:23,color:C.Xt})+mat(42,240,'g',{t:23,color:C.Yt})+[[104,0],[154,fi],[264,gi],[314,1]].map(([y,z])=>punto(42,y,9,C[z?'X':'Q'],C.lamina,2)).join(''))+mat(318,38,un>.5?'A ∪ B':'A ⊔ B',{t:24,color:C.St})+mat(552,70,'x',{t:25});
   c+=va(A[0],m[0],{T:'P',ra:19,rb:20,g:3,u:t})+va(A[1],m[1],{T:'P',ra:19,rb:20,g:3,u:t})+va(B[0],m[2],{T:'P',ra:19,rb:20,g:3,u:t})+va(B[1],m[3],{T:'P',ra:19,rb:20,g:3,u:t});
   c+=op(k,va(m[0],Z[0],{T:'S',ra:19,rb:26,g:3.2,guion:true})+va(m[1],Z[fi],{T:mal?'Q':'S',ra:19,rb:26,g:3.2,guion:true})+va(m[2],Z[gi],{T:mal?'Q':'S',ra:19,rb:26,g:3.2,guion:true})+va(m[3],Z[1],{T:'S',ra:19,rb:26,g:3.2,guion:true}));
   const et=(p,n,T,q)=>op(s*q,rect(p[0]+17,p[1]-25,20,20,C[T],'none',0,6)+fuerte(p[0]+27,p[1]-10,n,C.sobre,14));
