@@ -1,0 +1,67 @@
+# conjuntos | 7 | Conjuntos y funciones | Conjuntos | Z | La categoría más famosa. Sus objetos son bolsas de cosas y sus flechas son funciones. Casi todo lo que sigue nació de mirarla con cuidado.
+~ Hasta ahora los objetos no tenían nada por dentro. Un **conjunto** sí lo tiene. Es una bolsa con elementos. Conviene verla primero de cerca y después alejarse hasta que cada bolsa sea otra vez un punto.
+
+## funcion | Cada quien apunta a uno | Funciones | 12
+Cuatro amigos van por paletas. Cada quien pide un sabor. Nadie se queda sin pedir y nadie pide dos. Eso es una **función**. A cada elemento de una bolsa le toca un elemento de la otra, y uno solo.
+% paletas | Quién pidió qué | Las reglas son para los que eligen, no para los sabores. Lo que está mal aparece en rojo. | ¿Cuándo una lista de pedidos es una función?
+- Un pedido con problemas | Luna no ha elegido y Beto quiere dos. Todavía no es una función.
+- Luna se decide | Ya todos tienen algo. Falta arreglar lo de Beto.
+- Beto escoge una | Cada quien apunta a un sabor y solo a uno. Ahora sí es una función.
+- Todos los demás casos valen | Tres pidieron limón y nadie pidió fresa. No importa. Las reglas no hablan de los sabores.
++ Arregla los pedidos para que sean una función en la que nadie pida fresa y se pidan los otros dos sabores. | Cada renglón tiene una sola marca y la columna de la fresa queda vacía.
+@ Función. | Una función $f\colon A\to B$ asigna a cada elemento $a$ de $A$ **un único** elemento de $B$, que se escribe $f(a)$.
+= \forall a\in A\ \ \exists!\,b\in B\ \text{ tal que }\ f(a)=b
+@/
+A la bolsa de la que se sale, $A$, se le llama **dominio**. A la bolsa a la que se llega, $B$, **contradominio**[@15]. Los elementos de $B$ que sí recibieron alguna flecha forman la **imagen**.
+La definición es **asimétrica**. A los elementos de $A$ se les exige mucho y a los de $B$, nada. En $B$ puede haber quien reciba tres flechas y quien no reciba ninguna. De esa asimetría salen las ideas de la siguiente lección.
+!! El contradominio también cuenta | Dos funciones que hacen lo mismo pero apuntan a bolsas distintas **no son la misma función**. «Paletas, con tres sabores disponibles» y «paletas, con diez sabores» son situaciones diferentes aunque los cuatro pidan igual.
+?? ¿Cuántas funciones hay del conjunto vacío a un conjunto cualquiera? | Exactamente una. No hay nadie que tenga que elegir, así que todos los pedidos ya están hechos. Es la trampa del vacío otra vez, y en el capítulo 10 va a resultar importantísima.
+? ¿Cuál de estas reglas define una función de las personas a las personas? | A cada persona, su hermana | A cada persona, su madre biológica | A cada persona, sus amigos | 1 | Cada persona tiene exactamente una. Hay quien no tiene hermanas o tiene varias, y con los amigos pasa lo mismo. | ¿A cada quien le toca uno, y solo uno?
+
+## inyectiva | Uno a uno y sobre | Tipos | 12 y 15
+Las reglas de una función no protegen a los elementos de $B$. Pueden quedar repetidos o abandonados. Cuando no pasa lo primero, la función es **inyectiva**. Cuando no pasa lo segundo, es **suprayectiva**. En México también se oye *uno a uno* y *sobre*[@3,15].
+% tipos | Repetidos y abandonados | Cambia el tamaño de $B$ y a dónde va cada elemento. En naranja aparecen los que comparten destino. | ¿Cuándo se puede regresar?
+- Nadie comparte | Los tres llegan a lugares distintos. Es inyectiva. A alguien de $B$ no le tocó nadie.
+- Dos comparten | Ahora $a$ y $b$ llegan al mismo. Deja de ser inyectiva, porque viendo solo el resultado ya no se sabe quién era quién.
+- Con menos lugares | Si $B$ tiene dos elementos, alguien tiene que compartir. Pero se pueden cubrir todos, y entonces es suprayectiva.
+- Del mismo tamaño | Con tres y tres se pueden lograr las dos cosas a la vez. Es biyectiva, y cada flecha se puede voltear.
++ Consigue una función suprayectiva que no sea inyectiva. | $B$ tiene que ser más chico que $A$. Con dos elementos, todos reciben y alguien recibe doble.
+@ Tres tipos de función. | Sea $f\colon A\to B$.
+- Inyectiva | si $f(a)=f(a')$, entonces $a=a'$. Nadie comparte destino.
+- Suprayectiva | para cada $b\in B$ existe $a\in A$ con $f(a)=b$. Nadie queda abandonado.
+- Biyectiva | es inyectiva y suprayectiva.
+@/
+Estas definiciones se asoman **dentro** de las bolsas. Hablan de elementos. En el capítulo 9 las diremos usando solo flechas, y así servirán también en mundos donde los objetos no tienen elementos.
+: Contar sin contar | Si hay una función biyectiva entre dos conjuntos, tienen el mismo tamaño. Así cuentan los pastores que todavía no saben números. Meten una piedra en la bolsa por cada borrego que sale y sacan una por cada borrego que vuelve.
+?? Hay una función biyectiva entre los números naturales y los números pares, la que duplica. ¿Qué dice eso de sus tamaños? | Que tienen el mismo, aunque uno esté adentro del otro. Con conjuntos infinitos, quitar elementos no siempre los hace más chicos.
+? Hay 13 personas en un salón y a cada una se le asigna su mes de nacimiento. ¿Qué se puede asegurar de esa función? | Que es suprayectiva | Que no es inyectiva | Que es biyectiva | 1 | Trece personas no caben en doce meses sin repetir, así que al menos dos comparten. Podría faltar algún mes, de modo que no se sabe si es suprayectiva. | ¿Cuántos meses hay?
+
+## set | La categoría de los conjuntos | $\mathbf{Set}$ | 12 y 13
+Dos funciones se componen como siempre, primero una y luego la otra. La identidad deja a cada elemento donde está. Con eso, los conjuntos y las funciones forman una categoría. Se llama $\Set$.
+Una vez que está armada, aparecen preguntas que se hacen con flechas. Por ejemplo, si ya tienes $\X f$ y $\T h$, ¿existe una $\Y g$ que **cierre el triángulo**?
+% cierra | Cerrar el triángulo | El color de cada elemento de $A$ dice a dónde lo manda $\T h$, al sol o a la luna. Pulsa los elementos de $B$ para cambiar $\Y g$. | ¿Siempre se puede encontrar una $\Y g$ que haga conmutar el triángulo?
+- Una función fija | $\X f$ ya está decidida. Junta a dos en el 1 y a nadie en el 3.
+- Una $\Y g$ cualquiera | Los colores no coinciden. El camino por $B$ no llega a donde debería.
+- Elegida con cuidado | Cada elemento de $B$ toma el color de quienes le llegan. Ahora $\Y g\circ\X f=\T h$.
+- Una libertad | Al 3 no le llega nadie, así que puede ir al sol o a la luna. Hay más de una solución.
+- Un caso imposible | Con esta otra $\T h$, dos elementos que $\X f$ juntó tendrían que separarse. Ya no hay manera.
++ Haz que el triángulo conmute y que el 3 vaya a la luna. | El color del 3 no afecta. Por eso la solución existe, pero no es única.
+En esa figura ya está el resto del curso en miniatura. La pregunta de si existe una flecha y la pregunta de si es la única se van a repetir una y otra vez. **Lo que $\X f$ junta, ya no se puede separar. Lo que $\X f$ no toca, queda libre.**
+@ La categoría $\Set$. | Con la receta del capítulo 4,
+- Datos | los objetos son los conjuntos y $\Set(A,B)$ es el conjunto de las funciones de $A$ a $B$.
+- Estructura | $\P{1_A}(a)=a$ y $(\R{g\circ f})(a)=\Y g(\X f(a))$.
+- Propiedades | se cumplen porque, elemento por elemento, los dos lados dan lo mismo.
+@/
+> Por qué es asociativa
++ Un lado
+Se sigue a un elemento $a$ por el primer agrupamiento.
+= \bigl((h\circ g)\circ f\bigr)(a)=(h\circ g)(f(a))=h(g(f(a)))
++ El otro lado
+Se le sigue por el segundo.
+= \bigl(h\circ(g\circ f)\bigr)(a)=h\bigl((g\circ f)(a)\bigr)=h(g(f(a)))
++ La conclusión
+Dos funciones son iguales cuando mandan cada elemento al mismo lugar. Como coinciden en todos, son la misma flecha.
+>/
+$\Set$ es una categoría grande. Sus objetos son *todos* los conjuntos, así que no forman un conjunto. Pero entre dos conjuntos fijos las funciones sí forman uno, de modo que es localmente pequeña.
+?? ¿Cuántas flechas hay en $\Set$ de un conjunto de 2 elementos a uno de 5? ¿Y de regreso? | De ida hay 5 × 5 = 25, porque cada uno de los dos elige entre cinco. De regreso hay 2 × 2 × 2 × 2 × 2 = 32. En general, de $m$ elementos a $n$ hay $n^m$.
+? Si $f$ manda a $a$ y a $b$ al mismo elemento, ¿qué se puede decir de $g\circ f$, sea cual sea $g$? | Que también manda a $a$ y a $b$ al mismo elemento | Que puede separarlos si $g$ es inyectiva | Que no existe | 0 | $g$ recibe un solo elemento y no tiene cómo saber de dónde vino. Lo que ya se juntó no se puede separar. | $g$ solo ve $f(a)$ y $f(b)$. ¿En qué se distinguen?

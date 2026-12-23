@@ -21,16 +21,16 @@ export const familia=escena({
   const lazos=[['ines',['elena','tomas']],['clara',['elena','tomas']],['raul',['carmen','pablo']],['rosa',['carmen','pablo']],['sol',['ines','raul']],['luna',['ines','raul']]];
   c+=lazos.map(([a,v])=>v.map(b=>linea([punto2(GENTE[a],GENTE[b],.24),punto2(GENTE[a],GENTE[b],.76)],C.linea,1.7)).join('')).join('');
   c+=[['clara','ines'],['raul','rosa'],['luna','sol']].map(([a,b])=>linea([punto2(GENTE[a],GENTE[b],.25),punto2(GENTE[a],GENTE[b],.75)],C.linea,1.7,'none','stroke-dasharray="4 6"')).join('');
-  const on={};let arriba='';
+  const on={};let arriba='',curvas='';
   f.forEach((w,i)=>{if(w<.01)return;const m=PASO[REL[i]].sol;on[m]=Math.max(on[m]||0,w*fase(t,.8,1));
    const sube=k=>GENTE[k][1]<GENTE.sol[1]-5;
    arriba+=va(GENTE.sol,GENTE[m],{...F,rb:sube(m)?47:29,T:'X',g:4,c:flex('sol',m),u:entre(t),o:w,n:`{${DICE[i]}}`,t:19,sep:i===0?30:15,lado:i===1?-1:i===0?1:-1});
    g.forEach((v,j)=>{const q=w*v;if(q<.01)return;const z=PASO[REL[j]][m];on[z]=Math.max(on[z]||0,q*fase(t,1.8,2));
     arriba+=va(GENTE[m],GENTE[z],{...F,rb:GENTE[z][1]<GENTE[m][1]-5?47:29,T:'Y',g:4,c:flex(m,z),u:entre(t-1),o:q,n:`{${DICE[j]}}`,t:19,sep:j===2?15:26,lado:1});
-    arriba+=z==='sol'?vuelve(GENTE.sol,-8,{r:26,R:28,T:'P',g:4,u:entre(t-2),o:q}):va(GENTE.sol,GENTE[z],{ra:30,rb:GENTE[z][1]<200?47:32,T:'R',g:4,c:z==='ines'||z==='raul'?-34:GENTE[z][0]>392?-26:(z==='clara'?-20:-14),guion:true,u:entre(t-2),o:q});
+    curvas+=z==='sol'?vuelve(GENTE.sol,-8,{r:26,R:28,T:'P',g:4,u:entre(t-2),o:q}):va(GENTE.sol,GENTE[z],{ra:30,rb:GENTE[z][1]<200?54:32,T:'R',g:4,c:z==='ines'||z==='raul'?-34:GENTE[z][0]>392?-26:(z==='clara'?-20:-14),guion:true,u:entre(t-2),o:q});
    })});
   const quien=Object.keys(GENTE).map(k=>{const [x,y]=GENTE[k],o=on[k]||0;return (o>.01?op(o*.9,punto(x,y-2,26,C.Ps)):'')+persona(x,y-2,{e:.92,color:k==='sol'?C.X:o>.5?C.Rt:C.suave})+rotulo(x,y+34,NOMBRE[k],k==='sol'?C.Xt:C.tinta,15)}).join('');
-  return [lamina('',c+quien+arriba,{w:600,h:370,desc:'Un árbol familiar con Sol, su hermana, sus papás, sus tías y sus abuelos'})];
+  return [lamina('',c+curvas+quien+arriba,{w:600,h:370,desc:'Un árbol familiar con Sol, su hermana, sus papás, sus tías y sus abuelos'})];
  },
  lee({f,g}){const i=cual(f),j=cual(g),m=PASO[REL[i]].sol,z=PASO[REL[j]][m];return `La ${DICE[i]==='papá'?'flecha':'flecha'} <b>${DICE[j]} ∘ ${DICE[i]}</b> lleva de Sol a ${NOMBRE[z]}: ${DICE[j]==='papá'?'el':'la'} ${DICE[j]} ${DICE[i]==='papá'?'del papá':'de la '+DICE[i]}. ${i===2&&j===2?'Regresa a la propia Sol.':i===2?`Es la misma flecha que ${DICE[j]}, porque son hermanas.`:`En una palabra, su ${JUNTAS[i][j]}.`}`},
  meta:({f,g})=>cual(f)<2&&cual(g)===2

@@ -1,0 +1,53 @@
+# un-objeto | 6 | Un solo objeto | Un objeto | Y | Si solo hay un objeto, todo está en las flechas. De ahí salen los monoides, los grupos y una manera de contar vueltas.
+~ En el capítulo anterior había muchos objetos y pocas flechas. Ahora vamos al otro extremo, **un solo objeto con todas las flechas que quieras**. Como todas salen y llegan al mismo lugar, siempre se pueden componer.
+
+## monoides | Encadenar sin salir de casa | Monoides | 11
+Imagina que cada flecha es una palabra. Componer es escribir una después de otra. La flecha que no hace nada es la palabra vacía. Con eso hay una categoría entera hecha de un objeto que no dice nada, y por eso se dibuja con un asterisco.
+% palabras | Un objeto, muchas palabras | Elige qué palabra va primero y cuál después. Abajo se comparan los dos órdenes. | ¿Da lo mismo el orden en que se juntan?
+- Un lazo por palabra | Todas las flechas salen del asterisco y regresan a él. La dorada es la palabra vacía.
+- Una tras otra | $g\circ f$ es «primero $f$ y luego $g$». Se escriben juntas y sale otra palabra, que también es una flecha.
+- En el otro orden | «Jaje» no es lo mismo que «jeja». En un monoide el orden puede importar.
+- La que no agrega nada | Con la palabra vacía, el resultado es la otra palabra. Es la identidad.
++ Encuentra dos palabras distintas, ninguna vacía, que se puedan juntar en cualquier orden. | «Ja» y «jaja». Las dos son repeticiones de la misma sílaba, así que no se nota cuál fue primero.
+@ Monoide. | Un monoide $(M,\circ,1)$ es un conjunto $M$ con
+- Estructura | una operación $\circ$ que combina dos elementos en otro, y un elemento especial $1$.
+- Propiedades | $1\circ m=m=m\circ 1$, y $(a\circ b)\circ c=a\circ(b\circ c)$.
+@/
+Compara con la definición de categoría. Es la misma, con un solo objeto. No hay que preguntar si dos flechas embonan, porque siempre embonan. De modo que hay dos maneras de decir lo mismo.
+= \text{un monoide}\quad\longleftrightarrow\quad\text{una categoría con un solo objeto}
+Conoces varios. Los naturales con la suma, donde la identidad es 0. Los naturales con la multiplicación, donde la identidad es 1. Las listas de reproducción, que se pegan una tras otra.
+!! Los elementos son las flechas | Es fácil confundirse y pensar que los números son los objetos. No. En el monoide de los naturales con la suma hay un solo objeto, y cada número es una **flecha**. El 5 es «avanzar 5».
+?? ¿La resta con los enteros forma un monoide? | No. $(8-4)-2=2$, pero $8-(4-2)=6$, así que falla la asociatividad. Tampoco hay identidad por los dos lados, porque $5-0=5$, pero $0-5$ no es 5.
+? En el monoide de los naturales con la multiplicación, ¿cuál es la identidad? | El 0 | El 1 | No tiene | 1 | Multiplicar por 1 no cambia ningún número. El 0 se comporta distinto, porque lo que se multiplica por él desaparece. | ¿Por cuál número puedes multiplicar sin que se note?
+
+## grupos | Cuando todo se puede deshacer | Grupos | 11
+En las palabras no hay manera de borrar. Una vez que escribiste «ja», no existe otra palabra que la quite. En un reloj es distinto. Si avanzas 5 horas de 12, avanzar otras 7 te regresa al principio. **Cada flecha tiene otra que la deshace.**
+% estrella | Las estrellas de un reloj | Se avanza siempre el mismo paso hasta regresar al 0. El recorrido dibuja una estrella. | ¿Qué pasos visitan todas las horas?
+- De uno en uno | El paso 1 recorre las doce horas en orden y se cierra.
+- De cinco en cinco | El paso 5 brinca, pero tarde o temprano pasa por todas. Sale una estrella de doce picos.
+- Al revés | El paso 7 recorre la misma estrella en sentido contrario. Cada flecha rosa deshace una azul.
+- De cuatro en cuatro | Se cierra muy pronto. Solo visita el 0, el 4 y el 8, y las demás horas nunca aparecen.
+- De seis en seis | Medio reloj, y otro medio te regresa. Esta flecha es su propio inverso.
++ En el reloj de 12, encuentra otro paso, además de 1, 5 y 11, que visite todas las horas. | El 7. Los que sirven son los que no comparten divisores con 12.
+@ Grupo. | Un grupo es un monoide en el que cada elemento $a$ tiene un **inverso** $a^{-1}$, que cumple
+= a^{-1}\circ a=1=a\circ a^{-1}
+@/
+Visto con flechas, un grupo es una categoría con un solo objeto donde **todas las flechas tienen regreso**. Las simetrías del triángulo son un grupo de seis elementos. El reloj de $n$ horas es un grupo de $n$. Los enteros con la suma forman uno infinito, porque avanzar 5 se deshace avanzando −5.
+¿Y si hay varios objetos y todas las flechas tienen regreso? Entonces se llama **grupoide**. Una relación de equivalencia es un grupoide, y uno bastante sencillo porque entre dos objetos hay a lo más una flecha. En la siguiente lección aparece otro mucho más rico.
+?? En el grupo de las simetrías del triángulo, ¿cuáles elementos son su propio inverso? | Los tres volteos, porque voltear dos veces sobre el mismo eje no hace nada, y también «nada». Los dos giros no lo son. Cada uno es el inverso del otro.
+? En el reloj de 9 horas, ¿cuál es el inverso de avanzar 4? | Avanzar 4 | Avanzar 5 | No tiene | 1 | 4 + 5 = 9, que en ese reloj es 0. Como 9 es impar, ningún paso distinto de 0 es su propio inverso. | ¿Cuánto falta para completar la vuelta?
+
+## caminos | Puntos y caminos | Caminos | 11
+Un espacio, como una plaza, también da lugar a una categoría. Los **objetos** son los puntos. Una **flecha** de $A$ a $B$ es un camino para ir de uno al otro. Componer es caminar primero uno y luego el otro. La identidad es quedarse parado.
+Hay un detalle. Los caminos son demasiados, porque un paso chueco ya da otro distinto. Conviene decir que dos caminos **cuentan como el mismo** si uno se puede deformar hasta el otro sin levantarlo del piso y sin mover los extremos. Esa deformación se llama **homotopía**[@13,18].
+% caminos | Una plaza con una fuente | Un hilo va de A a B y regresa. Jálalo para recogerlo y mira si la fuente lo detiene. | ¿Cuándo un camino de ida y vuelta equivale a no haberse movido?
+- Un camino | Va de A a B por arriba de la fuente.
+- Se puede mover | Si el hilo se menea sin tocar la fuente, sigue siendo la misma flecha.
+- Otro distinto | Por abajo también se llega. Pero no hay manera de pasar el hilo de un lado al otro, porque la fuente estorba.
+- Ir y volver por el mismo lado | El hilo se recoge completo. Equivale a la identidad de A.
+- Ir por un lado y volver por el otro | El hilo se atora. Da una vuelta alrededor de la fuente, y eso no se puede deshacer.
++ Da una vuelta a la fuente **en contra** de las manecillas del reloj. | Se baja primero y se regresa por arriba. Al revés da la vuelta contraria, y cada una deshace a la otra.
+Aquí todas las flechas tienen regreso, porque cualquier camino se puede andar al revés. Es el **grupoide fundamental** de la plaza. Si solo se miran los caminos que salen de $A$ y vuelven a $A$, queda un grupo. Con una fuente, ese grupo se parece a los números enteros, porque lo único que importa es **cuántas vueltas se dieron**, con signo.
+! El hoyo se nota desde lejos | Alguien que camina con un hilo y los ojos cerrados puede saber si hay una fuente en la plaza. Basta con que el hilo se atore. Los espacios se estudian así, con las flechas que caben en ellos.
+?? ¿Qué pasa si la plaza no tiene fuente? | Todos los caminos de A a B se pueden deformar unos en otros, así que hay exactamente una flecha de cada punto a cada punto. El grupo de A tiene un solo elemento, la identidad.
+? En una plaza con una fuente, das dos vueltas en el sentido de las manecillas y luego tres en contra. ¿Qué flecha resulta? | La identidad | Una vuelta en contra de las manecillas | Cinco vueltas | 1 | Las vueltas contrarias se cancelan por parejas. De 2 en un sentido y 3 en el otro queda una en contra. | Cuenta las vueltas de un sentido como positivas y las otras como negativas.

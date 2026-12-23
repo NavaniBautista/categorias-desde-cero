@@ -1,0 +1,73 @@
+# mundos | 8 | Mundos con estructura | Mundos | S | Se toma una clase completa de cosas, monoides, órdenes, espacios o matrices, y se pregunta cuáles son sus flechas. La respuesta siempre es la misma: las que respetan la estructura.
+~ Un monoide es una categoría chiquita. Pero también se pueden juntar **todos** los monoides y hacer con ellos una categoría enorme, donde cada monoide es un simple punto. Así se arman los grandes mundos de las matemáticas.
+
+## homomorfismos | Contar respetando | $\mathbf{Mnd}$ y $\mathbf{Grp}$ | 13
+Si los objetos son monoides, ¿cuáles deben ser las flechas? No basta con una función cualquiera entre sus elementos. Queremos las que **respetan** la operación. Dicho de otro modo, da lo mismo combinar primero y traducir después que traducir primero y combinar después.
+La figura usa el monoide de las palabras y el de los números con la suma. La traducción es contar algo en cada palabra.
+% homomorfismo | Juntar y contar, o contar y sumar | Por arriba se pegan las palabras y luego se cuenta. Por abajo se cuenta cada una y luego se suma. | ¿Qué maneras de contar respetan la operación?
+- Por arriba | Se juntan «ola» y «mar», y se cuentan las letras del resultado.
+- Por abajo | Se cuentan las letras de cada una y se suman. Sale lo mismo.
+- Contar solo las aes | También funciona. Cada a se cuenta una sola vez, esté donde esté.
+- Con otras palabras | «Casa» tiene dos aes y «sal», una. Juntas tienen tres.
++ Una de las tres maneras de contar no respeta la operación. Encuéntrala y muestra dos palabras que lo prueben. | Contar letras **distintas** falla en cuanto las dos palabras comparten alguna. Basta con un ejemplo para descartarla.
+@ Homomorfismo de monoides. | Una función $\X\varphi\colon M\to N$ que cumple
+= \varphi(a\circ b)=\varphi(a)\circ\varphi(b)\qquad\text{y}\qquad\varphi(1)=1
+La operación de la izquierda es la de $M$ y la de la derecha, la de $N$.
+@/
+Los monoides con sus homomorfismos forman la categoría $\Mnd$. Los grupos con los suyos forman $\Grp$. Para los grupos no hay que pedir nada más, porque los inversos se respetan solos. Si $a\circ a^{-1}=1$, entonces $\varphi(a)\circ\varphi(a^{-1})=1$, y eso obliga a que $\varphi(a^{-1})$ sea el inverso de $\varphi(a)$.
+! La forma de la idea | Una ecuación como $\varphi(a\circ b)=\varphi(a)\circ\varphi(b)$ es un cuadrado que conmuta. Cuando veas una igualdad donde dos operaciones cambian de orden, busca el cuadrado.
+?? Duplicar, $\varphi(n)=2n$, ¿es un homomorfismo de los enteros con la suma en sí mismos? ¿Y sumar 1? | Duplicar sí, porque $2(a+b)=2a+2b$. Sumar 1 no. Para empezar, manda el 0 al 1, y la identidad debería ir a la identidad.
+? El logaritmo cumple $\log(xy)=\log x+\log y$. ¿Qué dice eso en este lenguaje? | Que es un homomorfismo de los positivos con la multiplicación a los reales con la suma | Que es un homomorfismo de los reales con la suma en sí mismos | Que no es un homomorfismo porque las operaciones son distintas | 0 | En el dominio la operación es multiplicar y en el contradominio es sumar. El homomorfismo traduce una en la otra. Por eso las reglas de cálculo antiguas multiplicaban sumando distancias. | ¿Qué operación hay dentro del logaritmo y cuál hay afuera?
+
+## monotonas | Respetar el orden | $\mathbf{Pst}$ | 13
+Ahora los objetos son copos, los conjuntos parcialmente ordenados del capítulo 5. La estructura que hay que respetar es el orden. Si $a\le b$, sus imágenes deben cumplir $f(a)\le f(b)$. En el dibujo, **ninguna flecha puede acabar de cabeza**.
+% monotona | Que nadie quede de cabeza | En $A$ hay dos elementos abajo que no se comparan. En $B$, los tres están en fila. | ¿Qué funciones respetan el orden?
+- Una que respeta | $a$ y $b$ van al mismo escalón y $c$ va más arriba. Las dos flechas de $A$ siguen subiendo.
+- Una que no | $b$ quedó más arriba que $c$. La flecha de $b$ a $c$ tendría que bajar, y en $B$ no hay de esas.
+- También se pueden separar | $a$ y $b$ no se comparaban, y no pasa nada si en $B$ queda uno sobre otro.
+- Todos juntos | Mandar todo al mismo lugar también respeta el orden. Cada flecha se convierte en una identidad.
++ Consigue una función que respete el orden y que use los tres escalones, uno por elemento. | $c$ tiene que ir hasta arriba. Los otros dos se reparten como quieran. Fíjate en lo que dice abajo sobre el camino de regreso.
+@ La categoría $\Pst$. | Los objetos son los copos y las flechas $A\to B$ son las funciones que respetan el orden.
+- Condición | si $a\le a'$ en $A$, entonces $f(a)\le f(a')$ en $B$.
+@/
+El reto esconde una sorpresa. Encontraste una función biyectiva que respeta el orden, y sin embargo **su regreso no lo respeta**. En $B$ se cumple $1\le 2$, pero los elementos de donde vienen no se comparan. En $\Set$, biyectiva y «con regreso» son lo mismo. En $\Pst$ ya no. Guarda este ejemplo para el capítulo 9.
+?? Cada copo es una categoría, y también es un objeto de $\Pst$. ¿Son la misma cosa? | Es la misma información vista a dos distancias. De cerca, los elementos son los objetos y el orden son las flechas. De lejos, el copo completo es un punto y las flechas son funciones hacia otros copos. En el capítulo 13 este cambio de distancia se hará con todas las categorías.
+? ¿Cuál de estas funciones de los enteros en los enteros respeta el orden $\le$? | $f(x)=-x$ | $f(x)=x^2$ | $f(x)=x+3$ | 2 | Si $a\le b$, entonces $a+3\le b+3$. Cambiar de signo voltea el orden, y elevar al cuadrado manda −2 y 1 a 4 y 1. | Prueba con $a=-2$ y $b=1$ en cada una.
+
+## continuas | Sin romper nada | $\mathbf{Top}$ | 13
+Los objetos son ahora los **espacios**, como una recta, una esfera o una dona. Las flechas son las funciones **continuas**, las que no rompen nada. Decir «que no rompe» con precisión costó siglos. La respuesta moderna mira la función al revés.
+Se escoge una ventana abierta en el lugar de llegada y se pregunta qué puntos caen en ella. Si la función no brinca, esos puntos forman un tramo abierto, sin orillas de golpe.
+% continua | La ventana que delata el brinco | La ventana verde está en el eje vertical. Abajo se marca de dónde vienen los puntos que caen en ella. | ¿Cómo se nota un brinco mirando hacia atrás?
+- Una gráfica sin brincos | Se puede dibujar sin levantar el lápiz.
+- Una ventana | Se pintan de verde los $x$ cuya altura cae dentro. Es la **imagen inversa** de la ventana.
+- En cualquier lugar | Aunque la ventana se mueva, el tramo de abajo siempre es abierto.
+- Un brinco | La gráfica se rompe a la mitad. Esta ventana todavía no lo nota.
+- Aquí sí | La ventana ve el punto donde aterriza el brinco y a los de su derecha, pero no a sus vecinos de la izquierda. El tramo empieza de golpe.
++ Haz un brinco del tamaño que quieras y pon la ventana donde lo delate. | Tiene que alcanzar el punto lleno sin alcanzar el hueco. Si el brinco es chico, la ventana también debe serlo.
+@ Función continua. | Un **espacio topológico** es un conjunto con una colección de partes llamadas **abiertos**. Una función $f\colon X\to Y$ es continua si
+= U\subseteq Y\ \text{abierto}\quad\Rightarrow\quad f^{-1}(U)\subseteq X\ \text{abierto}
+@/
+Los espacios topológicos con las funciones continuas forman la categoría $\Top$. Es la única de este capítulo donde la condición **va en sentido contrario**. Se empieza en $Y$ y se regresa a $X$. Más adelante, en la lección 13.3, esa vuelta tendrá nombre.
+: Qué cuenta como igual | En $\Top$, una taza con asa y una dona se consideran iguales, porque una se puede deformar en la otra sin cortar ni pegar. Un círculo y un segmento no, porque para pasar de uno al otro hay que romper.
+?? ¿Por qué no se define continua al revés, pidiendo que la imagen de un abierto sea abierta? | Porque dejaría fuera a funciones muy tranquilas. La función constante manda un tramo abierto a un solo punto, que no es abierto en la recta. Y no hay nada más continuo que quedarse quieto.
+? Una función continua va de un segmento a un conjunto de dos puntos separados. ¿Qué puede ser? | Cualquier función | Solo una función constante | No hay ninguna | 1 | Si alcanzara los dos puntos, en algún lugar tendría que brincar de uno al otro. El segmento es de una pieza y no se puede partir. | ¿Puedes ir de un punto al otro sin brincar?
+
+## matrices | Cuando las flechas son matrices | Matrices | 13
+Para cerrar, un mundo distinto. Los objetos son **números**, 1, 2, 3 y los que siguen. Las flechas no son funciones ni caminos. Son **matrices**, tablas de números. Una flecha $\X F\colon m\to n$ es una matriz con $n$ renglones y $m$ columnas.
+¿Y la composición? Es el producto de matrices, esa regla de renglón por columna que parece caprichosa. Con una red de carreteras se entiende de dónde sale.
+% matrices | Contar rutas con escalas | A la izquierda hay salidas, en medio escalas y a la derecha llegadas. Cada matriz dice cuántos caminos hay entre dos lugares. | ¿Cuántas rutas hay de una salida a una llegada?
+- Dos tramos de carretera | En el primer tramo hay varios caminos entre salidas y escalas. En el segundo, entre escalas y llegadas.
+- Cada tramo, una tabla | La columna dice de dónde sales y el renglón, a dónde llegas. El número cuenta los caminos.
+- Las rutas completas | Para ir de 1 a 1 hay que escoger escala. En cada una se multiplican los caminos de ida por los de salida, y al final se suma.
+- Desde la otra salida | Cambia la columna de $\X F$ que se usa. El renglón de $\Y G$ sigue igual.
+- Hacia la otra llegada | Ahora cambia el renglón. Cada casilla de $\R{G\circ F}$ es un renglón por una columna.
++ Haz que de alguna salida a alguna llegada haya exactamente 7 rutas. | Hay varias maneras. En cada escala se multiplica y luego se suman las tres.
+@ La categoría $\Mat$. | Con la receta de siempre,
+- Datos | los objetos son los números naturales, y $\Mat(m,n)$ son las matrices de $n$ renglones y $m$ columnas.
+- Estructura | la composición es el producto de matrices, y $\P{1_n}$ es la matriz con unos en la diagonal y ceros en lo demás.
+- Propiedades | el producto es asociativo, porque de las dos maneras se cuentan las mismas rutas con dos escalas.
+@/
+Fíjate en lo que se ganó. Que el producto de matrices sea asociativo se demuestra en los libros con tres sumatorias. Aquí se ve sin cuentas. Una ruta con dos escalas es la misma ruta, sin importar en qué orden la planees.
+!! No todo objeto es una bolsa | En $\Mat$ los objetos son números y no tienen elementos. Las flechas no se aplican a nada. Por eso conviene aprender a decir las cosas **solo con flechas**, y a eso se dedica la tercera parte.
+?? En $\Mat$, ¿por qué no se pueden multiplicar dos matrices cualesquiera? | Porque la composición necesita que las flechas embonen. El número de columnas de la segunda tiene que ser el número de renglones de la primera. Es la misma razón por la que no se puede salir de una ciudad a la que no se llegó.
+? Si $F$ tiene 3 columnas y 4 renglones, y $G$ tiene 4 columnas y 2 renglones, ¿de dónde a dónde va $G\circ F$? | De 3 a 2 | De 2 a 3 | De 4 a 4 | 0 | $F\colon 3\to 4$ y $G\colon 4\to 2$, así que la compuesta va de 3 a 2. Es una matriz de 2 renglones y 3 columnas. | Escribe cada matriz como flecha, de sus columnas a sus renglones.

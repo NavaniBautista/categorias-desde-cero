@@ -1,0 +1,56 @@
+=== Segunda parte. Un paseo por los mundos | La definición ya está. Ahora hay que llenarla de ejemplos, desde los que caben en una servilleta hasta los que contienen a todos los conjuntos.
+# ordenes | 5 | Órdenes | Órdenes | R | Las categorías más sencillas son las que tienen a lo más una flecha entre dos objetos. Son las que dicen quién va antes que quién.
+~ Una definición tan general sirve de poco hasta que se llena de ejemplos. Empecemos por revisar los que ya teníamos. Resulta que llevábamos tres capítulos **usando categorías sin decirlo**.
+
+## disfraces | Las que ya conocías | Disfraces | 9
+Toma tres ejemplos de los capítulos anteriores, las simetrías del triángulo, una relación de equivalencia y los divisores de un número. Cada uno pasa la revisión completa. Hay objetos, hay flechas, hay identidades y hay compuestas.
+% disfraces | Tres categorías con distinta cara | A la izquierda está el dibujo de antes. A la derecha, su lectura como categoría. | ¿Qué tienen en común tres cosas tan distintas?
+- Un objeto y muchas flechas | En las simetrías solo hay un objeto. Toda la información está en las flechas y en cómo se combinan.
+- Ida y vuelta | En una relación de equivalencia, ser reflexiva da las identidades y ser transitiva da las compuestas. La simetría es un regalo. Dice que toda flecha tiene regreso.
+- Solo hacia arriba | En los divisores, entre dos números hay una flecha o ninguna. Y si hay de ida y de vuelta, era el mismo número.
++ De los tres ejemplos, encuentra aquel en el que puede haber dos flechas distintas con el mismo principio y el mismo final. | En el triángulo. Todas sus flechas salen y llegan al mismo lugar, y aun así son seis distintas.
+Fíjate en las reglas de equivalencia. Dos de las tres coinciden con lo que pide una categoría.
+| Regla de la relación | En la categoría |
+| reflexiva, $a\sim a$ | la identidad $\P{1_a}\colon a\to a$ |
+| transitiva, si $a\sim b$ y $b\sim c$, entonces $a\sim c$ | la compuesta $\R{g\circ f}\colon a\to c$ |
+| simétrica, si $a\sim b$, entonces $b\sim a$ | no se pide |
+Una categoría es, entonces, **más flexible que una igualdad**. Guarda las relaciones aunque no tengan regreso, y permite que haya más de una entre los mismos dos objetos.
+?? En los números hay otra categoría escondida, con un solo objeto y una flecha por cada número entero. ¿Cuál sería la composición? | La suma. La identidad es el 0, porque sumar 0 no hace nada, y la suma es asociativa. En el capítulo 6 se estudia con calma.
+? En una relación de equivalencia vista como categoría, ¿cuántas flechas hay de $x$ a $y$ cuando $x\sim y$? | Una | Dos, la de ida y la de vuelta | Depende de la relación | 0 | La flecha solo dice que están relacionados, así que hay una. La de vuelta también existe, pero va de $y$ a $x$. | Una flecha tiene dirección. ¿La de regreso cuenta como una de $x$ a $y$?
+
+## total | Todos en fila | En fila | 10
+Los números se pueden formar de menor a mayor. Si se pone una flecha $a\to b$ cada vez que $a\le b$, se obtiene una categoría. La identidad dice que $a\le a$. La compuesta dice que si $a\le b$ y $b\le c$, entonces $a\le c$.
+% fila | Las flechas de una fila | El color marca cuántos escalones brinca cada flecha. Abajo, en dorado, están las identidades. | ¿Cuántas flechas hay de verdad en una fila?
+- Los vecinos | Cada número apunta al siguiente. Es lo mínimo que hay que dibujar.
+- Los que se deducen | De 1 a 3, de 1 a 4, de 2 a 5. Todas salen de encadenar vecinos.
+- Los que no se mueven | Falta un lazo por cada objeto. También son flechas y también cuentan.
+- Con más objetos | Ocho números tienen 36 flechas. Dibujando solo siete no se pierde nada.
++ ¿Con cuántos objetos hay exactamente 21 flechas, contando las identidades? | Con seis. Son 6 + 5 + 4 + 3 + 2 + 1, un sumando por cada tamaño de brinco.
+@ Conjunto totalmente ordenado. | Un conjunto con una relación $\le$ que es
+- reflexiva | $a\le a$.
+- transitiva | si $a\le b$ y $b\le c$, entonces $a\le c$.
+- antisimétrica | si $a\le b$ y $b\le a$, entonces $a=b$.
+- total | para cualesquiera $a$ y $b$, se cumple $a\le b$ o $b\le a$.
+@/
+Las dos primeras reglas ya venían con la categoría. La tercera prohíbe las vueltas. La cuarta dice que **siempre se puede comparar**, y es la que hace que todo quepa en una fila.
+!! Con «menor que» no sale | Si se usa $<$ en lugar de $\le$, no hay identidades, porque ningún número es menor que sí mismo. La relación es transitiva, pero no forma una categoría.
+?? ¿Las letras del abecedario forman un conjunto totalmente ordenado? ¿Y las palabras del diccionario? | Las dos cosas sí. Entre dos palabras distintas siempre se puede decir cuál va primero. Por eso el diccionario cabe en una sola lista, aunque las palabras no sean números.
+? Una fila tiene 10 objetos. ¿Cuántas flechas salen del **último**? | Ninguna | Una | Diez | 1 | Solo la identidad. No hay nadie después de él, pero él sí se relaciona consigo mismo. | ¿El último es menor o igual que alguien?
+
+## parcial | Cuando no todo se compara | Parciales | 10
+Para hacer tamales hay que remojar las hojas antes de untarlas. También hay que batir la masa antes de untar. ¿Y qué va primero, las hojas o la masa? Da igual. **No se comparan**, y saberlo es útil, porque dos personas pueden hacer las dos cosas al mismo tiempo.
+% tamales | El orden de los tamales | Una flecha dice que una tarea tiene que terminar antes que otra. Elige dos y mira si hay camino entre ellas. | ¿Qué tareas pueden hacerse al mismo tiempo?
+- Lo que va antes | Cada flecha es una regla de la cocina. No se puede rellenar una hoja que no está untada.
+- Un camino completo | De remojar las hojas a cocer hay cuatro flechas seguidas. La compuesta dice que lo primero va antes que lo último.
+- Sin camino | Entre la masa y el guiso no hay flechas en ningún sentido. No se estorban.
+- Al revés también cuenta | Si preguntas por doblar y untar, el camino existe, pero va de la segunda a la primera.
++ Encuentra dos tareas que dos personas puedan hacer al mismo tiempo. | Las hojas, la masa y el guiso no se comparan entre sí. El guiso tampoco se compara con untar.
+@ Conjunto parcialmente ordenado. | También se le dice **copo**. Es un conjunto con una relación $\le$ reflexiva, transitiva y antisimétrica. No se pide que cualesquiera dos elementos se puedan comparar.
+@/
+Los divisores de un número, los tipos de cuadriláteros y los tamales son copos. Vistos como categorías comparten dos rasgos.
+* Entre dos objetos hay **a lo más una** flecha.
+* Si hay flecha de ida y flecha de regreso, los dos objetos son **el mismo**.
+Por lo primero, todos los diagramas conmutan. No importa por qué camino bajes, solo hay una flecha a la que puedes llegar.
+: Una ayuda para organizarse | A partir de este dibujo se puede saber cuánto se tarda la receta con ayudantes. Se busca el camino más largo, porque esas tareas no se pueden encimar. En ingeniería se llama ruta crítica.
+?? El orden «cuesta más o igual que» entre productos de una tienda, ¿es un copo? | No exactamente. Dos productos distintos pueden costar lo mismo, y entonces habría flecha de ida y de regreso sin ser el mismo producto. Falla la antisimetría. Si en lugar de productos se comparan precios, sí lo es.
+? En el copo de los divisores de 30, ¿cuáles de estos números no se comparan? | 2 y 10 | 6 y 10 | 5 y 30 | 1 | El 6 no divide al 10 ni el 10 al 6. En el cubo, están en caras distintas y no hay camino hacia arriba de uno a otro. | Para cada pareja, revisa si el chico divide al grande.

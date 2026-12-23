@@ -14,3 +14,24 @@ estructura	identity	identidad	flecha identidad	2,3
 propiedades	category	categoría	-	2,3,4
 es-categoria	small, locally small category	categoría pequeña, localmente pequeña	-	5,11
 diagramas	commutative diagram	diagrama conmutativo	el diagrama conmuta	3,10
+total	totally ordered set	conjunto totalmente ordenado	orden total	15
+parcial	partially ordered set, poset	conjunto parcialmente ordenado	copo	3,7
+monoides	monoid	monoide	-	2,3
+grupos	group	grupo	-	2,17
+grupos	inverse	inverso	-	-
+grupos	groupoid	grupoide	-	13
+caminos	path	camino	trayectoria	13,18
+caminos	homotopy	homotopía	-	13,18
+caminos	fundamental groupoid	grupoide fundamental	-	13
+funcion	function	función	-	15
+funcion	domain, codomain	dominio, contradominio	dominio y codominio	15
+inyectiva	injective, one-to-one	inyectiva	uno a uno	3,15
+inyectiva	surjective, onto	suprayectiva	sobre	3,15
+inyectiva	bijective	biyectiva	-	15
+set	set	conjunto	-	2,15
+homomorfismos	homomorphism	homomorfismo	-	2
+monotonas	order-preserving function	función que respeta el orden	morfismo de órdenes	-
+continuas	topological space	espacio topológico	-	4,10
+continuas	continuous function	función continua	-	2,4
+continuas	inverse image, pre-image	imagen inversa	-	15
+matrices	matrix	matriz	-	-
