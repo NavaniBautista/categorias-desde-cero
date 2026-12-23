@@ -84,6 +84,7 @@ async def busca(p):
         await p.keyboard.press('/'); await p.fill('#q', q)
         a = await p.eval_on_selector_all('#hallazgos a', 'v=>v.map(x=>x.hash.slice(1))')
         revisa(any(esperado in x for x in a[:8]), f'al buscar «{q}» salen {a[:6]}'); await p.keyboard.press('Escape')
+        revisa(not await p.evaluate("document.querySelector('#buscar').open"), 'Escape no cierra la búsqueda')
     await p.keyboard.press('/'); await p.fill('#q', 'lema de yoneda'); await p.keyboard.press('Enter'); await p.wait_for_timeout(200)
     revisa(not await p.evaluate("document.querySelector('#buscar').open"), 'Enter no abre el primer resultado')
 

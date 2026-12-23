@@ -2638,6 +2638,8 @@ function navegacion(){
  campo.addEventListener('keydown',e=>{
   if(e.isComposing)return;
   if(e.key==='Enter'){e.preventDefault();hallazgos.querySelector('a')?.click()}
+  // En un campo de búsqueda, Escape solo borra lo escrito. Aquí cierra a la primera.
+  if(e.key==='Escape'){e.preventDefault();buscar.close()}
   if(e.key==='ArrowDown'){e.preventDefault();hallazgos.querySelector('a')?.focus()}
  });
  hallazgos.addEventListener('keydown',e=>{
