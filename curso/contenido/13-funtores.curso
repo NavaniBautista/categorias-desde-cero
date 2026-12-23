@@ -86,7 +86,7 @@ El que olvida, $U\colon\Mnd\to\Set$, es fiel. Dos homomorfismos distintos tambi�
 !! Fiel no quiere decir que separe a los objetos | Un funtor fiel puede mandar dos objetos distintos al mismo lugar. Lo que no puede es juntar dos flechas **con los mismos extremos**. Los enteros con la suma y los enteros con la multiplicación son dos monoides muy distintos, y al olvidar la operación queda el mismo conjunto.
 Ser pleno y fiel a la vez tiene un premio.
 > Si $F$ es pleno y fiel y $Fx\cong Fy$, entonces $x\cong y$
-+ Lo que hay en D
++ Lo que hay en $\D$
 Sea $u\colon Fx\to Fy$ un isomorfismo, con inversa $v\colon Fy\to Fx$.
 + Se regresan las flechas
 Como $F$ es pleno, hay $f\colon x\to y$ con $Ff=u$ y hay $g\colon y\to x$ con $Fg=v$.
@@ -112,5 +112,5 @@ Se dice que $\C$ y $\D$ son **equivalentes**, $\C\simeq\D$, y que cada funtor es
 Donde un isomorfismo diría $=$, aquí dice $\cong$. No se pide volver al mismo objeto, sino a uno isomorfo. Falta explicar qué quiere decir $\cong$ **entre funtores**, y a eso se dedica el siguiente capítulo.
 Hay una manera más cómoda de reconocerlas. Un funtor forma parte de una equivalencia exactamente cuando es **pleno, fiel y denso**[@9,11]. No hace falta construir el regreso. Basta con revisar que no falten ni sobren flechas y que cada isla tenga representante. Para escogerlos en todas las islas a la vez se usa el axioma de elección, igual que en la lección 9.5.
 Un ejemplo que se usa a diario es el de las matrices. Con números reales, y contando al 0 entre los objetos, $\Mat$ es equivalente a la categoría de los espacios vectoriales de dimensión finita. Todos los espacios de dimensión $n$ son isomorfos a $\RR^n$, así que con el puro número $n$ basta para representarlos. Por eso el álgebra lineal se puede hacer con tablas de números.
-?? Una categoría tiene un millón de objetos y entre cada dos hay **exactamente una** flecha. ¿A qué es equivalente? | A la categoría con un solo objeto y su identidad. Entre cualesquiera dos hay ida y vuelta, y la compuesta solo puede ser la identidad. Es una isla enorme y con un representante basta.
+?? Una categoría tiene un millón de objetos, y de cada uno a cada uno hay **exactamente una** flecha. ¿A qué es equivalente? | A la categoría con un solo objeto y su identidad. Entre cualesquiera dos hay ida y vuelta, y la compuesta solo puede ser la identidad. Es una isla enorme y con un representante basta.
 ? ¿Cuándo son equivalentes dos copos? | Solo cuando son isomorfos | Cuando tienen el mismo número de elementos | Siempre | 0 | En un copo dos elementos distintos nunca son isomorfos, por la antisimetría. Cada isla tiene un solo habitante, así que no hay copias que quitar y equivalente es lo mismo que isomorfo. | ¿Puede haber en un copo dos objetos distintos con ida y vuelta?

@@ -99,14 +99,14 @@ export const codigo=escena({
 });
 
 // ---------- 16.1 Subir de dimensión ----------
-const DIMS=[['0-celdas','1-celdas','2-celdas','3-celdas'],['puntos','caminos','deformaciones','deformaciones de deformaciones'],['categorías','funtores','transformaciones','no hay más']];
+const DIMS=[['0-celdas','1-celdas','2-celdas','3-celdas'],['puntos','caminos','deformaciones','entre deformaciones'],['categorías','funtores','transformaciones','no hay más']];
 export const globo=escena({
  tam:[660,350],
  controles:[barra('n','Dimensión',0,3,1,'R'),elige('w','Ejemplo',['en general','un espacio','Cat'],'Z')],
  inicio:{n:0,w:uno(0,3)},ajuste:{n:2,w:uno(0,3)},
  pasos:[{ms:900,a:{n:0}},{ms:1600,a:{n:1}},{ms:1600,a:{n:2}},{ms:1700,a:{n:3}},{ms:1500,a:{n:2,w:uno(2,3)}}],
  dibuja({n,w}){
-  const A=[60,176],B=[390,176],u1=entre(n),u2=entre(n-1),u3=entre(n-2),W=cual(w),H=88;
+  const A=[60,176],B=[390,176],u1=entre(n),u2=entre(n-1),u3=entre(n-2)*(1-w[2]),W=cual(w),H=88;
   let c=op(u2,trazo(`M${A[0]} 176Q225 ${176-2*H} ${B[0]} 176Q225 ${176+2*H} ${A[0]} 176z`,'none',0,C.Ts));
   c+=va(A,B,{T:'X',ra:22,rb:23,g:4.4,c:H*mezcla(.0,1,Math.max(u2,.0)),u:u1,n:u1>.5?'f':'',t:26})+op(u2,va(A,B,{T:'Y',ra:22,rb:23,g:4.4,c:-H,n:'g',t:26,lado:-1}));
   const dx=u3*58;
@@ -114,7 +114,7 @@ export const globo=escena({
   c+=op(u3,[-5,0,5].map(q=>linea([[196,176+q],[246,176+q]],C.R,2.8)).join('')+linea([[240,164],[255,176],[240,188]],C.R,2.8)+mat(224,158,'Γ',{t:23,color:C.Rt}));
   c+=obj(A,'a',{r:18,t:25})+obj(B,'b',{r:18,t:25});
   const x=430,T=['N','X','T','R'],k=Math.round(n);
-  c+=veces(4,i=>{const y=62+i*66,on=i<=k,hoy=i===k;return op(on?1:.35,rect(x,y-26,218,54,hoy?C[T[i]+'s']:C.niebla,hoy?C[T[i]]:'none',2.2,12)+romana(x+22,y+8,String(i),C[T[i]+'t'],23)+texto(x+44,y-2,DIMS[0][i],W?C.grafito:C[T[i]+'t'],W?14:16.5,'start',W?'':'font-weight="650"')+(W?texto(x+44,y+17,DIMS[W][i],C[T[i]+'t'],i===3&&W===1?12.5:16,'start','font-weight="650"'):texto(x+44,y+17,['objetos','flechas','flechas entre flechas','y así sucesivamente'][i],C.grafito,14,'start')))}).join('');
+  c+=veces(4,i=>{const y=62+i*66,on=i<=k,hoy=i===k;return op(on?1:.35,rect(x,y-26,218,54,hoy?C[T[i]+'s']:C.niebla,hoy?C[T[i]]:'none',2.2,12)+romana(x+22,y+8,String(i),C[T[i]+'t'],23)+texto(x+44,y-2,DIMS[0][i],W?C.grafito:C[T[i]+'t'],W?14:16.5,'start',W?'':'font-weight="650"')+(W?texto(x+44,y+17,DIMS[W][i],C[T[i]+'t'],16,'start','font-weight="650"'):texto(x+44,y+17,['objetos','flechas','flechas entre flechas','y así sucesivamente'][i],C.grafito,14,'start')))}).join('');
   return [lamina('',c,{w:660,h:350,desc:'Un punto, una línea, una superficie y un volumen'})];
  },
  lee({n,w}){const k=Math.round(n),W=cual(w);return [`${W===2?'En <strong>Cat</strong>, cada punto es una categoría completa.':'Una 0-celda es un punto. Todavía no hay hacia dónde ir.'}`,`Una 1-celda va de una 0-celda a otra.${W===2?' En <strong>Cat</strong> es un <b>funtor</b>.':W===1?' En un espacio es un camino.':''}`,`Una 2-celda va de una 1-celda a otra con los mismos extremos.${W===2?' En <strong>Cat</strong> es una <b>transformación natural</b>.':W===1?' En un espacio es la película de un camino que se deforma en otro.':''}`,W===2?'<strong>Cat</strong> llega hasta la dimensión 2. Más arriba ya no hay nada nuevo.':W===1?'En un espacio siempre se puede seguir. Las deformaciones también se deforman.':'Una 3-celda va de una 2-celda a otra. Nada obliga a detenerse.'][k]},

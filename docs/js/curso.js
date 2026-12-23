@@ -1233,7 +1233,7 @@ const mono=escena({
   let c=bolsa(40,104,104,118,{n:'m',T:'N',r:48})+bolsa(252,34,96,258,{n:'',T:'X',r:44})+bolsa(478,34,96,258,{n:'',T:'R',r:44})+mat(300,320,'a',{t:25,color:C.Xt})+mat(526,320,'b',{t:25,color:C.Rt});
   const fs=F[S],fr=F[R];
   c+=F.map((j,i)=>{const es=u>.5&&(i===S||i===R);return hilo(A[i],B[j],{T:'X',ra:20,rb:22,g:es?4:2.6,u:fase(t,i/7,i/7+.55),o:u>.5&&!es?.4:1})}).join('');
-  c+=va(x,A[S],{T:'Y',ra:14,rb:23,c:12,g:4,u,n:'s',t:24,pos:.45})+va(x,A[R],{T:'T',ra:14,rb:23,c:-12,g:4,u,n:'t',t:24,lado:-1,pos:.62});
+  c+=va(x,A[S],{T:'Y',ra:14,rb:23,c:12,g:4,u,n:'s',t:24,pos:.45})+va(x,A[R],{T:'T',ra:14,rb:23,c:-12,g:4,u,n:'t',t:24,lado:-1,pos:R===3?.44:.62});
   c+=punto(...x,9,C.tinta)+A.map((p,i)=>bolita(p,N4[i],{r:17,t:19,T:u>.5&&i===S&&i===R?'N':u>.5&&i===S?'Y':u>.5&&i===R?'T':''})).join('')+B.slice(0,N).map((p,j)=>bolita(p,'pqrs'[j],{r:17,t:21,T:u>.5&&(j===fs||j===fr)?'R':''})).join('')+mat(412,52,'f',{t:25,color:C.Xt});
   const ig=fs===fr,jun=S===R;
   c+=op(u,rect(26,244,196,72,ig&&!jun?C.Qs:C.niebla,'none',0,12)+mat(124,272,`[X:f]∘[Y:s] ${ig?'=':'≠'} [X:f]∘[T:t]`,{t:20})+mat(124,301,`[Y:s] ${jun?'=':'≠'} [T:t]`,{t:20}));
@@ -1400,7 +1400,7 @@ const comida=escena({
   const I=cual(f),J=cual(g),X=f.reduce((s,w,i)=>s+w*cx(i),0),Y=g.reduce((s,w,j)=>s+w*cy(j),0),P=[cx(0),cy(3)];
   let c=rect(cx(0)-40,cy(0)-26,264,208,C.niebla,'none',0,14);
   c+=junta(3,i=>junta(4,j=>op(fase(t,(i+j)/9,(i+j)/9+.4),rect(cx(i)-38,cy(j)-22,76,44,C.caja,C.linea,1.6,10)+punto(cx(i)-13,cy(j),7,C[TA[i]])+rect(cx(i)+5,cy(j)-7,14,14,C[TG[j]],'none',0,3))));
-  c+=AGUA.map((a,i)=>punto(cx(i),306,7,C[TA[i]])+texto(cx(i),330,a,C.tinta,15)).join('')+GUISO.map((a,j)=>rect(250,cy(j)-7,14,14,C[TG[j]],'none',0,3)+texto(242,cy(j)+5,a,C.tinta,15,'end')).join('');
+  c+=AGUA.map((a,i)=>punto(cx(i),306,7,C[TA[i]])+texto(cx(i),330,a,C.tinta,15)).join('')+GUISO.map((a,j)=>rect(250,cy(j)-7,14,14,C[TG[j]],'none',0,3)+texto(236,cy(j)+5,a,C.tinta,15,'end')).join('');
   c+=linea([[cx(0)-36,318+24],[cx(2)+36,318+24]],C.linea,1.2)+mat(cx(1),363,'[X:a]',{t:23})+mat(cx(2)+66,cy(0)+4,'a × b',{t:22,color:C.St});
   // Las dos sombras de una casilla.
   const sombra=(x,y,o)=>op(o,linea([[x,y+22],[x,292]],C.X,3.4,'none','stroke-dasharray="6 6"')+linea([[x-38,y],[272,y]],C.Y,3.4,'none','stroke-dasharray="6 6"')+punto(x,306,12,'none',C.X,3)+rect(243,y-13,27,27,'none',C.Y,3,7));
@@ -1429,8 +1429,8 @@ const forzada=escena({
   let c=rect(236,28,268,212,C.niebla,'none',0,16);
   c+=junta(3,i=>junta(3,j=>{const h=i===2&&j===0?1-w[0]:1,d=i===1&&j===1?w[2]:0,es=i===I&&j===J,T=es?'S':'';return op(mezcla(.12,1,h),bolita([gx(i)-d*15,gy(j)],'',{r:15,T}))+(d>.01?op(d,bolita([gx(i)+15,gy(j)],'',{r:15,T})):'')+(h<.5?op(1-h,linea([[gx(i)-9,gy(j)-9],[gx(i)+9,gy(j)+9]],C.Q,3)+linea([[gx(i)+9,gy(j)-9],[gx(i)-9,gy(j)+9]],C.Q,3)):'')}));
   const x=[58,134];
-  c+=va(x,[186,gy(J)],{T:'Y',ra:17,rb:19,g:3.6,n:'g',t:24,u:t})+va(x,[gx(I),296],{T:'X',ra:17,rb:19,c:-60,g:3.6,n:'f',t:24,lado:-1,u:t});
-  if(n===1)c+=va(x,[gx(I),gy(J)],{T:'S',ra:17,rb:19,c:J===0?26:34,g:3.6,guion:true,u:fase(t,.4,1),n:'!k',t:24,pos:.32});
+  c+=va(x,[186,gy(J)],{T:'Y',ra:17,rb:19,g:3.6,n:'g',t:24,u:t,lado:J===0?-1:1})+va(x,[gx(I),296],{T:'X',ra:17,rb:19,c:-60,g:3.6,n:'f',t:24,lado:-1,u:t});
+  if(n===1)c+=va(x,[gx(I),gy(J)],{T:'S',ra:17,rb:19,c:J===0?52+I*13:34,g:3.6,guion:true,u:fase(t,.4,1),n:'!k',t:24,pos:.32});
   if(n===2)c+=va(x,[gx(I)-15,gy(J)],{T:'S',ra:17,rb:19,c:34,g:3.6,guion:true,n:'k',t:24})+va(x,[gx(I)+15,gy(J)],{T:'T',ra:17,rb:19,c:70,g:3.6,guion:true,n:"k'",t:24});
   c+=veces(3,i=>bolita([gx(i),296],String(i+1),{r:15,t:18,T:i===I?'X':''})).join('')+veces(3,j=>bolita([186,gy(j)],String(j+1),{r:15,t:18,T:j===J?'Y':''})).join('')+mat(556,302,'[X:a]',{t:24})+mat(186,254,'[Y:b]',{t:24,halo:true})+mat(534,60,'[R:v]',{t:26});
   c+=obj(x,'x',{r:17,t:23})+op(fase(t,.6,1),rect(512,112,120,66,n===1?C.Ss:C.Qs,'none',0,12)+fuerte(572,140,n===0?'no hay':n===1?'hay una':'hay dos',n===1?C.St:C.Qt,18)+texto(572,164,n===0?'falta existencia':n===1?'y es la única':'falta unicidad',C.grafito,14.5));
@@ -1640,12 +1640,12 @@ const funtor=escena({
  pasos:[{ms:1700,a:{o:1}},{ms:1600,a:{f:1}},{ms:1500,a:{c:1}},{ms:1700,a:{y:uno(0,5)}},{ms:1700,a:{x:uno(3,5),y:uno(1,5)}}],
  dibuja({x,y,z,o,f,c:k}){
   const I=[x,y,z].map(cual),Q={ra:20,rb:21,t:22,g:3.4},pos=w=>w.reduce((s,q,i)=>[s[0]+q*PD[i][0],s[1]+q*PD[i][1]],[0,0]),F=[x,y,z].map(pos);
-  let c=rect(22,58,222,262,C.niebla,'none',0,20)+rect(326,40,316,280,C.Zs,'none',0,20)+mat(48,90,'𝒞',{t:32})+mat(350,72,'𝒟',{t:32,color:C.Zt});
+  let c=rect(22,58,222,262,C.niebla,'none',0,20)+rect(326,40,316,280,C.Zs,'none',0,20)+mat(40,48,'𝒞',{t:32})+mat(346,31,'𝒟',{t:32,color:C.Zt});
   c+=AD.map(([a,b])=>va(PD[a],PD[b],{T:'N',ra:20,rb:21,g:2.2,o:.55})).join('');
-  c+=va(PCX[0],PCX[1],{...Q,T:'X',n:'f'})+va(PCX[1],PCX[2],{...Q,T:'Y',n:'g'})+va(PCX[0],PCX[2],{...Q,T:'R',n:'g∘f',lado:-1});
+  c+=va(PCX[0],PCX[1],{...Q,T:'X',n:'f'})+va(PCX[1],PCX[2],{...Q,T:'Y',n:'g'})+va(PCX[0],PCX[2],{...Q,T:'R',n:'g∘f',sep:13});
   // La imagen de cada flecha: una flecha, una identidad, o un hueco.
-  const manda=(a,b,T,n,u,cv)=>{const i=I[a],j=I[b];return i===j?vuelve(F[a],T==='X'?200:T==='Y'?340:270,{T,r:15,R:20,u,g:3.6}):llegaD(i,j)?va(F[a],F[b],{T,ra:22,rb:23,g:4.6,c:cv,u,n,t:21,sep:17}):va(F[a],F[b],{T:'Q',ra:22,rb:23,g:3.2,c:cv,u,guion:true})};
-  c+=manda(0,2,'R','',k,36)+manda(0,1,'X','Ff',f,0)+manda(1,2,'Y','Fg',f,0);
+  const manda=(a,b,T,n,u,cv,lado=1)=>{const i=I[a],j=I[b];return i===j?vuelve(F[a],T==='X'?200:T==='Y'?340:270,{T,r:15,R:20,u,g:3.6}):llegaD(i,j)?va(F[a],F[b],{T,ra:22,rb:23,g:4.6,c:cv,u,n,t:21,sep:17,lado}):va(F[a],F[b],{T:'Q',ra:22,rb:23,g:3.2,c:cv,u,guion:true})};
+  c+=manda(0,2,'R','',k,I[0]===I[1]||I[1]===I[2]?66:36)+manda(0,1,'X','Ff',f,0)+manda(1,2,'Y','Fg',f,0,I[0]===I[1]?1:-1);
   c+=op(o,PCX.map((p,i)=>linea(tramo(curva(p,F[i],[-58,40,-22][i],22,24),0,1),C.Z,1.8,'none','stroke-dasharray="3 7"')).join(''));
   c+=PCX.map((p,i)=>obj(p,'xyz'[i],{r:18,t:24})).join('')+PD.map((p,i)=>bolita(p,NUM5[i],{r:17,t:19,T:o>.5&&I.includes(i)?'Z':''})).join('');
   c+=op(o,va([252,190],[318,190],{T:'Z',ra:2,rb:2,g:5,n:'F',t:28,sep:16}));
@@ -1688,11 +1688,11 @@ const alreves=escena({
   c+=B.map((p,j)=>op(k[j]*u,punto(...p,29,C.P,'none',0,'opacity=".45"'))).join('')+A.map((p,i)=>op(k[FA[i]]*u,punto(...p,26,C.S,'none',0,'opacity=".4"'))).join('');
   c+=FA.map((j,i)=>hilo(A[i],B[j],{T:k[j]>.5&&u>.5?'S':'X',ra:20,rb:22,g:k[j]>.5&&u>.5?4:2.6,u:fase(t,i/8,i/8+.5)})).join('');
   c+=A.map((p,i)=>bolita(p,String(i+1),{r:16,t:18,T:k[FA[i]]>.5&&u>.5?'S':''})).join('')+B.map((p,j)=>bolita(p,PQ[j],{r:17,t:21,T:k[j]>.5&&u>.5?'P':''})).join('');
-  c+=va([236,24],[384,24],{T:'X',ra:2,rb:2,g:4,n:'f',t:23,u:t})+op(u,va([384,326],[236,326],{T:'S',ra:2,rb:2,g:4,n:'f^{-1}',t:22,lado:-1,sep:14}));
+  c+=va([236,40],[384,40],{T:'X',ra:2,rb:2,g:4,n:'f',t:24,sep:19,u:t})+op(u,va([384,322],[236,322],{T:'S',ra:2,rb:2,g:4,n:'f^{-1}',t:23,lado:-1,sep:21}));
   c+=op(u,mat(52,326,'𝒫A',{t:25,color:C.St})+mat(566,326,'𝒫B',{t:25,color:C.Pt}));
   return [lamina('',c,{w:620,h:350,desc:'Una función de A hacia B, y una parte de B que se regresa a A'})];
  },
- lee({k}){const K=PQ.filter((_,j)=>k[j]>.5),I=[1,2,3,4,5].filter(i=>k[FA[i-1]]>.5);return `Si en ${v('B')} se elige {${K.map(v).join(', ')}}, en ${v('A')} se encienden {${I.join(', ')}}, todos los que caen ahí. ${K.length&&!I.length?`A ${v('s')} no llega nadie, así que <b>su imagen inversa es vacía</b>.`:'La función va hacia la derecha y <b>las partes viajan hacia la izquierda</b>.'}`},
+ lee({k}){const K=PQ.filter((_,j)=>k[j]>.5),I=[1,2,3,4,5].filter(i=>k[FA[i-1]]>.5);return !K.length?`En ${v('B')} no hay nada elegido, así que en ${v('A')} no se enciende nadie.`:`Si en ${v('B')} se elige {${K.map(v).join(', ')}}, en ${v('A')} ${I.length?`se encienden {${I.join(', ')}}, todos los que caen ahí`:'no se enciende nadie'}. ${!I.length?`A ${v('s')} no llega nadie, así que <b>su imagen inversa es vacía</b>.`:'La función va hacia la derecha y <b>las partes viajan hacia la izquierda</b>.'}`},
  meta:({k})=>k[3]>.5&&k[0]<.5&&k[1]<.5&&k[2]<.5
 });
 
@@ -1778,7 +1778,7 @@ const prisma=escena({
  dibuja({w,u,k,f,g,a,c:cc}){
   const S=FORMAS[cual(w)],P=S.o.map(enF),Q=S.o.map(enG),K=Math.min(Math.round(k),S.e.length)-1,[i,j]=S.e[K],L=['x','y','z','w'];
   let c=op(cc,linea([P[i],P[j],Q[j],Q[i]],'none',0,C.Rs)+linea([P[i],P[j],Q[j],Q[i],P[i]],C.R,2,'none','opacity=".5"'));
-  c+=op(a,P.map((p,z)=>va(p,Q[z],{T:'T',ra:13,rb:14,g:3.4,n:z===i||z===j?`α_${L[z]}`:'',t:21,sep:13,o:cc>.5&&z!==i&&z!==j?.35:1})).join(''));
+  c+=op(a,P.map((p,z)=>va(p,Q[z],{T:'T',ra:13,rb:14,g:3.4,n:(z===i||z===j)&&(u<.01||u>.99)?`α_${L[z]}`:'',t:21,sep:13,o:cc>.5&&z!==i&&z!==j?.35:1})).join(''));
   const fig=(R,T,n,o,e)=>op(o,S.e.map(([p,q],z)=>va(R[p],R[q],{T:cc>.5&&z===K?'R':T,ra:12,rb:13,g:cc>.5&&z===K?4.6:3.2,o:1})).join('')+R.map(p=>punto(...p,7.5,C[T],C.lamina,2)).join(''));
   c+=fig(P,'Z','F',f)+fig(Q,'Z','G',g);
   if(u>.01&&u<.99){const M=P.map((p,z)=>punto2(p,Q[z],u));c+=op(.95,S.e.map(([p,q])=>va(M[p],M[q],{T:'P',ra:11,rb:12,g:4})).join('')+M.map(p=>punto(...p,7.5,C.P,C.lamina,2)).join(''))}
@@ -1786,30 +1786,29 @@ const prisma=escena({
   c+=op(cc,rect(200,300,260,38,C.Rs,'none',0,11)+texto(330,325,`cuadrado ${K+1} de ${S.e.length}`,C.Rt,17,'middle','font-weight="650"'));
   return [lamina('',c,{w:660,h:350,desc:'Dos copias de '+S.n+' unidas por los componentes de una transformación natural'})];
  },
- lee({w,k}){const S=FORMAS[cual(w)],n=S.e.length;return `${v('𝒞')} tiene ${n===1?'una flecha':n+' flechas'}, sin contar identidades, así que hay <b>${n===1?'un cuadrado':n+' cuadrados'}</b> que deben conmutar.${cual(w)===2?' El quinto es el de la diagonal, que se deduce de los otros.':cual(w)===1?' El tercero es el de la compuesta, y conmuta solo si los otros dos conmutan.':''}`},
+ lee({w,k}){const S=FORMAS[cual(w)],n=S.e.length;return `${v('𝒞')} tiene ${n===1?'una flecha':n+' flechas'}, sin contar identidades, así que hay <b>${n===1?'un cuadrado':n+' cuadrados'}</b> que deben conmutar.${cual(w)===2?' El quinto es el de la diagonal, que se deduce de los otros.':cual(w)===1?' El tercero es el de la compuesta, y conmuta en cuanto conmutan los otros dos.':''}`},
  meta:({w,k})=>cual(w)===2&&Math.round(k)===5
 });
 
 // ---------- 14.3 Cuatro celdas, dos órdenes ----------
 const intercambio=escena({
- tam:[640,350],
+ tam:[660,350],
  controles:[elige('w','Primero se pegan',['las de arriba con las de abajo','las de la izquierda con las de la derecha'],'T'),barra('u','Juntar',0,1,.05,'R',q=>Math.round(q*100)+' %')],
  inicio:{w:[1,0],u:0},ajuste:{w:[1,0],u:.5},
  pasos:[{ms:900,a:{u:0}},{ms:1900,a:{u:.5}},{ms:1900,a:{u:1}},{ms:3600,a:{w:()=>[0,1],u:u=>u}}],
  dibuja({w,u}){
-  const V=cual(w)===0,p=fase(u,0,.5),q=fase(u,.5,1),dv=(V?1-p:1-q)*34,dh=(V?1-q:1-p)*54,cx=320,cy=146,L=150,H=66;
-  // Cada celda es media lente. Arriba α y γ, abajo β y δ.
-  const celda=(col,ab,T,n)=>{const x0=cx+(col?dh/2:-dh/2-L*1),x1=x0+L,y=cy+(ab?dv/2:-dv/2),s=ab?1:-1,ox=3;
-   const m=[(x0+x1)/2,y+s*H*.5];
-   return trazo(`M${n2(x0)} ${n2(y)}Q${n2((x0+x1)/2)} ${n2(y+s*H*2)} ${n2(x1)} ${n2(y)}z`,'none',0,C[T+'s'])+va([x0,y],[x1,y],{T:'N',ra:8,rb:9,g:2.6,cabeza:10})+va([x0,y],[x1,y],{T,ra:8,rb:9,g:3.4,cabeza:12,c:-s*H})+doble([m[0],m[1]-14],[m[0],m[1]+16],{T,g:2.6,ancho:6})+mat(m[0]+20,m[1]+8,n,{t:24,color:C[T+'t'],ancla:'start'})+punto(x0,y,5.5,C.tinta)+punto(x1,y,5.5,C.tinta)};
+  const [V,O]=w,p=fase(u,0,.5),q=fase(u,.5,1),dv=36*(V*(1-p)+O*(1-q)),dh=56*(V*(1-q)+O*(1-p)),cx=330-30*O*(1-q),cy=148,L=192,H=84;
+  // Cada celda es media lente. A la izquierda α y β, a la derecha γ y δ.
+  const celda=(col,ab,T,n)=>{const x0=cx+(col?dh/2:-dh/2-L),x1=x0+L,y=cy+(ab?dv/2:-dv/2),s=ab?1:-1,m=[(x0+x1)/2,y+s*H*.5];
+   return trazo(`M${n2(x0)} ${n2(y)}Q${n2(m[0])} ${n2(y+s*H*2)} ${n2(x1)} ${n2(y)}z`,'none',0,C[T+'s'])+va([x0,y],[x1,y],{T:'N',ra:8,rb:9,g:2.6,cabeza:10})+va([x0,y],[x1,y],{T,ra:8,rb:9,g:3.6,cabeza:13,c:-s*H})+doble([m[0],m[1]-17],[m[0],m[1]+19],{T,g:2.8,ancho:7})+mat(m[0]+22,m[1]+9,n,{t:27,color:C[T+'t'],ancla:'start'})+punto(x0,y,6,C.tinta)+punto(x1,y,6,C.tinta)};
   let c=celda(0,0,'X','α')+celda(1,0,'Y','γ')+celda(0,1,'T','β')+celda(1,1,'S','δ');
-  const f=(y,o,s,T)=>op(o,mat(320,y,s,{t:26,color:T?C[T+'t']:C.tinta}));
-  const dentro=V?'(δ∘γ) ∗ (β∘α)':'(δ∗β) ∘ (γ∗α)';
-  c+=f(296,1-p,V?'β∘α      δ∘γ'.replaceAll(' ','\u00a0'):'γ∗α      δ∗β'.replaceAll(' ','\u00a0'),'N')+f(296,p*(1-q),V?'β∘α      δ∘γ'.replaceAll(' ','\u00a0'):'γ∗α      δ∗β'.replaceAll(' ','\u00a0'),'R')+f(296,q,dentro,'R');
-  c+=op(q,texto(320,332,'la misma figura en los dos órdenes',C.grafito,16));
-  return [lamina('',c,{w:640,h:350,desc:'Cuatro transformaciones que se pegan en vertical y en horizontal'})];
+  // Lo que ya se pegó se nombra junto a su pieza, y al final queda una sola fórmula.
+  const f=(x,y,s)=>mat(x,y,s,{t:26,color:p<.5?C.suave:C.Rt}),lados=1-fase(q,0,.4);
+  c+=op(lados*mezcla(.45,1,p),op(entre(2*V-1),f(cx-dh/2-L/2,292,'β∘α')+f(cx+dh/2+L/2,292,'δ∘γ'))+op(entre(2*O-1),f(588,cy-dv/2-H/2+9,'γ∗α')+f(588,cy+dv/2+H/2+9,'δ∗β')));
+  c+=op(fase(q,.5,1),op(entre(2*V-1),mat(330,300,'(δ∘γ) ∗ (β∘α)',{t:29,color:C.Rt}))+op(entre(2*O-1),mat(330,300,'(δ∗β) ∘ (γ∗α)',{t:29,color:C.Rt}))+texto(330,334,'la misma figura en los dos órdenes',C.grafito,16));
+  return [lamina('',c,{w:660,h:350,desc:'Cuatro transformaciones que se pegan en vertical y en horizontal'})];
  },
- lee({w}){return cual(w)===0?`Primero se hace ${v('β ∘ α')} de un lado y ${v('δ ∘ γ')} del otro. Después se ponen una junto a la otra.`:`Primero se junta ${v('α')} con ${v('γ')} y ${v('β')} con ${v('δ')}. Después se encima lo de arriba con lo de abajo. <b>Queda lo mismo.</b>`},
+ lee({w}){return cual(w)===0?`Primero se hace ${v('β ∘ α')} de un lado y ${v('δ ∘ γ')} del otro. Después se ponen una junto a la otra.`:`Primero se junta ${v('α')} con ${v('γ')} y ${v('β')} con ${v('δ')}. Después se pone una fila debajo de la otra. <b>Queda lo mismo.</b>`},
  meta:({w,u})=>cual(w)===1&&u>.98
 });
 
@@ -1941,14 +1940,14 @@ const codigo=escena({
 });
 
 // ---------- 16.1 Subir de dimensión ----------
-const DIMS=[['0-celdas','1-celdas','2-celdas','3-celdas'],['puntos','caminos','deformaciones','deformaciones de deformaciones'],['categorías','funtores','transformaciones','no hay más']];
+const DIMS=[['0-celdas','1-celdas','2-celdas','3-celdas'],['puntos','caminos','deformaciones','entre deformaciones'],['categorías','funtores','transformaciones','no hay más']];
 const globo=escena({
  tam:[660,350],
  controles:[barra('n','Dimensión',0,3,1,'R'),elige('w','Ejemplo',['en general','un espacio','Cat'],'Z')],
  inicio:{n:0,w:uno(0,3)},ajuste:{n:2,w:uno(0,3)},
  pasos:[{ms:900,a:{n:0}},{ms:1600,a:{n:1}},{ms:1600,a:{n:2}},{ms:1700,a:{n:3}},{ms:1500,a:{n:2,w:uno(2,3)}}],
  dibuja({n,w}){
-  const A=[60,176],B=[390,176],u1=entre(n),u2=entre(n-1),u3=entre(n-2),W=cual(w),H=88;
+  const A=[60,176],B=[390,176],u1=entre(n),u2=entre(n-1),u3=entre(n-2)*(1-w[2]),W=cual(w),H=88;
   let c=op(u2,trazo(`M${A[0]} 176Q225 ${176-2*H} ${B[0]} 176Q225 ${176+2*H} ${A[0]} 176z`,'none',0,C.Ts));
   c+=va(A,B,{T:'X',ra:22,rb:23,g:4.4,c:H*mezcla(.0,1,Math.max(u2,.0)),u:u1,n:u1>.5?'f':'',t:26})+op(u2,va(A,B,{T:'Y',ra:22,rb:23,g:4.4,c:-H,n:'g',t:26,lado:-1}));
   const dx=u3*58;
@@ -1956,7 +1955,7 @@ const globo=escena({
   c+=op(u3,[-5,0,5].map(q=>linea([[196,176+q],[246,176+q]],C.R,2.8)).join('')+linea([[240,164],[255,176],[240,188]],C.R,2.8)+mat(224,158,'Γ',{t:23,color:C.Rt}));
   c+=obj(A,'a',{r:18,t:25})+obj(B,'b',{r:18,t:25});
   const x=430,T=['N','X','T','R'],k=Math.round(n);
-  c+=veces(4,i=>{const y=62+i*66,on=i<=k,hoy=i===k;return op(on?1:.35,rect(x,y-26,218,54,hoy?C[T[i]+'s']:C.niebla,hoy?C[T[i]]:'none',2.2,12)+romana(x+22,y+8,String(i),C[T[i]+'t'],23)+texto(x+44,y-2,DIMS[0][i],W?C.grafito:C[T[i]+'t'],W?14:16.5,'start',W?'':'font-weight="650"')+(W?texto(x+44,y+17,DIMS[W][i],C[T[i]+'t'],i===3&&W===1?12.5:16,'start','font-weight="650"'):texto(x+44,y+17,['objetos','flechas','flechas entre flechas','y así sucesivamente'][i],C.grafito,14,'start')))}).join('');
+  c+=veces(4,i=>{const y=62+i*66,on=i<=k,hoy=i===k;return op(on?1:.35,rect(x,y-26,218,54,hoy?C[T[i]+'s']:C.niebla,hoy?C[T[i]]:'none',2.2,12)+romana(x+22,y+8,String(i),C[T[i]+'t'],23)+texto(x+44,y-2,DIMS[0][i],W?C.grafito:C[T[i]+'t'],W?14:16.5,'start',W?'':'font-weight="650"')+(W?texto(x+44,y+17,DIMS[W][i],C[T[i]+'t'],16,'start','font-weight="650"'):texto(x+44,y+17,['objetos','flechas','flechas entre flechas','y así sucesivamente'][i],C.grafito,14,'start')))}).join('');
   return [lamina('',c,{w:660,h:350,desc:'Un punto, una línea, una superficie y un volumen'})];
  },
  lee({n,w}){const k=Math.round(n),W=cual(w);return [`${W===2?'En <strong>Cat</strong>, cada punto es una categoría completa.':'Una 0-celda es un punto. Todavía no hay hacia dónde ir.'}`,`Una 1-celda va de una 0-celda a otra.${W===2?' En <strong>Cat</strong> es un <b>funtor</b>.':W===1?' En un espacio es un camino.':''}`,`Una 2-celda va de una 1-celda a otra con los mismos extremos.${W===2?' En <strong>Cat</strong> es una <b>transformación natural</b>.':W===1?' En un espacio es la película de un camino que se deforma en otro.':''}`,W===2?'<strong>Cat</strong> llega hasta la dimensión 2. Más arriba ya no hay nada nuevo.':W===1?'En un espacio siempre se puede seguir. Las deformaciones también se deforman.':'Una 3-celda va de una 2-celda a otra. Nada obliga a detenerse.'][k]},
@@ -2604,7 +2603,7 @@ function junta(){
   if(n.matches('header')){const t=llano(n.querySelector('h2'));r.push({a:n.parentElement.id,t,d:'Capítulo',tipo:'lecciones',x:normal(n.textContent)});continue}
   r.push({a:n.id,t:en,d:'Lección',tipo:'lecciones',x:normal(llano(n)+' '+n.dataset.corto)});
  }
- for(const f of todos('.glosario tbody tr')){const c=[...f.cells].map(x=>x.textContent.trim()),a=f.querySelector('td a');r.push({a:a.hash.slice(1),t:`${c[1]} (${c[0]})`,d:'Palabra',tipo:'palabras',x:normal(c.slice(0,3).join(' '))})}
+ for(const f of todos('.glosario tbody tr')){const c=[...f.cells].map(x=>x.textContent.trim()),a=f.querySelector('td a');r.push({a:a.hash.slice(1),t:`${a.textContent} (${c[0]})`,d:'Palabra',tipo:'palabras',x:normal(c.slice(0,3).join(' '))})}
  return r;
 }
 function halla(){

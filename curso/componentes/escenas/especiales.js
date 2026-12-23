@@ -63,7 +63,7 @@ export const mono=escena({
   let c=bolsa(40,104,104,118,{n:'m',T:'N',r:48})+bolsa(252,34,96,258,{n:'',T:'X',r:44})+bolsa(478,34,96,258,{n:'',T:'R',r:44})+mat(300,320,'a',{t:25,color:C.Xt})+mat(526,320,'b',{t:25,color:C.Rt});
   const fs=F[S],fr=F[R];
   c+=F.map((j,i)=>{const es=u>.5&&(i===S||i===R);return hilo(A[i],B[j],{T:'X',ra:20,rb:22,g:es?4:2.6,u:fase(t,i/7,i/7+.55),o:u>.5&&!es?.4:1})}).join('');
-  c+=va(x,A[S],{T:'Y',ra:14,rb:23,c:12,g:4,u,n:'s',t:24,pos:.45})+va(x,A[R],{T:'T',ra:14,rb:23,c:-12,g:4,u,n:'t',t:24,lado:-1,pos:.62});
+  c+=va(x,A[S],{T:'Y',ra:14,rb:23,c:12,g:4,u,n:'s',t:24,pos:.45})+va(x,A[R],{T:'T',ra:14,rb:23,c:-12,g:4,u,n:'t',t:24,lado:-1,pos:R===3?.44:.62});
   c+=punto(...x,9,C.tinta)+A.map((p,i)=>bolita(p,N4[i],{r:17,t:19,T:u>.5&&i===S&&i===R?'N':u>.5&&i===S?'Y':u>.5&&i===R?'T':''})).join('')+B.slice(0,N).map((p,j)=>bolita(p,'pqrs'[j],{r:17,t:21,T:u>.5&&(j===fs||j===fr)?'R':''})).join('')+mat(412,52,'f',{t:25,color:C.Xt});
   const ig=fs===fr,jun=S===R;
   c+=op(u,rect(26,244,196,72,ig&&!jun?C.Qs:C.niebla,'none',0,12)+mat(124,272,`[X:f]∘[Y:s] ${ig?'=':'≠'} [X:f]∘[T:t]`,{t:20})+mat(124,301,`[Y:s] ${jun?'=':'≠'} [T:t]`,{t:20}));

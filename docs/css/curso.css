@@ -76,7 +76,7 @@ button:active{transform:scale(.97)}
 /* Portada: el mantel y la tabla */
 .portada{background:var(--mantel);color:#fff}
 .mantel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(1.5rem,4vw,4.5rem);align-items:center;max-width:76rem;margin:0 auto;padding:clamp(1.6rem,3.2vw,2.8rem) 1.6rem}
-.tabla{display:grid;grid-template-columns:repeat(4,clamp(5rem,9.2vh,7.4rem));gap:.6rem}
+.tabla{display:grid;grid-template-columns:repeat(4,clamp(5rem,10.8vh,8.6rem));gap:.6rem}
 .tabla a,.fila-cartas a{display:block;position:relative;border-radius:7px;transition:transform .22s var(--curva)}
 .carta{display:block;width:100%;height:auto}
 .carta .rm{font-family:var(--rm);font-weight:700}
@@ -155,6 +155,10 @@ p strong,li strong{font-weight:700}
 .ecuacion{margin:1.1em 0;font-size:1.05em}
 .formula{position:relative;overflow:auto;padding:.35em 0;scrollbar-width:thin;scrollbar-color:var(--raya) transparent}
 .formula>.katex-display{min-width:max-content}
+.formula.varias{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.15rem 2rem}
+.formula .y{font-family:var(--rm)}
+.tira{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline}
+.junto{white-space:nowrap}
 :not(pre)>code{font:.845em/1.4 var(--mt);font-variant-ligatures:none;background:var(--niebla);color:var(--tinta);border-radius:5px;padding:.14em .42em .16em;white-space:break-spaces;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 /* Cajas del LaTeX: definición, aviso y tarjeta */
@@ -173,7 +177,7 @@ p strong,li strong{font-weight:700}
 .laminas{font-size:.97rem;color:var(--suave);margin:-.4rem 0 1.4rem}
 .laminas a{color:var(--grafito);text-decoration-color:var(--raya)}
 /* Datos, estructura y propiedades */
-.ficha{margin:.8rem 0 .2rem;display:grid;gap:.35rem}
+.ficha{margin:.8rem 0 .2rem;display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem}
 .ficha>div{display:grid;grid-template-columns:7.6rem minmax(0,1fr);gap:.2rem 1.1rem;border-top:1px solid var(--raya);padding:.55rem 0 .25rem}
 .ficha dt{font:700 1.02rem/1.5 var(--rm);color:var(--capt)}
 .ficha dd{margin:0}
@@ -182,7 +186,9 @@ p strong,li strong{font-weight:700}
 .pensar{margin:1.1rem 0;border-radius:10px;background:var(--Ps);padding:.15rem 1.15rem}
 .pensar>summary{min-height:3rem;padding:.5rem 0;font-weight:560;line-height:1.4;font-size:1.09rem}
 .pensar>summary>span{flex:none;font:700 1.05rem/1.3 var(--rm);color:var(--Pt)}
+.pensar>summary>b{flex:1 1 13rem;min-width:0;font-weight:560}
 .pensar>summary>.baja-icono{margin-left:auto}
+.prueba-larga>summary>span{min-width:0}
 .pensar>p{margin:.1rem 0 .9rem;font-size:1.08rem;line-height:1.58}
 /* Palabras nuevas y fuentes */
 .palabras{display:flex;flex-wrap:wrap;gap:.45rem .55rem;margin:2.1rem 0 0;font-size:.98rem;line-height:1.35}
@@ -191,11 +197,13 @@ p strong,li strong{font-weight:700}
 .palabras dd{margin:0;font-weight:620;color:var(--capt)}
 .palabras small{font-weight:450;color:var(--grafito);font-size:1em}
 .citas{white-space:nowrap}
-.cita{display:inline-block;font:600 .72rem/1 var(--sf);vertical-align:.5em;margin-left:.22em;padding:.16em .32em;border-radius:4px;text-decoration:none;background:var(--niebla);color:var(--grafito)}
+.citas .cita:last-child{margin-right:-.14em}
+.cita{font:600 .72rem/1 var(--sf);vertical-align:.5em;margin-left:.22em;padding:.16em .32em;border-radius:4px;text-decoration:none;background:var(--niebla);color:var(--grafito)}
 .parte .cita{background:#3a3060}
 .fuentes{padding-left:2.2rem;font-size:1.02rem;line-height:1.5;display:grid;gap:.7rem;margin:1.2rem 0}
 .fuentes li:target{background:var(--Ps);outline:.35rem solid var(--Ps);border-radius:3px}
 .glosario td:nth-child(2){font-weight:620}
+.glosario small{display:none;font-weight:400;color:var(--grafito)}
 .glosario .cita{vertical-align:baseline;font-size:.82rem}
 .tabla-datos{position:relative;overflow-x:auto;margin:1.5rem 0;scrollbar-width:thin}
 .tabla-datos td:first-child .katex{white-space:nowrap}
@@ -453,14 +461,20 @@ dialog::backdrop{background:#10131f73}
  :is(.explora,.reto) h4{margin:0}
  .capitulo{margin-top:5rem}.leccion{margin-top:4rem}
  .definicion{padding-inline:1rem;font-size:1.12rem}
- .ficha>div{grid-template-columns:1fr;gap:.1rem}
+ .ficha>div{grid-template-columns:minmax(0,1fr);gap:.1rem}
  .capitulo>header{grid-template-columns:minmax(0,1fr);gap:.8rem}
  .capitulo>header>[data-carta]{width:6.4rem}
  .pensar>summary{flex-wrap:wrap}
  .paradas a{font-size:.78rem;padding:0 .1rem}
  #visor{width:100vw;max-height:100dvh;height:100dvh;border-radius:0;border:0}
  .visor-alto .ritmo{display:none}
+ .katex-display>.katex{white-space:normal}
+ .formula .katex-display{min-width:0}
+ .formula .katex-html>.base{margin-block:.2em}
  table{font-size:.98rem}
+ .tabla-datos td:first-child .katex{white-space:normal}
+ .glosario :is(th,td):nth-child(3){display:none}
+ .glosario small{display:block}
  :is(th,td){padding:.55rem .5rem}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}

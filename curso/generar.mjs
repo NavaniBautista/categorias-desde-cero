@@ -99,7 +99,7 @@ for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).so
   else if(f.startsWith('!! ')||f.startsWith('! ')){const [a,b]=campos(s);html+=`<p class="caja${f[1]==='!'?' ojo':''}"><b>${fmt(a)}</b> ${F(b)}</p>`}
   else if(f.startsWith(': ')){const [a,b]=campos(s);html+=`<aside class="al-margen"><b>${fmt(a)}</b> ${F(b)}</aside>`}
   // Para pensar: una pregunta abierta con su respuesta doblada.
-  else if(f.startsWith('?? ')){const [a,b]=campos(s);if(!b)throw Error('Falta la respuesta de '+a);html+=`<details class="pensar"><summary><span>Para pensar</span>${fmt(a)}${icono('abajo','baja-icono')}</summary><p>${b.split(' // ').map(F).join('</p><p>')}</p></details>`}
+  else if(f.startsWith('?? ')){const [a,b]=campos(s);if(!b)throw Error('Falta la respuesta de '+a);html+=`<details class="pensar"><summary><span>Para pensar</span><b>${fmt(a)}</b>${icono('abajo','baja-icono')}</summary><p>${b.split(' // ').map(F).join('</p><p>')}</p></details>`}
   else if(f.startsWith('@ ')){
    const [a,b]=campos(s);html+=`<div class="definicion"><b>${fmt(a)}</b> ${b?`<p>${F(b)}</p>`:''}`;let tabla=false;
    const cierra=()=>{if(tabla){html+='</dl>';tabla=false}};
@@ -108,14 +108,14 @@ for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).so
     cierra();html+=g.startsWith('= ')?ecuacion(g.slice(2)):g.startsWith('* ')?`<ul class="puntos"><li>${F(g.slice(2))}</li></ul>`:`<p>${F(g)}</p>`}
    cierra();html=html.replaceAll('</li></ul><ul class="puntos"><li>','</li><li>');html+='</div>';
   }else if(f.startsWith('> ')){
-   html+=`<details class="prueba-larga"><summary>${icono('abajo','baja-icono')}${fmt(s)}</summary><ol>`;let abierto=false;
+   html+=`<details class="prueba-larga"><summary>${icono('abajo','baja-icono')}<span>${fmt(s)}</span></summary><ol>`;let abierto=false;
    while(filas[++i]!=='>/'){const g=filas[i];if(g===undefined)throw Error('Falta >/ en '+s);if(!g.trim())continue;
     if(g.startsWith('+ ')){html+=(abierto?'</li>':'')+`<li><b>${fmt(g.slice(2))}</b>`;abierto=true}
     else html+=g.startsWith('= ')?ecuacion(g.slice(2)):`<p>${F(g)}</p>`}
    html+=(abierto?'</li>':'')+'</ol></details>';
   }
   else if(f.startsWith('& '))html+=`<p class="referencia">${F(s)}</p>`;
-  else if(f==='<glosario>')html+=`<div class="tabla-datos glosario"><table><thead><tr><th>En inglés</th><th>En este curso</th><th>También se dice</th><th>Fuentes</th></tr></thead><tbody>${[...glosario].sort((a,b)=>a.ingles.localeCompare(b.ingles,'en')).map(g=>`<tr><td lang="en">${esc(g.ingles)}</td><td><a href="#${g.lec}">${esc(g.espanol)}</a></td><td>${esc(g.tambien)}</td><td><span class="citas">${cita(g.de)}</span></td></tr>`).join('')}</tbody></table></div>`;
+  else if(f==='<glosario>')html+=`<div class="tabla-datos glosario"><table><thead><tr><th>En inglés</th><th>En este curso</th><th>También se dice</th><th>Fuentes</th></tr></thead><tbody>${[...glosario].sort((a,b)=>a.ingles.localeCompare(b.ingles,'en')).map(g=>`<tr><td lang="en">${esc(g.ingles)}</td><td><a href="#${g.lec}">${esc(g.espanol)}</a>${g.tambien?`<small>o ${esc(g.tambien)}</small>`:''}</td><td>${esc(g.tambien)}</td><td><span class="citas">${cita(g.de)}</span></td></tr>`).join('')}</tbody></table></div>`;
   else if(f==='<fuentes>')html+=`<ol class="fuentes">${fuentes.map(x=>`<li id="fuente-${x.id}" value="${x.id}">${fmt(x.cita)}${x.url?` <a href="${x.url}" rel="noopener">Consultar</a>`:''}</li>`).join('')}</ol>`;
   else if(f.startsWith('|')){const g=hasta(/^\|/).map(x=>x.trim().slice(1,-1).split(/\s\|\s?/).map(y=>y.trim()));html+=`<div class="tabla-datos"><table><thead><tr>${g[0].map(x=>`<th>${F(x)}</th>`).join('')}</tr></thead><tbody>${g.slice(1).map(r=>`<tr>${r.map(x=>`<td>${F(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
   else html+=`<p>${F(f)}</p>`;

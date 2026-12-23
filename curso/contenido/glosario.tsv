@@ -60,7 +60,6 @@ pullback	pullback square	cuadrado cartesiano	-	4
 pushout	pushout	suma amalgamada	coproducto fibrado, suma fibrada	4,5,7,10,11
 pushout	pushout square	cuadrado cocartesiano	-	4
 funtor	functor	funtor	-	4,6,13
-funtor	functoriality	funtorialidad	respetar la composición y las identidades	-
 olvidar-liberar	forgetful functor	funtor que olvida	funtor olvidadizo, funtor olvido	4,6,7,10,17
 olvidar-liberar	free	libre	-	17
 olvidar-liberar	free monoid	monoide libre	-	-
