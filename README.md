@@ -44,7 +44,7 @@ La página se adapta al teléfono, tiene modo noche, se maneja con el teclado y 
 
 ## La notación y los colores
 
-La notación es la de *The Joy of Abstraction*, de Eugenia Cheng. $\mathscr{C}(a,b)$ son las flechas de $a$ hacia $b$, $g\circ f$ se lee «primero $f$, luego $g$», $\mathscr{C}^{\mathrm{op}}$ es la categoría opuesta y $H_x$ son las flechas que llegan a $x$. La [tabla completa](https://navanibautista.github.io/categorias-desde-cero/#motivacion) está al principio del curso.
+La notación es la de *The Joy of Abstraction*, de Eugenia Cheng. $\mathscr{C}(a,b)$ son las flechas de $a$ hacia $b$, $g\circ f$ es primero $f$ y luego $g$, $\mathscr{C}^{\mathrm{op}}$ es la categoría opuesta y $H_x$ son las flechas que llegan a $x$. La [tabla completa](https://navanibautista.github.io/categorias-desde-cero/#motivacion) está al principio del curso.
 
 A esa notación se le agregó un color para cada papel. Es el mismo en los dibujos, en las fórmulas y en los controles.
 
@@ -57,7 +57,7 @@ A esa notación se le agregó un color para cada papel. Es el mismo en los dibuj
 
 ## La narración
 
-Una voz explica los 290 pasos de las figuras, casi 50 minutos en total, y el dibujo se mueve a su ritmo. El guion se escribió para oírse, así que no repite lo que ya está en la pantalla. Todo lo necesario también está escrito.
+Una voz explica los 290 pasos de las figuras, 45 minutos en total, y el dibujo se mueve a su ritmo. El guion se escribió para oírse, así que no repite lo que ya está en la pantalla. Todo lo necesario también está escrito.
 
 La voz es sintética. Se escogió entre dieciséis en español midiendo qué tan natural suena y qué tan bien se entiende. De cada paso se hicieron varias tomas, se transcribieron para comprobar que dicen lo que deben y se conservó la mejor. Se puede callar, acelerar o hacer más lenta.
 
