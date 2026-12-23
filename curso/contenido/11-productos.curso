@@ -1,0 +1,99 @@
+# productos | 11 | Productos y coproductos | Productos | T | Cómo juntar dos objetos en uno. Hay dos maneras, una hecha de parejas y otra hecha de etiquetas, y cada una es la otra con las flechas al revés.
+~ Multiplicar es acomodar en una cuadrícula. Tres filas de cuatro son doce. En este capítulo esa idea se dice con flechas, y al decirla así aparece en lugares donde no hay nada que multiplicar, como el **máximo común divisor** o una dona.
+
+## producto | Dos sombras y nada más | El producto | 18
+En la fonda, la comida corrida trae un agua y un guisado. Con tres aguas y cuatro guisados hay doce comidas posibles, y todas caben en una cuadrícula. Cada comida deja dos sombras, una sobre la lista de aguas y otra sobre la de guisados.
+Cuando una persona pide, dice las dos cosas por separado. Pero en la cocina se oye **un solo pedido**, el de la casilla donde se cruzan.
+% comida | La comida corrida | La flecha $\X f$ dice qué agua se pide y $\Y g$, qué guisado. La verde va directo a la casilla. | ¿Cómo se juntan dos pedidos en uno solo?
+- Todas las parejas | Una casilla por cada combinación de agua y guisado. Esa cuadrícula es $a\times b$.
+- Las sombras | Cada casilla se proyecta hacia abajo y hacia la izquierda. Esas proyecciones se llaman $p$ y $q$.
+- Dos pedidos sueltos | La persona $x$ dice agua de jamaica con $\X f$ y tinga con $\Y g$. Todavía no hay casilla.
+- Una sola casilla | Solo una tiene esas dos sombras. Por eso la flecha verde está obligada. Existe y es la única.
+- Si cambia el pedido | La casilla se mueve con él. Cada pareja de pedidos sueltos produce una flecha verde, y nada más una.
++ Haz el pedido que cae en la casilla de la estrella. | Limón y nopal. Para llegar a una casilla hay que decir sus dos sombras, y con eso basta.
+@ Producto. | Un **producto** de $a$ y $b$ es un objeto $a\times b$ con dos flechas, las **proyecciones**
+= a\xleftarrow{\;p\;}a\times b\xrightarrow{\;q\;}b
+de modo que para cada objeto $x$ con flechas $\X f\colon x\to a$ y $\Y g\colon x\to b$ existe **una única** $\S k\colon x\to a\times b$ tal que
+= p\circ\S k=\X f\qquad\text{y}\qquad q\circ\S k=\Y g
+@/
+Léelo como un concurso. Muchos objetos pueden tener un par de flechas hacia $a$ y $b$. El producto es el que las tiene de la mejor manera posible, porque **todos los demás pasan por él**, y de un solo modo.
+En $\Set$, la solución es el conjunto de parejas ordenadas, $\S k(x)=(\X f(x),\Y g(x))$. En $\Top$, en $\Grp$ y en $\Pst$ también se hace con parejas, y las operaciones se hacen lugar por lugar.
+?? La definición no dice que $a\times b$ esté hecho de parejas. ¿Por qué es una ventaja? | Porque sirve donde no hay parejas. En un copo los objetos no tienen elementos, y aun así tienen producto. Y porque, si se te ocurre otra manera de construirlo, el teorema de unicidad dice que es isomorfa a la primera.
+? ¿Cuántos elementos tiene el producto de un conjunto de 5 con uno de 4? | 9 | 20 | 625 | 1 | Una casilla por cada pareja, 5 × 4 = 20. De ahí viene el nombre. El 9 saldrá con el coproducto. | Dibuja una cuadrícula con cinco columnas y cuatro renglones.
+
+## forzada | Ni menos ni más | Ni más ni menos | 18
+La definición pide que la flecha exista y que sea única. Cada mitad atrapa un defecto distinto. Veamos qué pasa con candidatos que casi son el producto.
+% forzada | Tres candidatos | Se busca un elemento de $v$ con las sombras que pide $x$. Prueba distintos pedidos en cada candidato. | ¿Qué le pasa a un candidato al que le falta o le sobra algo?
+- La cuadrícula justa | Para cada par de sombras hay exactamente un punto. La flecha verde siempre existe y nunca hay que escoger.
+- Falta una | Si se quita un punto, hay un pedido que nadie puede atender. Falla la **existencia**.
+- Sobra una, pero no aquí | Este candidato tiene un punto repetido. En este pedido no se nota.
+- Otra vez la justa | Solo la cuadrícula completa y sin repetidos gana el concurso contra cualquiera.
++ En el candidato al que le sobra una, encuentra un pedido que se pueda atender de dos maneras. | El de en medio, 2 y 2. Hay dos puntos con las mismas sombras, así que falla la **unicidad**.
+Fíjate en que ninguno de los dos defectos se puede arreglar con el otro. Existir impide que falte. Ser única impide que sobre. Juntas dejan **un solo tamaño posible**.
+> El producto es único salvo isomorfismo único
++ Dos productos
+Supón que $v$ con $p,q$ y $w$ con $p',q'$ son productos de $a$ y $b$.
++ Las dos flechas
+Como $v$ es producto y $w$ tiene flechas a $a$ y $b$, hay una única $k\colon w\to v$ que respeta las sombras. Al revés, hay una única $h\colon v\to w$.
++ El viaje redondo
+$k\circ h\colon v\to v$ respeta las sombras. La identidad de $v$ también. Como solo cabe una, $k\circ h=1_v$. Igual con $h\circ k$.
+Son los cuatro renglones de la lección 10.2. No es casualidad. Un producto es un objeto terminal en la categoría cuyos objetos son «los que tienen un par de flechas hacia $a$ y $b$».
+>/
+De ahí salen gratis varias cuentas que se aprenden en la primaria. $a\times b\cong b\times a$, porque voltear la cuadrícula no cambia nada. $(a\times b)\times c\cong a\times(b\times c)$, porque los dos ganan el mismo concurso con tres sombras. Y $T\times a\cong a$, porque una sombra sobre un solo punto no dice nada.
+?? $a\times b$ y $b\times a$ son isomorfos. ¿Son iguales? | No. La pareja (jamaica, mole) no es la pareja (mole, jamaica). Pero hay un isomorfismo que los intercambia sin perder nada. Decir «isomorfos» en lugar de «iguales» es justo lo que hace falta, y en el capítulo 16 esa diferencia va a crecer.
+? Alguien propone como producto de $A$ y $B$ el conjunto de **ternas** $(a,b,c)$, donde $c$ es un número del 1 al 5, con las proyecciones evidentes. ¿Qué falla? | La existencia | La unicidad | Nada, sí es un producto | 1 | Para cualquier $f$ y $g$ hay flecha, pero no una sola. El número $c$ se puede escoger de cinco maneras y las sombras no lo notan. | ¿Cuántas ternas tienen las mismas dos sombras?
+
+## mcd | Multiplicar sin multiplicar | Mcd y mcm | 18
+Llevemos la definición a los divisores. Un objeto con flechas hacia $a$ y hacia $b$ es un número que **divide a los dos**. El producto es el mejor de ellos, al que llegan todos los demás. Eso ya lo conocías desde la secundaria.
+% mcdmcm | El producto de dos números que no se multiplican | En azul está $a$ y en rosa $b$. Lo verde queda debajo de los dos y lo morado, arriba. | ¿Quién gana el concurso entre los divisores comunes?
+- Dos números | El 4 y el 6 no se comparan. Ninguno divide al otro.
+- Los que dividen a los dos | Quedan marcados el 1 y el 2. Son los que participan en el concurso.
+- El que gana | Todos los divisores comunes llegan al 2. Es el **máximo común divisor**, y es el producto en esta categoría.
+- Hacia arriba | Con las flechas al revés, el primero al que llegan los dos es el 12. Es el **mínimo común múltiplo**.
+- Otra pareja | Con 6 y 15 el producto es 3 y el coproducto, 30.
++ Encuentra dos números cuyo máximo común divisor sea 6 y cuyo mínimo común múltiplo sea 36. | 12 y 18. Fíjate en que 6 × 36 = 12 × 18, y eso pasa siempre.
+En la categoría de los divisores, $4\times 6=2$. Suena a error y es correcto. El símbolo $\times$ no significa multiplicar. Significa **ganar el concurso**, y lo que gana depende del mundo.
+| Mundo | Producto | Coproducto |
+| $\Set$ | parejas ordenadas | unión con etiquetas |
+| los divisores | máximo común divisor | mínimo común múltiplo |
+| los números con $\le$ | el menor de los dos | el mayor de los dos |
+| las partes de un conjunto con $\subseteq$ | intersección | unión |
+| los cuadriláteros | el cuadrado, entre rombo y rectángulo | el paralelogramo |
+El último renglón es el diagrama de la lección 2.4. Una figura que es rombo y también rectángulo tiene que ser un cuadrado. Por eso estaba justo debajo de los dos.
+?? ¿Siempre existe el producto de dos objetos en un copo? | No. En los tamales, las hojas y la masa no tienen nada antes de ellas, así que no hay ningún candidato. También puede haber varios candidatos sin que ninguno les gane a los demás.
+? En los números reales con el orden $\le$, ¿cuál es el producto de 5 y 8? | 40 | 5 | 8 | 1 | Hay que buscar el mayor de los números que son menores o iguales que los dos. Es el 5. | ¿Qué números tienen una flecha hacia 5 y otra hacia 8? ¿Cuál es el más grande?
+
+## coproducto | Juntar sin confundir | El coproducto | 18
+Voltea todas las flechas de la definición de producto. En lugar de proyecciones que salen, hay **inclusiones** que entran. En lugar de atender a los que llegan, atiende a los que se van. ¿Qué construye eso en $\Set$?
+La primera respuesta que se ocurre es la unión. Casi funciona. Falla cuando las dos bolsas tienen algo en común.
+% juntar | Dos bolsas de fruta | $\X f$ manda la fruta de $A$ y $\Y g$ la de $B$. Se quiere una sola función que haga las dos cosas. | ¿Por qué no basta con la unión?
+- Se vacían las dos bolsas | Hay una uva en cada una. Si se juntan sin fusionarlas, quedan cuatro frutas.
+- Con etiquetas | A cada fruta se le pega una letra que dice de qué bolsa salió. Ya no se confunden.
+- Una sola función | Lo que venía de $A$ obedece a $\X f$ y lo que venía de $B$ obedece a $\Y g$. Existe y es única.
+- Con la unión | Las dos uvas se volvieron una sola. $\X f$ la quiere en el rojo y $\Y g$ en el azul, y no se puede.
+- Por suerte | Si $\X f$ y $\Y g$ están de acuerdo, la unión no estorba. Pero un coproducto tiene que servir siempre.
++ Junta con la unión y haz que las dos funciones no se puedan obedecer a la vez. | Basta con que manden la uva a lugares distintos. Ese desacuerdo descarta a la unión.
+@ Coproducto. | Un **coproducto** de $a$ y $b$ es un objeto $a\sqcup b$ con dos flechas
+= a\xrightarrow{\;p\;}a\sqcup b\xleftarrow{\;q\;}b
+de modo que para cada $x$ con $\X f\colon a\to x$ y $\Y g\colon b\to x$ existe **una única** $\S k\colon a\sqcup b\to x$ tal que
+= \S k\circ p=\X f\qquad\text{y}\qquad\S k\circ q=\Y g
+@/
+En $\Set$ es la **unión ajena**, la que etiqueta para que no se encimen. Si $A$ tiene 5 elementos y $B$ tiene 4, su coproducto tiene 9. Producto y coproducto son la multiplicación y la suma, vistas desde arriba.
+En $\Mnd$ y en $\Grp$ el coproducto es muy distinto. No basta con poner los elementos de los dos en una bolsa, porque también hay que poder combinarlos. Con el monoide de las palabras en «a» y el de las palabras en «b», el coproducto son **todas las palabras con a y b**. Se llama producto libre.
+!! Producto y coproducto no son parecidos | Son duales, y eso no quiere decir que se parezcan. En $\Set$ uno multiplica y el otro suma. En $\Grp$ uno son parejas y el otro son palabras. Lo que comparten es la definición, con las flechas volteadas.
+?? En $\Set$, ¿por qué $A\sqcup\varnothing\cong A$? | Porque el vacío no aporta nada. Con flechas, una función que sale de $A\sqcup\varnothing$ es una pareja formada por una que sale de $A$ y otra que sale del vacío, y de esas hay una sola. Es el dual de $T\times a\cong a$.
+? Un formulario acepta **o** un correo **o** un teléfono, y hay que recordar cuál de los dos se dio. ¿Qué es el conjunto de respuestas posibles? | El producto de correos y teléfonos | El coproducto de correos y teléfonos | La intersección | 1 | Cada respuesta viene de uno de los dos conjuntos y trae etiqueta. Si se pidieran los dos datos a la vez, sería el producto. | ¿Cada respuesta tiene un dato o dos?
+
+## toro | Multiplicar espacios | Espacios | 18
+En $\Top$ el producto también son parejas, y las parejas de puntos se pueden **ver**. Un punto en un segmento y otro en otro segmento dan un punto del cuadrado. ¿Y si uno de los dos es un círculo? ¿Y si los dos lo son?
+% espacios | Multiplicar formas | Las dos figuras de la izquierda son los factores. Mueve un punto en cada una y mira cómo se mueve la pareja. | ¿Qué forma tiene el producto de dos círculos?
+- Segmento por segmento | Por cada punto de $A$ hay una copia completa de $B$. Se forma un cuadrado.
+- Círculo por segmento | Las copias del segmento se acomodan alrededor del círculo. Sale un cilindro.
+- Círculo por círculo | En cada punto del primer círculo hay otro círculo. Es una **dona**, que en matemáticas se llama toro.
+- Mover el punto de $A$ | La pareja viaja a lo largo de la dona. La curva azul son las parejas con el mismo punto de $B$.
+- Mover el punto de $B$ | Ahora da la vuelta por el tubo. La curva rosa son las parejas con el mismo punto de $A$.
++ Arma una dona. | Un círculo por un círculo. Las curvas azul y rosa son copias de los dos factores.
+Los juegos de video viejos ocurren en una dona. Si la nave sale por la derecha, aparece por la izquierda, y si sale por arriba, aparece por abajo. Cada dirección es un círculo. La pantalla plana es solo el mapa.
+Las dos sombras siguen ahí. De un punto de la dona se olvida cuánto avanzó por el tubo y queda un punto del primer círculo, o al revés. Y una trayectoria en la dona es exactamente **un par de trayectorias**, una en cada círculo. Esa es la propiedad universal, dicha con movimiento.
+?? ¿Una esfera es un producto de dos espacios más sencillos? | No es un producto de círculos ni de segmentos. Uno piensa en latitud y longitud, pero en los polos la longitud deja de tener sentido. Todas las longitudes caen en el mismo punto, así que ahí las parejas se repiten.
+? Un hormiguero está en un cilindro sin tapas. ¿Con qué dos datos se dice dónde está una hormiga? | Un punto de un círculo y un punto de un segmento | Dos puntos de un círculo | Dos puntos de un segmento | 0 | El cilindro es círculo por segmento. Se dice el ángulo y la altura. | ¿Qué forma tiene la orilla del cilindro y qué forma tiene su costado?

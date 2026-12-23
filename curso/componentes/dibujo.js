@@ -35,7 +35,7 @@ export const uno=(k,n)=>veces(n,i=>i===k?1:0);
 export const cual=w=>w.reduce((k,x,i)=>x>w[k]?i:k,0);
 export const xml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 // Letras matemáticas dentro de los textos que se leen junto a la figura.
-export const v=s=>`<i>${s}</i>`;
+export const v=s=>s==='𝒞'?'<i class="cal">C</i>':`<i>${s}</i>`;
 export const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+(/^i|^hi/i.test(a.at(-1))?' e ':' y ')+a.at(-1);
 
 // ---------- Texto ----------
@@ -59,7 +59,8 @@ function tramos(s){
  const letra=(c,niv)=>{
   if(CAL[c])pon(CAL[c],'mc',niv);else if(PIZ[c])pon(PIZ[c],'mb',niv);
   else if(/[A-Za-zÀ-ÿα-ωΔΓΛΣΦΨΩ]/.test(c)&&!/[ΔΓΛΣΦΨΩ]/.test(c))pon(c,'mi',niv);
-  else pon(c==="'"?'′':c,'mr',niv);
+  else if(c==="'")pon(niv?'’':'′','mr',niv||1);
+  else pon(c,'mr',niv);
  };
  while(i<a.length){
   const c=a[i];
@@ -79,7 +80,7 @@ export function mat(x,y,s,{color=C.tinta,t=22,ancla='middle',halo=false,extra=''
   const dy=(p.niv===niv?0:(p.niv===-1?.2:p.niv===1?-.36:0)-(niv===-1?.2:niv===1?-.36:0))*t;niv=p.niv;
   return `<tspan class="${p.cl}"${p.niv?` font-size="${n2(t*.7)}"`:''}${dy?` dy="${n2(dy)}"`:''}${p.color&&!q?` fill="${C[p.color+'t']}"`:''}>${xml(p.t)}</tspan>`}).join('')};
  const at=`x="${n2(x)}" y="${n2(y)}" text-anchor="${ancla}" font-size="${t}"`;
- return (halo?`<text ${at} aria-hidden="true" fill="${C.lamina}" stroke="${C.lamina}" stroke-width="6" stroke-linejoin="round">${cuerpo(true)}</text>`:'')+`<text ${at} fill="${color}"${halo?' paint-order="stroke"':''}${extra?' '+extra:''}>${cuerpo(false)}</text>`;
+ return (halo?`<text ${at} aria-hidden="true" fill="${C.lamina}" stroke="${C.lamina}" stroke-width="6" stroke-linejoin="round" paint-order="stroke">${cuerpo(true)}</text>`:'')+`<text ${at} fill="${color}"${halo?' paint-order="stroke"':''}${extra?' '+extra:''}>${cuerpo(false)}</text>`;
 }
 // Ancho aproximado de una fórmula, para acomodar fondos.
 export const anchoMat=(s,t=22)=>tramos(s).reduce((w,p)=>w+[...p.t].reduce((q,c)=>q+(/[ilj.,()'′:|!]/.test(c)?.32:/[mwMW]/.test(c)?.85:/[A-Z−+=→×∘]/.test(c)?.7:/\s/.test(c)?.25:.53),0)*(p.niv?.7:1),0)*t;

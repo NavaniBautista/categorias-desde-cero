@@ -3,21 +3,21 @@ flechas	morphism, arrow	flecha	morfismo	2,3
 flechas	composite	compuesta	composición	2,3
 divisores	lattice of factors	retícula de divisores	-	-
 distancia	metric space	espacio métrico	-	-
-cuantificadores	for all, there exists	para todo, existe	-	15
+cuantificadores	for all, there exists	para todo, existe	-	-
 equivalencia	equivalence relation	relación de equivalencia	-	14
 equivalencia	reflexive, symmetric, transitive	reflexiva, simétrica, transitiva	-	14,15
 equivalencia	equivalence class	clase de equivalencia	-	14
 modulo	congruent modulo n	congruente módulo n	-	14
 datos	object	objeto	-	2,3
-datos	homset	conjunto de flechas	conjunto de morfismos	2,4
+datos	homset	conjunto de flechas	conjunto de morfismos	4,17
 estructura	identity	identidad	flecha identidad	2,3
 propiedades	category	categoría	-	2,3,4
 es-categoria	small, locally small category	categoría pequeña, localmente pequeña	-	5,11
 diagramas	commutative diagram	diagrama conmutativo	el diagrama conmuta	3,10
-total	totally ordered set	conjunto totalmente ordenado	orden total	15
+total	totally ordered set	conjunto totalmente ordenado	orden total	-
 parcial	partially ordered set, poset	conjunto parcialmente ordenado	copo	3,7
 monoides	monoid	monoide	-	2,3
-grupos	group	grupo	-	2,17
+grupos	group	grupo	-	17
 grupos	inverse	inverso	-	-
 grupos	groupoid	grupoide	-	13
 caminos	path	camino	trayectoria	13,18
@@ -31,7 +31,31 @@ inyectiva	bijective	biyectiva	-	15
 set	set	conjunto	-	2,15
 homomorfismos	homomorphism	homomorfismo	-	2
 monotonas	order-preserving function	función que respeta el orden	morfismo de órdenes	-
-continuas	topological space	espacio topológico	-	4,10
-continuas	continuous function	función continua	-	2,4
+continuas	topological space	espacio topológico	-	2,10
+continuas	continuous function	función continua	-	2
 continuas	inverse image, pre-image	imagen inversa	-	15
 matrices	matrix	matriz	-	-
+iso	isomorphism	isomorfismo	flecha iso	3,10
+iso	isomorphic	isomorfos	-	-
+iso-mundo	homeomorphism	homeomorfismo	-	18
+mono	monic, monomorphism	mono	monomorfismo, flecha mónica	3,10
+epi	epic, epimorphism	epi	epimorfismo, flecha épica	3,10
+escindidas	split monic, split epic	mono escindido, epi escindido	escindible	11
+escindidas	section, retraction	sección, retracción	-	11
+terminal	initial object	objeto inicial	-	3,4,7,10
+terminal	terminal object	objeto terminal	objeto final	3,4,7,10
+terminal	universal property	propiedad universal	-	10
+unicidad	unique up to unique isomorphism	único salvo isomorfismo único	-	-
+terminal-mundos	null object	objeto cero	-	-
+dualidad	duality	dualidad	-	3
+dualidad	dual category, opposite category	categoría opuesta	categoría dual	3,6,10
+producto	product	producto	-	3,4,10
+producto	projection	proyección	-	-
+mcd	meet, join	ínfimo, supremo	-	-
+coproducto	coproduct	coproducto	suma	4,7,10
+coproducto	disjoint union	unión ajena	unión disjunta	15
+toro	torus	toro	dona	-
+pullback	pullback	producto fibrado	pull-back	5,7,8,10,11
+pullback	pullback square	cuadrado cartesiano	-	4
+pushout	pushout	suma amalgamada	coproducto fibrado, suma fibrada	4,5,7,10,11
+pushout	pushout square	cuadrado cocartesiano	-	4

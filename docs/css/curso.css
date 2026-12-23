@@ -480,3 +480,4 @@ dialog::backdrop{background:#10131f73}
 .leyenda i{flex:none;width:2.4rem;height:5px;border-radius:9px;background:var(--c)}
 .leyenda i.raya{background:repeating-linear-gradient(to right,var(--c) 0 .5rem,transparent .5rem .8rem)}
 .guia+.guia{margin-top:0;border-top:0}
+.lee .cal{font-family:KaTeX_Caligraphic,cursive;font-style:normal}

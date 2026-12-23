@@ -1,0 +1,82 @@
+# universales | 10 | Los que están en un extremo | Extremos | X | Un objeto puede quedar descrito por completo diciendo cómo le llegan las flechas de todos los demás. Es la idea más poderosa del curso.
+~ Hay dos maneras de presentar a alguien. Una es describir cómo es. La otra es decir **qué papel juega**. «La que hace los mejores tamales de la cuadra» no dice nada de su cara, y aun así todos saben de quién se habla. Una propiedad universal presenta a los objetos de esa segunda manera.
+
+## terminal | Una sola flecha desde cada quien | Terminal e inicial | 16
+Contemos funciones entre conjuntos chicos. De 2 elementos a 3 hay nueve. De 3 a 2 hay ocho. Los números suben y bajan. Pero hay dos casos en los que siempre sale **exactamente una**, y esos dos casos señalan a dos conjuntos muy especiales.
+% faro | Todas las funciones que caben | Cada cuadrito es una función completa. Cambia los tamaños y mira cuántas hay. | ¿De qué tamaño tiene que ser $B$ para que siempre haya una sola?
+- De dos a tres | Cada uno de los dos escoge entre tres. Son 3 × 3 = 9.
+- De tres a dos | Ahora son 2 × 2 × 2 = 8. No es simétrico.
+- Un solo destino | Si $B$ tiene un elemento, no hay nada que decidir. Sale exactamente una, vengas de donde vengas.
+- Nadie que elija | Si $A$ está vacío, tampoco hay nada que decidir. Hay exactamente una, vayas a donde vayas.
+- A dónde no se puede ir | Hacia el conjunto vacío no hay funciones, salvo que ya estuvieras en él.
++ Encuentra un tamaño de $B$ con el que haya exactamente una función desde un conjunto con dos o más elementos. | Un solo elemento. Es el faro de $\Set$. Todos lo miran, y de una sola manera.
+@ Terminal e inicial. | En una categoría $\C$,
+- Terminal | un objeto $T$ es **terminal** si para cada objeto $x$ existe **una única** flecha $x\solo{}T$.
+- Inicial | un objeto $I$ es **inicial** si para cada objeto $x$ existe **una única** flecha $I\solo{}x$.
+@/
+En símbolos, $T$ es terminal cuando $\forall x\ \exists!\ \S k\colon x\to T$. Ahí está el $\exists!$ que prometimos en la lección 3.2.
+En $\Set$, el conjunto vacío es inicial y cualquier conjunto de un elemento es terminal. No se dijo qué elemento es, porque no importa. Tampoco se dijo «el que tiene un elemento». Se dijo **cómo se relaciona con todos los demás**, y de ahí se deduce lo otro.
+! Propiedad universal | Se le llama así a una descripción de este tipo, «para cada objeto que quiera jugar este papel, existe una única flecha tal que…». Es un concurso de todos contra todos, y el que gana se reconoce por las flechas que recibe.
+?? ¿Por qué se exige que la flecha sea única y no solo que exista? | Porque si solo se pidiera que existiera, en $\Set$ serviría cualquier conjunto no vacío. La unicidad es la que obliga a que no sobre nada.
+? ¿Cuántas funciones hay del conjunto vacío en el conjunto vacío? | Ninguna | Una | No se puede saber | 1 | La identidad del vacío. Como el vacío es inicial, de él sale una sola flecha hacia cada objeto, incluido él mismo. | Todo objeto tiene al menos una flecha hacia sí mismo.
+
+## unicidad | Único hasta donde importa | Unicidad | 16
+En $\Set$ hay muchísimos conjuntos de un elemento, y todos son terminales. ¿No le quita eso lo especial? No, porque **son el mismo para efectos de la categoría**. Y hay algo todavía más fuerte. No hace falta mirar dentro de ellos para demostrarlo.
+% unico | Dos faros a la vez | Supongamos que $T$ y $T'$ son terminales. Las flechas verdes son las únicas que hay. | ¿Pueden dos objetos terminales ser de verdad distintos?
+- $T$ es terminal | Le llega una flecha de cada objeto. También una de $T'$, que llamaremos $\S u$.
+- $T'$ también lo es | Por la misma razón, de $T$ sale una única flecha hacia $T'$. Es $\S v$.
+- De ida y vuelta a $T$ | $\S u\circ\S v$ va de $T$ a $T$. Pero de $T$ a $T$ solo hay una flecha y la identidad es una de ellas. Tienen que ser la misma.
+- Y del otro lado | Con $T'$ pasa igual. Entonces $\S u$ y $\S v$ son inversas, y además son las únicas.
++ Elige dos flechas que embonen y cuya compuesta sea la identidad de $T$. | Primero $\S v$ y luego $\S u$. No hubo que calcular nada. La unicidad hizo el trabajo.
+@ Teorema. | Si $T$ y $T'$ son terminales en $\C$, hay **un único isomorfismo** entre ellos. Se dice que el objeto terminal es único **salvo isomorfismo único**.
+@/
+Ese argumento se va a repetir con productos, con pullbacks y con límites. Siempre son los mismos cuatro renglones. Hay flecha de ida, hay flecha de vuelta, y las compuestas compiten con las identidades por un lugar en el que solo cabe una.
+Compara con «hay un isomorfismo» a secas. Entre dos conjuntos de tres elementos hay seis isomorfismos, y para identificarlos habría que escoger uno. Entre dos terminales no hay que escoger. Por eso se puede hablar de **el** objeto terminal sin confundir a nadie.
+?? ¿Y si $T$ es terminal y $a\cong T$? | Entonces $a$ también es terminal. De cada $x$ hay una flecha a $T$, y compuesta con el isomorfismo da una a $a$. Si hubiera dos, al regresarlas a $T$ serían la misma, así que también lo eran en $a$.
+? ¿Qué parte de la definición de terminal se usa para concluir que $\S u\circ\S v=1_T$? | Que existe una flecha de $T$ a $T$ | Que hay **a lo más** una flecha de $T$ a $T$ | Que $T$ tiene un solo elemento | 1 | Ya se tenían dos flechas de $T$ a $T$, la compuesta y la identidad. La unicidad obliga a que sean la misma. La existencia no ayuda aquí, y los elementos no aparecen en la prueba. | ¿Qué impide que la compuesta y la identidad sean distintas?
+
+## terminal-mundos | El faro de cada mundo | Otros mundos | 16
+Una definición con flechas se puede llevar a cualquier categoría, a ver qué encuentra. En un copo pasa algo bonito. Que todos tengan una flecha hacia $T$ quiere decir que todos están **debajo** de $T$. Es el elemento más grande.
+% extremos | Quitar y poner divisores | Verde es el terminal y azul, el inicial. A veces no hay. | ¿Siempre hay alguien hasta arriba de todos?
+- Los divisores de 12 | El 12 recibe flecha de todos y el 1 le llega a todos. Hay terminal e inicial.
+- Sin el 12 | Quedan el 4 y el 6 hasta arriba, pero no se comparan. Ninguno recibe flecha del otro, así que no hay terminal.
+- Sin el 1 | Ahora es el 2 y el 3. No hay inicial.
+- Con tres números | El 6 es terminal. Abajo hay dos que no se comparan.
+- Con dos en fila | El 2 es inicial y el 4 es terminal.
++ Deja al menos dos números de modo que no haya terminal ni inicial. | Una manera es quitar el 1 y el 12. Otra es dejar solo dos que no se comparen, como el 4 y el 6.
+!! Hasta arriba no es lo mismo que arriba de todos | El 4 y el 6 no tienen a nadie encima. Son **maximales**. Pero para ser terminal hay que recibir una flecha de cada uno, y eso es ser el **máximo**. En un copo puede haber varios maximales y ningún máximo.
+Vale la pena hacer la lista en los mundos grandes.
+| Categoría | Inicial | Terminal |
+| $\Set$ | el conjunto vacío | un conjunto de un elemento |
+| $\Pst$ y $\Top$ | el vacío | un solo punto |
+| $\Mnd$ y $\Grp$ | el de un solo elemento | el mismo, el de un solo elemento |
+| un copo | el mínimo, si hay | el máximo, si hay |
+El tercer renglón es curioso. En $\Grp$ el grupo de un elemento es las dos cosas a la vez. Desde él solo se puede mandar la identidad a la identidad, y hacia él todo cae en el mismo lugar. A un objeto así se le llama **objeto cero**.
+: ¿Por qué el vacío no sirve en $\mathbf{Grp}$? | Porque un grupo necesita tener identidad, así que no hay grupos vacíos. Cambia el mundo y cambia quién es inicial, aunque la definición sea la misma.
+?? Un grupo se puede ver como categoría de un solo objeto. ¿Ese objeto es terminal? | Solo si el grupo tiene un elemento. Terminal quiere decir que de él a él hay una sola flecha, y en un grupo hay tantas como elementos. Se ve que el mismo objeto puede ser terminal en una categoría y no serlo en otra.
+? En los enteros con el orden $\le$, vistos como categoría, ¿cuál es el objeto terminal? | El 0 | No hay | El infinito | 1 | Tendría que ser un entero mayor o igual que todos, y siempre hay uno más grande. El infinito no es un entero. | ¿Hay un entero que esté por encima de todos los demás?
+
+## dualidad | Voltear todas las flechas | Dualidad | 17
+Terminal e inicial se definen con las mismas palabras y las flechas al revés. Con mono y epi pasó lo mismo. No es coincidencia. Si a una categoría se le voltean todas las flechas, **el resultado vuelve a ser una categoría**.
+% dual | El mismo dibujo, al revés | Mueve el control para voltear las flechas. A la derecha se enciende el nombre que corresponde. | ¿Qué idea aparece cuando se voltean las flechas de otra?
+- Una idea en $\C$ | Dos flechas llegan y una sale. Es el dibujo de mono.
+- La misma en $\C\op$ | Volteadas, una llega y dos salen. Es el dibujo de epi.
+- De terminal a inicial | Donde todos llegaban, ahora de ahí salen todas.
+- De producto a coproducto | Esta pareja la veremos en el capítulo 11. Basta con aprender una para tener las dos.
++ Encuentra una idea de la lista que sea su propia dual. Voltéala por completo para comprobarlo. | Isomorfismo. Tener ida y vuelta es lo mismo que tener vuelta e ida.
+@ Categoría opuesta. | Dada una categoría $\C$, su **opuesta** $\C\op$ tiene los mismos objetos y
+= \C\op(a,b)=\C(b,a)
+Las identidades son las mismas, y para componer se compone en $\C$ en el orden contrario.
+@/
+De esa definición sale una ganga. Cada teorema sobre categorías se puede leer también en $\C\op$, porque también es una categoría. Y leído ahí, habla de las ideas duales. **Con una demostración salen dos teoremas.**
+Por ejemplo, ya probamos que el objeto terminal es único salvo isomorfismo único. Un objeto inicial de $\C$ es un objeto terminal de $\C\op$. Por lo tanto, el objeto inicial también es único salvo isomorfismo único, y no hay nada más que demostrar.
+| En $\C$ | En $\C\op$ |
+| mono | epi |
+| terminal | inicial |
+| sección | retracción |
+| producto | coproducto |
+| producto fibrado | suma amalgamada |
+| isomorfismo | isomorfismo |
+!! Voltear flechas no es voltear funciones | Una función de $A$ a $B$ no se puede leer al revés, porque hay quien recibe varias. En $\Set\op$ una flecha de $B$ a $A$ es una función de $A$ a $B$, apuntada al revés. No hace nada nuevo. Solo cambió su dirección en el dibujo.
+?? ¿Qué es la opuesta de un copo? | El mismo conjunto con el orden al revés. Lo que era máximo ahora es mínimo. En los divisores de 12, voltear equivale a mandar cada $d$ a $12/d$, así que ese copo es isomorfo a su propio opuesto.
+? Ya se demostró que si $g\circ f$ es mono, entonces $f$ es mono. ¿Cuál es el teorema dual? | Si $g\circ f$ es epi, entonces $g$ es epi | Si $g\circ f$ es epi, entonces $f$ es epi | Si $g\circ f$ es mono, entonces $g$ es mono | 0 | Al voltear, mono se cambia por epi y la que iba primero queda al final. Donde decía $f$, la primera, ahora va $g$, la última. | Al voltear las flechas, ¿cuál de las dos queda al principio?
