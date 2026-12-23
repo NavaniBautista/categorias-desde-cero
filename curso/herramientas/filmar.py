@@ -59,7 +59,7 @@ def relato(nombre):
     h = (RAIZ/'docs/index.html').read_text(encoding='utf8')
     fig = h[h.index(f'id="fig-{nombre}"'):]
     fig = fig[:fig.index('</figure>')]
-    return re.findall(r'<li data-voz="[^"]*">\s*<strong>(.*?)</strong>\s*<span>(.*?)</span></li>', fig, re.S)
+    return re.findall(r'<li data-voz="[^"]*"[^>]*>\s*<strong>(.*?)</strong>\s*<span>(.*?)</span></li>', fig, re.S)
 
 def gif(carpeta, cuadros, salida, ancho, colores=128):
     lista = carpeta/'lista.txt'
