@@ -10,7 +10,7 @@ npm test              # figuras y retos
 npm run publicar      # sube main, y docs/ a la rama gh-pages
 ```
 
-`npm run borrador` construye aunque falten lecciones o enlaces, útil mientras se escribe.
+`npm run borrador` construye aunque falten lecciones, enlaces o grabaciones, útil mientras se escribe.
 
 ## Escribir una lección
 
@@ -24,10 +24,11 @@ Cada capítulo es un archivo `.curso` de texto sencillo. Lo primero del renglón
 | `### título` | Un subtítulo |
 | `~ texto` | Entrada del capítulo |
 | `* texto` | Lista |
-| `% figura \| nombre \| pie \| pregunta` | Una figura. Le siguen un `- título \| texto` por cada paso y un `+ reto \| qué se logra` |
+| `% figura \| nombre \| pie \| pregunta` | Una figura. Le siguen un `- título \| texto \| voz` por cada paso y un `+ reto \| qué se logra` |
 | `? pregunta \| a \| b \| c \| correcta \| solución \| pista` | Un ejercicio. La correcta es 0, 1 o 2 |
 | `?? pregunta \| respuesta` | Una pregunta para pensar, con la respuesta doblada |
 | `= fórmula` | Una ecuación centrada |
+| `^ qué muestra \| objetos \| flechas` | Un diagrama fijo, para una definición o una demostración |
 | `@ Título. \| texto` … `@/` | Una definición. Dentro, `- etiqueta \| texto` pone un renglón de Datos, Estructura o Propiedades |
 | `> título` … `>/` | Una demostración que se despliega. Cada paso empieza con `+ ` |
 | `! título \| texto`, `!! título \| texto` | Una caja y una advertencia |
@@ -37,7 +38,36 @@ Cada capítulo es un archivo `.curso` de texto sencillo. Lo primero del renglón
 
 Dentro del texto sirven `**negritas**`, `*cursivas*`, `$fórmulas$`, `[enlaces](https://…)` y `[@4,7]`, que cita las fuentes 4 y 7.
 
-El generador se detiene si una figura tiene más pasos que su relato, si un enlace no lleva a ningún lado, si una ruta pide una lección que no existe o si el glosario cita una fuente desconocida.
+## Escribir lo que dice la voz
+
+El tercer campo de cada paso es para oírse, no para leerse. Tres reglas lo hacen funcionar.
+
+* **Solo palabras.** Nada de cifras, símbolos ni fórmulas. Se escribe «equis», «de a hacia be» o «efe sobre a».
+* **Frases cortas y completas.** Terminan en punto, signo de interrogación o de admiración. La voz respira entre una y otra.
+* **Lo que se está viendo.** Primero dónde mirar, luego qué pasa y al final qué se concluye.
+
+Después se graba. `narrar.py` solo vuelve a grabar los pasos cuyo texto cambió.
+
+```sh
+pip install sherpa-onnx numpy
+python3 curso/herramientas/narrar.py
+```
+
+La primera vez descarga los modelos, unos 700 MB. Las grabaciones quedan en `docs/voz`, con su duración y la huella de su texto en `indice.json`. La figura estira cada movimiento para que dure lo que dura su frase.
+
+## Dibujar un diagrama fijo
+
+Un objeto es su letra con su columna y su renglón. Una flecha dice de dónde a dónde va, su letrero y el color de su papel. Así se escribe el del producto.
+
+```
+^ El producto y su única flecha | x 1.1 0, a 0 1.1, v:a×b 1.1 1.1 S, b 2.2 1.1 | x>a f X o, x>b g Y, x>v k S -, v>a p, v>b q o
+```
+
+`-` la hace punteada, `o` pasa el letrero al otro lado, `c30` la curva y `lazo90` la regresa a su objeto. Las demás señas están al principio de [`diagrama.mjs`](diagrama.mjs). La descripción es para quien usa lector de pantalla.
+
+## Cuándo se detiene el generador
+
+El generador se detiene si a un paso le falta su grabación o si su texto cambió después de grabarlo. También si una figura tiene más pasos que su relato, si un enlace no lleva a ningún lado, si una ruta pide una lección que no existe o si el glosario cita una fuente desconocida.
 
 ## Las fórmulas
 
@@ -45,7 +75,7 @@ Son de LaTeX. Estos comandos se agregaron para el curso.
 
 | Comando | Qué escribe |
 | --- | --- |
-| `\C \D \E` · `\I \J` | Categorías en letra caligráfica y formas en letra de pizarrón |
+| `\C \D \E` · `\I \J` | Categorías en letra manuscrita, la de `\mathscr`, y formas en letra de pizarrón |
 | `\Set \Mnd \Grp \Pst \Top \Cat \Mat` | Las categorías con nombre propio |
 | `\op` | El superíndice de la categoría opuesta |
 | `\Pow \NN \ZZ \RR \mcd \mcm` | Partes de un conjunto, números, mcd y mcm |
@@ -88,6 +118,8 @@ export const ejemplo = escena({
 
 `componentes/dibujo.js` trae lo básico: puntos, líneas, texto y fórmulas cortas. `componentes/flechas.js` trae flechas, lazos, objetos, conjuntos y flechas dobles. La figura se da de alta en `componentes/catalogo.js`.
 
+Después de cambiar un dibujo corre `python3 curso/herramientas/medir.py`. Mide lo que ocupa en todos sus pasos y le quita el margen vacío, para que en el teléfono se vea lo más grande posible. Ahí la letra chica también crece un poco, así que conviene revisar los letreros con `--telefono`.
+
 Los `import` y los `export` van en un solo renglón, porque `empacar.mjs` junta todos los archivos en uno sin ayuda de otros programas.
 
 ## Las cartas
@@ -100,7 +132,8 @@ Están en `componentes/tabla.js`. Cada una tiene nombre, verso, color de fondo y
 | --- | --- |
 | `npm test` | Cada cuadro de cada figura, y que cada reto tenga solución y no empiece resuelto |
 | `python3 curso/herramientas/recorrer.py` | La página en un navegador: juego, ejercicios, figuras, búsqueda, rutas, teclado, modo noche y anchos de pantalla |
-| `python3 curso/herramientas/letreros.py ejemplo` | Los letreros de una figura que quedan encima de otros o cruzados por una línea |
+| `python3 curso/herramientas/letreros.py ejemplo` | Los letreros de una figura que quedan encima de otros o cruzados por una línea. Con `--telefono`, al ancho de un teléfono |
+| `python3 curso/herramientas/narrar.py ejemplo` | Graba la voz de una figura y dice si algo se entiende mal |
 | `python3 curso/herramientas/filmar.py` | Vuelve a filmar las animaciones del README y la imagen para compartir |
 
-Los tres últimos necesitan Playwright con Chrome. El de filmar también necesita ffmpeg.
+`recorrer.py`, `letreros.py`, `medir.py` y `filmar.py` necesitan Playwright con Chrome. `narrar.py` y `filmar.py` necesitan ffmpeg.

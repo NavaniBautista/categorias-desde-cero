@@ -13,6 +13,7 @@ La condición también es un diagrama. Hay una función $\X s$ que dice el color
 @ Pullback. | También se le dice **producto fibrado**[@7,8,10]. Dadas dos flechas que llegan al mismo lugar, $\X s\colon a\to c$ y $\Y t\colon b\to c$, un pullback es un objeto $v$ con flechas $p\colon v\to a$ y $q\colon v\to b$ tales que $\X s\circ p=\Y t\circ q$, y que gana el concurso.
 - Para cada | $x$ con $f\colon x\to a$ y $g\colon x\to b$ tales que $\X s\circ f=\Y t\circ g$,
 - existe una única | $\S k\colon x\to v$ con $p\circ\S k=f$ y $q\circ\S k=g$.
+^ Un cuadrado con v en la esquina. De v salen p hacia a y q hacia b, y de ahí s y t llegan a c. Cualquier otro x llega a v con una única flecha k | x -.8 -.75, v 0 0 S, a 1.1 0, b 0 1, c 1.1 1 | x>v k S -, x>a f c28, x>b g c-28 o, v>a p, v>b q o, a>c s X, b>c t Y o, esquina v 1 1
 @/
 En $\Set$ es el conjunto de parejas que cumplen la condición.
 = a\times_c b=\{\,(x,y)\in a\times b\ \mid\ \X s(x)=\Y t(y)\,\}
@@ -34,6 +35,7 @@ Ese cuadrado es a la vez pullback y pushout, y por eso trae dos esquinas. Para c
 = |A\cup B|=|A|+|B|-|A\cap B|
 La suma cuenta dos veces lo que está en los dos lados. Restar la intersección es la manera de decir con números que esa parte quedó pegada.
 Otro caso famoso es la **imagen inversa**. Si $f\colon X\to Y$ y $B$ es una parte de $Y$, el pullback de $f$ con la inclusión de $B$ son los puntos de $X$ que caen en $B$. Es la ventana de la lección 8.3.
+^ La imagen inversa de B es la esquina de un pullback. Entra en X, igual que B entra en Y, y la función f baja por la orilla | v:f^{-1}(B) 0 0 S, B 1.5 0, X 0 1, Y 1.5 1 | v>B . , v>X . mono, B>Y . mono, X>Y f X o, esquina v 1 1
 ?? ¿Qué es el pullback de una función consigo misma, $f\colon A\to B$ y otra vez $f\colon A\to B$? | Las parejas $(a,a')$ con $f(a)=f(a')$. Son los que $f$ no distingue, y forman una relación de equivalencia. La función es inyectiva exactamente cuando ahí solo están las parejas $(a,a)$.
 ? En los divisores de 60, $c=60$. ¿Cuál es el pullback de las flechas $12\to 60$ y $20\to 60$? | 60 | 4 | 240 | 1 | Todos los cuadrados conmutan, así que la condición no agrega nada y el pullback es el producto, el máximo común divisor de 12 y 20. | En un copo, ¿la condición $s\circ p=t\circ q$ puede fallar?
 
@@ -47,6 +49,7 @@ Volteemos el cuadrado. Ahora $c$ tiene flechas **hacia** $a$ y **hacia** $b$. Ca
 - Dos discos por la orilla | El pegamento es un círculo completo. Los discos se abomban, se cierran y sale una **esfera**. | Ahora son dos discos, y el pegamento es todo el círculo de la orilla. Los discos se abomban, se cierran y sale una esfera.
 + Pega dos discos hasta formar una esfera. | Los discos por sí solos se podrían aplastar hasta un punto. La esfera no. Al pegar apareció algo nuevo.
 @ Pushout. | Dadas $\X s\colon c\to a$ y $\Y t\colon c\to b$, un pushout es un objeto $v$ con flechas $p\colon a\to v$ y $q\colon b\to v$ tales que $p\circ\X s=q\circ\Y t$, y que gana el concurso entre los que lo cumplen.
+^ Un cuadrado con v en la última esquina. De c salen s hacia a y t hacia b, y de ahí p y q llegan a v. De v sale una única flecha k hacia cualquier otro x | c 0 0, a 1.1 0, b 0 1, v 1.1 1 S, x 1.9 1.75 | c>a s X, c>b t Y o, a>v p, b>v q o, v>x k S -, a>x f c28, b>x g c-28 o, esquina v -1 -1
 @/
 En $\Set$ se hace en dos pasos. Primero se juntan con etiquetas, $a\sqcup b$. Luego se declaran iguales los puntos que ordena el pegamento, $\X s(z)\sim\Y t(z)$ para cada $z$ de $c$, y se toman las clases de equivalencia.
 = a\sqcup_c b=(a\sqcup b)\,/\!\sim

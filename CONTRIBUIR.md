@@ -10,7 +10,7 @@ Abre un [aviso](https://github.com/NavaniBautista/categorias-desde-cero/issues/n
 
 1. Haz una copia del repositorio y una rama.
 2. Cambia el texto en `curso/contenido` o la figura en `curso/componentes/escenas`. La [guía de la página](curso/LEEME.md) explica los formatos.
-3. Corre `npm run construir` para actualizar `docs/`, y luego `npm test`.
+3. Corre `npm run construir` para actualizar `docs/`, y luego `npm test`. Si cambiaste lo que dice la voz en un paso, antes hay que grabarlo otra vez con `python3 curso/herramientas/narrar.py`. Si no puedes, usa `npm run borrador` y dilo en la propuesta.
 4. Manda la propuesta. Explica qué cambió y por qué.
 
 La carpeta `docs/` se confirma junto con el cambio. Así la página publicada siempre corresponde al código.

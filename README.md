@@ -25,7 +25,7 @@ Está dibujado como una tabla de lotería. Cada carta es un capítulo, su verso 
 
 Son 63 lecciones en 16 capítulos. Cada lección trae
 
-* una figura que se explica por pasos y que se puede tocar,
+* una figura que se explica por pasos, con voz, y que se puede tocar,
 * un reto que se comprueba solo,
 * la definición completa, y la demostración cuando hace falta,
 * una pregunta para pensar y un ejercicio con pista y solución,
@@ -44,7 +44,7 @@ La página se adapta al teléfono, tiene modo noche, se maneja con el teclado y 
 
 ## La notación y los colores
 
-La notación es la de *The Joy of Abstraction*, de Eugenia Cheng. 𝒞(a, b) son las flechas de a hacia b, g∘f se lee «primero f, luego g», 𝒞<sup>op</sup> es la categoría opuesta y H<sub>x</sub> son las flechas que llegan a x. La [tabla completa](https://navanibautista.github.io/categorias-desde-cero/#motivacion) está al principio del curso.
+La notación es la de *The Joy of Abstraction*, de Eugenia Cheng. $\mathscr{C}(a,b)$ son las flechas de $a$ hacia $b$, $g\circ f$ se lee «primero $f$, luego $g$», $\mathscr{C}^{\mathrm{op}}$ es la categoría opuesta y $H_x$ son las flechas que llegan a $x$. La [tabla completa](https://navanibautista.github.io/categorias-desde-cero/#motivacion) está al principio del curso.
 
 A esa notación se le agregó un color para cada papel. Es el mismo en los dibujos, en las fórmulas y en los controles.
 
@@ -54,6 +54,12 @@ A esa notación se le agregó un color para cada papel. Es el mismo en los dibuj
 | 🌸 rosa | la segunda, g | 🟡 dorado | las identidades |
 | 🟣 morado | la compuesta, g∘f, porque azul con rosa da morado | 🩵 cian | los funtores |
 | 🟠 naranja | la tercera y las transformaciones | 🔴 rojo | lo que falta o falla |
+
+## La narración
+
+Una voz explica los 290 pasos de las figuras, casi 50 minutos en total, y el dibujo se mueve a su ritmo. El guion se escribió para oírse, así que no repite lo que ya está en la pantalla. Todo lo necesario también está escrito.
+
+La voz es sintética. Se escogió entre dieciséis en español midiendo qué tan natural suena y qué tan bien se entiende. De cada paso se hicieron varias tomas, se transcribieron para comprobar que dicen lo que deben y se conservó la mejor. Se puede callar, acelerar o hacer más lenta.
 
 ## De dónde salen las palabras
 
@@ -88,9 +94,10 @@ La [guía de la página](curso/LEEME.md) explica cómo escribir una lección y c
 
 ## Cómo se comprueba
 
-* **Las figuras.** `npm test` dibuja 6 340 cuadros en busca de errores y encuentra una solución para cada uno de los 63 retos.
+* **Las figuras.** `npm test` dibuja 6 353 cuadros en busca de errores y encuentra una solución para cada uno de los 63 retos.
 * **La página.** `recorrer.py` la usa como una persona. Juega a la adivinanza, contesta los 63 ejercicios, avanza todas las figuras, busca, prueba las rutas y revisa seis anchos de pantalla en claro y en oscuro.
-* **Los letreros.** `letreros.py` recorre cada paso de cada figura y avisa si un letrero tapa a otro.
+* **Los letreros.** `letreros.py` recorre cada paso de cada figura y avisa si un letrero tapa a otro, en una computadora y en un teléfono.
+* **La voz.** `narrar.py` graba los pasos, transcribe cada grabación y la compara con el guion. La página no se arma si a un paso le falta su voz o si su texto cambió después de grabarlo.
 
 ## Citar
 
@@ -98,6 +105,6 @@ GitHub arma la cita con el botón **Cite this repository**, a partir de [CITATIO
 
 ## Créditos
 
-El curso es de **NeoCats**. Las fórmulas se componen con [KaTeX](https://katex.org), y las letras son Latin Modern y Figtree. Sus licencias están en [LICENCIAS-DE-TERCEROS.md](LICENCIAS-DE-TERCEROS.md).
+El curso es de **NeoCats**. Las fórmulas se componen con [KaTeX](https://katex.org), las letras son Latin Modern y Figtree, y la voz se generó con [Supertonic 3](https://github.com/supertone-inc/supertonic). Sus licencias están en [LICENCIAS-DE-TERCEROS.md](LICENCIAS-DE-TERCEROS.md).
 
 De la misma casa: [Juegos abiertos desde cero](https://github.com/NavaniBautista/juegos-abiertos-desde-cero) y [Topología de la información](https://github.com/NavaniBautista/Topologia-de-la-informacion).

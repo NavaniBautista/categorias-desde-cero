@@ -16,6 +16,7 @@ La operación de la izquierda es la de $M$ y la de la derecha, la de $N$.
 @/
 Los monoides con sus homomorfismos forman la categoría $\Mnd$. Los grupos con los suyos forman $\Grp$. Para los grupos no hay que pedir nada más, porque los inversos se respetan solos. Si $a\circ a^{-1}=1$, entonces $\varphi(a)\circ\varphi(a^{-1})=1$, y eso obliga a que $\varphi(a^{-1})$ sea el inverso de $\varphi(a)$.
 ! La forma de la idea | Una ecuación como $\varphi(a\circ b)=\varphi(a)\circ\varphi(b)$ es un cuadrado que conmuta. Cuando veas una igualdad donde dos operaciones cambian de orden, busca el cuadrado.
+^ Un cuadrado. Hacia la derecha se combina y hacia abajo se traduce. La pareja a, b llega al mismo elemento por los dos caminos | A:(a,b) 0 0, B:a∘b 1.7 0, D:(φ(a),φ(b)) 0 1, E:φ(a∘b) 1.7 1 | A>B {combinar} . mapsto, D>E {combinar} . o mapsto, A>D φ X o mapsto, B>E φ X mapsto
 ?? Duplicar, $\varphi(n)=2n$, ¿es un homomorfismo de los enteros con la suma en sí mismos? ¿Y sumar 1? | Duplicar sí, porque $2(a+b)=2a+2b$. Sumar 1 no. Para empezar, manda el 0 al 1, y la identidad debería ir a la identidad.
 ? El logaritmo cumple $\log(xy)=\log x+\log y$. ¿Qué dice eso en este lenguaje? | Que es un homomorfismo de los positivos con la multiplicación a los reales con la suma | Que es un homomorfismo de los reales con la suma en sí mismos | Que no es un homomorfismo porque las operaciones son distintas | 0 | En el dominio la operación es multiplicar y en el contradominio es sumar. El homomorfismo traduce una en la otra. Por eso las reglas de cálculo antiguas multiplicaban sumando distancias. | ¿Qué operación hay dentro del logaritmo y cuál hay afuera?
 
@@ -44,7 +45,7 @@ Se escoge una ventana abierta en el lugar de llegada y se pregunta qué puntos c
 - Un brinco | Ahora la gráfica se rompe a la mitad. Esta ventana todavía no lo nota. | Ahora la gráfica se rompe a la mitad y da un brinco. Esta ventana todavía no lo nota. El tramo de abajo sigue siendo abierto.
 - Aquí sí | La ventana alcanza el punto donde aterriza el brinco y a los de su derecha, pero a ninguno de su izquierda. El tramo empieza de golpe y ya no es abierto. | Pero a esta altura sí se nota. La ventana alcanza el punto donde aterriza el brinco y a los de su derecha, pero a ninguno de su izquierda. El tramo empieza de golpe. Ya no es abierto, y así se delata el brinco.
 + Haz un brinco del tamaño que quieras y pon la ventana donde lo delate. | Tiene que alcanzar el punto lleno sin alcanzar el hueco. Si el brinco es chico, la ventana también debe serlo.
-@ Función continua. | Un **espacio topológico** es un conjunto con una colección de partes llamadas **abiertos**. Una función $f\colon X\to Y$ es continua si
+@ Función continua. | Un **espacio topológico** es un conjunto en el que se escogieron unas partes, llamadas **abiertos**. El conjunto completo y el vacío son abiertos, la unión de abiertos es abierta y la intersección de dos también. Una función $f\colon X\to Y$ es continua si
 = U\subseteq Y\ \text{abierto}\quad\Rightarrow\quad f^{-1}(U)\subseteq X\ \text{abierto}
 Aquí $U\subseteq Y$ quiere decir que $U$ es una parte de $Y$, y $f^{-1}(U)$ es su imagen inversa, los puntos de $X$ que caen en $U$.
 @/

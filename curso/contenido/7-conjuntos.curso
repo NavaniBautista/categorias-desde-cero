@@ -32,7 +32,7 @@ Las reglas de una función no protegen a los elementos de $B$. Pueden quedar rep
 - Biyectiva | es inyectiva y suprayectiva.
 @/
 Estas definiciones se asoman **dentro** de las bolsas. Hablan de elementos. En el capítulo 9 las diremos usando solo flechas, y así servirán también en mundos donde los objetos no tienen elementos.
-: Contar sin contar | Si hay una función biyectiva entre dos conjuntos, tienen el mismo tamaño. Así cuentan los pastores que todavía no saben números. Meten una piedra en la bolsa por cada borrego que sale y sacan una por cada borrego que vuelve.
+: Contar sin contar | Si hay una función biyectiva entre dos conjuntos, tienen el mismo tamaño. Se dice que así llevaban la cuenta los pastores antes de que hubiera números escritos. Metían una piedra en la bolsa por cada borrego que salía y sacaban una por cada borrego que volvía.
 ?? Hay una función biyectiva entre los números naturales y los números pares, la que duplica. ¿Qué dice eso de sus tamaños? | Que tienen el mismo, aunque uno esté adentro del otro. Con conjuntos infinitos, quitar elementos no siempre los hace más chicos.
 ? Hay 13 personas en un salón y a cada una se le asigna su mes de nacimiento. ¿Qué se puede asegurar de esa función? | Que es suprayectiva | Que no es inyectiva | Que es biyectiva | 1 | Trece personas no caben en doce meses sin repetir, así que al menos dos comparten. Podría faltar algún mes, de modo que no se sabe si es suprayectiva. | ¿Cuántos meses hay?
 

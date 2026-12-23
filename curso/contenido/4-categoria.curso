@@ -33,6 +33,7 @@ La primera es quedarse quieto. Cada objeto $a$ tiene una flecha especial, su **i
 @ Estructura. | En una categoría $\C$ hay
 - identidades | para cada objeto $a$, una flecha $\P{1_a}\colon a\to a$.
 - composición | para cada par de flechas que embonan, $a\ax{f}b\ay{g}c$, una flecha $\R{g\circ f}\colon a\to c$. También se escribe $\R{gf}$.
+^ Tres objetos con sus identidades. La flecha f va de a hacia b, la g de b hacia c, y la compuesta, g después de f, va directo de a hacia c | a 0 0, b 1.15 0, c 2.3 0 | a>b f X, b>c g Y, a>c g∘f R c-36 o, a>a 1_a P lazo180, b>b 1_b P lazo90, c>c 1_c P lazo0
 @/
 **Por qué se escribe al revés.** Al usar funciones se escribe $g(f(x))$, y la que actúa primero, $f$, queda pegada a la $x$. La notación $g\circ f$ copia ese orden. Un truco para no equivocarse es leer el circulito como «**después de**», o sea, $g$ después de $f$.
 ! El color ayuda | En este curso $\X f$ es azul y $\Y g$ es rosa. Su compuesta $\R{g\circ f}$ es morada, que es lo que resulta de mezclarlas.
@@ -53,6 +54,7 @@ Para verlo, en la figura cada objeto es una copia de los números y cada flecha 
 - Datos | una colección de **objetos** $\ob\C$, y para cada par de objetos $a,b$ un conjunto $\C(a,b)$ de **flechas** de $a$ hacia $b$.
 - Estructura | **identidades**: para cada objeto $a$, una flecha $\P{1_a}\colon a\to a$. // **composición**: para cada $a\ax{f}b\ay{g}c$, una flecha $\R{g\circ f}\colon a\to c$.
 - Propiedades | **unidad**: para cada $\X f\colon a\to b$, // = \X f\circ\P{1_a}=\X f=\P{1_b}\circ\X f // **asociatividad**: para cada $a\ax{f}b\ay{g}c\at{h}d$, // = (\T h\circ\Y g)\circ\X f=\T h\circ(\Y g\circ\X f)
+^ Tres flechas en fila, f, g y h. Por arriba se juntan f y g. Por abajo se juntan g y h. De los dos modos el viaje completo es la misma flecha de a hacia d | a 0 0, b 1 0, c 2 0, d 3 0 | a>b f X, b>c g Y, c>d h T, a>c g∘f R c38, b>d h∘g R c-38 o
 @/
 Eso es todo. No se pidió que las flechas fueran funciones ni que los objetos tuvieran algo por dentro. Tampoco se pidió poder regresar, ni que el orden no importara.
 Gracias a la asociatividad se puede escribir $h\circ g\circ f$ sin paréntesis. Hay una sola manera de recorrer un camino de principio a fin, y por eso los dibujos con flechas en fila no son ambiguos.
@@ -92,14 +94,19 @@ Cuando hay dos caminos de un objeto a otro, la pregunta natural es si **dan lo m
 - Con todos los números | Un diagrama conmuta cuando los caminos coinciden **siempre**. Con el 7 los dos llegan a 20, y con cualquier otro número también coinciden. | Para decir que conmuta, tiene que coincidir siempre, no solo con un número. Con el siete, los dos caminos llegan a veinte. Y así pasa con todos. Este cuadrado sí conmuta.
 + Haz que el cuadrado conmute multiplicando por algo más grande que 2. | Lo que se suma abajo tiene que ser lo de arriba multiplicado. Es la propiedad distributiva, $m(x+a)=mx+ma$, dibujada con flechas.
 El cuadrado dice con un dibujo lo que en símbolos sería una igualdad entre dos compuestas.
+^ Un cuadrado. Arriba va f de a hacia b y abajo g de c hacia d. De a baja s hacia c, y de b baja t hacia d | a 0 0, b 1.2 0, c 0 1, d 1.2 1 | a>b f X, a>c s T o, b>d t T, c>d g Y o
 = \T{t}\circ\X{f}=\Y{g}\circ\T{s}
 Con un cuadrado la ventaja es pequeña. Con un diagrama de diez flechas la ecuación se vuelve ilegible y el dibujo se sigue entendiendo.
 @ Diagrama conmutativo. | Un diagrama **conmuta** si, para cualesquiera dos objetos del dibujo, todos los caminos de uno al otro tienen la misma compuesta.
 @/
 ! Los cuadrados se pegan | Si dos cuadrados que comparten un lado conmutan, el rectángulo que forman también conmuta. Así se demuestran muchas cosas en esta materia, pegando piezas que ya se sabía que conmutaban.
 > Por qué se pueden pegar
++ Los dos cuadrados
+Se ponen uno junto al otro. La flecha $v$ es el lado que comparten.
+^ Dos cuadrados pegados. Arriba van f y g, abajo f prima y g prima, y bajan u, v y w | a 0 0, b 1.1 0, c 2.2 0, A:a' 0 1, B:b' 1.1 1, D:c' 2.2 1 | a>b f X, b>c g Y, A>B f' X o, B>D g' Y o, a>A u T o, b>B v T o, c>D w T
+Hay que probar que del $a$ de arriba al $c'$ de abajo da lo mismo ir por la orilla de arriba que por la de abajo.
 + El camino de arriba
-En el rectángulo, el camino de arriba recorre $f$, luego $g$ y luego baja por $w$. Como el cuadrado de la derecha conmuta, $w\circ g=g'\circ v$.
+Recorre $f$, luego $g$ y al final baja por $w$. Como el cuadrado de la derecha conmuta, $w\circ g=g'\circ v$.
 = w\circ(g\circ f)=(w\circ g)\circ f=(g'\circ v)\circ f
 + Se cambia de cuadrado
 Se mueven los paréntesis y se usa que el de la izquierda también conmuta, $v\circ f=f'\circ u$.

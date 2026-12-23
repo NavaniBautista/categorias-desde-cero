@@ -12,7 +12,8 @@ Fija un objeto $x$ y ponte a mirar hacia atrás. ¿Qué flechas le llegan? De $a
 @ El funtor $H_x$. | Dado un objeto $x$ de $\C$,
 = H_x=\C(\_,x)\colon\C\op\to\Set
 - En objetos | manda $a$ al conjunto $\C(a,x)$ de las flechas de $a$ hacia $x$.
-- En flechas | a $p\colon b\to a$ le toca la función $\C(a,x)\to\C(b,x)$ que pone $p$ al principio, $s\mapsto s\circ p$.
+- En flechas | a $\X p\colon b\to a$ le toca la función $\C(a,x)\to\C(b,x)$ que pone $\X p$ al principio, $\Y s\mapsto\R{s\circ p}$.
+^ La flecha s llega de a hacia x. Al poner p al principio queda una flecha que llega de b hacia x | b 0 0, a 1.15 0, x 2.3 0 | b>a p X, a>x s Y, b>x s∘p R c-36 o
 @/
 En $\C(\_,x)$ la raya guarda el lugar del objeto que falta, y ahí se va poniendo cada uno. Este funtor es contravariante. Para alargar por el principio una flecha que sale de $a$ se necesita algo que **llegue** a $a$, y el resultado sale de otro lado. También hay una versión que mira hacia adelante, con las flechas que salen de $x$. Esa es covariante y lleva el índice arriba.
 = H^x=\C(x,\_)\colon\C\to\Set
@@ -40,6 +41,7 @@ En los divisores esto se puede dibujar. El perfil de un número es la burbuja de
 - En flechas | manda $\X f\colon x\to y$ a la transformación natural $H_{\X f}\colon H_x\Rightarrow H_y$ que pone $\X f$ al final, $s\mapsto\X f\circ s$.
 @/
 ¿Por qué es natural? Porque agregar algo al principio y agregar algo al final no se estorban. Da lo mismo cuál se hace antes, y eso es la asociatividad, la misma de siempre.
+^ Cuatro objetos en fila, b, a, x, y. La flecha s va de a hacia x. Al principio se agrega p, y al final, f | b 0 0, a 1 0, x 2 0, y 3 0 | b>a p, a>x s, x>y f X, b>x s∘p R c38, a>y f∘s R c-38 o
 = \X f\circ(s\circ p)=(\X f\circ s)\circ p
 Se llama **encaje** porque es **pleno y fiel**[@7]. Al pasar a los perfiles no se pierde ninguna flecha y tampoco aparece ninguna nueva. En los divisores, esto dice algo muy concreto.
 = x\mid y\qquad\Longleftrightarrow\qquad\text{todo divisor de }x\text{ es divisor de }y
@@ -72,7 +74,11 @@ Dado $u$ en $F(x)$, hay que decir a dónde va cada $s\colon a\to x$. Como $F$ vo
 + Esa transformación es natural
 Para $p\colon b\to a$, el cuadrado pide $\alpha_b(s\circ p)=Fp(\alpha_a(s))$. Y se cumple, porque $F(s\circ p)(u)=Fp(Fs(u))$.
 + No había otra opción
-Si $\alpha$ es natural, el cuadrado de la flecha $s$, aplicado a $1_x$, dice que
+Si $\alpha$ es natural, el cuadrado de la flecha $s\colon a\to x$ conmuta. A la izquierda se pone $s$ al principio y a la derecha se aplica $Fs$.
+^ El cuadrado de naturalidad de la flecha s, de los perfiles a la pregavilla F | A:H_x(x) 0 0, B:F(x) 1.6 0, D:H_x(a) 0 1, E:F(a) 1.6 1 | A>B α_x T, D>E α_a T o, A>D –∘s . o, B>E Fs X
+Ahora mete $1_x$ en la esquina de arriba a la izquierda y síguelo por los dos caminos.
+^ El mismo cuadrado con elementos. La identidad de x va a dar a alfa de la identidad, y baja a la flecha s. Los dos caminos terminan en alfa de s | A:1_x 0 0 P, B:α_x(1_x) 1.8 0 T, D:s 0 1, E:α_a(s) 1.8 1 | A>B . T mapsto, D>E . T mapsto, A>D –∘s . o mapsto, B>E Fs X mapsto
+Eso dice que
 = \alpha_a(s)=\alpha_a(1_x\circ s)=Fs(\alpha_x(1_x))
 Al conocer $\alpha_x(1_x)$ se conoce toda la $\alpha$. Los dos viajes se deshacen uno al otro.
 >/

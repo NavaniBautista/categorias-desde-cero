@@ -14,6 +14,7 @@ Cuando una persona pide, dice las dos cosas por separado. Pero en la cocina se o
 @ Producto. | Un **producto** de $a$ y $b$ es un objeto $a\times b$ con dos flechas, las **proyecciones**
 = a\xleftarrow{\;p\;}a\times b\xrightarrow{\;q\;}b
 de modo que para cada objeto $x$ con flechas $\X f\colon x\to a$ y $\Y g\colon x\to b$ existe **una única** $\S k\colon x\to a\times b$ tal que
+^ De x salen f hacia a y g hacia b. La única flecha k va de x al producto, y las proyecciones p y q van del producto hacia a y hacia b | x 1.1 0, a 0 1.1, v:a×b 1.1 1.1 S, b 2.2 1.1 | x>a f X o, x>b g Y, x>v k S -, v>a p, v>b q o
 = p\circ\S k=\X f\qquad\text{y}\qquad q\circ\S k=\Y g
 @/
 Léelo como un concurso. Muchos objetos pueden tener un par de flechas hacia $a$ y $b$. El producto es el que las tiene de la mejor manera posible, porque **todos los demás pasan por él**, y de un solo modo.
@@ -36,6 +37,7 @@ Supón que $v$ con $p,q$ y $w$ con $p',q'$ son productos de $a$ y $b$.
 + Las dos flechas
 Como $v$ es producto y $w$ tiene flechas a $a$ y $b$, hay una única $k\colon w\to v$ que respeta las sombras. Al revés, hay una única $h\colon v\to w$.
 + El viaje redondo
+^ La única flecha h va de v hacia w y la única flecha k regresa. A cada lado compiten con la identidad | v 0 0 S, w 1.3 0 S | v>w h S - c20, w>v k S - c20, v>v 1_v P lazo180, w>w 1_w P lazo0
 $k\circ h\colon v\to v$ respeta las sombras. La identidad de $v$ también. Como solo cabe una, $k\circ h=1_v$. Igual con $h\circ k$.
 Son los cuatro renglones de la lección 10.2. No es casualidad. Un producto es un objeto terminal en la categoría cuyos objetos son «los que tienen un par de flechas hacia $a$ y $b$».
 >/
@@ -77,6 +79,7 @@ La primera respuesta que se ocurre es la unión. Casi funciona. Falla cuando las
 @ Coproducto. | Un **coproducto** de $a$ y $b$ es un objeto $a\sqcup b$ con dos flechas
 = a\xrightarrow{\;p\;}a\sqcup b\xleftarrow{\;q\;}b
 de modo que para cada $x$ con $\X f\colon a\to x$ y $\Y g\colon b\to x$ existe **una única** $\S k\colon a\sqcup b\to x$ tal que
+^ Las inclusiones p y q van de a y de b al coproducto. La única flecha k va del coproducto hacia x, a donde también llegan f y g | a 0 0, v:a⊔b 1.1 0 S, b 2.2 0, x 1.1 1.1 | a>v p, b>v q o, a>x f X o, b>x g Y, v>x k S -
 = \S k\circ p=\X f\qquad\text{y}\qquad\S k\circ q=\Y g
 @/
 En $\Set$ es la **unión ajena**, la que etiqueta para que no se encimen. Si $A$ tiene 5 elementos y $B$ tiene 4, su coproducto tiene 9. Producto y coproducto son la multiplicación y la suma, vistas desde arriba.

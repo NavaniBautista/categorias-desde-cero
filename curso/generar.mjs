@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {empaca} from './empacar.mjs';
 import {mates,fmt,esc,voz,ecuacion} from './marcado.mjs';
+import {diagrama} from './diagrama.mjs';
 import {panelInicial} from './componentes/figuras.js';
 import {catalogo} from './componentes/catalogo.js';
 import {CARTAS,dibujaCarta} from './componentes/tabla.js';
@@ -101,6 +102,7 @@ for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).so
   else if(f.startsWith('% '))html+=figura(hasta(usa),num);
   else if(f.startsWith('? ')){if(!lec.nej)html+=`<!--pal-${lec.id}-->`;html+=ejercicio(s,num)}
   else if(f.startsWith('= '))html+=ecuacion(s);
+  else if(f.startsWith('^ '))html+=diagrama(...campos(s));
   else if(f.startsWith('!! ')||f.startsWith('! ')){const [a,b]=campos(s);html+=`<p class="caja${f[1]==='!'?' ojo':''}"><b>${fmt(a)}</b> ${F(b)}</p>`}
   else if(f.startsWith(': ')){const [a,b]=campos(s);html+=`<aside class="al-margen"><b>${fmt(a)}</b> ${F(b)}</aside>`}
   // Para pensar: una pregunta abierta con su respuesta doblada.
@@ -110,13 +112,13 @@ for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).so
    const cierra=()=>{if(tabla){html+='</dl>';tabla=false}};
    while(filas[++i]!=='@/'){const g=filas[i];if(g===undefined)throw Error('Falta @/ en '+a);if(!g.trim())continue;
     if(g.startsWith('- ')){const [d,t]=campos(g.slice(2));html+=(tabla?'':'<dl class="ficha">')+`<div><dt>${fmt(d)}</dt><dd>${t.split(' // ').map(x=>x.startsWith('= ')?ecuacion(x.slice(2)):`<p>${F(x)}</p>`).join('')}</dd></div>`;tabla=true;continue}
-    cierra();html+=g.startsWith('= ')?ecuacion(g.slice(2)):g.startsWith('* ')?`<ul class="puntos"><li>${F(g.slice(2))}</li></ul>`:`<p>${F(g)}</p>`}
+    cierra();html+=g.startsWith('= ')?ecuacion(g.slice(2)):g.startsWith('^ ')?diagrama(...campos(g.slice(2))):g.startsWith('* ')?`<ul class="puntos"><li>${F(g.slice(2))}</li></ul>`:`<p>${F(g)}</p>`}
    cierra();html=html.replaceAll('</li></ul><ul class="puntos"><li>','</li><li>');html+='</div>';
   }else if(f.startsWith('> ')){
    html+=`<details class="prueba-larga"><summary>${icono('abajo','baja-icono')}<span>${fmt(s)}</span></summary><ol>`;let abierto=false;
    while(filas[++i]!=='>/'){const g=filas[i];if(g===undefined)throw Error('Falta >/ en '+s);if(!g.trim())continue;
     if(g.startsWith('+ ')){html+=(abierto?'</li>':'')+`<li><b>${fmt(g.slice(2))}</b>`;abierto=true}
-    else html+=g.startsWith('= ')?ecuacion(g.slice(2)):`<p>${F(g)}</p>`}
+    else html+=g.startsWith('= ')?ecuacion(g.slice(2)):g.startsWith('^ ')?diagrama(...campos(g.slice(2))):`<p>${F(g)}</p>`}
    html+=(abierto?'</li>':'')+'</ol></details>';
   }
   else if(f.startsWith('& '))html+=`<p class="referencia">${F(s)}</p>`;
@@ -189,7 +191,7 @@ const pagina=`<!doctype html>
 </header>
 <nav class="tabla" aria-label="Los ${numerados.length} capítulos">${numerados.map(c=>naipe(c)).join('')}</nav>
 </div></div>
-<p class="firma">Un curso de <b>NeoCats</b>. Sigue la ruta y la notación de <a href="#fuente-1"><i>The Joy of Abstraction</i></a>, de Eugenia Cheng, con explicaciones, ejemplos, dibujos y ejercicios propios.</p>
+<p class="firma">Un curso de <b>NeoCats</b>. Sigue la ruta y la notación de <a href="#fuente-1"><i>The Joy of Abstraction</i></a>, de Eugenia Cheng, con explicaciones, ejemplos, dibujos y ejercicios propios. La narración es una voz sintética.</p>
 <article id="curso"><section id="motivacion" class="intro">${intro}</section>
 ${mapa}
 ${html}</article></main>

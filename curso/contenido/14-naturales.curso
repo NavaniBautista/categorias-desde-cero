@@ -14,6 +14,7 @@ Aquí hay un funtor escondido. Es el que manda a cada conjunto $A$ al conjunto d
 @ Transformación natural. | Dados dos funtores $F,G\colon\C\to\D$, una **transformación natural** $\T\alpha\colon F\Rightarrow G$ consta de
 - Datos | una flecha $\T{\alpha_x}\colon Fx\to Gx$ de $\D$ por cada objeto $x$ de $\C$. Son sus **componentes**.
 - Propiedad | por cada flecha $\X f\colon x\to y$ de $\C$ conmuta el **cuadrado de naturalidad**. // = \X{Gf}\circ\T{\alpha_x}=\T{\alpha_y}\circ\X{Ff}
+^ El cuadrado de naturalidad. Hacia la derecha van las componentes de alfa y hacia abajo, las imágenes de f | A:Fx 0 0, B:Gx 1.3 0, D:Fy 0 1, E:Gy 1.3 1 | A>B α_x T, D>E α_y T o, A>D Ff X o, B>E Gf X
 @/
 La ecuación cabe en un renglón y dice mucho. No pide que las componentes se parezcan entre ellas. Pide que se lleven bien **con todas las flechas**. Por un lado se transforma y luego se viaja, por el otro se viaja y luego se transforma, y los dos caminos llegan a lo mismo.
 | Método | ¿Es natural? | Motivo |
@@ -75,6 +76,7 @@ Las transformaciones naturales se juntan de dos maneras. Una **debajo de otra**,
 = (\S\delta\circ\Y\gamma)*(\T\beta\circ\X\alpha)=(\S\delta*\T\beta)\circ(\Y\gamma*\X\alpha)
 @/
 La vertical se hace componente por componente. La horizontal pide un poco más de cuidado. Si $\X\alpha\colon F\Rightarrow G$ y $\Y\gamma\colon J\Rightarrow K$, hay que ir de $JFx$ a $KGx$, y para eso hay dos caminos.
+^ Un cuadrado de JFx a KGx. Hacia la derecha van las componentes de gama y hacia abajo, las imágenes de la componente de alfa | A:JFx 0 0, B:KFx 1.5 0, D:JGx 0 1, E:KGx 1.5 1 | A>B γ_{Fx} Y, D>E γ_{Gx} Y o, A>D J(α_x) X o, B>E K(α_x) X
 = (\gamma*\alpha)_x=K(\alpha_x)\circ\gamma_{Fx}=\gamma_{Gx}\circ J(\alpha_x)
 Los dos dan lo mismo por la naturalidad de $\Y\gamma$, aplicada a la flecha $\X{\alpha_x}$. La definición no tuvo que escoger.
 Parece una curiosidad sobre dibujos. En realidad dice que **los dibujos sirven**. Se pueden pegar muchas piezas en un plano sin aclarar en qué orden se pegaron, igual que la asociatividad permite escribir varias flechas seguidas sin paréntesis.
@@ -93,6 +95,7 @@ Terminal, producto, pullback. Las tres definiciones se parecen demasiado. Siempr
 @ Cono y límite. | Sea $\I$ una categoría pequeña, que será la **forma**. Un **dibujo** de forma $\I$, o diagrama, es un funtor $D\colon\I\to\C$.
 - Cono | un objeto $v$ con una flecha $\T{\alpha_i}\colon v\to Di$ por cada $i$ de $\I$, de modo que todos los triángulos conmutan. Es decir, una transformación natural $\T\alpha\colon\Delta_v\Rightarrow D$, donde $\Delta_v\colon\I\to\C$ es el funtor constante, el que manda todo a $v$.
 - Límite | un cono por el que pasan todos los demás, cada uno de **una única** manera.
+^ Desde v se mira el dibujo completo con una flecha hacia cada Di. Cualquier otro cono x llega a v con una única flecha | x 1.1 -.85, v 1.1 0 S, i:Di 0 1, j:Dj 2.2 1 | x>v . S -, v>i α_i T o, v>j α_j T, i>j . , x>i . c-34, x>j . c34
 @/
 Si se voltean todas las flechas, los conos salen del dibujo en lugar de llegar a él. El mejor se llama **colímite**[@5,7]. Y así, cambiando solo la forma, aparecen las seis construcciones de la tercera parte.
 | La forma $\I$ | Límite | Con las flechas al revés, colímite |

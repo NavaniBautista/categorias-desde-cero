@@ -90,7 +90,7 @@ def boca():
     m = so.OfflineTtsSupertonicModelConfig(duration_predictor=d + 'duration_predictor.int8.onnx', text_encoder=d + 'text_encoder.int8.onnx', vector_estimator=d + 'vector_estimator.int8.onnx',
                                            vocoder=d + 'vocoder.int8.onnx', tts_json=d + 'tts.json', unicode_indexer=d + 'unicode_indexer.bin', voice_style=d + 'voice.bin')
     t = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=m, num_threads=2, provider='cpu'), max_num_sentences=1))
-    def di(texto, voz, pasos=12):
+    def di(texto, voz, pasos=8):
         g = so.GenerationConfig(); g.sid = voz; g.speed = 1.0; g.num_steps = pasos; g.silence_scale = 1.0; g.extra = {'lang': 'es'}
         a = t.generate(americano(texto), g); assert a.sample_rate == HZ; return np.array(a.samples, dtype=np.float32)
     return di

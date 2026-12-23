@@ -12,6 +12,7 @@
 + Encuentra la $\Y g$ que deshace a $\X f$. | Solo hay una. Tiene que mandar a cada elemento de $B$ al lugar de donde vino.
 @ Isomorfismo. | Una flecha $\X f\colon a\to b$ es un **isomorfismo** si existe $\Y g\colon b\to a$ tal que
 = \Y g\circ\X f=\P{1_a}\qquad\text{y}\qquad\X f\circ\Y g=\P{1_b}
+^ La flecha f va de a hacia b y la g regresa. Al ir y volver queda la identidad de cada lado | a 0 0, b 1.3 0 | a>b f X c20, b>a g Y c20, a>a 1_a P lazo180, b>b 1_b P lazo0
 Entonces $\Y g$ es la **inversa** de $\X f$, y se dice que $a$ y $b$ son **isomorfos**, $a\cong b$.
 @/
 La definición no menciona elementos, así que sirve en cualquier categoría. En $\Set$ los isomorfismos son las funciones biyectivas. En un grupo visto como categoría, todas las flechas son isomorfismos. En un copo, solo las identidades.
@@ -54,6 +55,7 @@ Una función es inyectiva si no manda a dos elementos al mismo lugar. Para decir
 - Una que no confunde | Esta otra $\X f$ no junta a nadie. Si $\Y s$ y $\T t$ son distintas, lo siguen siendo después. **Sí es mono**. | Esta otra efe no junta a nadie. Si las dos flechas que llegan son distintas, después siguen siendo distintas. Esta sí es mono.
 + Con la $\X f$ que junta a dos, encuentra $\Y s$ y $\T t$ distintas que queden iguales después de $\X f$. | Tienen que señalar a los dos que $\X f$ junta. Esa pareja es la prueba de que no es mono.
 @ Mono. | Una flecha $\X f\colon a\to b$ es **mono**, o un **monomorfismo**, si para cualesquiera $\Y s,\T t\colon m\to a$,
+^ Dos flechas, s y t, llegan de m hacia a, y después sigue f de a hacia b | m 0 0, a 1.15 0, b 2.3 0 | m>a s Y c14, m>a t T c-14 o, a>b f X
 = \X f\circ\Y s=\X f\circ\T t\quad\Rightarrow\quad \Y s=\T t
 @/
 Otra manera de decirlo es que $\X f$ **se puede cancelar por la izquierda**, como cuando de $3x=3y$ se concluye que $x=y$. No hace falta que $\X f$ tenga inversa. Basta con que no borre información.
@@ -77,8 +79,9 @@ Imagina una calle con cuatro casas y dos maneras de pintarla. Desde tu ventana n
 - Distintas sin que se note | Ahora solo difieren en la casa 3, la escondida. Desde la ventana parecen iguales y no lo son. Esta $\X f$ **no es epi**. | Ahora solo son distintas en la casa tres, la escondida. Desde la ventana parecen iguales, y no lo son. Por eso esta efe no es epi.
 - Con toda la calle a la vista | Si se ven todas las casas, cualquier diferencia se nota. Esta $\X f$ **sí es epi**. | Si desde la ventana se ve toda la calle, cualquier diferencia se nota. Esta efe sí es epi.
 + Con la ventana que solo ve tres casas, pinta de dos maneras distintas que desde ahí parezcan iguales. | La única diferencia tiene que estar en la casa que no se ve. Por eso esa flecha no es epi.
-@ Epi. | Una flecha $\X f\colon a\to b$ es **epi**, o un **epimorfismo**, si para cualesquiera $s,t\colon b\to c$,
-= s\circ\X f=t\circ\X f\quad\Rightarrow\quad s=t
+@ Epi. | Una flecha $\X f\colon a\to b$ es **epi**, o un **epimorfismo**, si para cualesquiera $\Y s,\T t\colon b\to c$,
+^ Primero va f de a hacia b, y de b salen dos flechas hacia c, s y t | a 0 0, b 1.15 0, c 2.3 0 | a>b f X, b>c s Y c14, b>c t T c-14 o
+= \Y s\circ\X f=\T t\circ\X f\quad\Rightarrow\quad \Y s=\T t
 @/
 Es la definición de mono con las flechas volteadas. En $\Set$, ser epi es lo mismo que ser suprayectiva. Pero no en todos lados.
 !! Una sorpresa en $\mathbf{Mnd}$ | La inclusión de los naturales en los enteros, con la suma, **es epi y no es suprayectiva**. Si dos homomorfismos coinciden en 1, coinciden en −1, porque $-1$ es el inverso de 1 y los inversos se respetan. Entonces coinciden en todos los enteros. Desde los naturales «se ve» todo, aunque no se toque.
@@ -95,6 +98,7 @@ Un isomorfismo se deshace por los dos lados. ¿Y si solo se puede por uno? Pasa 
 - Otra también sirve | En cada columna se puede escoger cualquier letra. Hay 2 × 3 × 1 = 6 secciones. | Dentro de cada columna puedes escoger la letra que quieras. Por eso hay varias secciones. Con dos, tres y una letras, son seis.
 + Elige a dónde sube cada número para que $\X f\circ\Y s$ sea la identidad. | Cada número a su columna. En cambio, bajar y luego subir no siempre te deja donde estabas.
 @ Secciones y retracciones. | Si $\Y s\colon b\to a$ y $\X f\colon a\to b$ cumplen
+^ Se sube de b hacia a con s y se baja de a hacia b con f. El viaje completo es la identidad de b | b 0 0, a 1.15 0, B:b 2.3 0 | b>a s Y, a>B f X, b>B 1_b P c-38 o
 = \X f\circ\Y s=\P{1_b}
 entonces $\Y s$ es una **sección** de $\X f$, y $\X f$ es una **retracción** de $\Y s$. Se dice que $\Y s$ es un mono **escindido** y que $\X f$ es un epi **escindido**[@11].
 @/

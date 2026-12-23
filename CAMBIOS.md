@@ -1,5 +1,14 @@
 # Cambios
 
+## 1.1.0 · 23 de diciembre de 2026
+
+* **Narración.** Una voz grabada explica los 290 pasos, con un guion escrito para oírse. Antes leía la voz del navegador, que en muchas computadoras suena mal o no existe. El dibujo se mueve al ritmo de cada frase, y la pausa, la velocidad y el silencio funcionan con las grabaciones.
+* **La letra de las categorías.** Ahora es la de `\mathscr` en las fórmulas, en los dibujos y en los controles.
+* **Explicaciones.** Se revisó cada paso para que diga dónde mirar, qué pasa y qué se concluye. También se aclararon las lecciones donde un símbolo aparecía antes de explicarse.
+* **Diagramas.** Las definiciones y las demostraciones principales llevan ahora su diagrama, con las mismas letras y colores del texto. Son 27.
+* **Dibujos.** El árbol genealógico se lee como uno de verdad, los volteos muestran su eje, las casillas de las que se habla se señalan y ninguna flecha pasa por encima de un nombre.
+* **Teléfono.** Las figuras llegan a las orillas de la pantalla y su letra chica es más grande.
+
 ## 1.0.0 · 23 de diciembre de 2026
 
 Primera versión del curso.

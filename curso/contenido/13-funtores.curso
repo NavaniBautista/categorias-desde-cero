@@ -15,6 +15,7 @@ En la figura, $\C$ tiene tres objetos, $x$, $y$ y $z$. Tú decides en qué objet
 @ Funtor. | Un **funtor** $\Z F\colon\C\to\D$ entre dos categorías consta de
 - Datos | un objeto $Fx$ de $\D$ por cada objeto $x$ de $\C$, y una flecha $Ff\colon Fx\to Fy$ por cada flecha $f\colon x\to y$ de $\C$.
 - Propiedades | respeta la composición y las identidades. // = F(\Y g\circ\X f)=\Y{Fg}\circ\X{Ff}\qquad\text{y}\qquad F(\P{1_x})=\P{1_{Fx}}
+^ Arriba, dos flechas seguidas en la primera categoría. Abajo, sus imágenes en la segunda, también seguidas y en el mismo orden | x 0 0, y 1.15 0, z 2.3 0, X:Fx 0 1, Y:Fy 1.15 1, Z:Fz 2.3 1 | x>y f X, y>z g Y, X>Y Ff X o, Y>Z Fg Y o, x>X F Z - o, y>Y F Z - o, z>Z F Z -
 @/
 Esas dos ecuaciones ya las conocías con otros nombres. Si $\C$ y $\D$ tienen un solo objeto, son monoides, y un funtor es un **homomorfismo**. Si son copos, no hay ecuaciones que revisar, porque entre dos objetos cabe a lo más una flecha. Lo único que se pide es que $a\le b$ dé $Fa\le Fb$, así que un funtor es una **función que respeta el orden**. Las lecciones 8.1 y 8.2 eran la misma lección.
 > Un funtor manda isomorfismos a isomorfismos
@@ -60,6 +61,7 @@ A cada conjunto $A$ le asociamos $\Pow A$, el conjunto de todas sus partes. Con 
 - Todo $B$ | Al elegir todo $B$ se enciende todo $A$, porque cada elemento cae en algún lado. | Si eliges todo, se enciende todo, porque cada número cae en algún lado. Así, las partes viajan en contra de la función.
 + Elige una parte de $B$ que no esté vacía y cuya imagen inversa sí lo esté. | Solo la $s$. Nadie llega a ella. La imagen inversa siempre existe, aunque a veces no tenga a nadie.
 @ Funtor contravariante. | Un funtor que sale de la categoría opuesta[@4,17], $\Z F\colon\C\op\to\D$. A cada $\X f\colon a\to b$ de $\C$ le toca una flecha $Ff\colon Fb\to Fa$, y al componer se invierte el orden.
+^ Arriba, f va de a hacia b y g de b hacia c. Abajo, sus imágenes van en sentido contrario, de Fc a Fb y de Fb a Fa | a 0 0, b 1.15 0, c 2.3 0, X:Fa 0 .85, Y:Fb 1.15 .85, Z:Fc 2.3 .85 | a>b f X, b>c g Y, Y>X Ff X, Z>Y Fg Y
 = F(\Y g\circ\X f)=\X{Ff}\circ\Y{Fg}
 @/
 Para la imagen inversa esa ecuación dice que $(g\circ f)^{-1}(U)=f^{-1}(g^{-1}(U))$. Si quieres saber quiénes llegan a $U$ en dos pasos, primero busca quiénes llegan desde la escala y luego quiénes llegan a la escala. A los funtores que no voltean nada se les dice **covariantes**.
@@ -87,9 +89,10 @@ El que olvida, $U\colon\Mnd\to\Set$, es fiel. Dos homomorfismos distintos tambi�
 Ser pleno y fiel a la vez tiene un premio.
 > Si $F$ es pleno y fiel y $Fx\cong Fy$, entonces $x\cong y$
 + Lo que hay en $\D$
-Sea $u\colon Fx\to Fy$ un isomorfismo, con inversa $v\colon Fy\to Fx$.
+Sea $\T u\colon Fx\to Fy$ un isomorfismo, con inversa $\T v\colon Fy\to Fx$. Son las de abajo en el dibujo. Las punteadas de arriba son las que hay que encontrar.
+^ Abajo, u y v son la ida y la vuelta entre Fx y Fy. Arriba, f y g son las flechas que se buscan entre x y y | x 0 0, y 1.4 0, X:Fx 0 1.1, Y:Fy 1.4 1.1 | x>y f X - c18, y>x g Y - c18, X>Y u T c18, Y>X v T c18
 + Se regresan las flechas
-Como $F$ es pleno, hay $f\colon x\to y$ con $Ff=u$ y hay $g\colon y\to x$ con $Fg=v$.
+Como $F$ es pleno, hay $\X f\colon x\to y$ con $Ff=\T u$ y hay $\Y g\colon y\to x$ con $Fg=\T v$.
 + Son inversas
 $F(g\circ f)=v\circ u=1_{Fx}=F(1_x)$. Las flechas $g\circ f$ y $1_x$ van las dos de $x$ a $x$ y caen en la misma. Como $F$ es fiel, $g\circ f=1_x$. Del otro lado se hace igual.
 >/
@@ -107,6 +110,7 @@ Guarda este resultado. En la lección 15.4 con él se explica por qué ganaste e
 + Deja exactamente un representante en cada isla. | Hay 3 × 2 × 1 = 6 maneras de escoger, y todas dan categorías isomorfas entre sí.
 @ Equivalencia de categorías. | Dos funtores $\Z F\colon\C\to\D$ y $\Z G\colon\D\to\C$ tales que
 = GF\cong 1_{\C}\qquad\text{y}\qquad FG\cong 1_{\D}
+^ Un funtor de ida, F, y uno de regreso, G | A:𝒞 0 0, B:𝒟 1.4 0 | A>B F Z c20, B>A G Z c20
 Se dice que $\C$ y $\D$ son **equivalentes**, $\C\simeq\D$, y que cada funtor es un **pseudoinverso** del otro.
 @/
 Donde un isomorfismo diría $=$, aquí dice $\cong$. No se pide volver al mismo objeto, sino a uno isomorfo. Falta explicar qué quiere decir $\cong$ **entre funtores**, y a eso se dedica el siguiente capítulo.
