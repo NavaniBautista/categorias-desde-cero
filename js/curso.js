@@ -386,7 +386,7 @@ const mapa=escena({
  dibuja({d,q,fin}){
   const s=fase(d,2,3),g=1-fase(d,1,2),paso=fase(d,0,1),dist=fase(d,1.4,2),P=k=>punto2(EST[k][0],EST[k][1],g);
   let c=op(s,rect(20,40,520,282,C.niebla,'none',0,12)
-   +junta(9,i=>linea([[24+i*62,42],[4+i*70,320]],C.caja,7))+junta(6,i=>linea([[22,66+i*50],[538,52+i*50]],C.caja,7))
+   +junta(9,i=>{const a=[24+i*62,42],b=[4+i*70,320],x=entre(b[0],24,536);return linea([a,punto2(a,b,b[0]===a[0]?1:(x-a[0])/(b[0]-a[0]))],C.caja,7)})+junta(6,i=>linea([[22,66+i*50],[538,52+i*50]],C.caja,7))
    +trazo('M352 206q52-26 92 6t34 62q-44 26-92 2t-34-70z','none',0,C.Ss)+trazo('M44 92q34-34 76-14t22 62q-30 30-72 12t-26-60z','none',0,C.Xs)
    +texto(424,250,'parque',C.St,14,'middle',`stroke="${C.Ss}" stroke-width="4" paint-order="stroke"`)+texto(92,118,'lago',C.Xt,14,'middle',`stroke="${C.Xs}" stroke-width="4" paint-order="stroke"`));
   const traza=ks=>camino(ks.map(P),10+14*g);
@@ -2076,7 +2076,7 @@ return {miradas,encaje,lema,codigo,globo,cuerdas,reloj,asociaedro};
 const m_recortes_js=(()=>{
 // La parte del lienzo que usa cada figura, [x, y, ancho, alto]. Lo escribe curso/herramientas/medir.py.
 const recortes={
- mapa:[0,29,577,303],
+ mapa:[9,29,541,303],
  patron:[33,12,585,299],
  relojes:[28,24,609,304],
  familia:[37,35,526,331],
@@ -2095,7 +2095,7 @@ const recortes={
  disfraces:[8,25,645,288],
  fila:[24,70,591,237],
  tamales:[7,23,608,298],
- palabras:[27,39,645,244],
+ palabras:[27,39,646,244],
  estrella:[32,0,511,326],
  caminos:[5,25,630,308],
  paletas:[24,12,608,320],
