@@ -1,6 +1,6 @@
 // La parte del lienzo que usa cada figura, [x, y, ancho, alto]. Lo escribe curso/herramientas/medir.py.
 export const recortes={
- mapa:[0,29,577,303],
+ mapa:[9,29,541,303],
  patron:[33,12,585,299],
  relojes:[28,24,609,304],
  familia:[37,35,526,331],
@@ -19,7 +19,7 @@ export const recortes={
  disfraces:[8,25,645,288],
  fila:[24,70,591,237],
  tamales:[7,23,608,298],
- palabras:[27,39,645,244],
+ palabras:[27,39,646,244],
  estrella:[32,0,511,326],
  caminos:[5,25,630,308],
  paletas:[24,12,608,320],
