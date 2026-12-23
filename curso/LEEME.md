@@ -1,0 +1,106 @@
+# La página del curso
+
+El texto está en `contenido/`, las figuras en `componentes/escenas/` y `generar.mjs` arma con todo eso la carpeta `docs/`. Solo hace falta Node 22. No hay paquetes que instalar.
+
+```sh
+npm run construir     # arma docs/
+npm run comprobar     # dice si docs/ corresponde al código
+npm run ver           # la abre en http://127.0.0.1:8000/
+npm test              # figuras y retos
+npm run publicar      # sube main, y docs/ a la rama gh-pages
+```
+
+`npm run borrador` construye aunque falten lecciones o enlaces, útil mientras se escribe.
+
+## Escribir una lección
+
+Cada capítulo es un archivo `.curso` de texto sencillo. Lo primero del renglón dice qué es. Lo demás es un párrafo. Los campos se separan con una barra entre espacios.
+
+| Renglón | Qué hace |
+| --- | --- |
+| `=== Título \| texto` | Abre una parte del curso |
+| `# id \| número \| título \| corto \| letra \| resumen` | Abre un capítulo. La letra (X, Y, R, T, S, P, Z, Q o N) le da su color. Sin número, el capítulo no lleva carta |
+| `## id \| título \| corto \| capítulos` | Abre una lección. Al final van los capítulos del libro de Cheng |
+| `### título` | Un subtítulo |
+| `~ texto` | Entrada del capítulo |
+| `* texto` | Lista |
+| `% figura \| nombre \| pie \| pregunta` | Una figura. Le siguen un `- título \| texto` por cada paso y un `+ reto \| qué se logra` |
+| `? pregunta \| a \| b \| c \| correcta \| solución \| pista` | Un ejercicio. La correcta es 0, 1 o 2 |
+| `?? pregunta \| respuesta` | Una pregunta para pensar, con la respuesta doblada |
+| `= fórmula` | Una ecuación centrada |
+| `@ Título. \| texto` … `@/` | Una definición. Dentro, `- etiqueta \| texto` pone un renglón de Datos, Estructura o Propiedades |
+| `> título` … `>/` | Una demostración que se despliega. Cada paso empieza con `+ ` |
+| `! título \| texto`, `!! título \| texto` | Una caja y una advertencia |
+| `: título \| texto` | Una nota al margen |
+| `\| a \| b \|` | Una tabla. El primer renglón es el encabezado |
+| `<glosario>`, `<fuentes>` | El glosario y la lista de fuentes |
+
+Dentro del texto sirven `**negritas**`, `*cursivas*`, `$fórmulas$`, `[enlaces](https://…)` y `[@4,7]`, que cita las fuentes 4 y 7.
+
+El generador se detiene si una figura tiene más pasos que su relato, si un enlace no lleva a ningún lado, si una ruta pide una lección que no existe o si el glosario cita una fuente desconocida.
+
+## Las fórmulas
+
+Son de LaTeX. Estos comandos se agregaron para el curso.
+
+| Comando | Qué escribe |
+| --- | --- |
+| `\C \D \E` · `\I \J` | Categorías en letra caligráfica y formas en letra de pizarrón |
+| `\Set \Mnd \Grp \Pst \Top \Cat \Mat` | Las categorías con nombre propio |
+| `\op` | El superíndice de la categoría opuesta |
+| `\Pow \NN \ZZ \RR \mcd \mcm` | Partes de un conjunto, números, mcd y mcm |
+| `\X f`, `\R{g\circ f}` | Una pieza con el color de su papel |
+
+## Los colores
+
+Cada color es un papel. Se usa igual en el dibujo, en la fórmula y en los controles, de día y de noche.
+
+| Letra | Color | Papel |
+| --- | --- | --- |
+| X | azul | la primera flecha |
+| Y | rosa | la segunda |
+| R | morado | la compuesta |
+| T | naranja | la tercera y las transformaciones |
+| S | verde | la única que existe |
+| P | dorado | las identidades |
+| Z | cian | los funtores |
+| Q | rojo | lo que falta o falla |
+| N | gris | lo demás |
+
+Cada letra tiene tres tonos. `C.X` es el de la línea, `C.Xt` el del texto y `C.Xs` el del fondo.
+
+## Hacer una figura
+
+Una escena es una función del estado que devuelve SVG. No recuerda nada del cuadro anterior, así que cualquier instante se puede dibujar, filmar o probar por separado.
+
+```js
+export const ejemplo = escena({
+  tam: [640, 340],
+  controles: [barra('n', 'Vueltas', 0, 12, 1, 'X')],
+  inicio: { n: 4, t: 0 },          // el estado antes del primer paso
+  libre: { t: 1 },                 // cómo se ve al explorar
+  pasos: [{ ms: 1500, a: { t: 1 } }, { ms: 1200, a: { n: 8 } }],
+  dibuja({ n, t }) { return [lamina('', …, { w: 640, h: 340, desc: 'qué se ve' })] },
+  lee({ n }) { return `Con ${n} vueltas…` },
+  meta: ({ n }) => n === 6         // cuándo está resuelto el reto
+})
+```
+
+`componentes/dibujo.js` trae lo básico: puntos, líneas, texto y fórmulas cortas. `componentes/flechas.js` trae flechas, lazos, objetos, conjuntos y flechas dobles. La figura se da de alta en `componentes/catalogo.js`.
+
+Los `import` y los `export` van en un solo renglón, porque `empacar.mjs` junta todos los archivos en uno sin ayuda de otros programas.
+
+## Las cartas
+
+Están en `componentes/tabla.js`. Cada una tiene nombre, verso, color de fondo y un dibujo que depende del tiempo. La carta 7 es la del capítulo 7.
+
+## Revisar
+
+| Comando | Qué revisa |
+| --- | --- |
+| `npm test` | Cada cuadro de cada figura, y que cada reto tenga solución y no empiece resuelto |
+| `python3 curso/herramientas/recorrer.py` | La página en un navegador: juego, ejercicios, figuras, búsqueda, rutas, teclado, modo noche y anchos de pantalla |
+| `python3 curso/herramientas/letreros.py ejemplo` | Los letreros de una figura que quedan encima de otros o cruzados por una línea |
+| `python3 curso/herramientas/filmar.py` | Vuelve a filmar las animaciones del README y la imagen para compartir |
+
+Los tres últimos necesitan Playwright con Chrome. El de filmar también necesita ffmpeg.

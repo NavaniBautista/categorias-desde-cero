@@ -20,8 +20,8 @@ export const funtor=escena({
   c+=va(PCX[0],PCX[1],{...Q,T:'X',n:'f'})+va(PCX[1],PCX[2],{...Q,T:'Y',n:'g'})+va(PCX[0],PCX[2],{...Q,T:'R',n:'g∘f',sep:13});
   // La imagen de cada flecha: una flecha, una identidad, o un hueco.
   const manda=(a,b,T,n,u,cv,lado=1)=>{const i=I[a],j=I[b];return i===j?vuelve(F[a],T==='X'?200:T==='Y'?340:270,{T,r:15,R:20,u,g:3.6}):llegaD(i,j)?va(F[a],F[b],{T,ra:22,rb:23,g:4.6,c:cv,u,n,t:21,sep:17,lado}):va(F[a],F[b],{T:'Q',ra:22,rb:23,g:3.2,c:cv,u,guion:true})};
-  c+=manda(0,2,'R','',k,I[0]===I[1]||I[1]===I[2]?66:36)+manda(0,1,'X','Ff',f,0)+manda(1,2,'Y','Fg',f,0,I[0]===I[1]?1:-1);
   c+=op(o,PCX.map((p,i)=>linea(tramo(curva(p,F[i],[-58,40,-22][i],22,24),0,1),C.Z,1.8,'none','stroke-dasharray="3 7"')).join(''));
+  c+=manda(0,2,'R','',k,I[0]===I[1]||I[1]===I[2]?66:36)+manda(0,1,'X','Ff',f,0)+manda(1,2,'Y','Fg',f,0,I[0]===I[1]?1:-1);
   c+=PCX.map((p,i)=>obj(p,'xyz'[i],{r:18,t:24})).join('')+PD.map((p,i)=>bolita(p,NUM5[i],{r:17,t:19,T:o>.5&&I.includes(i)?'Z':''})).join('');
   c+=op(o,va([252,190],[318,190],{T:'Z',ra:2,rb:2,g:5,n:'F',t:28,sep:16}));
   return [lamina('',c,{w:660,h:350,desc:'Un triángulo se manda a otra categoría'})];

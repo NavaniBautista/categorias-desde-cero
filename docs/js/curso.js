@@ -1400,7 +1400,7 @@ const comida=escena({
   const I=cual(f),J=cual(g),X=f.reduce((s,w,i)=>s+w*cx(i),0),Y=g.reduce((s,w,j)=>s+w*cy(j),0),P=[cx(0),cy(3)];
   let c=rect(cx(0)-40,cy(0)-26,264,208,C.niebla,'none',0,14);
   c+=junta(3,i=>junta(4,j=>op(fase(t,(i+j)/9,(i+j)/9+.4),rect(cx(i)-38,cy(j)-22,76,44,C.caja,C.linea,1.6,10)+punto(cx(i)-13,cy(j),7,C[TA[i]])+rect(cx(i)+5,cy(j)-7,14,14,C[TG[j]],'none',0,3))));
-  c+=AGUA.map((a,i)=>punto(cx(i),306,7,C[TA[i]])+texto(cx(i),330,a,C.tinta,15)).join('')+GUISO.map((a,j)=>rect(250,cy(j)-7,14,14,C[TG[j]],'none',0,3)+texto(236,cy(j)+5,a,C.tinta,15,'end')).join('');
+  c+=AGUA.map((a,i)=>punto(cx(i),306,7,C[TA[i]])+texto(cx(i),330,a,C.tinta,15)).join('')+GUISO.map((a,j)=>rect(250,cy(j)-7,14,14,C[TG[j]],'none',0,3)).join('');
   c+=linea([[cx(0)-36,318+24],[cx(2)+36,318+24]],C.linea,1.2)+mat(cx(1),363,'[X:a]',{t:23})+mat(cx(2)+66,cy(0)+4,'a × b',{t:22,color:C.St});
   // Las dos sombras de una casilla.
   const sombra=(x,y,o)=>op(o,linea([[x,y+22],[x,292]],C.X,3.4,'none','stroke-dasharray="6 6"')+linea([[x-38,y],[272,y]],C.Y,3.4,'none','stroke-dasharray="6 6"')+punto(x,306,12,'none',C.X,3)+rect(243,y-13,27,27,'none',C.Y,3,7));
@@ -1409,8 +1409,9 @@ const comida=escena({
   c+=op(k,rect(X-39,Y-23,78,46,'none',C.S,4,11));
   c+=op(q,persona(70,112,{e:1.1,color:C.tinta})+mat(70,158,'x',{t:24}));
   c+=op(q*(1-k*.55),va([70,130],[186,cy(J)],{T:'Y',ra:36,rb:1,c:-6,g:3.8,n:'g',t:24})+va([70,130],[X,306],{T:'X',ra:40,rb:16,c:-52,g:3.8,n:'f',t:24,lado:-1}));
-  c+=va([70,106],[X,Y],{T:'S',ra:30,rb:42,c:J===0?64:52,g:4,guion:true,u:k,n:'!k',t:25,pos:.3});
+  c+=va([70,106],[X,Y],{T:'S',ra:30,rb:42,c:J===0?64:52,g:4,guion:true,u:k,n:'!k',t:25,pos:.3-.055*I});
   c+=mat(257,cy(3)+42,'[Y:b]',{t:23,halo:true});
+  c+=GUISO.map((a,j)=>texto(236,cy(j)+5,a,C.tinta,15,'end',`stroke="${C.lamina}" stroke-width="5" paint-order="stroke"`)).join('');
   c+=estrella5(cx(2)+31,cy(3)-15,12,C.P,q>.5?1:0);
   return [lamina('',c,{w:640,h:370,desc:'Una cuadrícula con todas las parejas de agua y guisado'})];
  },
@@ -1645,8 +1646,8 @@ const funtor=escena({
   c+=va(PCX[0],PCX[1],{...Q,T:'X',n:'f'})+va(PCX[1],PCX[2],{...Q,T:'Y',n:'g'})+va(PCX[0],PCX[2],{...Q,T:'R',n:'g∘f',sep:13});
   // La imagen de cada flecha: una flecha, una identidad, o un hueco.
   const manda=(a,b,T,n,u,cv,lado=1)=>{const i=I[a],j=I[b];return i===j?vuelve(F[a],T==='X'?200:T==='Y'?340:270,{T,r:15,R:20,u,g:3.6}):llegaD(i,j)?va(F[a],F[b],{T,ra:22,rb:23,g:4.6,c:cv,u,n,t:21,sep:17,lado}):va(F[a],F[b],{T:'Q',ra:22,rb:23,g:3.2,c:cv,u,guion:true})};
-  c+=manda(0,2,'R','',k,I[0]===I[1]||I[1]===I[2]?66:36)+manda(0,1,'X','Ff',f,0)+manda(1,2,'Y','Fg',f,0,I[0]===I[1]?1:-1);
   c+=op(o,PCX.map((p,i)=>linea(tramo(curva(p,F[i],[-58,40,-22][i],22,24),0,1),C.Z,1.8,'none','stroke-dasharray="3 7"')).join(''));
+  c+=manda(0,2,'R','',k,I[0]===I[1]||I[1]===I[2]?66:36)+manda(0,1,'X','Ff',f,0)+manda(1,2,'Y','Fg',f,0,I[0]===I[1]?1:-1);
   c+=PCX.map((p,i)=>obj(p,'xyz'[i],{r:18,t:24})).join('')+PD.map((p,i)=>bolita(p,NUM5[i],{r:17,t:19,T:o>.5&&I.includes(i)?'Z':''})).join('');
   c+=op(o,va([252,190],[318,190],{T:'Z',ra:2,rb:2,g:5,n:'F',t:28,sep:16}));
   return [lamina('',c,{w:660,h:350,desc:'Un triángulo se manda a otra categoría'})];
@@ -2665,9 +2666,16 @@ function tema(){
  };
  b.addEventListener('click',()=>{const n=raiz.dataset.tema!=='noche';if(n)raiz.dataset.tema='noche';else delete raiz.dataset.tema;guarda('tema',n?'noche':'claro');aplica()});
  aplica(true);
- let papel=false;
- addEventListener('beforeprint',()=>{if(raiz.dataset.tema==='noche'){papel=true;delete raiz.dataset.tema;aplica()}});
- addEventListener('afterprint',()=>{if(papel){papel=false;raiz.dataset.tema='noche';aplica()}});
+ // En papel todo va en claro y con los pliegues abiertos. Al terminar, cada cosa vuelve a como estaba.
+ let papel=false,pliegues=[];
+ addEventListener('beforeprint',()=>{
+  pliegues=todos('article details:not([open])');pliegues.forEach(d=>{d.open=true});
+  if(raiz.dataset.tema==='noche'){papel=true;delete raiz.dataset.tema;aplica()}
+ });
+ addEventListener('afterprint',()=>{
+  pliegues.forEach(d=>{d.open=false});pliegues=[];
+  if(papel){papel=false;raiz.dataset.tema='noche';aplica()}
+ });
 }
 for(const r of [...retos])if(!(r in catalogo))retos.delete(r);
 jugar();

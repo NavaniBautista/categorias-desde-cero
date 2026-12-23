@@ -151,9 +151,16 @@ function tema(){
  };
  b.addEventListener('click',()=>{const n=raiz.dataset.tema!=='noche';if(n)raiz.dataset.tema='noche';else delete raiz.dataset.tema;guarda('tema',n?'noche':'claro');aplica()});
  aplica(true);
- let papel=false;
- addEventListener('beforeprint',()=>{if(raiz.dataset.tema==='noche'){papel=true;delete raiz.dataset.tema;aplica()}});
- addEventListener('afterprint',()=>{if(papel){papel=false;raiz.dataset.tema='noche';aplica()}});
+ // En papel todo va en claro y con los pliegues abiertos. Al terminar, cada cosa vuelve a como estaba.
+ let papel=false,pliegues=[];
+ addEventListener('beforeprint',()=>{
+  pliegues=todos('article details:not([open])');pliegues.forEach(d=>{d.open=true});
+  if(raiz.dataset.tema==='noche'){papel=true;delete raiz.dataset.tema;aplica()}
+ });
+ addEventListener('afterprint',()=>{
+  pliegues.forEach(d=>{d.open=false});pliegues=[];
+  if(papel){papel=false;raiz.dataset.tema='noche';aplica()}
+ });
 }
 for(const r of [...retos])if(!(r in catalogo))retos.delete(r);
 jugar();

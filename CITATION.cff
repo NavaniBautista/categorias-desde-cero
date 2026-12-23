@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: Si este curso te sirvió, cítalo así.
+type: software
+title: "Categorías desde cero: curso animado de teoría de categorías"
+abstract: >-
+  Curso interactivo en español sobre teoría de categorías. Incluye 63 lecciones con figuras animadas,
+  retos que se comprueban solos, ejercicios con solución y un glosario inglés-español cotejado con
+  tesis y artículos de la UNAM. Va de las relaciones de todos los días al lema de Yoneda.
+authors:
+  - name: NeoCats
+version: 1.0.0
+date-released: "2026-12-23"
+url: https://navanibautista.github.io/categorias-desde-cero/
+repository-code: https://github.com/NavaniBautista/categorias-desde-cero
+keywords:
+  - teoría de categorías
+  - funtores
+  - propiedades universales
+  - lema de Yoneda
+  - matemáticas en español
+references:
+  - type: book
+    title: "The Joy of Abstraction: An Exploration of Math, Category Theory, and Life"
+    authors:
+      - family-names: Cheng
+        given-names: Eugenia
+    publisher:
+      name: Cambridge University Press
+    year: 2022
+    url: https://www.cambridge.org/core/books/joy-of-abstraction/00D9AFD3046A406CB85D1AFF5450E657

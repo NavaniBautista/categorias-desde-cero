@@ -6,7 +6,6 @@
 @font-face{font-family:LM;src:url(fonts/lmroman12-italic.otf);font-style:italic;font-display:swap}
 @font-face{font-family:LMTitulo;src:url(fonts/lmroman17-regular.otf);font-display:swap}
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-@font-face{font-family:JB;src:url(fonts/jetbrains-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
 :root{
  --papel:#fff;--lamina:#fcfbfe;--tinta:#1f1838;--texto:#241d3d;--grafito:#4a4460;--suave:#6a637f;--linea:#e3dfed;--raya:#c9c2da;--niebla:#f3f1f8;--pista:#dcd7e8;--mantel:#e4007c;
  --X:#1267e8;--Y:#e4007c;--R:#7a2ff2;--T:#f26a00;--S:#0a9d4f;--P:#e8a400;--Z:#0699b5;--Q:#dc2626;--N:#6f6886;
@@ -16,7 +15,7 @@
  --accion:#1f1838;--sobre-accion:#fff;--enlace:#0b4fb8;--foco:#1267e8;
  --cinta:linear-gradient(to right,var(--X) 0 16.66%,var(--Y) 0 33.33%,var(--R) 0 50%,var(--T) 0 66.66%,var(--P) 0 83.33%,var(--S) 0);
  --cap:var(--N);--capt:var(--Nt);--caps:var(--Ns);
- --rm:LM,'Times New Roman',serif;--sf:Figtree,KaTeX_Main,Arial,sans-serif;--mt:JB,'DejaVu Sans Mono',Consolas,monospace;
+ --rm:LM,'Times New Roman',serif;--sf:Figtree,KaTeX_Main,Arial,sans-serif;--mt:'DejaVu Sans Mono',Consolas,monospace;
  --medida:46rem;--ancho:68rem;--sube:4.8rem;--curva:cubic-bezier(.23,1,.32,1);
  color-scheme:light;color:var(--texto);font:100%/1.55 var(--sf);background:var(--papel);-webkit-text-size-adjust:100%;scroll-padding-top:var(--sube);scrollbar-gutter:stable
 }
@@ -486,12 +485,15 @@ dialog::backdrop{background:#10131f73}
  .escena,.definicion,.ejercicio,.via{break-inside:avoid}
  .parte,.capitulo{break-before:page}.parte+.capitulo{break-before:auto}.capitulo,.leccion,.parte{margin-top:2.2rem}
  .guion{grid-template-columns:1fr}
+ .portada{break-inside:avoid;break-after:page}.tabla{max-width:21rem}
+ .baja-icono,.enlace-seccion{display:none}
+ .pensar,.prueba-larga li,.tabla-datos tr{break-inside:avoid}
  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 .lee i{font-family:KaTeX_Math,'Times New Roman',serif;font-size:1.1em}
 .leyenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.55rem 1.4rem;margin:1.2rem 0;font-size:1.06rem;line-height:1.4}
-.leyenda span{display:flex;align-items:center;gap:.35rem .7rem;flex-wrap:wrap}
-.leyenda i{flex:none;width:2.4rem;height:5px;border-radius:9px;background:var(--c)}
+.leyenda>span{display:grid;grid-template-columns:2.4rem minmax(0,1fr);align-items:center;gap:.7rem}
+.leyenda i{height:5px;border-radius:9px;background:var(--c)}
 .leyenda i.raya{background:repeating-linear-gradient(to right,var(--c) 0 .5rem,transparent .5rem .8rem)}
 .guia+.guia{margin-top:0;border-top:0}
 .lee .cal{font-family:KaTeX_Caligraphic,cursive;font-style:normal}
