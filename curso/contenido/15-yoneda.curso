@@ -7,7 +7,7 @@ Fija un objeto $x$ y ponte a mirar hacia atrás. ¿Qué flechas le llegan? De $a
 - Una categoría chica | Cuatro objetos y cuatro flechas dibujadas. Hay más, porque las compuestas y las identidades también cuentan. | Una categoría chica, con cuatro objetos. Se dibujaron cuatro flechas, pero hay más, porque también cuentan las compuestas y las identidades.
 - Desde $b$ | Le llegan $f$ desde $a$ y su propia identidad. De $c$ y de $d$ no le llega nada. | Ponte en la be y mira quién llega. Desde la a llega la flecha efe. Desde la propia be, su identidad. De los otros dos no llega nada. Esa lista es su perfil.
 - Desde $c$ | Cada flecha que llegaba a $b$ se puede seguir por $g$ o por $h$, así que ahora hay dos. Y se agrega $\P{1_c}$. | Ahora ponte en la ce. Todo lo que llegaba a la be puede seguir por ge o por hache. Por eso, donde había una flecha, ahora hay dos. Y se agrega la identidad de la ce.
-- Desde $d$ | Todo lo que llegaba a $c$ se alarga con $k$. Y se agrega $\P{1_d}$. | Y desde el último objeto, todo lo que llegaba a la ce se alarga con la última flecha. También se agrega su propia identidad.
+- Desde $d$ | Todo lo que llegaba a $c$ se alarga con $k$. Y se agrega $\P{1_d}$. | Y desde el último objeto, todo lo que llegaba a la ce puede seguir por la última flecha. También se agrega su propia identidad.
 + Encuentra el objeto cuyo perfil es 2, 2, 1, 0. | Es $c$. Los cuatro perfiles son distintos, así que con el perfil se sabe de quién se trata.
 @ El funtor $H_x$. | Dado un objeto $x$ de $\C$,
 = H_x=\C(\_,x)\colon\C\op\to\Set
