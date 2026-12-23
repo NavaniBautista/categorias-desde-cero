@@ -167,6 +167,8 @@ p strong,li strong{font-weight:700}
 .definicion p:first-of-type{display:inline}
 .definicion .ecuacion{margin:.55em 0}
 .definicion .puntos{margin:.6rem 0}
+.diagrama{display:block;max-width:100%;height:auto;margin:1.25rem auto;overflow:visible}
+.definicion .diagrama{margin:1.1rem auto .9rem}
 .caja{background:var(--acento-s);border-left:4px solid var(--acento);border-radius:3px 9px 9px 3px;padding:.8rem 1.2rem;margin:1.4rem 0;font-size:1.09rem;line-height:1.58}
 .caja>b:first-child{color:var(--acento)}
 .caja.ojo{background:var(--alerta-s);border-color:var(--alerta-c)}
@@ -239,7 +241,7 @@ details[open]>summary .baja-icono{transform:rotate(180deg)}
 .lab{font:1rem/1.45 var(--sf)}
 .arte{display:grid;gap:.6rem 1.4rem;margin:.8rem 0 .4rem;background:var(--lamina);border:1px solid var(--linea);border-radius:14px;padding:clamp(.7rem,1.8vw,1.3rem)}
 .arte.una{justify-items:center}
-.arte.una .panel{width:100%;max-width:47rem}
+.arte.una .panel{width:100%;max-width:50rem}
 .arte.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
 .panel{position:relative;min-width:0}
 .tinta{content-visibility:auto}
@@ -248,7 +250,7 @@ details[open]>summary .baja-icono{transform:rotate(180deg)}
 .panel text{font-variant-numeric:tabular-nums}
 svg .mi{font-family:KaTeX_Math,'Times New Roman',serif;font-style:italic}
 svg .mr{font-family:KaTeX_Main,'Times New Roman',serif;font-style:normal}
-svg .mc{font-family:KaTeX_Caligraphic,cursive}
+svg .mc{font-family:KaTeX_Script,cursive}
 svg .mb{font-family:KaTeX_AMS,serif}
 svg .mn{font-family:KaTeX_Main,serif;font-weight:700}
 svg .rm{font-family:var(--rm);font-weight:700}
@@ -445,14 +447,17 @@ dialog::backdrop{background:#10131f73}
 }
 @media(max-width:44rem){
  article{font-size:1.1rem;padding-inline:1.1rem}
- .escena,.juego,.plano,.parte{width:calc(100vw - 2.2rem)}
+ .escena,.juego,.plano,.parte{width:100%;left:0;transform:none}
  .alta nav{padding:0 .9rem;gap:.5rem}
  #menuBtn{font-size:0;gap:0;width:2.75rem;justify-content:center}
  #buscarBtn span,#buscarBtn kbd{display:none}
  .mantel{padding-inline:1.1rem}
  .firma{padding-inline:1.1rem}
  .arte.dos{grid-template-columns:minmax(0,1fr)}
- .arte{padding:.6rem .5rem;border-radius:11px}
+ /* En el teléfono el dibujo llega a las orillas de la pantalla y su letra chica crece. */
+ .arte{margin-inline:-1.1rem;padding:.6rem .2rem;border-radius:0;border-inline:0}
+ #visor .arte{margin-inline:-.6rem}
+ .tinta{--l:1.2;--m:1.12}
  .escena{grid-template-columns:minmax(0,1fr);gap:.5rem}
  .guion{grid-template-columns:minmax(0,1fr);gap:.5rem}
  .guion .mando{order:2;justify-content:center;gap:1rem}
@@ -496,4 +501,5 @@ dialog::backdrop{background:#10131f73}
 .leyenda i{height:5px;border-radius:9px;background:var(--c)}
 .leyenda i.raya{background:repeating-linear-gradient(to right,var(--c) 0 .5rem,transparent .5rem .8rem)}
 .guia+.guia{margin-top:0;border-top:0}
-.lee .cal{font-family:KaTeX_Caligraphic,cursive;font-style:normal}
+.lee .cal,.mandos .cal{font-family:KaTeX_Script,cursive;font-style:normal;font-weight:400;padding-right:.12em}
+.lee .piz,.mandos .piz{font-family:KaTeX_AMS,serif;font-style:normal;font-weight:400}
