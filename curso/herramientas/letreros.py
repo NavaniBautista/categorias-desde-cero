@@ -2,7 +2,8 @@
 """Busca letreros encimados, cruzados por una línea o fuera del cuadro.
 
     python3 curso/herramientas/letreros.py               todas las figuras
-    python3 curso/herramientas/letreros.py subasta,veto  algunas
+    python3 curso/herramientas/letreros.py mapa,familia  algunas
+    python3 curso/herramientas/letreros.py --telefono    al ancho de un teléfono, donde la letra chica crece
 
 Recorre cada paso de cada figura y mueve cada control por separado. Necesita Playwright con Chrome.
 """
@@ -70,14 +71,14 @@ window.recorre = async nombre => {
 
 
 async def main():
-    solo = set(sys.argv[1].split(',')) if len(sys.argv) > 1 else None
+    telefono = '--telefono' in sys.argv; nombres = [a for a in sys.argv[1:] if a[0] != '-']; solo = set(nombres[0].split(',')) if nombres else None
     clase = type('Mudo', (http.server.SimpleHTTPRequestHandler,), {'log_message': lambda *_: None})
     sitio = http.server.ThreadingHTTPServer(('127.0.0.1', 0), partial(clase, directory=str(DOCS)))
     threading.Thread(target=sitio.serve_forever, daemon=True).start()
     total = 0
     async with async_playwright() as p:
         navegador = await p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
-        contexto = await navegador.new_context(viewport={'width': 1280, 'height': 900}, reduced_motion='reduce')
+        contexto = await navegador.new_context(viewport={'width': 390, 'height': 844} if telefono else {'width': 1280, 'height': 900}, reduced_motion='reduce')
         pagina = await contexto.new_page()
         await pagina.goto(f'http://127.0.0.1:{sitio.server_port}/')
         await pagina.evaluate('document.fonts.ready.then(() => 0)')

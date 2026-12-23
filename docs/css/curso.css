@@ -445,14 +445,17 @@ dialog::backdrop{background:#10131f73}
 }
 @media(max-width:44rem){
  article{font-size:1.1rem;padding-inline:1.1rem}
- .escena,.juego,.plano,.parte{width:calc(100vw - 2.2rem)}
+ .escena,.juego,.plano,.parte{width:100%;left:0;transform:none}
  .alta nav{padding:0 .9rem;gap:.5rem}
  #menuBtn{font-size:0;gap:0;width:2.75rem;justify-content:center}
  #buscarBtn span,#buscarBtn kbd{display:none}
  .mantel{padding-inline:1.1rem}
  .firma{padding-inline:1.1rem}
  .arte.dos{grid-template-columns:minmax(0,1fr)}
- .arte{padding:.6rem .5rem;border-radius:11px}
+ /* En el teléfono el dibujo llega a las orillas de la pantalla y su letra chica crece. */
+ .arte{margin-inline:-1.1rem;padding:.6rem .2rem;border-radius:0;border-inline:0}
+ #visor .arte{margin-inline:-.6rem}
+ .tinta{--l:1.2;--m:1.12}
  .escena{grid-template-columns:minmax(0,1fr);gap:.5rem}
  .guion{grid-template-columns:minmax(0,1fr);gap:.5rem}
  .guion .mando{order:2;justify-content:center;gap:1rem}

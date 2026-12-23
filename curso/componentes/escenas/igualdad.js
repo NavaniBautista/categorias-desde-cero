@@ -34,7 +34,7 @@ export const distancias=escena({
 });
 
 // ---------- 3.2 Para todo y existe ----------
-const QUIEN=['Sol','Luna','Beto','Caro'],PAN=['concha','oreja','cuerno','puerquito'];
+const QUIEN=['Sol','Luna','Beto','Caro'],PAN=['concha','oreja','cuerno','dona'];
 const M0=[1,0,1,0, 0,0,0,0, 0,1,1,0, 0,0,1,1],fila=(m,i)=>[0,1,2,3].map(j=>m[4*i+j]>.5),col=(m,j)=>[0,1,2,3].map(i=>m[4*i+j]>.5);
 const frases=m=>[[0,1,2,3].every(i=>fila(m,i).some(Boolean)),[0,1,2,3].some(j=>col(m,j).every(Boolean)),[0,1,2,3].some(i=>fila(m,i).every(Boolean))];
 const FRASE=['A cada quien le gusta algún pan','Hay un pan que les gusta a todos','Hay alguien a quien le gustan todos'],SIMB=['∀x\u00a0∃y\u00a0\u00a0(x→y)','∃y\u00a0∀x\u00a0\u00a0(x→y)','∃x\u00a0∀y\u00a0\u00a0(x→y)'];
@@ -54,7 +54,7 @@ export const cuantores=escena({
   c+=op(f[1],veces(4,j=>{const ok=col(m,j).every(Boolean);return ok?rect(x0+j*a+1,y0-3,a-2,4*l+6,'none',C.S,3.4,9):''}).join('')||'');
   c+=op(f[2],veces(4,i=>{const ok=fila(m,i).every(Boolean);return ok?rect(x0-2,y0+i*l+1,4*a+4,l-2,'none',C.S,3.4,9):''}).join('')||'');
   const X=384;
-  c+=FRASE.map((s,i)=>{const y=92+i*78;return op(f[i],rect(X-12,y-28,284,62,C.Ps,'none',0,10))+juicio(X+4,y-5,F[i]?1:0,s,{t:15.5})+mat(X+24,y+23,SIMB[i],{t:20,ancla:'start',color:C.grafito})}).join('');
+  c+=FRASE.map((s,i)=>{const y=92+i*78;return op(f[i],rect(X-12,y-28,314,62,C.Ps,'none',0,10))+juicio(X+4,y-5,F[i]?1:0,s,{t:15.5})+mat(X+24,y+23,SIMB[i],{t:20,ancla:'start',color:C.grafito})}).join('');
   c+=texto(x0+2*a,y0+4*l+30,'pulsa una casilla para cambiar un gusto',C.suave,14);
   return [lamina('',c,{w:680,h:330,desc:'Una tabla de quién come qué pan y tres frases que pueden ser ciertas o falsas'})];
  },

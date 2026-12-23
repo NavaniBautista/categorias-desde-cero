@@ -13,14 +13,14 @@ export const paletas=escena({
  controles:[],sueltos:['m'],
  inicio:{m:F0,t:0},libre:{t:1},ajuste:{m:F0,t:1},
  pasos:[{ms:1700,a:{t:1}},{ms:1400,a:{m:[1,0,0, 0,1,0, 1,1,0, 0,0,1]}},{ms:1400,a:{m:[1,0,0, 0,1,0, 0,1,0, 0,0,1]}},{ms:1500,a:{m:[1,0,0, 0,1,0, 0,1,0, 0,1,0]}}],
- zonas:({m})=>veces(12,k=>({x:466+(k%3)*48,y:70+Math.floor(k/3)*46,w:46,h:44,nombre:`${NINOS[Math.floor(k/3)]} y la de ${SABOR[k%3]}: ${m[k]>.5?'sí':'no'}. Cambiar`,puesta:m[k]>.5,parche:{m:m.map((q,i)=>i===k?(q>.5?0:1):q)},ms:260})),
+ zonas:({m})=>veces(12,k=>({x:462+(k%3)*54,y:70+Math.floor(k/3)*46,w:52,h:44,nombre:`${NINOS[Math.floor(k/3)]} y la de ${SABOR[k%3]}: ${m[k]>.5?'sí':'no'}. Cambiar`,puesta:m[k]>.5,parche:{m:m.map((q,i)=>i===k?(q>.5?0:1):q)},ms:260})),
  dibuja({m,t}){
   const A=veces(4,i=>[100,82+i*62]),B=veces(3,j=>[322,98+j*78]);
   let c=bolsa(34,48,132,266,{n:'A',T:'X',r:44})+bolsa(262,48,120,266,{n:'B',T:'Y',r:44});
   c+=m.map((q,k)=>{const i=Math.floor(k/3),j=k%3,malo=elec(m,i).length>1;return va(A[i],B[j],{T:malo?'Q':'X',ra:46,rb:27,g:3.4,u:fase(t,i/6,i/6+.45),o:q})}).join('');
   c+=A.map((p,i)=>persona(p[0]-20,p[1]+2,{e:.76,color:elec(m,i).length===1?C.Xt:C.Q})+texto(p[0]+1,p[1]+7,NINOS[i],C.tinta,15.5,'start','font-weight="600"')).join('')+B.map((p,j)=>paleta(p[0],p[1]-3,TS[j])).join('');
-  c+=SABOR.map((s,j)=>texto(489+j*48,60,s,C.grafito,14)).join('')+NINOS.map((s,i)=>texto(458,98+i*46,s,C.grafito,15,'end')).join('');
-  c+=veces(12,k=>{const i=Math.floor(k/3),j=k%3,x=466+j*48,y=70+i*46;return rect(x+1,y+1,44,42,C.caja,C.linea,1.5,8)+op(m[k],rect(x+1,y+1,44,42,C[TS[j]+'s'],C[TS[j]],2.4,8)+punto(x+23,y+22,8,C[TS[j]]))}).join('');
+  c+=SABOR.map((s,j)=>texto(488+j*54,60,s,C.grafito,14)).join('')+NINOS.map((s,i)=>texto(454,98+i*46,s,C.grafito,15,'end')).join('');
+  c+=veces(12,k=>{const i=Math.floor(k/3),j=k%3,x=462+j*54,y=70+i*46;return rect(x+1,y+1,50,42,C.caja,C.linea,1.5,8)+op(m[k],rect(x+1,y+1,50,42,C[TS[j]+'s'],C[TS[j]],2.4,8)+punto(x+26,y+22,8,C[TS[j]]))}).join('');
   const cu=[0,1,2,3].map(i=>elec(m,i).length);
   c+=juicio(420,284,cu.every(q=>q>=1)?1:0,'cada quien elige',{t:16})+juicio(420,312,cu.every(q=>q<=1)?1:0,'nadie elige dos',{t:16});
   return [lamina('',c,{w:640,h:340,desc:'Cuatro niños y tres sabores de paleta'})];
@@ -155,7 +155,7 @@ export const continua=escena({
 const redes=S=>{const p=Math.round(S.p),q=Math.round(S.q);return [[[1,p],[2,1],[0,1]],[[1,q,1],[0,1,2]]]};
 export const matrices=escena({
  tam:[660,350],
- controles:[barra('p','Caminos de 2 a 1',0,3,1,'X'),barra('q','Caminos de 2 a 1, segundo tramo',0,3,1,'Y'),elige('i','Salir de',['1','2'],'X'),elige('k','Llegar a',['1','2'],'Y')],
+ controles:[barra('p','De la salida 2 a la escala 1',0,3,1,'X'),barra('q','De la escala 2 a la llegada 1',0,3,1,'Y'),elige('i','Salir de',['1','2'],'X'),elige('k','Llegar a',['1','2'],'Y')],
  inicio:{p:1,q:2,i:[1,0],k:[1,0],t:0,s:0,m:0},libre:{t:1,s:1,m:1},ajuste:{p:1,q:2,i:[1,0],k:[1,0],t:1,s:1,m:1},
  pasos:[{ms:1500,a:{t:1}},{ms:1600,a:{s:1}},{ms:1700,a:{m:1}},{ms:1600,a:{i:[0,1]}},{ms:1600,a:{k:[0,1]}}],
  dibuja({p,q,i,k,t,s,m}){

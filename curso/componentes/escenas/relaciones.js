@@ -67,7 +67,7 @@ export const simetrias=escena({
   let c=triangulo(X[0],y,r,uno_,k,t>2&&t<3?u3:0)
    +va([X[0],y+20],[X[1],y+20],{...fl,T:'X',n:'f',u:u1})+triangulo(X[1],y,r,uno_,i,u1,.25+.75*fase(t,0,.2),'X')+op(u1,fuerte(X[1],y+82,SIM[i],C.Xt,16))
    +va([X[1],y+20],[X[2],y+20],{...fl,T:'Y',n:'g',u:u2})+triangulo(X[2],y,r,dos,j,u2,fase(t,1,1.2),'Y')+op(u2,fuerte(X[2],y+82,SIM[j],C.Yt,16));
-  c+=va([X[0],y+40],[X[2],y+40],{T:'R',n:'[Y:g]∘[X:f]',c:-62,ra:66,rb:68,g:3.6,t:23,u:u3,lado:-1,sep:18})+op(u3,fuerte(X[1]+58,y+131,'= '+SIM[k],C.Rt,18,'start'));
+  c+=va([X[0],y+40],[X[2],y+40],{T:'R',n:'[Y:g]∘[X:f]',c:-62,ra:66,rb:88,g:3.6,t:23,u:u3,lado:-1,sep:18})+op(u3,fuerte(X[1]+58,y+131,'= '+SIM[k],C.Rt,18,'start'));
   return [lamina('',c,{w:640,h:320,desc:'Un triángulo con las esquinas numeradas se mueve dos veces'})];
  },
  lee({f,g}){const i=cual(f),j=cual(g),k=cualPerm(comp(PERM[j],PERM[i])),r=cualPerm(comp(PERM[i],PERM[j]));return `${SIM[i][0].toUpperCase()+SIM[i].slice(1)} y luego ${SIM[j]} es lo mismo que <b>${SIM[k]}</b>. ${k===r?'En el otro orden sale igual.':`En el otro orden sale ${SIM[r]}.`}`},

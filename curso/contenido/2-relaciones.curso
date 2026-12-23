@@ -5,11 +5,11 @@
 Sol tiene una hermana, Luna. Su mamá se llama Inés y su papá, Raúl. En lugar de escribir párrafos sobre la familia, se puede dibujar una flecha por cada relación. La flecha «mamá» sale de Sol y llega a Inés.
 Una flecha tiene **dirección**. Que Inés sea la mamá de Sol no se puede leer al revés. Y dos flechas seguidas producen una relación nueva, aunque nadie la haya dibujado.
 % familia | La familia de Sol | Sigue una flecha azul y luego una rosa. La morada punteada es la relación que resulta. | ¿Qué relación se forma al seguir dos flechas?
-- Una flecha | La flecha «mamá» lleva de Sol a Inés. Tiene un principio, un final y un nombre.
-- Dos flechas | Inés también tiene mamá. La punta de la primera flecha es el lugar donde empieza la segunda.
-- Una sola relación | La mamá de la mamá es la abuela. Dos flechas se resumen en una, y esa se llama la **compuesta**.
-- Con otra al principio | La mamá de la hermana es la misma mamá. Dos caminos distintos terminan siendo la misma flecha.
-- De regreso | La hermana de la hermana de Sol es Sol. Hay compuestas que te dejan donde empezaste.
+- Una flecha | La flecha azul, «mamá», lleva de Sol a Inés. Tiene un principio, un final y un nombre. | Esta es la familia de Sol. La flecha azul se llama mamá, y va de Sol hacia Inés. Como toda flecha, tiene un principio, un final y un nombre.
+- Dos flechas | Inés también tiene mamá, Elena. La segunda flecha empieza justo donde termina la primera. | Inés también tiene mamá. Es Elena. La flecha rosa empieza justo donde terminó la azul.
+- Una sola relación | La mamá de la mamá es la abuela. Las dos flechas se resumen en una, la morada, y esa se llama la **compuesta**. | La mamá de la mamá es la abuela. Las dos flechas se resumen en una sola, la morada punteada, que va directo de Sol a Elena. Se llama la compuesta.
+- Otro camino hacia Inés | Ahora se va primero con la hermana y luego con su mamá. Se llega otra vez a Inés. Dos caminos distintos pueden dar la misma flecha. | Ahora vamos primero con la hermana, Luna, y luego con su mamá. Llegamos otra vez a Inés. Dos caminos distintos pueden dar la misma flecha.
+- De regreso | La hermana de la hermana de Sol es Sol. El lazo dorado sale de ella y regresa a ella. | ¿Y la hermana de la hermana? Es la propia Sol. El lazo dorado sale de ella y regresa a ella. Hay compuestas que te dejan donde empezaste.
 + Llega a una tía de Sol siguiendo dos flechas. | La hermana de la mamá, o la hermana del papá. El orden importa, porque la mamá de la hermana es otra persona.
 La compuesta se escribe con un circulito, $\Y{\text{hermana}}\circ\X{\text{mamá}}$, y se lee **de derecha a izquierda**, primero mamá y después hermana. Al principio se siente al revés. En español pasa lo mismo cuando decimos «la hermana de la mamá de Sol», donde lo primero que se busca es lo último que se dijo.
 !! El orden cuenta | La hermana de la mamá es una tía. La mamá de la hermana es la mamá. Son las mismas dos flechas en otro orden y dan resultados distintos.
@@ -20,12 +20,12 @@ Hay relaciones para las que ya existe una palabra, como *abuela* o *tía*, y otr
 ## simetria | Una cosa relacionada consigo misma | Simetría | 5
 Las flechas no siempre van de una cosa a otra. También pueden salir de un objeto y regresar a él. Las **simetrías** son el mejor ejemplo. Son los movimientos que dejan una figura ocupando el mismo lugar.
 Recorta un triángulo de lados iguales y numera sus esquinas para seguirles la pista. Puedes girarlo un tercio de vuelta, girarlo dos tercios, voltearlo sobre cualquiera de sus tres ejes o dejarlo quieto. Son seis movimientos en total, y dos seguidos siempre equivalen a otro de los seis.
-% simetrias | Dos movimientos seguidos | La flecha azul hace un movimiento y la rosa, otro. La morada hace los dos de un jalón. | ¿Qué movimiento resulta de hacer dos?
-- Primero un giro | El triángulo da un tercio de vuelta. La esquina 1 ya no está arriba, pero la silueta es la misma.
-- Luego un volteo | Sobre lo que quedó, se voltea alrededor de la línea vertical. Se intercambian las dos esquinas de abajo.
-- De un jalón | El resultado también se consigue con un solo volteo. Dos flechas siempre se resumen en una de las seis.
-- En el otro orden | Si primero se voltea y luego se gira, el resultado es otro. Con simetrías, $g\circ f$ y $f\circ g$ no tienen por qué coincidir.
-- Dos volteos | Cada volteo le da la vuelta al papel. Con dos, el papel queda otra vez de frente, así que el resultado es un giro.
+% simetrias | Dos movimientos seguidos | La flecha azul hace un movimiento y la rosa, otro. La morada hace los dos de un jalón. Cada volteo lleva el nombre de su eje, la línea punteada. | ¿Qué movimiento resulta de hacer dos?
+- Primero un giro | El triángulo da un tercio de vuelta. El 1 ya no está arriba, pero la silueta es la misma. | Primero, un giro. El triángulo da un tercio de vuelta. El uno ya no está arriba, pero la silueta es exactamente la misma. Por eso es una simetría.
+- Luego un volteo | Se voltea sobre la línea punteada. La esquina de arriba se queda y las dos de abajo cambian de lugar. | Luego, un volteo sobre la línea punteada. La esquina de arriba se queda en su lugar, y las dos de abajo se intercambian.
+- De un jalón | Un solo movimiento, el volteo derecho, lleva del primer triángulo al último. Dos movimientos seguidos siempre equivalen a uno de los seis. | ¿Se puede pasar del primer triángulo al último de un jalón? Sí, con un solo volteo, el derecho. Dos movimientos seguidos siempre equivalen a uno de los seis.
+- En el otro orden | Primero el volteo y luego el giro. Ahora resulta el volteo izquierdo, que es otro. Con las simetrías, el orden importa. | Hagamos lo mismo en el otro orden. Primero el volteo y luego el giro. Ahora resulta el volteo izquierdo, que es otro. Con las simetrías, el orden importa.
+- Dos volteos | Cada volteo le da la vuelta al papel. Con dos queda otra vez de frente, así que el resultado es un giro. | ¿Y si hacemos dos volteos? Cada uno le da la vuelta al papel. Después de dos, el papel queda otra vez de frente. Por eso el resultado es un giro.
 + Consigue un giro usando dos volteos distintos. | Cualquier pareja de volteos distintos sirve. Dos volteos iguales, en cambio, se cancelan.
 El movimiento «nada» parece inútil, pero hace falta. Es lo que resulta al girar tres veces un tercio, o al voltear dos veces sobre el mismo eje. Sin él habría compuestas sin nombre.
 : Lo que hay aquí | Un objeto, el triángulo. Seis flechas que salen de él y regresan a él. Una manera de componerlas. Una que no hace nada. Guarda esta lista, porque es casi la definición de categoría.
@@ -36,11 +36,11 @@ El movimiento «nada» parece inútil, pero hace falta. Es lo que resulta al gir
 Entre números también hay flechas. Pongamos una de $a$ hacia $b$ cuando $a$ **divide** a $b$, es decir, cuando $b$ es un múltiplo de $a$. Se escribe $a\mid b$. Por ejemplo, $3\mid 12$, pero 5 no divide a 12.
 Si dibujamos así todos los divisores de 12, el papel se llena de flechas. Pero muchas sobran. Como 2 divide a 4 y 4 divide a 12, ya se sabe que 2 divide a 12. Basta con dibujar los saltos que no se pueden partir en otros más chicos, los que multiplican por un número primo.
 % divisores | Un número visto por dentro | Cada primo es una dirección con su color. Subir por una flecha es multiplicar por ese primo. | ¿Qué forma tiene un número?
-- Los divisores de 12 | Hacia un lado se multiplica por 2 y hacia el otro por 3. Los seis divisores forman una cuadrícula.
-- Las que no se dibujan | De 1 a 12 hay una flecha, pero se deduce de las otras. Hay varios caminos y todos son la misma relación.
-- Un solo primo | En 8 = 2³ solo hay una dirección. El dibujo es una torre.
-- Tres primos | En 30 = 2·3·5 hay tres direcciones. El dibujo ya necesita profundidad y sale un cubo.
-- Una caja | En 60 hay un 2 de más. El cubo se alarga en la dirección del 2.
+- Los divisores de 12 | Subir a la izquierda es multiplicar por 2 y subir a la derecha, por 3. Los seis divisores forman una cuadrícula. | Estos son los divisores de doce. Subir a la izquierda es multiplicar por dos, y subir a la derecha, multiplicar por tres. Los seis divisores forman una cuadrícula.
+- La que no se dibuja | El 1 también divide al 12, pero esa flecha se deduce de las otras. Por cualquier camino que subas, es la misma. | El uno también divide al doce, así que hay una flecha entre ellos, la punteada. Pero no hace falta dibujarla. Se deduce de las otras, y por cualquier camino que subas es la misma.
+- Un solo primo | En 8 = 2³ solo hay una dirección. El dibujo es una torre. | El ocho es dos por dos por dos. Solo usa un primo, así que solo hay una dirección. Su dibujo es una torre.
+- Tres primos | En 30 = 2·3·5 hay tres direcciones. El dibujo necesita profundidad y sale un cubo. | El treinta es dos por tres por cinco. Son tres primos y tres direcciones, así que el dibujo necesita profundidad. Sale un cubo.
+- Una caja | En 60 hay un 2 de más. El cubo se alarga en la dirección del 2. | El sesenta tiene los mismos primos, y un dos de más. El cubo se alarga en la dirección del dos, y queda una caja.
 + Encuentra otro número cuyo dibujo sea un cubo. | Hace falta que sea el producto de tres primos distintos. Además del 30 sirven 42, 66 y 70.
 El 30 y el 42 no se parecen como números, pero sus dibujos son **el mismo cubo**. Solo cambian los nombres de las esquinas. Es el truco de la lección 1.2 otra vez. Lo que importa es cómo están conectados.
 Eugenia Cheng aprovecha ese cubo para hablar de la sociedad. En lugar de los primos 2, 3 y 5 pone tres privilegios distintos y el dibujo muestra quién tiene qué ventaja sobre quién, y también quiénes no se pueden comparar[@1]. El dibujo es el mismo porque la estructura es la misma.
@@ -51,11 +51,11 @@ Eugenia Cheng aprovecha ese cubo para hablar de la sociedad. En lugar de los pri
 ## cuadrilateros | Cuando uno es caso de otro | Cuadriláteros | 5
 En la primaria se aprenden los nombres de las figuras de cuatro lados. Lo que casi nunca se dice es que esos nombres están **relacionados**. Un cuadrado también es un rectángulo, un rectángulo también es un paralelogramo. Esa relación, «es un caso de», se puede dibujar con flechas.
 % cuadrilateros | El cuadrado es muchas cosas | Mueve la figura y observa cuál nombre se enciende. Las flechas moradas señalan todo lo demás que también es. | ¿Cuántos nombres le quedan a una misma figura?
-- Cuatro lados | Sin ninguna condición, solo es un cuadrilátero. Es el nombre más general y de él no sale ninguna flecha.
-- Lados opuestos paralelos | Con esa condición ya es un paralelogramo. Ganó un nombre y no perdió el anterior.
-- Ángulos rectos | Al enderezarse se vuelve rectángulo. También es paralelogramo y cuadrilátero, porque basta con seguir las flechas.
-- Lados iguales | Por el otro camino está el rombo, con los cuatro lados iguales y sin ángulos rectos.
-- Las dos cosas a la vez | Si es rectángulo y también rombo, es un cuadrado. Desde ahí se llega a todos los demás nombres.
+- Cuatro lados | Si no se pide nada más, solo es un cuadrilátero. Es el nombre más general y de él no sale ninguna flecha. | Una figura de cuatro lados, sin pedirle nada más, es un cuadrilátero. Es el nombre más general de todos. Por eso está hasta arriba, y de él no sale ninguna flecha.
+- Lados opuestos paralelos | Con esa condición ya es un paralelogramo. Ganó un nombre y no perdió el anterior. | Si los lados opuestos son paralelos, ya es un paralelogramo. Ganó un nombre nuevo y no perdió el anterior. Sigue siendo un cuadrilátero.
+- Ángulos rectos | Al enderezarse se vuelve rectángulo. Las flechas moradas dicen que también es paralelogramo y cuadrilátero. | Al enderezar sus ángulos se vuelve un rectángulo. Sigue las flechas moradas. También es paralelogramo, y también es cuadrilátero.
+- Lados iguales | Por el otro camino está el rombo, con los cuatro lados iguales y sin ángulos rectos. | Por el otro lado está el rombo. Tiene los cuatro lados iguales, pero sus ángulos no son rectos. Entre rombo y rectángulo no hay flecha. Ninguno es un caso del otro.
+- Las dos cosas a la vez | Si es rectángulo y también rombo, es un cuadrado. Desde ahí las flechas llegan a todos los demás nombres. | Y si la figura es rectángulo y rombo a la vez, es un cuadrado. Desde él las flechas llegan a todos los demás nombres. El cuadrado es muchas cosas.
 + Haz una figura que sea rombo y rectángulo a la vez. | Es el cuadrado. En el dibujo está justo debajo de los dos, y esa posición no es casualidad. Volverá en el capítulo 11.
 Las flechas van de lo más **específico** a lo más **general**. Subir es olvidar una condición. Por eso el cuadrado, que cumple más condiciones, queda abajo y tiene más flechas de salida.
 Entre el rectángulo y el rombo no hay flecha en ningún sentido. Ninguno es un caso del otro. En los números siempre se puede decir cuál de dos es mayor. Aquí no siempre se puede comparar, y eso no es un defecto. Es información.

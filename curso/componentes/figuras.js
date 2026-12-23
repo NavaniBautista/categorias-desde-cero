@@ -1,11 +1,13 @@
 // Reproductor de escenas: explicación por pasos, controles que siempre responden y un reto que se comprueba solo.
 import {xml,entre,suave,valorEn,indiceDe,cual,uno,rotula} from './dibujo.js';
 import {mezclar,igual} from './guion.js';
+import {narrador} from './voz.js';
 
 export const quietud=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
 const espera=ms=>Math.max(1700,900+ms);
+// La ventana de cada panel: dónde empieza y cuánto mide.
 const medidas=e=>e.tam||[520,340];
-const panelTam=(e,i)=>Array.isArray(medidas(e)[0])?medidas(e)[i]:medidas(e);
+const ventana=(e,i)=>e.vista||[0,0,...(Array.isArray(medidas(e)[0])?medidas(e)[i]:medidas(e))];
 
 const mando=(nombre,p,S)=>{
  const id='mando-'+nombre+'-'+p.clave,color=`style="--c:var(--${p.tipo});--ct:var(--${p.tipo}t);--cs:var(--${p.tipo}s)`;
@@ -20,14 +22,14 @@ const mando=(nombre,p,S)=>{
 // HTML inicial: muestra el paso más representativo y todo el relato se puede leer sin JavaScript.
 export function panelInicial(nombre,e,{iconos,pregunta,relato,reto}){
  const S=e.base,n=relato.length;
- const arte=e.dibuja(S).map((p,i)=>{const [w,h]=panelTam(e,i);return p.startsWith('<svg')?`<div class="panel"><div class="tinta" style="aspect-ratio:${w}/${h}">${p}</div></div>`:`<div class="panel texto"><div class="tinta libre">${p}</div></div>`}).join('');
+ const arte=e.dibuja(S).map((p,i)=>{const [,,w,h]=ventana(e,i);return p.startsWith('<svg')?`<div class="panel"><div class="tinta" style="aspect-ratio:${w}/${h}">${p}</div></div>`:`<div class="panel texto"><div class="tinta libre">${p}</div></div>`}).join('');
  const marcas=relato.map(({titulo},i)=>`<button type="button" class="tramo" aria-label="Paso ${i+1} de ${n}. ${titulo.llano}" title="${titulo.llano}"><i></i></button>`).join('');
- const dicho=relato.map(({titulo,texto,voz})=>`<li data-voz="${xml(voz)}"><strong>${titulo.html}</strong><span>${texto}</span></li>`).join('');
+ const dicho=relato.map(({titulo,texto,voz,dura})=>`<li data-voz="${xml(voz)}"${dura?` data-dura="${dura}"`:''}><strong>${titulo.html}</strong><span>${texto}</span></li>`).join('');
  const mandos=e.controles.map(p=>mando(nombre,p,S)).join('');
  const accion=e.accion?`<button type="button" class="lanzar">${iconos.play}<span>${xml(e.accion.nombre)}</span></button>`:'';
  return `<div class="lab"><div class="arte ${e.forma}">${arte}</div>
 <div class="guion"><div class="mando"><button type="button" class="redondo antes" aria-label="Paso anterior">${iconos.izq}</button><button type="button" class="toca" aria-label="Reproducir la explicación">${iconos.pausa}${iconos.play}${iconos.otra}</button><button type="button" class="redondo despues" aria-label="Paso siguiente">${iconos.der}</button></div>
-<div class="relato"><div class="tramos" role="group" aria-label="Pasos de la explicación">${marcas}</div><ol aria-live="polite"><li class="pregunta activo"><strong>${pregunta}</strong><span>Pulsa ▶ para ver la explicación en ${n} pasos o avanza con las flechas a tu ritmo.</span></li>${dicho}</ol></div></div>
+<div class="relato"><div class="tramos" role="group" aria-label="Pasos de la explicación">${marcas}</div><ol aria-live="polite"><li class="pregunta activo"><strong>${pregunta}</strong><span>Pulsa ▶ para ver y oír la explicación en ${n} pasos, o avanza con las flechas a tu ritmo.</span></li>${dicho}</ol></div></div>
 <div class="explora"><h4>Explora</h4><div class="mandos">${mandos}${accion}<p class="lee" aria-live="off">${e.lee(S)}</p></div></div>
 <div class="reto"><h4>Reto</h4><p><span class="meta">${reto.texto}</span> <span class="logro" hidden>${iconos.check}${reto.listo}</span></p></div></div>`;
 }
@@ -35,8 +37,8 @@ export function panelInicial(nombre,e,{iconos,pregunta,relato,reto}){
 export function montar(catalogo,almacen,{alEmpezar=()=>{}}={}){
  const visor=document.getElementById('visor'),hueco=visor.querySelector('.visor-hueco');
  const jugadores=[],ritmos=[1,1.5,.6];
- let activo=null,abierto=null,ritmo=1,habla=false,voces=[];
- const sinte=globalThis.speechSynthesis;
+ let activo=null,abierto=null,ritmo=1,habla=almacen.voz;
+ const narra=narrador();
  const calma=()=>Boolean(quietud?.matches);
 
  function jugador(el){
@@ -49,15 +51,15 @@ export function montar(catalogo,almacen,{alEmpezar=()=>{}}={}){
   const barras=controles.filter(p=>p.clase==='barra').map(p=>{const caja=lab.querySelector('input[data-clave="'+p.clave+'"]');return {p,caja,sale:caja.nextElementSibling,visto:null}});
   const eligen=controles.filter(p=>p.clase==='elige').map(p=>({p,botones:[...lab.querySelectorAll('button[data-clave="'+p.clave+'"]')],visto:null}));
   const final=i=>calma()?e.quieto(i):estados[i];
-  let S={...e.base},k=-1,modo='reposo',tarea=null,cuadro=0,pendiente=0;
+  let S={...e.base},k=-1,modo='reposo',tarea=null,cuadro=0,pendiente=0,seguido=false,dicha=null;
 
   // Puntos que se arrastran y zonas que se pulsan: botones encima del dibujo.
   const agarres=asas.map(h=>{
    const b=document.createElement('button');b.type='button';b.className='asa';b.style.setProperty('--c',`var(--${h.tipo||'N'})`);
    b.setAttribute('aria-label',h.nombre+'. Arrástralo o usa las flechas del teclado');
    paneles[h.panel||0].append(b);
-   const [W,H]=panelTam(e,h.panel||0);let tomado=false;
-   const lleva=ev=>{const r=paneles[h.panel||0].querySelector('.tinta').getBoundingClientRect();explorar(ajusta(h.pon(S,(ev.clientX-r.left)/r.width*W,(ev.clientY-r.top)/r.height*H)))};
+   const [X,Y,W,H]=ventana(e,h.panel||0);let tomado=false;
+   const lleva=ev=>{const r=paneles[h.panel||0].querySelector('.tinta').getBoundingClientRect();explorar(ajusta(h.pon(S,X+(ev.clientX-r.left)/r.width*W,Y+(ev.clientY-r.top)/r.height*H)))};
    b.addEventListener('pointerdown',ev=>{if(ev.button)return;tomado=true;b.setPointerCapture?.(ev.pointerId);b.classList.add('tomada');lleva(ev);ev.preventDefault();b.focus({preventScroll:true})});
    b.addEventListener('pointermove',ev=>{if(tomado)lleva(ev)});
    for(const t of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(t,()=>{tomado=false;b.classList.remove('tomada')});
@@ -87,12 +89,12 @@ export function montar(catalogo,almacen,{alEmpezar=()=>{}}={}){
    }
    for(const q of eligen){const i=cual(S[q.p.clave]);if(q.visto!==i){q.visto=i;q.botones.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}}
    for(const {h,b} of agarres){
-    const p=h.donde(S),[W,H]=panelTam(e,h.panel||0);b.hidden=!p;
-    if(p){b.style.left=p[0]/W*100+'%';b.style.top=p[1]/H*100+'%'}
+    const p=h.donde(S),[X,Y,W,H]=ventana(e,h.panel||0);b.hidden=!p;
+    if(p){b.style.left=(p[0]-X)/W*100+'%';b.style.top=(p[1]-Y)/H*100+'%'}
    }
    if(zonas)zonas(S).forEach((z,i)=>{
-    const b=puestas[i],[W,H]=panelTam(e,z.panel||0),t=b.style;
-    t.left=z.x/W*100+'%';t.top=z.y/H*100+'%';
+    const b=puestas[i],[X,Y,W,H]=ventana(e,z.panel||0),t=b.style;
+    t.left=(z.x-X)/W*100+'%';t.top=(z.y-Y)/H*100+'%';
     if(z.w){t.width=z.w/W*100+'%';t.height=z.h/H*100+'%'}else t.width=2*z.r/W*100+'%';
     if(b.getAttribute('aria-label')!==z.nombre)b.setAttribute('aria-label',z.nombre);
     if('puesta' in z)b.setAttribute('aria-pressed',String(Boolean(z.puesta)));
@@ -133,33 +135,33 @@ export function montar(catalogo,almacen,{alEmpezar=()=>{}}={}){
    boton.setAttribute('aria-label',estado==='si'?'Pausar la explicación':estado==='fin'?'Repetir la explicación':'Reproducir la explicación');
   }
   function entra(i,solo){
-   reclama();alto();modo='guion';k=i;lab.classList.add('en-guion');lab.classList.remove('libre');
+   reclama();alto();modo='guion';k=i;seguido=solo;dicha=null;lab.classList.add('en-guion');lab.classList.remove('libre');
    lee.setAttribute('aria-live','off');muestra(i);luz(solo?'si':'no');
-   const b=pasos[i],falta=difieren(e.en(i,0)),largo=dicho[i+1].getAttribute('data-voz').length*42;
-   const ms=()=>calma()?0:b.ms/ritmo,pausa=()=>espera(largo)/ritmo,lista=[];
+   const b=pasos[i],falta=difieren(e.en(i,0)),li=dicho[i+1],dura=habla?1000*(li.dataset.dura||0):0,lista=[];
+   // Con narración, el movimiento se estira hasta donde alcanza la frase y el paso termina cuando la voz termina.
+   const voz=()=>dura/narra.paso(),ms=()=>{const m=calma()?0:b.ms/ritmo;return dura?Math.min(m*1.9,Math.max(m,voz()*.6)):m};
+   const pausa=()=>dura?Math.max(0,voz()-ms())+500/ritmo:espera(li.textContent.length*42)/ritmo;
+   // Se habla desde el propio toque, porque los teléfonos no dejan empezar el sonido después.
+   if(habla){narra.di(nombre+'-'+(i+1),li.dataset.voz);if(i<n-1)narra.prepara(nombre+'-'+(i+2))}else narra.calla();
    if(falta.length)lista.push(hacia(e.en(i,0),falta,360));
-   let dijo=false;
-   lista.push({ms,paso(u){
-    if(!dijo){dijo=true;di(dicho[i+1])}
-    S={...(u<1?e.en(i,u):final(i))};pinta();llena(i,solo?u*ms()/(ms()+pausa()):u);
-   }});
-   if(solo)lista.push({ms:pausa,aguarda:()=>habla&&sinte?.speaking,paso:u=>llena(i,(ms()+u*pausa())/(ms()+pausa()))});
+   lista.push({ms,paso(u){S={...(u<1?e.en(i,u):final(i))};pinta();llena(i,solo?u*ms()/(ms()+pausa()):u)}});
+   if(solo)lista.push({ms:pausa,aguarda:()=>habla&&narra.hablando(),paso:u=>llena(i,(ms()+u*pausa())/(ms()+pausa()))});
    corre(lista,()=>{llena(i,1);if(solo&&i<n-1)entra(i+1,true);else{luz(i===n-1?'fin':'no');if(activo===yo)activo=null}});
   }
-  function pausa(){if(!tarea)return;tarea.quieta=true;cancelAnimationFrame(cuadro);cuadro=0;luz('no');sinte?.cancel()}
+  function pausa(){dicha=narra.pausa()||dicha;if(!tarea)return;tarea.quieta=true;cancelAnimationFrame(cuadro);cuadro=0;luz('no')}
   function alterna(){
    if(modo==='guion'&&tarea&&!tarea.quieta){pausa();return}
-   if(modo==='guion'&&tarea?.quieta){reclama();tarea.quieta=false;tarea.ult=undefined;luz('si');cuadro=requestAnimationFrame(late);return}
+   if(modo==='guion'&&tarea?.quieta){const m=dicha;reclama();dicha=null;tarea.quieta=false;tarea.ult=undefined;luz('si');if(habla)narra.sigue(m);cuadro=requestAnimationFrame(late);return}
    entra(modo==='guion'&&k<n-1?k+1:modo==='libre'&&k>0&&k<n-1?k:0,true);
   }
   // Avanzar durante un movimiento lo completa. Otra pulsación pasa al paso siguiente.
   function paso(d){
    if(modo==='libre'){entra(Math.max(k,0),false);return}
-   if(d>0&&k>=0&&tarea&&difieren(final(k)).length){alto();sinte?.cancel();S={...final(k)};pinta();llena(k,1);luz(k===n-1?'fin':'no');return}
+   if(d>0&&k>=0&&tarea&&difieren(final(k)).length){alto();S={...final(k)};pinta();llena(k,1);luz(k===n-1?'fin':'no');return}
    const a=k+d;if(a>=0&&a<n)entra(a,false);
   }
   function suelta(){
-   reclama();sinte?.cancel();
+   reclama();narra.calla();dicha=null;
    if(modo==='libre')return;
    modo='libre';lab.classList.add('libre');lab.classList.remove('en-guion');lee.setAttribute('aria-live','polite');luz('no');
    if(k>=0)llena(k,1);
@@ -183,7 +185,7 @@ export function montar(catalogo,almacen,{alEmpezar=()=>{}}={}){
    lista.push({ms:calma()?0:()=>ms/ritmo,paso(u){S={...S,[clave]:de+(hasta-de)*u};pinta()}});
    lanza.classList.add('activo');corre(lista,()=>{lanza.classList.remove('activo');acaba();juzga()});
   }
-  function reinicia(){alto();sinte?.cancel();S={...e.base};k=-1;modo='reposo';lab.classList.remove('libre','en-guion');muestra(-1);marcas.forEach(x=>x.style.setProperty('--u',0));luz('no');pinta()}
+  function reinicia(){alto();narra.calla();dicha=null;S={...e.base};k=-1;modo='reposo';lab.classList.remove('libre','en-guion');muestra(-1);marcas.forEach(x=>x.style.setProperty('--u',0));luz('no');pinta()}
   function reclama(){if(activo&&activo!==yo)activo.pausa();alEmpezar();activo=yo}
 
   boton.addEventListener('click',alterna);
@@ -205,23 +207,10 @@ export function montar(catalogo,almacen,{alEmpezar=()=>{}}={}){
    else explorar({[q.p.clave]:uno(i,q.p.opciones.length)},620);
   }));
   lanza?.addEventListener('click',lanzar);
-  const yo={el,nombre,lab,pausa,alterna,paso,reinicia,pinta,logra,estado:()=>S,explorar};
+  const yo={el,nombre,lab,pausa,alterna,paso,reinicia,pinta,logra,estado:()=>S,explorar,repite(){if(modo==='guion'&&k>=0&&!tarea?.quieta)entra(k,seguido&&Boolean(tarea))}};
   muestra(-1);pinta(true);
   return yo;
  }
-
- // Voz del navegador, solo si hay una en español.
- function di(li){
-  if(!habla||!sinte||!voces.length)return;
-  sinte.cancel();const u=new SpeechSynthesisUtterance(li.getAttribute('data-voz'));
-  u.voice=voces[0];u.lang=voces[0].lang;u.rate=entre(ritmo,.7,1.4);sinte.speak(u);
- }
- function buscaVoces(){
-  const orden=v=>/es[-_]MX/i.test(v.lang)?0:/es[-_](US|419)/i.test(v.lang)?1:2;
-  voces=(sinte?.getVoices?.()||[]).filter(v=>/^es/i.test(v.lang)).sort((a,b)=>orden(a)-orden(b));
-  for(const b of document.querySelectorAll('.voz'))b.hidden=!voces.length;
- }
- if(sinte){buscaVoces();sinte.addEventListener?.('voiceschanged',buscaVoces)}
 
  const mira=typeof IntersectionObserver==='function'?new IntersectionObserver(es=>{
   for(const x of es)if(!visor.open&&!x.isIntersecting&&activo?.el===x.target)activo.pausa();
@@ -233,13 +222,12 @@ export function montar(catalogo,almacen,{alEmpezar=()=>{}}={}){
   el.querySelector('.ampliar').addEventListener('click',()=>abrir(j));
  }
  for(const b of document.querySelectorAll('.ritmo'))b.addEventListener('click',()=>{
-  ritmo=ritmos[(ritmos.indexOf(ritmo)+1)%ritmos.length];
+  ritmo=ritmos[(ritmos.indexOf(ritmo)+1)%ritmos.length];narra.ritmo(ritmo);
   for(const x of document.querySelectorAll('.ritmo')){x.textContent=String(ritmo)+'×';x.setAttribute('aria-label','Velocidad '+x.textContent+'. Cambiar')}
  });
- for(const b of document.querySelectorAll('.voz'))b.addEventListener('click',()=>{
-  habla=!habla;if(!habla)sinte?.cancel();
-  for(const x of document.querySelectorAll('.voz')){x.setAttribute('aria-pressed',String(habla));x.title=habla?'Silenciar la narración':'Narrar en voz alta'}
- });
+ const vozes=document.querySelectorAll('.voz'),muestraVoz=()=>{for(const x of vozes){x.setAttribute('aria-pressed',String(habla));x.title=habla?'Silenciar la narración':'Activar la narración'}};
+ for(const b of vozes)b.addEventListener('click',()=>{habla=!habla;almacen.guardaVoz(habla);muestraVoz();if(habla)activo?.repite();else narra.calla()});
+ muestraVoz();
 
  // El visor traslada la figura completa y la devuelve a su lugar.
  function abrir(j){

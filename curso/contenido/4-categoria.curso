@@ -3,13 +3,13 @@
 
 ## datos | Los datos, objetos y flechas | Datos | 8
 Una categoría empieza con dos listas. En la primera están los **objetos**. En la segunda, las **flechas**, cada una con un objeto del que sale y otro al que llega. A las flechas también se les dice **morfismos**[@2,3].
-Los objetos no tienen que ser nada en particular. Pueden ser personas, números, figuras o mundos enteros. En los dibujos se usan letras minúsculas, $a,b,c$, para recordar que por ahora **no sabemos ni nos importa** qué hay dentro.
+Los objetos no tienen que ser nada en particular. Pueden ser personas, números, figuras o mundos enteros. En los dibujos se usan letras minúsculas, $a,b,c$, para recordar que por ahora **no sabemos ni nos importa** qué hay dentro. La categoría completa se nombra con una letra manuscrita, como $\C$ o $\D$.
 % datos | Cuántas flechas hay de aquí para allá | Elige de dónde salen y a dónde llegan. A la derecha aparece la lista completa. | ¿Cuántas flechas puede haber entre dos objetos?
-- Los objetos | Cuatro letras. No hay distancias ni posiciones, así que el lugar en el papel no significa nada.
-- Las flechas | Cada una sale de un objeto y llega a otro. Entre dos objetos puede haber varias.
-- Todas las de $a$ a $b$ | Aquí hay tres distintas. El conjunto de todas ellas se escribe $\C(a,b)$.
-- El regreso es otra pregunta | De $b$ a $a$ no hay ninguna. Que se pueda ir no quiere decir que se pueda volver.
-- Una que regresa | También puede haber flechas de un objeto a sí mismo, como los giros del triángulo.
+- Los objetos | Son cuatro letras. No hay distancias ni posiciones, así que el lugar en el papel no significa nada. | Primero, los objetos. Son cuatro letras y nada más. Aquí no hay distancias ni posiciones. El lugar que ocupan en el papel no significa nada.
+- Las flechas | Cada una sale de un objeto y llega a otro. Entre dos objetos puede haber varias. | Luego, las flechas. Cada una sale de un objeto y llega a otro. Entre dos objetos puede haber varias, una sola o ninguna.
+- Todas las de $a$ a $b$ | De $a$ hacia $b$ hay tres, $f$, $g$ y $h$. El conjunto de todas ellas se escribe $\C(a,b)$. | De la a hacia la be hay tres flechas. Efe, ge y hache. El conjunto de las tres se escribe con la letra de la categoría y, entre paréntesis, de dónde salen y a dónde llegan.
+- El regreso es otra pregunta | De $b$ hacia $a$ no hay ninguna. Que se pueda ir no quiere decir que se pueda volver. | ¿Y de regreso, de la be hacia la a? No hay ninguna. Que se pueda ir no quiere decir que se pueda volver.
+- Una que regresa | También puede haber flechas de un objeto a sí mismo, como $u$, que sale de $d$ y regresa a $d$. Así eran los giros del triángulo. | También puede haber flechas que salen de un objeto y regresan al mismo, como la que está encendida abajo a la izquierda. Así eran los giros del triángulo.
 + Encuentra dos objetos distintos con una sola flecha de ida y una sola de regreso. | De $b$ a $c$ va $k$, y de $c$ a $b$ va $r$. Que haya una de cada lado no significa que una deshaga a la otra.
 @ Datos. | Una categoría $\C$ tiene
 - objetos | una colección $\ob\C$.
@@ -24,11 +24,11 @@ Compara con el capítulo 2. En la familia, un objeto era una persona y una flech
 Tener puntos y flechas no alcanza. Un mapa de calles también los tiene. Lo que vuelve útiles a las flechas es que **se puede hacer algo con ellas**. En una categoría se pueden hacer dos cosas.
 La primera es quedarse quieto. Cada objeto $a$ tiene una flecha especial, su **identidad** $\P{1_a}$, que va de $a$ hacia $a$. La segunda es encadenar. Si una flecha termina donde otra empieza, las dos se juntan en una sola, su **compuesta**.
 % estructura | Embonar flechas | Elige una flecha azul y luego una rosa. Si embonan, aparece la compuesta morada. | ¿Cuándo se pueden componer dos flechas?
-- Quedarse quieto | Cada objeto trae su lazo dorado. Es la flecha que en la familia sería «ella misma» y en el triángulo, «nada».
-- La punta toca la cola | $f$ llega a $b$ y $g$ sale de $b$. Por eso embonan.
-- Aparece la compuesta | El viaje completo cuenta como una sola flecha, de $a$ hacia $c$. Se escribe $\R{g\circ f}$.
-- Aquí no se puede | $g$ termina en $c$ y $f$ empieza en $a$. Entre las dos queda un hueco, así que no hay compuesta.
-- De ida y vuelta | Con $g$ y luego $r$ se regresa a $b$. La compuesta es una flecha de $b$ hacia $b$, y **no tiene por qué ser la identidad**.
+- Quedarse quieto | Cada objeto trae su lazo dorado, la identidad. En la familia sería «ella misma» y en el triángulo, «nada». | Cada objeto trae un lazo dorado. Es su identidad, la flecha de quedarse quieto. En la familia sería ella misma, y en el triángulo, no hacer nada.
+- La punta toca la cola | $f$ llega a $b$ y $g$ sale de $b$. Por eso embonan. | La flecha efe llega a la be, y la flecha ge sale de la be. La punta de una toca la cola de la otra. Por eso embonan.
+- Aparece la compuesta | El viaje completo cuenta como una sola flecha, de $a$ hacia $c$. Se escribe $\R{g\circ f}$. | El viaje completo cuenta como una sola flecha, que va de la a hacia la ce. Es la compuesta. Se lee ge después de efe.
+- Aquí no se puede | $g$ termina en $c$ y $f$ empieza en $a$. Entre las dos queda un hueco, así que no hay compuesta. | En el otro orden no se puede. La flecha ge termina en la ce, y la flecha efe empieza en la a. Entre las dos queda un hueco, así que no hay compuesta.
+- De ida y vuelta | Con $g$ y luego $r$ se regresa a $b$. La compuesta va de $b$ hacia $b$, y **no tiene por qué ser la identidad**. | Con ge y luego erre, se regresa a la be. La compuesta sale de la be y llega a la be. Pero cuidado. No tiene por qué ser la identidad. Dar la vuelta no siempre es lo mismo que no moverse.
 + Encuentra dos flechas distintas que se puedan componer en los dos órdenes. | Son $g$ y $r$, porque cada una empieza donde termina la otra. Una compuesta vive en $b$ y la otra en $c$, así que ni siquiera se pueden comparar.
 @ Estructura. | En una categoría $\C$ hay
 - identidades | para cada objeto $a$, una flecha $\P{1_a}\colon a\to a$.
@@ -43,11 +43,11 @@ La primera es quedarse quieto. Cada objeto $a$ tiene una flecha especial, su **i
 Falta exigir que las identidades y la composición **se porten bien**. Son solo dos reglas y las dos dicen que ciertas cosas no importan. No importa si agregas pasos en los que no te mueves. Y no importa en qué orden agrupas los pasos.
 Para verlo, en la figura cada objeto es una copia de los números y cada flecha es una operación.
 % propiedades | Los paréntesis no importan | Un número entra por la izquierda y pasa por tres operaciones. Los arcos son maneras de agruparlas. | ¿Llega al mismo lugar si se agrupa distinto?
-- Tres pasos | Al 2 se le suma 3, luego se duplica y al final se le quita 1. Termina en 9.
-- Primero los de la izquierda | Se juntan $f$ y $g$ en una sola flecha y luego sigue $h$. Es el arco de arriba.
-- Primero los de la derecha | Se juntan $g$ y $h$ en una sola, y antes va $f$. Es el arco de abajo y llega al mismo número.
-- Pasos en blanco | Si en medio se agrega una identidad, no pasa nada. El número sigue igual.
-- Con cualquier número | No es suerte del 2. Con −4 también coinciden los dos arcos.
+- Tres pasos | Al 2 se le suma 3, luego se duplica y al final se le quita 1. Termina en 9. | Entra un dos. La flecha efe le suma tres, y queda cinco. La flecha ge lo duplica, y queda diez. La flecha hache le quita uno, y termina en nueve.
+- Primero los de la izquierda | Se juntan $f$ y $g$ en una sola flecha y luego sigue $h$. Es el arco grande de arriba. | Una manera de agrupar. Se juntan efe y ge en una sola flecha, y después se sigue con hache. Es el arco grande de arriba.
+- Primero los de la derecha | Se juntan $g$ y $h$ en una sola, y antes va $f$. Es el arco grande de abajo y llega al mismo 9. | Otra manera. Se juntan ge y hache en una sola, y antes va efe. Es el arco grande de abajo. También llega al nueve.
+- Pasos en blanco | En las identidades no pasa nada. Antes de $f$ o después de ella, el número queda igual. | Los lazos dorados son identidades, pasos en los que no pasa nada. Puedes poner uno antes de efe o después de ella. El número queda igual.
+- Con cualquier número | No es suerte del 2. Con −4 los dos arcos también coinciden, y llegan a −3. | ¿Habrá sido suerte? Prueba con menos cuatro. Los dos arcos llegan a menos tres. Coinciden con cualquier número, porque los paréntesis no cambian el orden de los pasos.
 + Encuentra dos operaciones distintas para $f$ y $g$ con las que dé lo mismo cuál va primero. | Duplicar y cambiar de signo se pueden intercambiar. Es una rareza de esas dos, no una regla. Los paréntesis siempre se pueden mover. El orden, casi nunca.
 @ La definición completa. | Una **categoría** $\C$ se da con
 - Datos | una colección de **objetos** $\ob\C$, y para cada par de objetos $a,b$ un conjunto $\C(a,b)$ de **flechas** de $a$ hacia $b$.
@@ -63,12 +63,12 @@ Gracias a la asociatividad se puede escribir $h\circ g\circ f$ sin paréntesis. 
 Para saber si un dibujo es una categoría hay que revisarlo como quien revisa un contrato. ¿Hay identidades? ¿Cada par de flechas que embona tiene su compuesta **en el dibujo**? ¿Se cumplen las dos reglas? Lo que más se olvida es lo segundo.
 En esta figura suponemos que entre dos objetos hay a lo más una flecha. Así las reglas de unidad y asociatividad se cumplen solas, porque cualesquiera dos flechas con los mismos extremos son la misma.
 % detective | Las flechas que faltan | En rojo punteado aparecen las compuestas que hacen falta. Pulsa los botones para agregarlas. | ¿Qué le falta a este dibujo para ser una categoría?
-- Las identidades | Se dan por puestas. Casi nunca se dibujan, porque ya se sabe que ahí están.
-- Dos huecos | $f$ y $g$ embonan, pero no hay flecha de $a$ a $c$. Con $g$ y $h$ pasa lo mismo.
-- Se tapa uno | Al poner $a\to c$ aparece un hueco nuevo, porque esa flecha embona con $h$ y pide otra de $a$ a $d$.
-- Se tapa otro | Con $b\to d$ se cierra el segundo. Todavía falta la más larga.
-- Ya está completa | Con $a\to d$ no queda ningún par sin compuesta. Son diez flechas, contando las cuatro identidades.
-- Una flecha de más | Si se agrega $c\to a$, el dibujo vuelve a estar incompleto. Ahora se puede dar la vuelta y hacen falta regresos por todos lados.
+- Las identidades | Se dan por puestas. Casi nunca se dibujan, porque ya se sabe que ahí están. | Las identidades, en dorado, se dan por puestas. Casi nunca se dibujan, porque ya se sabe que ahí están.
+- Dos huecos | $f$ y $g$ embonan, pero no hay flecha de $a$ a $c$. Con $g$ y $h$ pasa lo mismo, falta la de $b$ a $d$. | Efe y ge embonan, pero no hay ninguna flecha de la a hacia la ce. Con ge y hache pasa lo mismo. Faltan dos compuestas. Son las rojas.
+- Se tapa uno | Al poner $a\to c$ aparece un hueco nuevo. Esa flecha embona con $h$, y hace falta otra de $a$ a $d$. | Pongamos la que va de la a hacia la ce. Al hacerlo aparece un hueco nuevo, porque esa flecha embona con hache. Ahora hace falta otra, la que está abajo.
+- Se tapa otro | Con $b\to d$ se cierra otro hueco. Todavía falta la que recorre todo el camino, de $a$ a $d$. | Con esta otra diagonal se cierra otro hueco. Todavía falta una, la que recorre todo el camino, desde el primer objeto hasta el último.
+- Ya está completa | Con $a\to d$ cada par que embona tiene su compuesta. Son diez flechas, contando las cuatro identidades. | Con la última, cada par de flechas que embona tiene su compuesta. Ya es una categoría. Tiene diez flechas, contando las cuatro identidades.
+- Una flecha de más | Si se agrega $c\to a$, el dibujo vuelve a estar incompleto. Ahora se puede dar la vuelta, y faltan flechas de regreso. | ¿Y si agregamos una flecha de más, de la ce hacia la a? El dibujo vuelve a quedar incompleto. Ahora se puede dar la vuelta, y faltan las flechas de regreso.
 + Agrega las flechas necesarias para que sea una categoría, y ninguna de más. | Las tres que se pueden deducir de $f$, $g$ y $h$. Por eso basta con dibujar esas tres y decir que lo demás se sobreentiende.
 Este es el motivo de la regla del capítulo 2, dibujar solo las flechas que no se deducen. Cuando alguien dibuja tres flechas en fila y dice «esta categoría», está incluyendo sus identidades y todas sus compuestas.
 > ¿Y qué tan grande puede ser una categoría?
@@ -85,11 +85,11 @@ Si los objetos y las flechas forman conjuntos, la categoría es **pequeña**. Si
 ## diagramas | Diagramas que conmutan | Conmutar | 8
 Cuando hay dos caminos de un objeto a otro, la pregunta natural es si **dan lo mismo**. Si dan lo mismo, se dice que el diagrama **conmuta**. Es la manera en que en esta materia se escriben las ecuaciones, dibujándolas.
 % conmuta | Por arriba o por abajo | Un número baja a la esquina de la derecha por dos caminos. Compara lo que llega. | ¿Los dos caminos dan el mismo resultado?
-- Cuatro operaciones | Arriba se suma 3 y abajo se suma 5. De los dos lados se multiplica por 2.
-- El camino de arriba | Primero se suma y luego se multiplica. El 2 llega convertido en 10.
-- El camino de abajo | Primero se multiplica y luego se suma. El mismo 2 llega convertido en 9. El cuadrado no conmuta.
-- Se corrige la flecha de abajo | Si abajo se suma 6 en lugar de 5, los dos caminos llegan a 10.
-- Con todos los números | Un diagrama conmuta solo si coincide **siempre**. Con el 7 también coincide, y con cualquier otro.
+- Cuatro operaciones | Arriba se suma 3 y abajo se suma 5. En los dos lados se multiplica por 2. | Un cuadrado con cuatro operaciones. Arriba se suma tres, abajo se suma cinco, y en los dos lados se multiplica por dos.
+- El camino de arriba | Primero se suma y luego se multiplica. El 2 llega convertido en 10. | Por el camino de arriba, primero se suma y luego se multiplica. El dos se vuelve cinco, y el cinco se vuelve diez.
+- El camino de abajo | Primero se multiplica y luego se suma. El mismo 2 llega convertido en 9. El cuadrado **no conmuta**. | Por el camino de abajo, primero se multiplica y luego se suma. El dos se vuelve cuatro, y el cuatro se vuelve nueve. Por un lado llegó un diez, y por el otro, un nueve. El cuadrado no conmuta.
+- Se corrige la flecha de abajo | Si abajo se suma 6 en lugar de 5, los dos caminos llegan a 10. | Cambiemos la flecha de abajo, para que sume seis. Ahora los dos caminos llegan a diez.
+- Con todos los números | Un diagrama conmuta cuando los caminos coinciden **siempre**. Con el 7 los dos llegan a 20, y con cualquier otro número también coinciden. | Para decir que conmuta, tiene que coincidir siempre, no solo con un número. Con el siete, los dos caminos llegan a veinte. Y así pasa con todos. Este cuadrado sí conmuta.
 + Haz que el cuadrado conmute multiplicando por algo más grande que 2. | Lo que se suma abajo tiene que ser lo de arriba multiplicado. Es la propiedad distributiva, $m(x+a)=mx+ma$, dibujada con flechas.
 El cuadrado dice con un dibujo lo que en símbolos sería una igualdad entre dos compuestas.
 = \T{t}\circ\X{f}=\Y{g}\circ\T{s}

@@ -74,7 +74,7 @@ export const patron=escena({
 });
 
 // ---------- 1.3 Sumas en otros relojes ----------
-const RELOJES=[[0,'los números de siempre'],[12,'reloj de 12'],[7,'días de la semana'],[2,'pares e impares'],[1,'el mundo cero']];
+const RELOJES=[[0,'números de siempre'],[12,'reloj de 12'],[7,'días de la semana'],[2,'pares e impares'],[1,'el mundo cero']];
 export const relojes=escena({
  tam:[600,340],
  controles:[barra('n','Horas del reloj',1,12,1,'R'),barra('a','Empieza en',0,12,1,'X'),barra('b','Avanza',0,12,1,'Y')],

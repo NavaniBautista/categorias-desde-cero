@@ -24,7 +24,7 @@ function avance(){
  id('cuenta').textContent=`${resueltas.size} de ${formas.length} ejercicios y ${retos.size} de ${todos('.reto').length} retos`;
  pintaMapa?.();
 }
-const almacen={retos,reto(n){retos.add(n);guarda('retos',JSON.stringify([...retos]));avance()}};
+const almacen={retos,reto(n){retos.add(n);guarda('retos',JSON.stringify([...retos]));avance()},voz:lee('voz')!=='no',guardaVoz(v){guarda('voz',v?null:'no')}};
 function anota(f,graba){
  resueltas.add(f.id);f.classList.add('resuelto');
  const l=f.closest('.leccion').id;if(resuelta(l))indice.querySelector(`[data-leccion="${l}"]`)?.classList.add('resuelto');

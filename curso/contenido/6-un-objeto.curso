@@ -4,10 +4,10 @@
 ## monoides | Encadenar sin salir de casa | Monoides | 11
 Imagina que cada flecha es una palabra. Componer es escribir una después de otra. La flecha que no hace nada es la palabra vacía. Con eso hay una categoría entera hecha de un objeto que no dice nada, y por eso se dibuja con un asterisco.
 % palabras | Un objeto, muchas palabras | Elige qué palabra va primero y cuál después. Abajo se comparan los dos órdenes. | ¿Da lo mismo el orden en que se juntan?
-- Un lazo por palabra | Todas las flechas salen del asterisco y regresan a él. La dorada es la palabra vacía.
-- Una tras otra | $g\circ f$ es «primero $f$ y luego $g$». Se escriben juntas y sale otra palabra, que también es una flecha.
-- En el otro orden | «Jaje» no es lo mismo que «jeja». En un monoide el orden puede importar.
-- La que no agrega nada | Con la palabra vacía, el resultado es la otra palabra. Es la identidad.
+- Un lazo por palabra | Todas las flechas salen del asterisco y regresan a él. La dorada es la palabra vacía. | Hay un solo objeto, el asterisco. Cada palabra es una flecha que sale de él y regresa a él. La dorada es la palabra vacía, la que no tiene letras.
+- Una tras otra | Primero $f$, que es «ja», y luego $g$, que es «je». Se escriben juntas y sale «jaje», que también es una flecha. | Componer es escribir una palabra después de otra. Primero la azul, que es ja, y luego la rosa, que es je. Juntas dan jaje, y esa palabra también es una flecha.
+- En el otro orden | Primero «je» y luego «ja» da «jeja». No es la misma palabra. En un monoide el orden puede importar. | En el otro orden, primero je y luego ja, sale jeja. No es la misma palabra. Aquí el orden importa.
+- La que no agrega nada | Al juntar «ja» con la palabra vacía queda «ja», en los dos órdenes. La palabra vacía es la identidad. | Si una de las dos es la palabra vacía, el resultado es la otra palabra, en cualquier orden. La palabra vacía es la identidad.
 + Encuentra dos palabras distintas, ninguna vacía, que se puedan juntar en cualquier orden. | «Ja» y «jaja». Las dos son repeticiones de la misma sílaba, así que no se nota cuál fue primero.
 @ Monoide. | Un monoide $(M,\circ,1)$ es un conjunto $M$ con
 - Estructura | una operación $\circ$ que combina dos elementos en otro, y un elemento especial $1$.
@@ -23,11 +23,11 @@ Conoces varios. Los naturales con la suma, donde la identidad es 0. Los naturale
 ## grupos | Cuando todo se puede deshacer | Grupos | 11
 En las palabras no hay manera de borrar. Una vez que escribiste «ja», no existe otra palabra que la quite. En un reloj es distinto. Si avanzas 5 horas de 12, avanzar otras 7 te regresa al principio. **Cada flecha tiene otra que la deshace.**
 % estrella | Las estrellas de un reloj | Se avanza siempre el mismo paso hasta regresar al 0. El recorrido dibuja una estrella. | ¿Qué pasos visitan todas las horas?
-- De uno en uno | El paso 1 recorre las doce horas en orden y se cierra.
-- De cinco en cinco | El paso 5 brinca, pero tarde o temprano pasa por todas. Sale una estrella de doce picos.
-- Al revés | El paso 7 recorre la misma estrella en sentido contrario. Cada flecha rosa deshace una azul.
-- De cuatro en cuatro | Se cierra muy pronto. Solo visita el 0, el 4 y el 8, y las demás horas nunca aparecen.
-- De seis en seis | Medio reloj, y otro medio te regresa. Esta flecha es su propio inverso.
+- De uno en uno | El paso 1 recorre las doce horas en orden y regresa al 0. | Avanza siempre de uno en uno. Pasas por las doce horas en orden, y regresas al cero.
+- De cinco en cinco | El paso 5 va brincando, pero al final pasa por todas las horas. Sale una estrella de doce picos. | Ahora avanza de cinco en cinco. Vas brincando horas, pero al final pasas por todas. El recorrido dibuja una estrella de doce picos.
+- Al revés | El paso 7 recorre la misma estrella en sentido contrario. Cada flecha rosa deshace una azul. | El paso siete recorre la misma estrella en sentido contrario. Cada flecha rosa deshace una azul, porque cinco más siete son doce, una vuelta completa.
+- De cuatro en cuatro | Se cierra muy pronto. Solo visita el 0, el 4 y el 8. Las demás horas nunca aparecen. | De cuatro en cuatro, el recorrido se cierra muy pronto. Solo visita el cero, el cuatro y el ocho. A las demás horas nunca llega.
+- De seis en seis | Avanza medio reloj, y otro medio lo regresa al 0. Esta flecha es su propio inverso. | De seis en seis avanzas medio reloj, y con otro medio ya regresaste. El paso seis se deshace a sí mismo. Es su propio inverso.
 + En el reloj de 12, encuentra otro paso, además de 1, 5 y 11, que visite todas las horas. | El 7. Los que sirven son los que no comparten divisores con 12.
 @ Grupo. | Un grupo es un monoide en el que cada elemento $a$ tiene un **inverso** $a^{-1}$, que cumple
 = a^{-1}\circ a=1=a\circ a^{-1}
@@ -41,11 +41,11 @@ Visto con flechas, un grupo es una categoría con un solo objeto donde **todas l
 Un espacio, como una plaza, también da lugar a una categoría. Los **objetos** son los puntos. Una **flecha** de $A$ a $B$ es un camino para ir de uno al otro. Componer es caminar primero uno y luego el otro. La identidad es quedarse parado.
 Hay un detalle. Los caminos son demasiados, porque un paso chueco ya da otro distinto. Conviene decir que dos caminos **cuentan como el mismo** si uno se puede deformar hasta el otro sin levantarlo del piso y sin mover los extremos. Esa deformación se llama **homotopía**[@13,18].
 % caminos | Una plaza con una fuente | Un hilo va de A a B y regresa. Jálalo para recogerlo y mira si la fuente lo detiene. | ¿Cuándo un camino de ida y vuelta equivale a no haberse movido?
-- Un camino | Va de A a B por arriba de la fuente.
-- Se puede mover | Si el hilo se menea sin tocar la fuente, sigue siendo la misma flecha.
-- Otro distinto | Por abajo también se llega. Pero no hay manera de pasar el hilo de un lado al otro, porque la fuente estorba.
-- Ir y volver por el mismo lado | El hilo se recoge completo. Equivale a la identidad de A.
-- Ir por un lado y volver por el otro | El hilo se atora. Da una vuelta alrededor de la fuente, y eso no se puede deshacer.
+- Un camino | Una flecha es un camino. Este va de A a B por arriba de la fuente. | Una plaza con una fuente. Aquí cada flecha es un camino. Este va desde la a hasta la be, y rodea la fuente por arriba.
+- Se puede mover | Si el hilo se mueve sin tocar la fuente, sigue contando como la misma flecha. | Imagina que el camino es un hilo tirado en el piso. Lo puedes mover y menear. Mientras no toque la fuente, cuenta como la misma flecha.
+- Otro distinto | Por abajo también se llega. Pero el hilo no puede pasar de un lado al otro, porque la fuente estorba. Es otra flecha. | Por abajo también se llega. Pero un hilo no se puede convertir en el otro, porque la fuente estorba. Son dos flechas distintas.
+- Ir y volver por el mismo lado | El hilo se puede recoger completo hasta A. Este viaje equivale a no haberse movido, la identidad de A. | Si vas y vuelves por el mismo lado, puedes jalar el hilo y recogerlo completo. Ese viaje equivale a no haberte movido. Es la identidad.
+- Ir por un lado y volver por el otro | El hilo se atora. Da una vuelta a la fuente, y esa vuelta no se puede quitar. | Si vas por un lado y vuelves por el otro, el hilo se atora. Da una vuelta alrededor de la fuente, y no hay manera de quitarla sin levantar el hilo.
 + Da una vuelta a la fuente **en contra** de las manecillas del reloj. | Se baja primero y se regresa por arriba. Al revés da la vuelta contraria, y cada una deshace a la otra.
 Aquí todas las flechas tienen regreso, porque cualquier camino se puede andar al revés. Es el **grupoide fundamental** de la plaza. Si solo se miran los caminos que salen de $A$ y vuelven a $A$, queda un grupo. Con una fuente, ese grupo se parece a los números enteros, porque lo único que importa es **cuántas vueltas se dieron**, con signo.
 ! El hoyo se nota desde lejos | Alguien que camina con un hilo y los ojos cerrados puede saber si hay una fuente en la plaza. Basta con que el hilo se atore. Los espacios se estudian así, con las flechas que caben en ellos.

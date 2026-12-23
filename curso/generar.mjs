@@ -1,5 +1,5 @@
 // Lee contenido/ y escribe docs/index.html y docs/js/curso.js. No usa la red ni paquetes.
-import {readFileSync,writeFileSync,readdirSync,mkdirSync} from 'node:fs';
+import {readFileSync,writeFileSync,readdirSync,mkdirSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {empaca} from './empacar.mjs';
@@ -25,7 +25,7 @@ const trazos={
  luna:'<path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/>',sol:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4m0 14.2v2.4M2.5 12h2.4m14.2 0h2.4M5.3 5.3 7 7m10 10 1.7 1.7m0-13.4L17 7M7 17l-1.7 1.7"/>'};
 const icono=(n,clase=n)=>`<svg class="icono ${clase}" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">${trazos[n]}</svg>`;
 const iconos=Object.fromEntries(['play','pausa','otra','izq','der','check'].map(n=>[n,icono(n)]));
-const medios=`<button type="button" class="voz" aria-pressed="false" aria-label="Narración en voz alta" title="Narrar en voz alta" hidden>${icono('con')}${icono('sin')}</button><button type="button" class="ritmo" aria-label="Velocidad 1×. Cambiar" title="Velocidad de la animación">1×</button>`;
+const medios=`<button type="button" class="voz" aria-pressed="true" aria-label="Narración en voz alta" title="Silenciar la narración">${icono('con')}${icono('sin')}</button><button type="button" class="ritmo" aria-label="Velocidad 1×. Cambiar" title="Velocidad de la animación">1×</button>`;
 const cerrar=`<button class="cierra redondo" type="button" aria-label="Cerrar">${icono('cerrar')}</button>`;
 const campos=s=>s.replace(/\s\|$/,'').split(' | ').map(x=>x.trim());
 const color=T=>`style="--cap:var(--${T});--capt:var(--${T}t);--caps:var(--${T}s)"`;
@@ -38,6 +38,9 @@ for(const g of glosario)for(const f of g.de)if(!fuentes.some(x=>x.id===f))throw 
 const cita=ids=>ids.map(i=>`<a class="cita" href="#fuente-${i}" aria-label="Fuente ${i}">${i}</a>`).join('');
 const citas=s=>s.replace(/\[@([\d,]+)\]/g,(_,v)=>`<span class="citas">${cita(v.split(','))}</span>`);
 const F=s=>citas(fmt(s));
+// Cada grabación guarda cuánto dura y la huella del texto con que se hizo. Si el texto cambia, hay que volver a grabar.
+const grabado=existsSync(sitio+'/voz/indice.json')?JSON.parse(lee(sitio+'/voz/indice.json')):{},sinVoz=[],conVoz=new Set();
+const graba=(clave,texto)=>{const [dura,huella]=grabado[clave]||[],ok=huella===createHash('sha1').update(texto).digest('hex').slice(0,10)&&existsSync(`${sitio}/voz/${clave}.mp3`);conVoz.add(clave);if(!ok)sinVoz.push(clave);return ok?dura:0};
 
 // ---------- Contenido ----------
 const capitulos=[],lecciones=[],ids=new Set(['inicio','motivacion','mapa','indice','buscar','visor','juego',...fuentes.map(f=>'fuente-'+f.id)]);
@@ -51,8 +54,10 @@ function figura(filas,donde){
  const e=catalogo[id];if(!e)throw Error('Falta la escena '+id);
  const relato=[];let reto=null;
  for(const f of filas.slice(1)){
-  const [a,b,x]=campos(f.slice(2));if(!b||x!==undefined)throw Error('Revisa el relato de '+id+': '+f);
-  if(f[0]==='-')relato.push({titulo:{html:fmt(a),llano:esc(voz(a))},texto:fmt(b),voz:voz(a+(/[?!.]$/.test(a)?' ':'. ')+b)});
+  // Un paso lleva título, texto y lo que dice la voz, escrito con palabras: ni cifras ni símbolos.
+  const [a,b,x,y]=campos(f.slice(2));if(!b||y!==undefined||(x===undefined)===(f[0]==='-'))throw Error('Revisa el relato de '+id+': '+f);
+  if(x&&(/[^a-záéíóúüñ\s.,¿?¡!]/i.test(x)||!/[.?!]$/.test(x)))throw Error(`La voz de ${id} solo lleva palabras y termina en punto: `+x);
+  if(f[0]==='-')relato.push({titulo:{html:fmt(a),llano:esc(voz(a))},texto:fmt(b),voz:x,dura:graba(id+'-'+(relato.length+1),x)});
   else reto={texto:fmt(a),listo:fmt(b)};
  }
  if(!reto||relato.length!==e.pasos.length)throw Error(`El relato de ${id} tiene ${relato.length} pasos y la escena ${e.pasos.length}`);
@@ -135,6 +140,7 @@ const intro=lee('contenido/intro.html').replace('<!--juego-->',marcoJuego(iconos
 for(const [,id] of (html+intro).matchAll(/href="#([^"]+)"/g))if(!ids.has(id)&&!borrador)throw Error('Falta #'+id);
 for(const r of RUTAS)for(const n of r.paradas||[])if(!cursadas.some(l=>l.numero===n)&&!borrador)throw Error('La ruta '+r.id+' pide la lección '+n);
 for(const n of Object.keys(catalogo))if(!ids.has('fig-'+n)&&!borrador)throw Error('La escena '+n+' no aparece en ninguna lección');
+if(sinVoz.length&&!borrador)throw Error(`Falta grabar la voz de ${sinVoz.length} pasos (${sinVoz.slice(0,6).join(', ')}${sinVoz.length>6?'…':''}). Ejecuta python3 curso/herramientas/narrar.py`);
 
 // ---------- Página ----------
 const mapa=`<section class="mapa" id="mapa"><h3>Mapa del curso</h3><p>Son ${cursadas.length} lecciones en ${numerados.length} capítulos, uno por carta. Si no sabes por dónde entrar, elige una ruta.</p><div class="rutas">${RUTAS.map(r=>`<button type="button" data-ruta="${r.id}" aria-pressed="false">${r.nombre}</button>`).join('')}</div>

@@ -4,11 +4,11 @@
 ## dos-categorias | Puntos, líneas y superficies | 2-categorías | 24
 Un punto no mide nada. Una flecha tiene largo y une dos puntos. Una transformación natural se dibuja como una **superficie** que une dos flechas. Cada dimensión sirve para comparar lo que hay en la anterior.
 % globo | Subir de dimensión | Avanza con el control. A la derecha está el nombre de cada pieza y lo que es en cada ejemplo. | ¿Qué puede haber entre dos flechas con los mismos extremos?
-- Dos puntos | Se llaman 0-celdas. Todavía no hay cómo pasar de uno a otro.
-- Una flecha | Una 1-celda une dos 0-celdas.
-- Una superficie | Una 2-celda une dos 1-celdas que salen del mismo lugar y llegan al mismo lugar.
-- Un volumen | Una 3-celda une dos 2-celdas. Y se puede seguir.
-- El caso de $\Cat$ | Las categorías son los puntos, los funtores son las líneas y las transformaciones naturales, las superficies.
+- Dos puntos | Se llaman 0-celdas. Todavía no hay cómo pasar de uno a otro. | Empezamos con dos puntos. Son celdas de dimensión cero. Todavía no hay manera de pasar de uno a otro.
+- Una flecha | Una 1-celda une dos 0-celdas. | Una flecha une los dos puntos. Es una celda de dimensión uno.
+- Una superficie | Una 2-celda une dos 1-celdas que salen del mismo lugar y llegan al mismo lugar. | Si hay dos flechas con los mismos extremos, puede haber algo que una a las dos. Se dibuja como una superficie, y es una celda de dimensión dos.
+- Un volumen | Una 3-celda une dos 2-celdas. Y se puede seguir. | Entre dos superficies puede haber una celda de dimensión tres, como un volumen. Y se puede seguir subiendo, sin parar.
+- El caso de $\Cat$ | Las categorías son los puntos, los funtores son las flechas y las transformaciones naturales, las superficies. | Ya conoces un ejemplo. Las categorías son los puntos, los funtores son las flechas, y las transformaciones naturales son las superficies.
 + Llega a la dimensión 3 en un ejemplo donde sí haya algo que ver ahí. | En un espacio. Un camino se deforma en otro, y esa deformación también se puede deformar.
 @ 2-categoría. | Consta de[@6,8]
 - Datos | 0-celdas $a$, $b$, …, 1-celdas $f\colon a\to b$, y 2-celdas $\T\alpha\colon f\Rightarrow g$ entre 1-celdas con los mismos extremos.
@@ -25,10 +25,10 @@ Que eso sea un funtor es exactamente la ley de intercambio. En $\Cat$, por ejemp
 En el capítulo 6, una categoría con un solo objeto resultó ser un monoide. Hagamos lo mismo una dimensión más arriba. Una 2-categoría con **una sola 0-celda** es una categoría cuyos objetos se pueden multiplicar entre sí. Se llama **categoría monoidal** y su multiplicación se escribe $\otimes$.
 Se dibujan con cuerdas. Un objeto es una cuerda y una flecha es una caja ensartada en ella. Multiplicar es poner una cuerda junto a otra.
 % cuerdas | Dos trabajos que no se estorban | Sube y baja las cajas. Cada una vive en su propia cuerda. | ¿Importa cuál de las dos actúa primero?
-- Una cuerda con su caja | $\X f$ convierte $a$ en $b$. El tiempo corre hacia abajo.
-- Dos cuerdas | Al lado está $\Y g$, que convierte $c$ en $d$. Las dos juntas son $\X f\otimes\Y g$.
-- Primero $\X f$ | La caja azul sube y la rosa baja. Mientras una trabaja, la otra cuerda solo espera.
-- Primero $\Y g$ | Las cajas se deslizan hasta cambiar de turno. El resultado es el mismo.
+- Una cuerda con su caja | $\X f$ convierte $a$ en $b$. El tiempo corre hacia abajo. | Una cuerda con una caja. Arriba entra una cosa, la caja la convierte, y abajo sale otra. El tiempo corre hacia abajo.
+- Dos cuerdas | Al lado está $\Y g$, que convierte $c$ en $d$. Las dos juntas son $\X f\otimes\Y g$. | Junto a ella ponemos otra cuerda, con su propia caja. Poner dos cuerdas una junto a la otra es multiplicarlas.
+- Primero $\X f$ | La caja azul sube y la rosa baja. Mientras una trabaja, la otra cuerda solo espera. | Si la caja azul sube y la rosa baja, primero trabaja la azul y después la rosa. Mientras una trabaja, la otra cuerda solo espera.
+- Primero $\Y g$ | Las cajas se deslizan hasta cambiar de turno. El resultado es el mismo. | Las cajas se deslizan por sus cuerdas y cambian de turno. Ahora trabaja primero la rosa. Como no se estorban, el resultado es el mismo.
 + Acomoda las cajas para que $\Y g$ actúe antes que $\X f$. | Es la ley de intercambio. Gracias a ella las cajas se pueden deslizar por sus cuerdas sin que nada cambie.
 @ Categoría monoidal. | Una categoría $\C$ con
 - Estructura | un funtor $\otimes\colon\C\times\C\to\C$ y un objeto $I$, la **unidad**.
@@ -47,11 +47,11 @@ Queda una decisión. Si esas comparaciones se piden con $=$, la categoría monoi
 ## eckmann | Dar la vuelta sin chocar | Eckmann y Hilton | 24
 Sigamos. Una 2-categoría con una sola 0-celda y además **una sola 1-celda** solo tiene 2-celdas. Todas embonan con todas, y hay dos maneras de componerlas. Parece un monoide con dos operaciones, y va a pasar algo que nadie pidió.
 % reloj | Dos celdas dan la vuelta | Los huecos están llenos de identidades, así que hay espacio para moverse. | ¿Qué pasa con el orden cuando hay dos direcciones para componer?
-- A las 12 | $\X\alpha$ arriba y $\Y\beta$ abajo. Es la composición vertical, primero $\X\alpha$ y luego $\Y\beta$.
-- A las 3 | Giraron hasta quedar lado a lado. Ahora es una composición horizontal, y en el camino no se rompió nada.
-- A las 6 | Siguieron girando y $\Y\beta$ quedó arriba. Cambiaron de orden sin atravesarse.
-- A las 9 | Otra vez lado a lado, del otro lado del reloj.
-- A las 12 otra vez | Una vuelta completa.
+- A las 12 | $\X\alpha$ arriba y $\Y\beta$ abajo. Es la composición vertical, primero $\X\alpha$ y luego $\Y\beta$. | A las doce, alfa está arriba y beta abajo. Es la composición vertical. Primero alfa y luego beta.
+- A las 3 | Giraron hasta quedar lado a lado. Ahora es una composición horizontal, y el resultado no cambió. | A las tres, giraron hasta quedar lado a lado. Ahora es una composición horizontal. Como los huecos están llenos de identidades, en el camino no cambió nada.
+- A las 6 | Siguieron girando y $\Y\beta$ quedó arriba. Cambiaron de orden sin atravesarse. | A las seis, beta quedó arriba y alfa abajo. Cambiaron de orden, y nunca tuvieron que atravesarse.
+- A las 9 | Otra vez lado a lado, ahora con $\X\alpha$ a la izquierda. | A las nueve están otra vez lado a lado, ahora con alfa a la izquierda.
+- A las 12 otra vez | Una vuelta completa. Las cuatro maneras de componer dieron lo mismo. | Y a las doce completaron la vuelta. Las cuatro maneras de componerlas dan lo mismo. Por eso, con dos direcciones, el orden deja de importar.
 + Gira hasta que $\Y\beta$ quede arriba de $\X\alpha$. | En una línea, dos cuentas no pueden cambiar de lugar sin chocar. En un plano sí, porque hay por dónde rodear.
 @ Argumento de Eckmann y Hilton. | Si un conjunto tiene dos operaciones $\circ$ y $*$ con la misma identidad $1$, y entre las dos se cumple la ley de intercambio, entonces **son la misma operación** y además es **conmutativa**.
 @/
@@ -74,11 +74,11 @@ Con una dimensión más la historia cambia otra vez. En el espacio, dos cuentas 
 Llegamos a la última figura con la pregunta del capítulo 3. ¿Cuándo son iguales dos cosas? Entre objetos cambiamos $=$ por $\cong$. Entre categorías, por equivalencia. Pero cada vez que una igualdad se cambia por un isomorfismo hay que decir **cuál**, y aparece una duda nueva. ¿Los isomorfismos escogidos están de acuerdo entre sí?
 El caso más famoso es mover paréntesis. En una categoría monoidal débil hay un isomorfismo que lleva $(a\otimes b)\otimes c$ a $a\otimes(b\otimes c)$. Con cuatro letras ya se puede ir de una punta a la otra por dos caminos.
 % asociaedro | El mapa de los paréntesis | Cada punto es una manera de agrupar y cada lado mueve un par de paréntesis. Con cinco letras, el mapa es un cuerpo que se puede girar. | ¿Da lo mismo por cuál camino se muevan los paréntesis?
-- Cuatro letras | Hay cinco maneras de agruparlas.
-- Un movimiento a la vez | Cada flecha es un isomorfismo que mueve un par de paréntesis.
-- El camino corto | Dos pasos, de todo cargado a la izquierda a todo cargado a la derecha.
-- El camino largo | Tres pasos. El **pentágono** pide que los dos caminos den el mismo isomorfismo.
-- Cinco letras | Catorce maneras de agrupar. Las caras son pentágonos y cuadrados, y con ellas el cuerpo se cierra.
+- Cuatro letras | Hay cinco maneras de agruparlas con paréntesis. Cada una es un punto del mapa. | Con cuatro letras hay cinco maneras de poner los paréntesis. Cada una es un punto del mapa.
+- Un movimiento a la vez | Cada flecha es un isomorfismo que mueve un par de paréntesis. | Cada flecha mueve un solo par de paréntesis. No es una igualdad. Es un isomorfismo.
+- El camino corto | De todo cargado a la izquierda a todo cargado a la derecha. Por abajo son dos pasos. | Queremos pasar de tener todo cargado a la izquierda, a tener todo cargado a la derecha. Por abajo son dos pasos.
+- El camino largo | Por arriba son tres pasos. El **pentágono** pide que los dos caminos den el mismo isomorfismo. | Por arriba son tres pasos. El pentágono pide que los dos caminos den exactamente el mismo isomorfismo. Así da igual por dónde te vayas.
+- Cinco letras | Catorce maneras de agrupar. Las caras son seis pentágonos y tres cuadrados, y con ellas el cuerpo se cierra. | Con cinco letras hay catorce maneras, y el mapa ya es un cuerpo. Sus caras son seis pentágonos y tres cuadrados. Con esas piezas se cierra, y no hace falta pedir nada más.
 + Con cuatro letras, recorre el camino largo. | Es el pentágono de Mac Lane, la única condición que hace falta sobre los paréntesis.
 Los cuadrados del cuerpo no piden nada nuevo. Dicen que dos movimientos que no se estorban se pueden hacer en cualquier orden, y eso ya lo da el intercambio. Las otras seis caras son copias del pentágono. Por eso con cinco letras ya no aparece ninguna condición nueva, y con más letras tampoco.
 @ Teorema de coherencia. | De Saunders Mac Lane, 1963[@8,9]. En una categoría monoidal, si conmutan el pentágono y el triángulo que habla de la unidad, entonces **conmutan todos los diagramas** hechos solo con esos isomorfismos de mover paréntesis y quitar unidades.

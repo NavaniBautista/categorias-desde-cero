@@ -5,10 +5,10 @@
 Tienes cuatro playeras y cuatro pantalones, y solo te pones los que combinan de color. No quieres las 16 parejas del producto. Quieres las que mandan al mismo color.
 La condición también es un diagrama. Hay una función $\X s$ que dice el color de cada playera y otra, $\Y t$, que dice el de cada pantalón. Las dos apuntan al mismo conjunto, el de los colores.
 % fibrado | El clóset | Se quedan las parejas en las que playera y pantalón tienen el mismo color. | ¿Cuántas parejas sobreviven a la condición?
-- Todas las parejas | El producto tiene 4 × 4 = 16 casillas.
-- Las que combinan | Se apagan las que no coinciden. Lo que queda es el **pullback**, y el cuadrado de la izquierda conmuta.
-- Al cambiar un color | Se cuentan por color. Con dos playeras y dos pantalones rosas hay cuatro parejas rosas.
-- Nada combina | Si no comparten ningún color, no queda ninguna. El conjunto vacío también es un pullback válido.
+- Todas las parejas | Con 4 playeras y 4 pantalones hay 4 × 4 = 16 parejas. Ese es el producto. | Cuatro playeras y cuatro pantalones. Si se vale cualquier combinación, hay dieciséis parejas. Ese es el producto.
+- Las que combinan | Se apagan las que no son del mismo color. Quedan 5, y eso es el **pullback**. En el cuadrado, $\X s$ y $\Y t$ dicen el color de cada prenda. | Pero solo queremos las que combinan de color. Se apagan las demás, y quedan cinco. Eso es el producto fibrado. En el cuadrado de la izquierda, las dos flechas que llegan a la misma esquina dicen el color de cada prenda.
+- Al cambiar un color | Se cuenta color por color. Con 2 playeras y 2 pantalones rosas hay 4 parejas rosas. En total son 6. | Cambiemos un pantalón a rosa. Se cuenta color por color. Dos playeras rosas por dos pantalones rosas son cuatro parejas. Con la azul y la naranja, son seis.
+- Nada combina | Si no comparten ningún color, no queda ninguna pareja. El conjunto vacío también puede ser un pullback. | Y si no comparten ningún color, no queda ninguna pareja. El resultado es el conjunto vacío, y eso también es una respuesta válida.
 + Cambia los colores hasta que haya exactamente 6 parejas que combinen. | Una manera es 2 × 2 + 1 × 1 + 1 × 1. Otra es 3 × 2 + 0. Lo que se suma son productos, uno por color.
 @ Pullback. | También se le dice **producto fibrado**[@7,8,10]. Dadas dos flechas que llegan al mismo lugar, $\X s\colon a\to c$ y $\Y t\colon b\to c$, un pullback es un objeto $v$ con flechas $p\colon v\to a$ y $q\colon v\to b$ tales que $\X s\circ p=\Y t\circ q$, y que gana el concurso.
 - Para cada | $x$ con $f\colon x\to a$ y $g\colon x\to b$ tales que $\X s\circ f=\Y t\circ g$,
@@ -16,7 +16,7 @@ La condición también es un diagrama. Hay una función $\X s$ que dice el color
 @/
 En $\Set$ es el conjunto de parejas que cumplen la condición.
 = a\times_c b=\{\,(x,y)\in a\times b\ \mid\ \X s(x)=\Y t(y)\,\}
-En los dibujos se pone una **esquina** junto a $v$ para avisar que el cuadrado no solo conmuta, sino que es el mejor de los que conmutan.
+La raya vertical se lee «tales que». En los dibujos se pone una **esquina** junto a $v$ para avisar que el cuadrado no solo conmuta, sino que es el mejor de los que conmutan.
 ! El producto es un caso | Si $c$ tiene un solo elemento, todas las prendas mandan al mismo color y la condición no quita nada. El pullback sobre un objeto terminal es el producto de siempre.
 ?? En una base de datos hay una tabla de alumnos con su grupo y otra de maestros con su grupo. ¿Qué es la lista de parejas alumno y maestro del mismo grupo? | Un pullback sobre el conjunto de los grupos. En bases de datos se llama *join*, y es una de las operaciones más usadas del mundo.
 ? Hay 3 playeras azules y 1 roja, y 2 pantalones azules y 2 rojos. ¿Cuántas parejas combinan? | 16 | 8 | 7 | 1 | Azul, 3 × 2 = 6. Rojo, 1 × 2 = 2. En total 8. | Cuenta por color y luego suma.
@@ -25,10 +25,10 @@ En los dibujos se pone una **esquina** junto a $v$ para avisar que el cuadrado n
 Aplica la definición a dos partes de un mismo plano, $A$ y $B$. Las flechas $\X s$ y $\Y t$ solo dicen «este punto está en el plano». Una pareja se pone de acuerdo cuando sus dos puntos **son el mismo**. O sea que el pullback es la intersección.
 Y si a partir de la intersección se hace lo dual, pegar $A$ y $B$ por donde coinciden, sale la unión.
 % lente | Un cuadrado que se lee de los dos lados | En cada esquina está dibujado el conjunto que le toca. Aleja o acerca los discos. | ¿Qué hay en cada esquina del cuadrado?
-- La intersección | Un punto que está en los dos discos. Hay una flecha a $A$ y otra a $B$, que solo olvidan que también estaba en el otro.
-- La unión | Desde $A$ y desde $B$ hay flechas hacia ella. Los puntos comunes llegan una sola vez.
-- Uno casi dentro del otro | Si $B$ cabe casi completo en $A$, la intersección se parece a $B$ y la unión, a $A$.
-- Al alejarlos | La intersección adelgaza y la unión crece.
+- La intersección | Cada punto verde está en los dos discos. Una flecha lo mira como punto de $A$ y la otra, como punto de $B$. | Arriba a la izquierda está la intersección, los puntos que están en los dos discos. Una flecha los mira como puntos del disco azul, y la otra, como puntos del disco rosa.
+- La unión | Abajo a la derecha se juntan $A$ y $B$. Lo que tienen en común se pega y cuenta una sola vez. | Abajo a la derecha está la unión. Los dos discos se juntan, y la parte que tienen en común se pega. Cuenta una sola vez.
+- Uno casi dentro del otro | Si $B$ cabe casi completo en $A$, la intersección se parece a $B$ y la unión, a $A$. | Si el disco rosa cabe casi completo en el azul, la intersección se parece al rosa, y la unión, al azul.
+- Al alejarlos | La intersección adelgaza y la unión crece. Lo que una pierde, la otra lo gana. | Al alejar los discos, la intersección adelgaza y la unión crece. Lo que una pierde, la otra lo gana.
 + Aleja los discos hasta que la intersección quede vacía. | Ya no hay nada que pegar. La unión es entonces la unión ajena, el coproducto del capítulo 11.
 Ese cuadrado es a la vez pullback y pushout, y por eso trae dos esquinas. Para contar elementos se usa desde la secundaria, aunque escrito de otro modo.
 = |A\cup B|=|A|+|B|-|A\cap B|
@@ -40,11 +40,11 @@ Otro caso famoso es la **imagen inversa**. Si $f\colon X\to Y$ y $B$ es una part
 ## pushout | Pegar por la orilla | Pushout | 19
 Volteemos el cuadrado. Ahora $c$ tiene flechas **hacia** $a$ y **hacia** $b$. Cada elemento de $c$ señala un lugar en $a$ y otro en $b$, y da una orden: «estos dos ahora son el mismo». El resultado de obedecer todas las órdenes es el **pushout**, o **suma amalgamada**[@7].
 % pegar | Papel y pegamento | Lo verde es el pegamento. Escoge las piezas, cuánto se pega y acércalas. | ¿Qué se forma al pegar dos piezas por la orilla?
-- Dos arcos | Cada uno tiene dos extremos. Todavía son dos piezas sueltas.
-- El pegamento | $c$ son dos puntos. Cada uno une un extremo del arco azul con uno del rosa.
-- Un círculo | Al pegar los dos extremos se cierra la figura.
-- Con un solo punto | Si $c$ tiene un punto, los arcos quedan unidos por un lado y forman uno más largo.
-- Dos discos por la orilla | El pegamento es un círculo completo. Los discos se abomban, se cierran y sale una **esfera**.
+- Dos arcos | Cada uno tiene dos extremos. Todavía son dos piezas sueltas. | Dos arcos, uno azul y otro rosa. Cada uno tiene dos extremos. Todavía son piezas sueltas.
+- El pegamento | $c$ son dos puntos, los verdes. Cada uno ordena pegar un extremo del arco azul con uno del rosa. | Lo verde es el pegamento. Son dos puntos, y cada uno da una orden. Este extremo del arco azul y este del rosa ahora son el mismo.
+- Un círculo | Al pegar los dos pares de extremos, la figura se cierra. | Al obedecer las dos órdenes, la figura se cierra y queda un círculo. Es la suma amalgamada de los dos arcos.
+- Con un solo punto | Si $c$ tiene un solo punto, los arcos se unen por un lado y forman uno más largo. | Con un solo punto de pegamento, los arcos se unen nada más por un lado, y forman un arco más largo.
+- Dos discos por la orilla | El pegamento es un círculo completo. Los discos se abomban, se cierran y sale una **esfera**. | Ahora son dos discos, y el pegamento es todo el círculo de la orilla. Los discos se abomban, se cierran y sale una esfera.
 + Pega dos discos hasta formar una esfera. | Los discos por sí solos se podrían aplastar hasta un punto. La esfera no. Al pegar apareció algo nuevo.
 @ Pushout. | Dadas $\X s\colon c\to a$ y $\Y t\colon c\to b$, un pushout es un objeto $v$ con flechas $p\colon a\to v$ y $q\colon b\to v$ tales que $p\circ\X s=q\circ\Y t$, y que gana el concurso entre los que lo cumplen.
 @/

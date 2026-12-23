@@ -5,7 +5,7 @@ import {escena} from '../guion.js';
 import {mcd,mod,reticula,pintaReticula,bolita} from './comun.js';
 
 // ---------- 5.1 Categorías disfrazadas ----------
-const CASO=[['Simetrías del triángulo',['un objeto, el triángulo','seis, una por movimiento','no hacer nada','un movimiento y luego otro'],'Hay un solo objeto'],['Una relación de equivalencia',['cinco puntos','trece, x → y si x ~ y','x ~ x, por ser reflexiva','por ser transitiva'],'Toda flecha tiene regreso'],['Divisores de 6',['1, 2, 3 y 6','nueve, a → b si a divide a b','n divide a n','si a | b y b | c, entonces a | c'],'A lo más una flecha']];
+const CASO=[['Simetrías del triángulo',['un objeto, el triángulo','seis, una por movimiento','no hacer nada','un movimiento y luego otro'],'Hay un solo objeto'],['Una relación de equivalencia',['cinco puntos','trece, x → y si x ~ y','x ~ x, por ser reflexiva','por ser transitiva'],'Toda flecha tiene regreso'],['Divisores de 6',['1, 2, 3 y 6','nueve, a → b si a divide a b','n divide a n','de a | b y b | c sale a | c'],'A lo más una flecha']];
 const FILAS=['Objetos','Flechas','Identidades','Compuestas'];
 export const disfraces=escena({
  tam:[640,330],
@@ -18,9 +18,9 @@ export const disfraces=escena({
   const I=[[56,100],[56,208],[188,84],[236,176],[158,206]],G=[[0,1],[2,3,4]];
   c+=op(e[1],linea([I[0],I[1]],C.Xs,78)+linea([I[2],I[3],I[4]],C.Ys,78,C.Ys)+G.map((g,q)=>g.map(i=>g.map(j=>i===j?'':va(I[i],I[j],{T:'XY'[q],c:-7,ra:13,rb:14,g:2.6,cabeza:10})).join('')).join('')).join('')+I.map((q,i)=>vuelve(q,[150,210,60,340,230][i],{T:i<2?'X':'Y',r:11,R:11,g:2.2,cabeza:8})+punto(...q,8,C.tinta)).join(''));
   c+=op(e[2],pintaReticula(reticula(6,[64,82,172,184],{lmax:130}),{r:20,tam:20,g:3.2}));
-  const i=cual(e),x=316,D=CASO[i];
+  const i=cual(e),x=304,D=CASO[i];
   c+=fuerte(x,52,D[0],C.tinta,18,'start');
-  c+=FILAS.map((f,j)=>{const y=82+j*48;return op(fase(k,j,j+.8),rect(x-10,y-4,322,42,C.niebla,'none',0,8)+romana(x,y+22,f,C.Rt,16,'start')+texto(x+106,y+22,D[1][j],C.tinta,15,'start'))}).join('');
+  c+=FILAS.map((f,j)=>{const y=82+j*48;return op(fase(k,j,j+.8),rect(x-10,y-4,350,42,C.niebla,'none',0,8)+romana(x,y+22,f,C.Rt,16,'start')+texto(x+118,y+22,D[1][j],C.tinta,15,'start'))}).join('');
   c+=op(fase(k,3.4,4),texto(x,300,'Lo particular',C.suave,15,'start')+fuerte(x+106,300,D[2],C.Tt,16,'start'));
   return [lamina('',c,{w:640,h:330,desc:D[0]+', vista como categoría'})];
  },

@@ -5,10 +5,10 @@
 Si los objetos son monoides, ¿cuáles deben ser las flechas? No basta con una función cualquiera entre sus elementos. Queremos las que **respetan** la operación. Dicho de otro modo, da lo mismo combinar primero y traducir después que traducir primero y combinar después.
 La figura usa el monoide de las palabras y el de los números con la suma. La traducción es contar algo en cada palabra.
 % homomorfismo | Juntar y contar, o contar y sumar | Por arriba se pegan las palabras y luego se cuenta. Por abajo se cuenta cada una y luego se suma. | ¿Qué maneras de contar respetan la operación?
-- Por arriba | Se juntan «ola» y «mar», y se cuentan las letras del resultado.
-- Por abajo | Se cuentan las letras de cada una y se suman. Sale lo mismo.
-- Contar solo las aes | También funciona. Cada a se cuenta una sola vez, esté donde esté.
-- Con otras palabras | «Casa» tiene dos aes y «sal», una. Juntas tienen tres.
+- Por arriba | Se juntan «ola» y «mar». Luego $\Z\varphi$ cuenta las letras del resultado, que son 6. | El camino de arriba. Primero se juntan las palabras ola y mar. Después, la flecha fi cuenta las letras del resultado. Son seis.
+- Por abajo | Primero $\Z\varphi$ cuenta las letras de cada palabra, 3 y 3. Luego se suman, y también da 6. | El camino de abajo. Primero se cuentan las letras de cada palabra, tres y tres. Después se suman. También son seis. Los dos caminos dan lo mismo.
+- Contar solo las aes | También funciona. Cada a se cuenta una sola vez, esté en la palabra que esté. | ¿Y si solo contamos las letras a? También funciona. Hay una en ola y otra en mar, y dos en la palabra completa. Cada una se cuenta una sola vez.
+- Con otras palabras | «Casa» tiene dos aes y «sal», una. Juntas tienen tres. Con cualquier pareja, el cuadrado conmuta. | Con otras palabras pasa igual. Casa tiene dos, sal tiene una, y juntas tienen tres. El cuadrado conmuta con cualquier pareja. Por eso decimos que contar así respeta la operación.
 + Una de las tres maneras de contar no respeta la operación. Encuéntrala y muestra dos palabras que lo prueben. | Contar letras **distintas** falla en cuanto las dos palabras comparten alguna. Basta con un ejemplo para descartarla.
 @ Homomorfismo de monoides. | Una función $\X\varphi\colon M\to N$ que cumple
 = \varphi(a\circ b)=\varphi(a)\circ\varphi(b)\qquad\text{y}\qquad\varphi(1)=1
@@ -22,10 +22,10 @@ Los monoides con sus homomorfismos forman la categoría $\Mnd$. Los grupos con l
 ## monotonas | Respetar el orden | $\mathbf{Pst}$ | 13
 Ahora los objetos son copos, los conjuntos parcialmente ordenados del capítulo 5. La estructura que hay que respetar es el orden. Si $a\le b$, sus imágenes deben cumplir $f(a)\le f(b)$. En el dibujo, **ninguna flecha puede acabar de cabeza**.
 % monotona | Que nadie quede de cabeza | En $A$ hay dos elementos abajo que no se comparan. En $B$, los tres están en fila. | ¿Qué funciones respetan el orden?
-- Una que respeta | $a$ y $b$ van al mismo escalón y $c$ va más arriba. Las dos flechas de $A$ siguen subiendo.
-- Una que no | $b$ quedó más arriba que $c$. La flecha de $b$ a $c$ tendría que bajar, y en $B$ no hay de esas.
-- También se pueden separar | $a$ y $b$ no se comparaban, y no pasa nada si en $B$ queda uno sobre otro.
-- Todos juntos | Mandar todo al mismo lugar también respeta el orden. Cada flecha se convierte en una identidad.
+- Una que respeta | $a$ y $b$ van al 1 y $c$ va al 2. Las dos flechas de $A$ siguen apuntando hacia arriba. | Esta función manda la a y la be al uno, y la ce al dos. Las dos flechas que subían en la bolsa azul siguen subiendo en la rosa. Respeta el orden.
+- Una que no | Ahora $b$ quedó más arriba que $c$. La flecha de $b$ a $c$ tendría que bajar, y en $B$ no hay de esas. | Ahora la be quedó más arriba que la ce. La flecha que iba de la be a la ce tendría que bajar, y en la bolsa rosa no hay flechas hacia abajo. Esta función no respeta el orden.
+- También se pueden separar | $a$ va al 1 y $b$, al 2. Antes no se comparaban y ahora sí. Eso está permitido. | La a va al uno, la be al dos y la ce al tres. La a y la be no se comparaban, y ahora una queda arriba de la otra. Eso está permitido. Ninguna flecha quedó de cabeza.
+- Todos juntos | Mandar todo al 3 también respeta el orden. Cada flecha se convierte en una identidad. | Si todos van al mismo lugar, también se respeta el orden. Cada flecha se convierte en la identidad de ese lugar.
 + Consigue una función que respete el orden y que use los tres escalones, uno por elemento. | $c$ tiene que ir hasta arriba. Los otros dos se reparten como quieran. Fíjate en lo que dice abajo sobre el camino de regreso.
 @ La categoría $\Pst$. | Los objetos son los copos y las flechas $A\to B$ son las funciones que respetan el orden.
 - Condición | si $a\le a'$ en $A$, entonces $f(a)\le f(a')$ en $B$.
@@ -38,14 +38,15 @@ El reto esconde una sorpresa. Encontraste una función biyectiva que respeta el 
 Los objetos son ahora los **espacios**, como una recta, una esfera o una dona. Las flechas son las funciones **continuas**, las que no rompen nada. Decir «que no rompe» con precisión costó siglos. La respuesta moderna mira la función al revés.
 Se escoge una ventana abierta en el lugar de llegada y se pregunta qué puntos caen en ella. Si la función no brinca, esos puntos forman un tramo abierto, sin orillas de golpe.
 % continua | La ventana que delata el brinco | La ventana verde está en el eje vertical. Abajo se marca de dónde vienen los puntos que caen en ella. | ¿Cómo se nota un brinco mirando hacia atrás?
-- Una gráfica sin brincos | Se puede dibujar sin levantar el lápiz.
-- Una ventana | Se pintan de verde los $x$ cuya altura cae dentro. Es la **imagen inversa** de la ventana.
-- En cualquier lugar | Aunque la ventana se mueva, el tramo de abajo siempre es abierto.
-- Un brinco | La gráfica se rompe a la mitad. Esta ventana todavía no lo nota.
-- Aquí sí | La ventana ve el punto donde aterriza el brinco y a los de su derecha, pero no a sus vecinos de la izquierda. El tramo empieza de golpe.
+- Una gráfica sin brincos | Se puede dibujar sin levantar el lápiz. | Esta gráfica se puede dibujar sin levantar el lápiz. No tiene brincos.
+- Una ventana | La franja verde deja ver algunas alturas. Abajo se pintan los $x$ cuya altura cae en ella. Es la **imagen inversa** de la ventana. | Abre una ventana en el eje vertical. Es la franja verde. Ahora mira hacia abajo. Se pintan los puntos cuya altura cae dentro de la ventana. A ese tramo se le llama imagen inversa.
+- En cualquier lugar | La ventana se mueve y el tramo de abajo se mueve con ella. Siempre es un tramo abierto. | Mueve la ventana a donde quieras. El tramo de abajo cambia de lugar, pero siempre es abierto. No empieza ni termina de golpe.
+- Un brinco | Ahora la gráfica se rompe a la mitad. Esta ventana todavía no lo nota. | Ahora la gráfica se rompe a la mitad y da un brinco. Esta ventana todavía no lo nota. El tramo de abajo sigue siendo abierto.
+- Aquí sí | La ventana alcanza el punto donde aterriza el brinco y a los de su derecha, pero a ninguno de su izquierda. El tramo empieza de golpe y ya no es abierto. | Pero a esta altura sí se nota. La ventana alcanza el punto donde aterriza el brinco y a los de su derecha, pero a ninguno de su izquierda. El tramo empieza de golpe. Ya no es abierto, y así se delata el brinco.
 + Haz un brinco del tamaño que quieras y pon la ventana donde lo delate. | Tiene que alcanzar el punto lleno sin alcanzar el hueco. Si el brinco es chico, la ventana también debe serlo.
 @ Función continua. | Un **espacio topológico** es un conjunto con una colección de partes llamadas **abiertos**. Una función $f\colon X\to Y$ es continua si
 = U\subseteq Y\ \text{abierto}\quad\Rightarrow\quad f^{-1}(U)\subseteq X\ \text{abierto}
+Aquí $U\subseteq Y$ quiere decir que $U$ es una parte de $Y$, y $f^{-1}(U)$ es su imagen inversa, los puntos de $X$ que caen en $U$.
 @/
 Los espacios topológicos con las funciones continuas forman la categoría $\Top$. Es la única de este capítulo donde la condición **va en sentido contrario**. Se empieza en $Y$ y se regresa a $X$. Más adelante, en la lección 13.3, esa vuelta tendrá nombre.
 : Qué cuenta como igual | En $\Top$, una taza con asa y una dona se consideran iguales, porque una se puede deformar en la otra sin cortar ni pegar. Un círculo y un segmento no, porque para pasar de uno al otro hay que romper.
@@ -56,11 +57,11 @@ Los espacios topológicos con las funciones continuas forman la categoría $\Top
 Para cerrar, un mundo distinto. Los objetos son **números**, 1, 2, 3 y los que siguen. Las flechas no son funciones ni caminos. Son **matrices**, tablas de números. Una flecha $\X F\colon m\to n$ es una matriz con $n$ renglones y $m$ columnas.
 ¿Y la composición? Es el producto de matrices, esa regla de renglón por columna que parece caprichosa. Con una red de carreteras se entiende de dónde sale.
 % matrices | Contar rutas con escalas | A la izquierda hay salidas, en medio escalas y a la derecha llegadas. Cada matriz dice cuántos caminos hay entre dos lugares. | ¿Cuántas rutas hay de una salida a una llegada?
-- Dos tramos de carretera | En el primer tramo hay varios caminos entre salidas y escalas. En el segundo, entre escalas y llegadas.
-- Cada tramo, una tabla | La columna dice de dónde sales y el renglón, a dónde llegas. El número cuenta los caminos.
-- Las rutas completas | Para ir de 1 a 1 hay que escoger escala. En cada una se multiplican los caminos de ida por los de salida, y al final se suma.
-- Desde la otra salida | Cambia la columna de $\X F$ que se usa. El renglón de $\Y G$ sigue igual.
-- Hacia la otra llegada | Ahora cambia el renglón. Cada casilla de $\R{G\circ F}$ es un renglón por una columna.
+- Dos tramos de carretera | De las salidas a las escalas hay varios caminos. De las escalas a las llegadas, también. | A la izquierda están las salidas, en medio las escalas y a la derecha las llegadas. En cada tramo hay varios caminos.
+- Cada tramo, una tabla | La columna dice de dónde sales y el renglón, a dónde llegas. El número cuenta los caminos. $\X F$ es el primer tramo y $\Y G$, el segundo. | Cada tramo se escribe como una tabla de números. La columna dice de dónde sales, y el renglón, a dónde llegas. El número cuenta los caminos. La azul es el primer tramo, y la rosa, el segundo.
+- Las rutas completas | De la salida 1 a la llegada 1 hay tres escalas posibles. En cada una se multiplican los caminos de los dos tramos, y al final se suma. Son 5 rutas. | ¿Cuántas rutas hay de la salida uno a la llegada uno? En cada escala multiplicas los caminos del primer tramo por los del segundo. Luego sumas las tres escalas. Uno, más cuatro, más cero. Son cinco.
+- Desde la otra salida | Cambia la columna de $\X F$ que se usa. El renglón de $\Y G$ sigue igual. Son 4 rutas. | Si partes de la otra salida, cambia la columna azul que se usa. El renglón rosa es el mismo. Ahora son cuatro rutas.
+- Hacia la otra llegada | Ahora cambia el renglón. Cada casilla de $\R{G\circ F}$ es un renglón de $\Y G$ por una columna de $\X F$. | Y si vas a la otra llegada, cambia el renglón rosa. Cada casilla de la tabla morada se obtiene así, un renglón por una columna. Esa es la regla para multiplicar matrices.
 + Haz que de alguna salida a alguna llegada haya exactamente 7 rutas. | Hay varias maneras. En cada escala se multiplica y luego se suman las tres.
 @ La categoría $\Mat$. | Con la receta de siempre,
 - Datos | los objetos son los números naturales, y $\Mat(m,n)$ son las matrices de $n$ renglones y $m$ columnas.

@@ -5,10 +5,10 @@
 Toma una lista y voltéala. El método es el mismo con números, con nombres o con fotos, porque solo cambia lugares y nunca se fija en lo que hay en ellos. Ordenar de menor a mayor es distinto. Para ordenar **hay que mirar**.
 Una prueba separa a los dos métodos. Cambia cada cosa de la lista por otra, antes o después de aplicar el método. Si el método no mira, da lo mismo cuándo lo hagas.
 % natural | Antes o después | Hacia la derecha se aplica el método $\T\alpha$. Hacia abajo se le aplica $\X f$ a cada número. | ¿Qué métodos no se fijan en el contenido?
-- Por arriba | Primero se voltea la lista y luego se duplica cada número.
-- Por abajo | Primero se duplica y luego se voltea. Sale lo mismo.
-- Otro método | Tomar los dos primeros. Tampoco mira, así que también coincide.
-- Uno que sí mira | Ordenar. Con duplicar funciona, porque duplicar no cambia quién es mayor que quién. Falta probar con otra $\X f$.
+- Por arriba | $\T\alpha$ voltea la lista y luego $\X f$ duplica cada número. Sale 4, 8, 2, 6. | Empezamos con la lista tres, uno, cuatro, dos. Por arriba, primero se voltea, y después se duplica cada número. Queda cuatro, ocho, dos, seis.
+- Por abajo | Primero se duplica y luego se voltea. Sale la misma lista. | Por abajo, primero se duplica cada número, y después se voltea. Queda la misma lista. Da igual cuándo se voltea, porque voltear no se fija en los números.
+- Otro método | Ahora $\T\alpha$ se queda con los dos primeros. Tampoco mira qué números son, así que también coincide. | Otro método. Quedarse con los dos primeros. Tampoco se fija en qué números son, solo en el lugar que ocupan. Los dos caminos vuelven a coincidir.
+- Uno que sí mira | Ordenar compara los números. Con duplicar coincide, porque el mayor sigue siendo el mayor. Falta probar con otra $\X f$. | Ordenar sí se fija, porque compara los números. Si solo duplicas, coincide, porque el mayor sigue siendo el mayor. Pero hay que probar con todas las funciones. Busca una que lo eche a perder.
 + Encuentra el método que no es natural y una $\X f$ que lo demuestre. | Ordenar, con restar de 9. Lo que era menor se vuelve mayor. Un solo cuadrado que falle basta para descartarlo.
 Aquí hay un funtor escondido. Es el que manda a cada conjunto $A$ al conjunto de las listas con elementos de $A$, y a cada función $\X f$ a la que la aplica en todos los lugares. Voltear es una función de las listas de $A$ en las listas de $A$, y hay **una para cada conjunto** $A$.
 @ Transformación natural. | Dados dos funtores $F,G\colon\C\to\D$, una **transformación natural** $\T\alpha\colon F\Rightarrow G$ consta de
@@ -28,12 +28,12 @@ La ecuación cabe en un renglón y dice mucho. No pide que las componentes se pa
 ## categoria-funtores | Un dibujo que se desliza hasta otro | Categorías de funtores | 22
 Un funtor $F\colon\C\to\D$ se puede ver como un **dibujo** de $\C$ hecho dentro de $\D$. Si $\C$ es un triángulo, $F$ es un triángulo en $\D$. Entonces dos funtores son dos dibujos con la misma forma, y una transformación natural es una manera de deslizar uno hasta el otro.
 % prisma | De un dibujo a otro | Cada punto del dibujo $F$ viaja por su componente hasta el punto que le toca en $G$. | ¿Cuántos cuadrados hay que revisar?
-- El primer dibujo | $F$ pone una copia de $\C$ en $\D$.
-- El segundo | $G$ pone otra, en otro lugar y quizá con otra cara.
-- Las componentes | Una flecha por cada objeto de $\C$. En este caso son tres.
-- Los cuadrados | Por cada flecha de $\C$ hay uno, y todos deben conmutar. Son los costados del prisma.
-- El de la compuesta | El tercero se deduce de los otros dos. Si dos cuadrados pegados conmutan, el rectángulo también.
-- Deslizar | La transformación completa lleva un dibujo hasta el otro.
+- El primer dibujo | $F$ pone una copia de $\C$ en $\D$. Aquí $\C$ tiene forma de triángulo. | Un funtor se puede ver como un dibujo. Este dibuja un triángulo.
+- El segundo | $G$ pone otra copia, con la misma forma y en otro lugar. | Un segundo funtor dibuja otro triángulo, con la misma forma, en otro lugar.
+- Las componentes | Una flecha naranja por cada objeto de $\C$, desde su lugar en $F$ hasta su lugar en $G$. Aquí son tres. | Las flechas naranjas llevan cada punto del primer dibujo al que le corresponde en el segundo. Son las componentes, una por cada objeto. Aquí son tres.
+- Los cuadrados | Por cada flecha de $\C$ hay un cuadrado, y todos deben conmutar. Son los costados del prisma. | Por cada lado del triángulo se forma un cuadrado, como el que está pintado. Todos deben conmutar. Son los costados del prisma.
+- El de la compuesta | El tercero se deduce de los otros dos. Si dos cuadrados pegados conmutan, el rectángulo también. | El tercer cuadrado, el de la compuesta, sale gratis. Si dos cuadrados pegados conmutan, el rectángulo que forman también.
+- Deslizar | La transformación completa desliza un dibujo hasta el otro. | Con todo eso, la transformación natural desliza un dibujo completo hasta el otro, sin romper nada.
 + Revisa el quinto cuadrado cuando $\C$ es un cuadrado que conmuta. | $\C$ tiene cuatro lados y una diagonal, así que son cinco. El de la diagonal sale gratis, porque la diagonal es una compuesta.
 @ Categoría de funtores. | Dadas dos categorías $\C$ y $\D$, la categoría $[\C,\D]$ tiene
 - Datos | como objetos, los funtores de $\C$ a $\D$, y como flechas de $F$ a $G$, las transformaciones naturales $F\Rightarrow G$.
@@ -66,10 +66,10 @@ Ya se puede leer completa la definición de la lección 13.5. $GF\cong 1_{\C}$ q
 ## intercambio | Pegar en dos direcciones | Dos composiciones | 22
 Las transformaciones naturales se juntan de dos maneras. Una **debajo de otra**, cuando la primera termina en el funtor donde empieza la segunda. Y una **junto a otra**, cuando los funtores se pueden encadenar. La primera se llama composición vertical y la segunda, horizontal[@6,13].
 % intercambio | Cuatro piezas | Arriba y abajo se componen en vertical. Izquierda y derecha, en horizontal. | ¿Importa qué se pega primero?
-- Cuatro transformaciones | $\X\alpha$ y $\T\beta$ están de un lado. $\Y\gamma$ y $\S\delta$, del otro.
-- Primero en vertical | Se juntan las de cada lado. Quedan dos piezas, $\beta\circ\alpha$ y $\delta\circ\gamma$.
-- Luego en horizontal | Se ponen una junto a la otra y la figura se cierra.
-- En el otro orden | Primero las de arriba entre sí y las de abajo entre sí. Al final, una fila debajo de la otra. La figura es la misma.
+- Cuatro transformaciones | $\X\alpha$ y $\T\beta$ están de un lado. $\Y\gamma$ y $\S\delta$, del otro. | Cuatro transformaciones. Del lado izquierdo están alfa y beta, y del derecho, gama y delta.
+- Primero en vertical | De cada lado se pega la de arriba con la de abajo. Quedan dos piezas, $\beta\circ\alpha$ y $\delta\circ\gamma$. | Primero peguemos en vertical. De cada lado, la de arriba con la de abajo. Quedan dos piezas.
+- Luego en horizontal | Las dos piezas se ponen una junto a la otra y la figura se cierra. | Después, en horizontal. Las dos piezas se ponen una junto a la otra, y la figura se cierra.
+- En el otro orden | Primero las de arriba entre sí y las de abajo entre sí. Luego, un renglón debajo del otro. La figura es la misma. | Ahora en el otro orden. Primero las dos de arriba entre sí, y las dos de abajo entre sí. Luego se pega un renglón debajo del otro. El resultado es la misma figura.
 + Pega primero las de la izquierda con las de la derecha, hasta que la figura quede cerrada. | El resultado no guarda memoria del orden en que se pegó.
 @ Ley de intercambio. | Sean $\X\alpha$ y $\T\beta$ transformaciones entre funtores de $\C$ a $\D$, y sean $\Y\gamma$ y $\S\delta$ transformaciones entre funtores de $\D$ a $\E$. Si se pueden pegar como en la figura, entonces
 = (\S\delta\circ\Y\gamma)*(\T\beta\circ\X\alpha)=(\S\delta*\T\beta)\circ(\Y\gamma*\X\alpha)
@@ -77,18 +77,18 @@ Las transformaciones naturales se juntan de dos maneras. Una **debajo de otra**,
 La vertical se hace componente por componente. La horizontal pide un poco más de cuidado. Si $\X\alpha\colon F\Rightarrow G$ y $\Y\gamma\colon J\Rightarrow K$, hay que ir de $JFx$ a $KGx$, y para eso hay dos caminos.
 = (\gamma*\alpha)_x=K(\alpha_x)\circ\gamma_{Fx}=\gamma_{Gx}\circ J(\alpha_x)
 Los dos dan lo mismo por la naturalidad de $\Y\gamma$, aplicada a la flecha $\X{\alpha_x}$. La definición no tuvo que escoger.
-Parece una curiosidad sobre dibujos. En realidad dice que **los dibujos sirven**. Se pueden pegar muchas piezas en un plano sin aclarar en qué orden se pegaron, igual que la asociatividad permite escribir una fila de flechas sin paréntesis.
+Parece una curiosidad sobre dibujos. En realidad dice que **los dibujos sirven**. Se pueden pegar muchas piezas en un plano sin aclarar en qué orden se pegaron, igual que la asociatividad permite escribir varias flechas seguidas sin paréntesis.
 ?? ¿Dónde has visto otra ley de intercambio? | En cualquier tabla de números con totales. Se suman los renglones y luego esos totales, o se suman las columnas y luego esos otros totales. El gran total coincide, porque $(a+b)+(c+d)=(a+c)+(b+d)$.
-? Hay seis transformaciones pegadas en 2 filas y 3 columnas. ¿Qué garantiza que el resultado no dependa del orden en que se peguen? | Que se puedan cambiar de lugar | La asociatividad en cada dirección y la ley de intercambio | Que todas sean isomorfismos | 1 | La asociatividad permite agrupar como sea dentro de una fila o de una columna, y el intercambio permite pasar de filas a columnas. Ninguna de las dos deja mover una pieza a otro lugar. | ¿Qué regla habla de cada dirección por separado y cuál habla de las dos a la vez?
+? Hay seis transformaciones pegadas en 2 renglones y 3 columnas. ¿Qué garantiza que el resultado no dependa del orden en que se peguen? | Que se puedan cambiar de lugar | La asociatividad en cada dirección y la ley de intercambio | Que todas sean isomorfismos | 1 | La asociatividad permite agrupar como sea dentro de un renglón o de una columna, y el intercambio permite pasar de renglones a columnas. Ninguna de las dos deja mover una pieza a otro lugar. | ¿Qué regla habla de cada dirección por separado y cuál habla de las dos a la vez?
 
 ## limites | Una sola idea para todos | Límites | 22
 Terminal, producto, pullback. Las tres definiciones se parecen demasiado. Siempre hay un dibujo, alguien que lo mira completo y un concurso para ver quién lo mira mejor. Con los funtores se puede decir **una sola vez**.
 % conos | Mirar un dibujo completo | A la izquierda, los divisores de 60. A la derecha, lo que hay que mirar y desde dónde se mira. | ¿Qué tienen en común el producto y el objeto terminal?
-- Un dibujo | La forma $\I$ son dos puntos sueltos, y el dibujo los pone en el 12 y en el 20.
-- Un cono | El 2 tiene una flecha a cada uno. Desde ahí se ve el dibujo completo.
-- Los demás conos | En verde claro están todos los números que también dividen a los dos.
-- El mejor | Todos los otros conos llegan al 4. Es el **límite**, y ya lo conocías como máximo común divisor.
-- Nada que mirar | Con la forma vacía no se pide nada, así que cualquier número es un cono. El 6 lo es, pero no gana.
+- Un dibujo | La forma $\I$ son dos puntos sueltos, y el dibujo los pone en el 12 y en el 20. | A la izquierda están los divisores de sesenta. El dibujo que vamos a mirar son dos puntos sueltos, puestos en el doce y en el veinte.
+- Un cono | El 2 tiene una flecha a cada uno. Desde ahí se ve el dibujo completo. | Un cono es un lugar desde el que se ve el dibujo completo. El dos sirve, porque tiene una flecha hacia el doce y otra hacia el veinte.
+- Los demás conos | En verde claro están todos los que dividen a los dos. Son el 1, el 2 y el 4. | Hay más conos. En verde claro están todos los números que dividen a los dos. Son el uno, el dos y el cuatro.
+- El mejor | Todos los otros conos llegan al 4. Es el **límite**, y ya lo conocías como máximo común divisor. | ¿Cuál es el mejor? El cuatro, porque todos los otros conos tienen una flecha hacia él. A ese se le llama límite. Ya lo conocías como máximo común divisor.
+- Nada que mirar | Con la forma vacía no se pide nada, así que cualquier número es un cono. El 6 lo es, pero no es el mejor. | ¿Y si no hay nada que mirar? Entonces no se pide nada, y cualquier número es un cono. El seis también. Pero no es el mejor. ¿Cuál será?
 + Con la forma vacía, encuentra el límite. | El 60. Si no se pide nada, todos participan, y gana aquel al que llegan todos. El objeto terminal es el límite de un dibujo vacío.
 @ Cono y límite. | Sea $\I$ una categoría pequeña, que será la **forma**. Un **dibujo** de forma $\I$, o diagrama, es un funtor $D\colon\I\to\C$.
 - Cono | un objeto $v$ con una flecha $\T{\alpha_i}\colon v\to Di$ por cada $i$ de $\I$, de modo que todos los triángulos conmutan. Es decir, una transformación natural $\T\alpha\colon\Delta_v\Rightarrow D$, donde $\Delta_v\colon\I\to\C$ es el funtor constante, el que manda todo a $v$.
@@ -100,6 +100,6 @@ Si se voltean todas las flechas, los conos salen del dibujo en lugar de llegar a
 | dos puntos sueltos | producto | coproducto |
 | dos flechas que llegan al mismo punto | pullback | pushout |
 Era la promesa de la lección 12.3. También se acaban las demostraciones repetidas. Un límite es un objeto terminal en la categoría de los conos, así que es único salvo isomorfismo único. Con eso queda probado para todas las formas a la vez, incluidas las que nadie ha dibujado.
-: Los límites de cálculo | En los números reales con $\le$, la fila 0.3, 0.33, 0.333, … es un dibujo. Su colímite es el menor de los números que quedan por encima de todos, 1/3. Los límites de las clases de cálculo también se pueden contar con flechas.
+: Los límites de cálculo | En los números reales con $\le$, la lista 0.3, 0.33, 0.333, … es un dibujo. Su colímite es el menor de los números que quedan por encima de todos, 1/3. Los límites de las clases de cálculo también se pueden contar con flechas.
 ?? ¿Qué es un límite en un copo? | El **ínfimo** de los objetos del dibujo. Entre todos los que quedan por debajo de ellos, el más grande. Las flechas del dibujo no agregan condiciones, porque en un copo todo conmuta.
 ? La forma $\I$ es un solo punto y el dibujo lo pone en $a$. ¿Cuál es el límite? | El objeto terminal | El propio $a$ | No existe | 1 | Un cono es una flecha hacia $a$, y la mejor es la identidad. Cualquier otra flecha $v\to a$ pasa por ella de una sola manera, que es ella misma. | ¿Quién mira a $a$ mejor que el propio $a$?

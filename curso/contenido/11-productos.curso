@@ -1,15 +1,15 @@
 # productos | 11 | Productos y coproductos | Productos | T | Cómo juntar dos objetos en uno. Hay dos maneras, una hecha de parejas y otra hecha de etiquetas, y cada una es la otra con las flechas al revés.
-~ Multiplicar es acomodar en una cuadrícula. Tres filas de cuatro son doce. En este capítulo esa idea se dice con flechas, y al decirla así aparece en lugares donde no hay nada que multiplicar, como el **máximo común divisor** o una dona.
+~ Multiplicar es acomodar en una cuadrícula. Tres renglones de cuatro son doce. En este capítulo esa idea se dice con flechas, y al decirla así aparece en lugares donde no hay nada que multiplicar, como el **máximo común divisor** o una dona.
 
 ## producto | Dos sombras y nada más | El producto | 18
 En la fonda, la comida corrida trae un agua y un guisado. Con tres aguas y cuatro guisados hay doce comidas posibles, y todas caben en una cuadrícula. Cada comida deja dos sombras, una sobre la lista de aguas y otra sobre la de guisados.
 Cuando una persona pide, dice las dos cosas por separado. Pero en la cocina se oye **un solo pedido**, el de la casilla donde se cruzan.
 % comida | La comida corrida | La flecha $\X f$ dice qué agua se pide y $\Y g$, qué guisado. La verde va directo a la casilla. | ¿Cómo se juntan dos pedidos en uno solo?
-- Todas las parejas | Una casilla por cada combinación de agua y guisado. Esa cuadrícula es $a\times b$.
-- Las sombras | Cada casilla se proyecta hacia abajo y hacia la izquierda. Esas proyecciones se llaman $p$ y $q$.
-- Dos pedidos sueltos | La persona $x$ dice agua de jamaica con $\X f$ y tinga con $\Y g$. Todavía no hay casilla.
-- Una sola casilla | Solo una tiene esas dos sombras. Por eso la flecha verde está obligada. Existe y es la única.
-- Si cambia el pedido | La casilla se mueve con él. Cada pareja de pedidos sueltos produce una flecha verde, y nada más una.
+- Todas las parejas | Hay una casilla por cada combinación de agua y guisado. Esa cuadrícula es $a\times b$. | Tres aguas y cuatro guisados. Por cada combinación hay una casilla, así que son doce. Esta cuadrícula es el producto.
+- Las sombras | Cada casilla deja una sombra abajo, su agua, y otra a la izquierda, su guisado. Esas dos proyecciones se llaman $p$ y $q$. | Cada casilla deja dos sombras. Una cae abajo y dice qué agua es. La otra cae a la izquierda y dice qué guisado. A esas dos sombras se les llama proyecciones.
+- Dos pedidos sueltos | La persona $x$ pide agua de jamaica con $\X f$ y tinga con $\Y g$. Todavía no hay casilla. | Llega una persona y pide dos cosas por separado. La flecha azul dice agua de jamaica. La rosa dice tinga. Todavía no hay una casilla.
+- Una sola casilla | Solo una casilla tiene esas dos sombras. Por eso la flecha verde está obligada. Existe y es la única. | ¿Qué casilla tiene esas dos sombras? Solo una. Por eso la flecha verde está obligada a llegar ahí. Existe, y es la única.
+- Si cambia el pedido | Con horchata y rajas la casilla se mueve. A cada par de pedidos sueltos le toca una flecha verde, y nada más una. | Si el pedido cambia a horchata y rajas, la casilla se mueve con él. A cada par de pedidos sueltos le corresponde una flecha verde, y nada más una.
 + Haz el pedido que cae en la casilla de la estrella. | Limón y nopal. Para llegar a una casilla hay que decir sus dos sombras, y con eso basta.
 @ Producto. | Un **producto** de $a$ y $b$ es un objeto $a\times b$ con dos flechas, las **proyecciones**
 = a\xleftarrow{\;p\;}a\times b\xrightarrow{\;q\;}b
@@ -24,10 +24,10 @@ En $\Set$, la solución es el conjunto de parejas ordenadas, $\S k(x)=(\X f(x),\
 ## forzada | Ni menos ni más | Ni más ni menos | 18
 La definición pide que la flecha exista y que sea única. Cada mitad atrapa un defecto distinto. Veamos qué pasa con candidatos que casi son el producto.
 % forzada | Tres candidatos | Se busca un elemento de $v$ con las sombras que pide $x$. Prueba distintos pedidos en cada candidato. | ¿Qué le pasa a un candidato al que le falta o le sobra algo?
-- La cuadrícula justa | Para cada par de sombras hay exactamente un punto. La flecha verde siempre existe y nunca hay que escoger.
-- Falta una | Si se quita un punto, hay un pedido que nadie puede atender. Falla la **existencia**.
-- Sobra una, pero no aquí | Este candidato tiene un punto repetido. En este pedido no se nota.
-- Otra vez la justa | Solo la cuadrícula completa y sin repetidos gana el concurso contra cualquiera.
+- La cuadrícula justa | Para cada par de sombras hay exactamente un punto. La flecha verde siempre existe y nunca hay que escoger. | Este candidato es la cuadrícula completa. Para cada par de sombras hay exactamente un punto. La flecha verde siempre existe, y nunca hay que escoger.
+- Falta una | A este candidato le falta un punto. El pedido 3 y 1 se queda sin respuesta. Falla la **existencia**. | A este candidato le falta un punto. Si el pedido es tres y uno, nadie lo puede atender. No hay flecha verde. Falla la existencia.
+- Sobra una, pero no aquí | Este candidato tiene un punto repetido en el centro. Con el pedido 1 y 3 no se nota. | A este otro le sobra un punto. Hay dos en el centro. Con el pedido uno y tres no se nota, porque ahí sigue habiendo una sola respuesta. ¿Con cuál pedido se notaría?
+- Otra vez la justa | Solo la cuadrícula completa y sin repetidos atiende cualquier pedido, y siempre de una sola manera. | Solo la cuadrícula completa y sin repetidos puede atender cualquier pedido, y siempre de una sola manera. Esa es la que merece llamarse producto.
 + En el candidato al que le sobra una, encuentra un pedido que se pueda atender de dos maneras. | El de en medio, 2 y 2. Hay dos puntos con las mismas sombras, así que falla la **unicidad**.
 Fíjate en que ninguno de los dos defectos se puede arreglar con el otro. Existir impide que falte. Ser única impide que sobre. Juntas dejan **un solo tamaño posible**.
 > El producto es único salvo isomorfismo único
@@ -46,11 +46,11 @@ De ahí salen gratis varias cuentas que se aprenden en la primaria. $a\times b\c
 ## mcd | Multiplicar sin multiplicar | Mcd y mcm | 18
 Llevemos la definición a los divisores. Un objeto con flechas hacia $a$ y hacia $b$ es un número que **divide a los dos**. El producto es el mejor de ellos, al que llegan todos los demás. Eso ya lo conocías desde la secundaria.
 % mcdmcm | El producto de dos números que no se multiplican | En azul está $a$ y en rosa $b$. Lo verde queda debajo de los dos y lo morado, arriba. | ¿Quién gana el concurso entre los divisores comunes?
-- Dos números | El 4 y el 6 no se comparan. Ninguno divide al otro.
-- Los que dividen a los dos | Quedan marcados el 1 y el 2. Son los que participan en el concurso.
-- El que gana | Todos los divisores comunes llegan al 2. Es el **máximo común divisor**, y es el producto en esta categoría.
-- Hacia arriba | Con las flechas al revés, el primero al que llegan los dos es el 12. Es el **mínimo común múltiplo**.
-- Otra pareja | Con 6 y 15 el producto es 3 y el coproducto, 30.
+- Dos números | El 4 y el 6 no se comparan. Ninguno divide al otro. | En los divisores de doce escogemos el cuatro y el seis. No se comparan. Ninguno divide al otro.
+- Los que dividen a los dos | Quedan marcados el 1 y el 2. Son los que tienen flecha hacia el 4 y también hacia el 6. | ¿Quién tiene flechas hacia los dos? El uno y el dos, que dividen al cuatro y también al seis. Son los candidatos a producto.
+- El que gana | Del 1 hay flecha al 2, así que gana el 2. Es el **máximo común divisor**, y es el producto en esta categoría. | Del uno hay una flecha hacia el dos, así que gana el dos. Es el máximo común divisor. En esta categoría, ese es el producto de cuatro y seis.
+- Hacia arriba | Con las flechas al revés se busca al primero al que llegan los dos. Es el 12, el **mínimo común múltiplo**, y es el coproducto. | Ahora hacia arriba. ¿Cuál es el primero al que llegan los dos? El doce. Es el mínimo común múltiplo, y es el coproducto.
+- Otra pareja | Con 6 y 15, el producto es 3 y el coproducto es 30. | Con seis y quince pasa igual. Abajo gana el tres, y arriba gana el treinta.
 + Encuentra dos números cuyo máximo común divisor sea 6 y cuyo mínimo común múltiplo sea 36. | 12 y 18. Fíjate en que 6 × 36 = 12 × 18, y eso pasa siempre.
 En la categoría de los divisores, $4\times 6=2$. Suena a error y es correcto. El símbolo $\times$ no significa multiplicar. Significa **ganar el concurso**, y lo que gana depende del mundo.
 | Mundo | Producto | Coproducto |
@@ -66,12 +66,13 @@ El último renglón es el diagrama de la lección 2.4. Una figura que es rombo y
 ## coproducto | Juntar sin confundir | El coproducto | 18
 Voltea todas las flechas de la definición de producto. En lugar de proyecciones que salen, hay **inclusiones** que entran. En lugar de atender a los que llegan, atiende a los que se van. ¿Qué construye eso en $\Set$?
 La primera respuesta que se ocurre es la unión. Casi funciona. Falla cuando las dos bolsas tienen algo en común.
-% juntar | Dos bolsas de fruta | $\X f$ manda la fruta de $A$ y $\Y g$ la de $B$. Se quiere una sola función que haga las dos cosas. | ¿Por qué no basta con la unión?
-- Se vacían las dos bolsas | Hay una uva en cada una. Si se juntan sin fusionarlas, quedan cuatro frutas.
-- Con etiquetas | A cada fruta se le pega una letra que dice de qué bolsa salió. Ya no se confunden.
-- Una sola función | Lo que venía de $A$ obedece a $\X f$ y lo que venía de $B$ obedece a $\Y g$. Existe y es única.
-- Con la unión | Las dos uvas se volvieron una sola. $\X f$ la quiere en el rojo y $\Y g$ en el azul, y no se puede.
-- Por suerte | Si $\X f$ y $\Y g$ están de acuerdo, la unión no estorba. Pero un coproducto tiene que servir siempre.
+% juntar | Dos bolsas de fruta | $\X f$ manda la fruta de $A$ y $\Y g$, la de $B$. El punto junto a cada fruta dice a dónde. Se quiere una sola función que haga las dos cosas. | ¿Por qué no basta con la unión?
+- Se vacían las dos bolsas | En $A$ hay un mango y una uva. En $B$, una uva y un kiwi. En la bolsa verde quedan cuatro frutas. | En la primera bolsa hay un mango y una uva. En la segunda, una uva y un kiwi. Al vaciarlas en la bolsa verde quedan cuatro frutas, y dos son uvas.
+- Con etiquetas | A cada fruta se le pega una letra que dice de qué bolsa salió. Así las uvas no se confunden. | Para no confundir las uvas, a cada fruta se le pega una etiqueta con la bolsa de donde salió.
+- Dos instrucciones | El punto de color junto a cada fruta dice a dónde va. $\X f$ manda lo de $A$ al rojo y $\Y g$ manda lo de $B$ al azul. | Ahora hay dos instrucciones. La flecha efe manda lo de la primera bolsa al rojo. La flecha ge manda lo de la segunda al azul. Los puntos de color lo recuerdan.
+- Una sola función | Desde la bolsa verde, cada fruta obedece a su etiqueta. Hay una función que cumple las dos instrucciones, y es la única. | Desde la bolsa verde, cada fruta obedece a su etiqueta. Así, una sola función cumple las dos instrucciones. Existe, y es la única.
+- Con la unión | Sin etiquetas, las dos uvas se vuelven una. $\X f$ la quiere en el rojo y $\Y g$, en el azul. No se puede. | ¿Y si usamos la unión, sin etiquetas? Las dos uvas se vuelven una sola. Una instrucción la quiere en el rojo, y la otra, en el azul. No puede ir a los dos lugares.
+- Por suerte | Si $\X f$ y $\Y g$ mandan la uva al mismo lugar, la unión sí sirve. Pero un coproducto tiene que servir siempre. | Si las dos instrucciones mandan la uva al mismo lugar, la unión sí funciona. Pero eso fue suerte. Un coproducto tiene que servir siempre.
 + Junta con la unión y haz que las dos funciones no se puedan obedecer a la vez. | Basta con que manden la uva a lugares distintos. Ese desacuerdo descarta a la unión.
 @ Coproducto. | Un **coproducto** de $a$ y $b$ es un objeto $a\sqcup b$ con dos flechas
 = a\xrightarrow{\;p\;}a\sqcup b\xleftarrow{\;q\;}b
@@ -87,11 +88,11 @@ En $\Mnd$ y en $\Grp$ el coproducto es muy distinto. No basta con poner los elem
 ## toro | Multiplicar espacios | Espacios | 18
 En $\Top$ el producto también son parejas, y las parejas de puntos se pueden **ver**. Un punto en un segmento y otro en otro segmento dan un punto del cuadrado. ¿Y si uno de los dos es un círculo? ¿Y si los dos lo son?
 % espacios | Multiplicar formas | Las dos figuras de la izquierda son los factores. Mueve un punto en cada una y mira cómo se mueve la pareja. | ¿Qué forma tiene el producto de dos círculos?
-- Segmento por segmento | Por cada punto de $A$ hay una copia completa de $B$. Se forma un cuadrado.
-- Círculo por segmento | Las copias del segmento se acomodan alrededor del círculo. Sale un cilindro.
-- Círculo por círculo | En cada punto del primer círculo hay otro círculo. Es una **dona**, que en matemáticas se llama toro.
-- Mover el punto de $A$ | La pareja viaja a lo largo de la dona. La curva azul son las parejas con el mismo punto de $B$.
-- Mover el punto de $B$ | Ahora da la vuelta por el tubo. La curva rosa son las parejas con el mismo punto de $A$.
+- Segmento por segmento | Por cada punto de $A$ hay una copia completa de $B$. Se forma un cuadrado. | Un segmento por otro segmento. Por cada punto del primero hay una copia completa del segundo. Todas juntas forman un cuadrado.
+- Círculo por segmento | Las copias del segmento se acomodan alrededor del círculo. Sale un cilindro. | Si el primero es un círculo, las copias del segmento se acomodan a su alrededor. Sale un cilindro.
+- Círculo por círculo | En cada punto del primer círculo hay otro círculo. Es una **dona**, que en matemáticas se llama toro. | ¿Y un círculo por otro círculo? En cada punto del primero va una copia del segundo. Se forma una dona. En matemáticas se llama toro.
+- Mover el punto de $A$ | La pareja viaja a lo largo de la dona. La curva azul son las parejas con el mismo punto de $B$. | Cada punto de la dona es una pareja, un punto de cada círculo. Si se mueve el punto del círculo azul, la pareja viaja a lo largo de la dona, por la curva azul.
+- Mover el punto de $B$ | Ahora da la vuelta por el tubo. La curva rosa son las parejas con el mismo punto de $A$. | Si se mueve el del círculo rosa, la pareja da la vuelta alrededor del tubo, por la curva rosa. Con esos dos movimientos llegas a cualquier lugar de la dona.
 + Arma una dona. | Un círculo por un círculo. Las curvas azul y rosa son copias de los dos factores.
 Los juegos de video viejos ocurren en una dona. Si la nave sale por la derecha, aparece por la izquierda, y si sale por arriba, aparece por abajo. Cada dirección es un círculo. La pantalla plana es solo el mapa.
 Las dos sombras siguen ahí. De un punto de la dona se olvida cuánto avanzó por el tubo y queda un punto del primer círculo, o al revés. Y una trayectoria en la dona es exactamente **un par de trayectorias**, una en cada círculo. Esa es la propiedad universal, dicha con movimiento.

@@ -17,7 +17,7 @@ export const comida=escena({
   const I=cual(f),J=cual(g),X=f.reduce((s,w,i)=>s+w*cx(i),0),Y=g.reduce((s,w,j)=>s+w*cy(j),0),P=[cx(0),cy(3)];
   let c=rect(cx(0)-40,cy(0)-26,264,208,C.niebla,'none',0,14);
   c+=junta(3,i=>junta(4,j=>op(fase(t,(i+j)/9,(i+j)/9+.4),rect(cx(i)-38,cy(j)-22,76,44,C.caja,C.linea,1.6,10)+punto(cx(i)-13,cy(j),7,C[TA[i]])+rect(cx(i)+5,cy(j)-7,14,14,C[TG[j]],'none',0,3))));
-  c+=AGUA.map((a,i)=>punto(cx(i),306,7,C[TA[i]])+texto(cx(i),330,a,C.tinta,15)).join('')+GUISO.map((a,j)=>rect(250,cy(j)-7,14,14,C[TG[j]],'none',0,3)).join('');
+  c+=AGUA.map((a,i)=>punto(cx(i),306,7,C[TA[i]])+texto(cx(i),334,a,C.tinta,15)).join('')+GUISO.map((a,j)=>rect(250,cy(j)-7,14,14,C[TG[j]],'none',0,3)).join('');
   c+=linea([[cx(0)-36,318+24],[cx(2)+36,318+24]],C.linea,1.2)+mat(cx(1),363,'[X:a]',{t:23})+mat(cx(2)+66,cy(0)+4,'a × b',{t:22,color:C.St});
   // Las dos sombras de una casilla.
   const sombra=(x,y,o)=>op(o,linea([[x,y+22],[x,292]],C.X,3.4,'none','stroke-dasharray="6 6"')+linea([[x-38,y],[272,y]],C.Y,3.4,'none','stroke-dasharray="6 6"')+punto(x,306,12,'none',C.X,3)+rect(243,y-13,27,27,'none',C.Y,3,7));
@@ -53,7 +53,7 @@ export const forzada=escena({
   if(n===1)c+=pasa([x,[186,100],[gx(I)-42,100],...(J===2?[[gx(I)-42,172]]:[]),[gx(I),gy(J)]],{T:'S',guion:true,u:fase(t,.4,1),n:'∃!k',pos:(J===2?70:62)/(150+84*I+(J===2?90:30)),sep:J?17:16,lado:J?1:-1});
   if(n===2)c+=pasa([x,[186,106],[gx(I)-46,106],[gx(I)-15,gy(J)]],{T:'S',guion:true})+mat(318,146,'k',{t:24,color:C.St})+pasa([[58,130],[186,92],[gx(I)+15,92],[gx(I)+15,gy(J)]],{T:'T',guion:true,n:"k'",pos:.2,sep:17});
   c+=veces(3,i=>bolita([gx(i),296],String(i+1),{r:15,t:18,T:i===I?'X':''})).join('')+veces(3,j=>bolita([186,gy(j)],String(j+1),{r:15,t:18,T:j===J?'Y':''})).join('')+mat(556,302,'[X:a]',{t:24})+mat(186,254,'[Y:b]',{t:24,halo:true})+mat(534,60,'[R:v]',{t:26});
-  c+=obj(x,'x',{r:17,t:23})+op(fase(t,.6,1),rect(512,112,120,66,n===1?C.Ss:C.Qs,'none',0,12)+fuerte(572,140,n===0?'no hay':n===1?'hay una':'hay dos',n===1?C.St:C.Qt,18)+texto(572,164,n===0?'falta existencia':n===1?'y es la única':'falta unicidad',C.grafito,14.5));
+  c+=obj(x,'x',{r:17,t:23})+op(fase(t,.6,1),rect(505,112,134,66,n===1?C.Ss:C.Qs,'none',0,12)+fuerte(572,140,n===0?'no hay':n===1?'hay una':'hay dos',n===1?C.St:C.Qt,18)+texto(572,164,n===0?'falta existencia':n===1?'y es la única':'falta unicidad',C.grafito,14.5));
   return [lamina('',c,{w:640,h:340,desc:'Tres candidatos a producto, uno incompleto, uno justo y uno con repetidos'})];
  },
  lee({w,f,g}){const W=cual(w),I=cual(f)+1,J=cual(g)+1;return W===0?(I===3&&J===1?`Nadie en ${v('v')} tiene sombras 3 y 1. <b>No existe</b> ${v('k')}, así que este candidato no sirve.`:'Este pedido sí se puede atender, pero hay otro que no. Un producto tiene que atenderlos <b>todos</b>.'):W===2?(I===2&&J===2?`Hay dos con las mismas sombras. ${v('k')} existe, pero <b>no es única</b>.`:'Este pedido tiene una sola respuesta, pero hay otro con dos. Un producto tiene que dar <b>siempre una</b>.'):`Con la cuadrícula completa y sin repetidos, para cada par de sombras hay <b>exactamente una</b> respuesta.`},

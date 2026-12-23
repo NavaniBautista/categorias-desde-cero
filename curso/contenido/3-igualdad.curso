@@ -5,11 +5,11 @@
 ¿Qué tan lejos está tu casa de la escuela? Un pájaro y un taxi contestan distinto. El pájaro vuela en línea recta y el taxi tiene que ir por las calles. Los dos miden bien. Cada uno usa la distancia de su mundo.
 ¿Qué hace que las dos merezcan llamarse «distancia»? En lugar de dar una lista de ejemplos, se escriben las **reglas** que cualquier distancia debe cumplir.
 % distancias | El pájaro y el taxi | A y B están fijos. Mueve la parada C y compara el viaje directo con el que pasa por C. | ¿Qué tienen en común dos maneras de medir tan distintas?
-- En línea recta | El pájaro mide 6.7 cuadras. Es la distancia de la regla de la escuela.
-- Por las calles | El taxi recorre 9. No puede cortar camino por en medio de las manzanas.
-- Muchas rutas, un número | Hay varias maneras de ir en taxi sin dar rodeos y todas miden 9. La distancia es el largo del mejor viaje, no el viaje.
-- Una parada en C | Pasar por otro lugar alarga los dos viajes. La barra de abajo nunca es más corta que la de arriba.
-- De paso | Aquí C no le cuesta nada al taxi y al pájaro sí, aunque sea poquito.
+- En línea recta | El pájaro vuela derecho de A a B y recorre 6.7 cuadras. Es la distancia que se mide con una regla. | El pájaro vuela derecho, desde la a hasta la be. Recorre seis punto siete cuadras. Es la distancia que medirías con una regla.
+- Por las calles | El taxi recorre 9 cuadras. No puede cortar camino por en medio de las manzanas. | El taxi no puede cortar camino por en medio de las manzanas. Tiene que ir por las calles, y recorre nueve cuadras.
+- Muchas rutas, un número | Hay varias rutas en taxi sin dar rodeos y todas miden 9. La distancia es cuánto mide el mejor viaje, no el viaje. | El taxi tiene varias rutas sin dar rodeos, y todas miden nueve. La distancia no es el viaje. Es cuánto mide el mejor de los viajes.
+- Una parada en C | Pasar antes por otro lugar alarga los dos viajes. En cada pareja de barras, la de abajo nunca es más corta que la de arriba. | Ahora hay que pasar antes por la ce. Los dos viajes se alargan. Compara las barras de la derecha. La de abajo, que pasa por la ce, nunca es más corta que la de arriba.
+- De paso | Con C en este lugar, el taxi no recorre nada de más. El pájaro sí se desvía, aunque sea poquito. | Pero si la ce está en este lugar, al taxi le queda de paso. No recorre nada de más. El pájaro sí se desvía, aunque sea poquito.
 + Pon la parada C donde al taxi no le cueste nada pasar, pero al pájaro sí. | Cualquier esquina dentro del rectángulo que forman A y B le queda de paso al taxi. Al pájaro solo le quedan de paso los puntos de la recta.
 @ Distancia. | Un conjunto con distancia, o **espacio métrico**, se da así.
 - Datos | un conjunto $X$, y para cada par de puntos $x,y$ un número $d(x,y)\ge 0$.
@@ -24,11 +24,11 @@ La última regla dice en símbolos algo que ya sabías. Pasar por otro lado nunc
 Compara estas dos frases. «A cada quien le gusta algún pan.» «Hay un pan que les gusta a todos.» Usan casi las mismas palabras y no dicen lo mismo. Casi todas las confusiones al leer matemáticas vienen de no notar esa diferencia.
 Para no depender del español se usan dos símbolos. $\forall$ se lee **para todo** y $\exists$ se lee **existe**. Lo que decide el significado es **el orden** en que aparecen.
 % cuantores | Quién come qué | Un corazón dice que a esa persona le gusta ese pan. Se escribe $x\to y$. | ¿Cuándo es cierta cada frase?
-- La tabla | Cada renglón es una persona y cada columna, un pan. Sol come conchas y cuernos.
-- Renglón por renglón | «Para cada persona existe un pan» se revisa por renglones. Luna no tiene ningún corazón, así que la frase es falsa.
-- Basta con uno | Con un corazón para Luna ya no queda ningún renglón vacío. Cada quien puede tener un favorito distinto.
-- Una columna completa | «Existe un pan para todos» pide una columna llena. Aquí el cuerno les gusta a los cuatro.
-- Un renglón completo | «Existe alguien a quien le gustan todos» pide un renglón lleno. Ahora es Sol, y ya no hay columna completa.
+- La tabla | Cada renglón es una persona y cada columna, un pan. El corazón dice que le gusta. A Sol le gustan la concha y el cuerno. | Cada renglón es una persona, y cada columna, un pan. Un corazón quiere decir que le gusta. A Sol, por ejemplo, le gustan la concha y el cuerno.
+- Renglón por renglón | «A cada quien le gusta algún pan» se revisa por renglones. El de Luna está vacío, así que la frase es falsa. | Primera frase. A cada quien le gusta algún pan. Se revisa renglón por renglón. El de Luna está vacío, así que la frase es falsa. Con una persona que falle, basta.
+- Basta con uno | Con un corazón para Luna ya no hay renglones vacíos, y la frase es verdadera. Cada quien puede tener un favorito distinto. | Si a Luna le empieza a gustar el cuerno, ya no hay renglones vacíos. La frase se vuelve verdadera. Cada quien puede tener un favorito distinto.
+- Una columna completa | «Hay un pan que les gusta a todos» pide una columna llena. Aquí el cuerno les gusta a los cuatro. | Segunda frase. Hay un pan que les gusta a todos. Esta pide una columna llena, de arriba abajo. Aquí sí la hay. El cuerno les gusta a los cuatro.
+- Un renglón completo | «Hay alguien a quien le gustan todos» pide un renglón lleno. Ahora es el de Sol, y ya no queda ninguna columna llena. | Tercera frase. Hay alguien a quien le gustan todos. Esta pide un renglón lleno. Ahora es el de Sol. Y fíjate en que ya no queda ninguna columna llena. Son frases distintas.
 + Haz que la primera frase y la tercera sean ciertas, pero la segunda no. | Un renglón lleno, ningún renglón vacío y ninguna columna completa. Las tres frases son independientes, salvo que la segunda obliga a la primera.
 @ Los dos símbolos. | Si $p(x)$ es una frase que habla de $x$,
 - $\forall x\ p(x)$ | la frase se cumple con **todos** los $x$. Un solo caso que falle la vuelve falsa.
@@ -44,12 +44,12 @@ El tercer símbolo, $\exists!$, va a ser el protagonista del curso a partir del 
 Dos monedas de diez pesos no son la misma moneda, pero en la tienda da igual cuál entregues. Dos triángulos no son el mismo, pero pueden ser congruentes. En matemáticas casi nunca interesa si dos cosas son **idénticas**. Interesa si son **iguales para lo que se está haciendo**[@14].
 ¿Qué debe cumplir una relación para portarse como una igualdad? Tres reglas. Se ven muy bien con flechas.
 % equivalencia | Tres reglas para ser igual | Una flecha de $x$ a $y$ dice que $x$ está relacionado con $y$. En rojo punteado aparece lo que hace falta. | ¿Cuándo una relación se porta como una igualdad?
-- Una relación cualquiera | Las flechas pueden ponerse como sea. Aquí no se cumple ninguna de las tres reglas.
-- Reflexiva | Cada cosa debe estar relacionada consigo misma. Se agrega un lazo en cada punto.
-- Simétrica | Si hay flecha de ida, debe haber flecha de regreso. Ser igual no tiene dirección.
-- Transitiva, todavía no | De $b$ se llega a $a$ y de $a$ a $c$, pero no hay flecha directa entre $b$ y $c$. Falta cerrar ese camino.
-- Transitiva | Al agregarla, cualquier camino de dos pasos tiene su atajo. Ya se cumplen las tres.
-- Aparecen islas | Los puntos quedan partidos en grupos. Dentro de cada uno todos están relacionados con todos, y entre grupos no hay nada.
+- Una relación cualquiera | Las flechas se pueden poner como sea. Aquí no se cumple ninguna de las tres reglas. | Cuatro puntos, y unas flechas puestas como sea. Una flecha dice que un punto está relacionado con otro. Aquí no se cumple ninguna de las tres reglas.
+- Reflexiva | Cada punto debe estar relacionado consigo mismo. Se agregan los lazos que faltaban. | Primera regla. Cada punto debe estar relacionado consigo mismo. Se agregan los lazos que faltaban, y la relación ya es reflexiva.
+- Simétrica | Si hay flecha de ida, debe haber flecha de regreso. Ser igual no tiene dirección. | Segunda regla. Si hay flecha de ida, debe haber flecha de regreso. Ser igual no tiene dirección. Con eso la relación es simétrica.
+- Transitiva, todavía no | Cambiemos unas flechas. Entre $b$ y $c$ hay camino pasando por $a$, pero no hay flecha directa. En rojo están las que faltan. | Cambiemos unas flechas. Entre la be y la ce hay camino, pasando por la a. Pero no hay flecha directa. En rojo están las que faltan. La tercera regla pide que estén.
+- Transitiva | Con ellas, cualquier camino de dos pasos tiene su atajo. Ya se cumplen las tres reglas. | Con esas flechas, cualquier camino de dos pasos tiene su atajo. La relación ya es transitiva, y se cumplen las tres reglas.
+- Aparecen islas | Los puntos quedan repartidos en grupos. Dentro de cada uno todos están relacionados con todos, y entre grupos no hay nada. | Y entonces aparecen islas. Dentro de cada isla, todos están relacionados con todos. Entre una isla y otra no hay ninguna flecha. Eso pasa siempre que se cumplen las tres reglas.
 + Consigue una relación de equivalencia con exactamente dos clases. | Cada isla tiene todas sus flechas por dentro y ninguna hacia afuera. Hay siete maneras de lograrlo con cuatro puntos.
 @ Relación de equivalencia. | Una relación $\sim$ en un conjunto $A$ es de equivalencia si, para cualesquiera $a,b,c$ de $A$, es
 - reflexiva | $a\sim a$.
@@ -65,11 +65,11 @@ A cada isla se le llama **clase de equivalencia**. Las clases no se enciman y en
 Cuando alguien dice «a las 13 horas», se oye «a la una». No es que 13 y 1 sean el mismo número. Es que en el reloj **caen en el mismo lugar**. Vamos a escribirlo sin mencionar relojes.
 Toma la recta de los números enteros y enróllala alrededor de un poste, de modo que cada vuelta tenga exactamente $n$ números. Los que queden sobre el mismo rayo son los que el reloj confunde.
 % enrolla | La recta enrollada | Cada color es un rayo. Con el primer control se enrolla y se desenrolla la recta. | ¿Qué números caen en el mismo rayo?
-- En fila | Los números están en orden. El 1 y el 13 quedan lejos y no parecen tener relación.
-- Se enrolla | Con vueltas de 12, el 13 queda justo detrás del 1. Lo mismo pasa con el 2 y el 14.
-- Un rayo, una clase | Entre dos números del mismo rayo hay vueltas completas. Por eso su diferencia es un múltiplo de 12.
-- Con vueltas de 5 | Cambia el poste y cambian las clases. Ahora 4, 9, 14 y 19 están juntos.
-- Los que no coinciden | De 3 a 9 hay 6 y no se completa una vuelta de 7. Quedan en rayos distintos.
+- En fila | Los números están en orden. El 1 y el 13 quedan lejos y no parecen tener relación. | Aquí están los números en fila. El uno y el trece quedan lejos, y no parecen tener nada que ver.
+- Se enrolla | Cada vuelta tiene 12 números. El 13 queda en el mismo rayo que el 1, una vuelta más afuera. Lo mismo pasa con el 2 y el 14. | Ahora la fila se enrolla, con doce números en cada vuelta. El trece queda en el mismo rayo que el uno, una vuelta más afuera. Lo mismo les pasa al dos y al catorce.
+- Un rayo, una clase | Entre dos números del mismo rayo hay vueltas completas. Por eso su diferencia es un múltiplo de 12. | Entre dos números del mismo rayo hay vueltas completas. Por eso, si los restas, el resultado siempre es un múltiplo de doce. Cada rayo es una clase.
+- Con vueltas de 5 | Cambia el tamaño de la vuelta y cambian las clases. Ahora 4, 9, 14 y 19 están en el mismo rayo. | Si cambia el tamaño de la vuelta, cambian las clases. Con vueltas de cinco, el cuatro, el nueve, el catorce y el diecinueve quedan en el mismo rayo.
+- Los que no coinciden | De 3 a 9 hay 6 pasos, y no completan una vuelta de 7. Quedan en rayos distintos. | Con vueltas de siete, el tres y el nueve no coinciden. De uno a otro hay seis pasos, y no alcanzan para una vuelta completa. Quedan en rayos distintos.
 + Encuentra una vuelta $n$ en la que 4 y 19 caigan en el mismo rayo. | La diferencia es 15, así que $n$ debe dividir a 15. En la figura sirven el 3 y el 5.
 @ Congruencia. | Dos enteros $a$ y $b$ son **congruentes módulo $n$** si su diferencia es múltiplo de $n$.
 = a\equiv b\pmod n\quad\Longleftrightarrow\quad n\mid b-a

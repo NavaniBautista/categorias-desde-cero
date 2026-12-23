@@ -4,15 +4,15 @@
 ## funcion | Cada quien apunta a uno | Funciones | 12
 Cuatro amigos van por paletas. Cada quien pide un sabor. Nadie se queda sin pedir y nadie pide dos. Eso es una **función**. A cada elemento de una bolsa le toca un elemento de la otra, y uno solo.
 % paletas | Quién pidió qué | Las reglas son para los que eligen, no para los sabores. Lo que está mal aparece en rojo. | ¿Cuándo una lista de pedidos es una función?
-- Un pedido con problemas | Luna no ha elegido y Beto quiere dos. Todavía no es una función.
-- Luna se decide | Ya todos tienen algo. Falta arreglar lo de Beto.
-- Beto escoge una | Cada quien apunta a un sabor y solo a uno. Ahora sí es una función.
-- Todos los demás casos valen | Tres pidieron limón y nadie pidió fresa. No importa. Las reglas no hablan de los sabores.
+- Un pedido con problemas | En rojo está lo que falla. Luna no ha elegido y Beto quiere dos. Todavía no es una función. | Cuatro amigos piden paletas. En rojo está lo que falla. Luna no ha elegido, y Beto quiere dos. Así todavía no es una función.
+- Luna se decide | Luna pide limón. Ya todos eligieron. Falta arreglar lo de Beto. | Luna se decide por la de limón. Ya no falta nadie. Pero Beto sigue con dos.
+- Beto escoge una | Beto se queda con limón. De cada quien sale una flecha y solo una. Ahora sí es una función. | Beto se queda solo con la de limón. Ahora de cada amigo sale una flecha, y nada más una. Esto sí es una función.
+- Los sabores pueden sobrar | Tres pidieron limón y nadie pidió fresa. No importa. Las reglas son para los que eligen. | Si tres piden limón y nadie pide fresa, no pasa nada. Las reglas son para los que eligen, no para los sabores. Sigue siendo una función.
 + Arregla los pedidos para que sean una función en la que nadie pida fresa y se pidan los otros dos sabores. | Cada renglón tiene una sola marca y la columna de la fresa queda vacía.
 @ Función. | Una función $f\colon A\to B$ asigna a cada elemento $a$ de $A$ **un único** elemento de $B$, que se escribe $f(a)$.
 = \forall a\in A\ \ \exists!\,b\in B\ \text{ tal que }\ f(a)=b
 @/
-A la bolsa de la que se sale, $A$, se le llama **dominio**. A la bolsa a la que se llega, $B$, **contradominio**[@15]. Los elementos de $B$ que sí recibieron alguna flecha forman la **imagen**.
+El símbolo $\in$ se lee «en», así que $a\in A$ dice que $a$ es un elemento de $A$. A la bolsa de la que se sale, $A$, se le llama **dominio**. A la bolsa a la que se llega, $B$, **contradominio**[@15]. Los elementos de $B$ que sí recibieron alguna flecha forman la **imagen**.
 La definición es **asimétrica**. A los elementos de $A$ se les exige mucho y a los de $B$, nada. En $B$ puede haber quien reciba tres flechas y quien no reciba ninguna. De esa asimetría salen las ideas de la siguiente lección.
 !! El contradominio también cuenta | Dos funciones que hacen lo mismo pero apuntan a bolsas distintas **no son la misma función**. «Paletas, con tres sabores disponibles» y «paletas, con diez sabores» son situaciones diferentes aunque los cuatro pidan igual.
 ?? ¿Cuántas funciones hay del conjunto vacío a un conjunto cualquiera? | Exactamente una. No hay nadie que tenga que elegir, así que todos los pedidos ya están hechos. Es la trampa del vacío otra vez, y en el capítulo 10 va a resultar importantísima.
@@ -21,10 +21,10 @@ La definición es **asimétrica**. A los elementos de $A$ se les exige mucho y a
 ## inyectiva | Uno a uno y sobre | Tipos | 12 y 15
 Las reglas de una función no protegen a los elementos de $B$. Pueden quedar repetidos o abandonados. Cuando no pasa lo primero, la función es **inyectiva**. Cuando no pasa lo segundo, es **suprayectiva**. En México también se oye *uno a uno* y *sobre*[@3,15].
 % tipos | Repetidos y abandonados | Cambia el tamaño de $B$ y a dónde va cada elemento. En naranja aparecen los que comparten destino. | ¿Cuándo se puede regresar?
-- Nadie comparte | Los tres llegan a lugares distintos. Es inyectiva. A alguien de $B$ no le tocó nadie.
-- Dos comparten | Ahora $a$ y $b$ llegan al mismo. Deja de ser inyectiva, porque viendo solo el resultado ya no se sabe quién era quién.
-- Con menos lugares | Si $B$ tiene dos elementos, alguien tiene que compartir. Pero se pueden cubrir todos, y entonces es suprayectiva.
-- Del mismo tamaño | Con tres y tres se pueden lograr las dos cosas a la vez. Es biyectiva, y cada flecha se puede voltear.
+- Nadie comparte | Los tres llegan a lugares distintos, así que es **inyectiva**. Al 3 no le llegó nadie, así que no es suprayectiva. | Los tres llegan a lugares distintos. Nadie comparte, así que la función es inyectiva. Pero al tres no le llegó nadie. Por eso no es suprayectiva.
+- Dos comparten | Ahora $a$ y $b$ llegan al 1. Deja de ser inyectiva, porque viendo solo el resultado ya no se sabe quién llegó ahí. | Ahora la a y la be llegan al mismo lugar. La función deja de ser inyectiva. Si solo ves el resultado, ya no puedes saber quién llegó ahí.
+- Con menos lugares | Si $B$ solo tiene dos elementos, alguien tiene que compartir. Pero a los dos les llega flecha, y es **suprayectiva**. | Si solo hay dos lugares, alguien tiene que compartir. Pero a los dos les llega por lo menos una flecha. Nadie se queda solo. La función es suprayectiva.
+- Del mismo tamaño | Con tres y tres se pueden lograr las dos cosas a la vez. Es **biyectiva**, y todas las flechas se pueden voltear. | Con tres elementos de cada lado se pueden lograr las dos cosas a la vez. Nadie comparte, y nadie se queda solo. Es biyectiva. Todas las flechas se pueden voltear, y hay regreso.
 + Consigue una función suprayectiva que no sea inyectiva. | $B$ tiene que ser más chico que $A$. Con dos elementos, todos reciben y alguien recibe doble.
 @ Tres tipos de función. | Sea $f\colon A\to B$.
 - Inyectiva | si $f(a)=f(a')$, entonces $a=a'$. Nadie comparte destino.
@@ -40,11 +40,11 @@ Estas definiciones se asoman **dentro** de las bolsas. Hablan de elementos. En e
 Dos funciones se componen como siempre, primero una y luego la otra. La identidad deja a cada elemento donde está. Con eso, los conjuntos y las funciones forman una categoría. Se llama $\Set$.
 Una vez que está armada, aparecen preguntas que se hacen con flechas. Por ejemplo, si ya tienes $\X f$ y $\T h$, ¿existe una $\Y g$ que **cierre el triángulo**?
 % cierra | Cerrar el triángulo | El color de cada elemento de $A$ dice a dónde lo manda $\T h$, al sol o a la luna. Pulsa los elementos de $B$ para cambiar $\Y g$. | ¿Siempre se puede encontrar una $\Y g$ que haga conmutar el triángulo?
-- Una función fija | $\X f$ ya está decidida. Junta a dos en el 1 y a nadie en el 3.
-- Una $\Y g$ cualquiera | Los colores no coinciden. El camino por $B$ no llega a donde debería.
-- Elegida con cuidado | Cada elemento de $B$ toma el color de quienes le llegan. Ahora $\Y g\circ\X f=\T h$.
-- Una libertad | Al 3 no le llega nadie, así que puede ir al sol o a la luna. Hay más de una solución.
-- Un caso imposible | Con esta otra $\T h$, dos elementos que $\X f$ juntó tendrían que separarse. Ya no hay manera.
+- Dos cosas fijas | $\X f$ ya está decidida. Y el color de cada letra dice a dónde la manda $\T h$. Las doradas van al sol y las otras, a la luna. | Hay dos cosas que no se mueven. La flecha azul, efe, ya está decidida. Y el color de cada letra dice a dónde la manda la flecha hache. Las doradas van al sol, y las otras, a la luna.
+- Una $\Y g$ cualquiera | $\Y g$ decide a dónde va cada número. Con esta, ninguna letra llega a donde debe. La $a$ debía ir al sol y termina en la luna. | La flecha ge decide a dónde va cada número. Con esta, ninguna letra llega a donde debe. La a, por ejemplo, tenía que ir al sol. Pasa por el uno y termina en la luna.
+- Elegida con cuidado | Cada número toma el color de las letras que le llegan. Ahora $\Y g\circ\X f=\T h$ y el triángulo conmuta. | Vamos a elegirla con cuidado. Cada número toma el color de las letras que le llegan. Ahora todas llegan a donde deben, y el triángulo conmuta.
+- Una libertad | Al 3 no le llega ninguna letra, así que puede ir al sol o a la luna. Hay dos soluciones. | Al tres no le llega ninguna letra, así que puede ir al sol o a la luna. Las dos opciones sirven. La solución existe, pero no es única.
+- Un caso imposible | Con esta otra $\T h$, la $a$ va al sol y la $b$, a la luna. Pero $\X f$ ya las juntó en el 1, y ninguna $\Y g$ las puede separar. | Con esta otra hache, la a debe ir al sol, y la be, a la luna. Pero la flecha azul ya las juntó en el uno, y nada de lo que venga después las puede separar. No hay solución.
 + Haz que el triángulo conmute y que el 3 vaya a la luna. | El color del 3 no afecta. Por eso la solución existe, pero no es única.
 En esa figura ya está el resto del curso en miniatura. La pregunta de si existe una flecha y la pregunta de si es la única se van a repetir una y otra vez. **Lo que $\X f$ junta, ya no se puede separar. Lo que $\X f$ no toca, queda libre.**
 @ La categoría $\Set$. | Con la receta del capítulo 4,

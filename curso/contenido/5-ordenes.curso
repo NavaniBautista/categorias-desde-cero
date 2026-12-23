@@ -5,9 +5,9 @@
 ## disfraces | Las que ya conocías | Disfraces | 9
 Toma tres ejemplos de los capítulos anteriores, las simetrías del triángulo, una relación de equivalencia y los divisores de un número. Cada uno pasa la revisión completa. Hay objetos, hay flechas, hay identidades y hay compuestas.
 % disfraces | Tres categorías con distinta cara | A la izquierda está el dibujo de antes. A la derecha, su lectura como categoría. | ¿Qué tienen en común tres cosas tan distintas?
-- Un objeto y muchas flechas | En las simetrías solo hay un objeto. Toda la información está en las flechas y en cómo se combinan.
-- Ida y vuelta | En una relación de equivalencia, ser reflexiva da las identidades y ser transitiva da las compuestas. La simetría es un regalo. Dice que toda flecha tiene regreso.
-- Solo hacia arriba | En los divisores, entre dos números hay una flecha o ninguna. Y si hay de ida y de vuelta, era el mismo número.
+- Un objeto y muchas flechas | En las simetrías del triángulo hay un solo objeto. Toda la información está en sus seis flechas y en cómo se combinan. | Las simetrías del triángulo. Hay un solo objeto, el triángulo, y seis flechas que salen de él y regresan a él. Toda la información está en las flechas y en cómo se combinan.
+- Ida y vuelta | En una relación de equivalencia, ser reflexiva da las identidades y ser transitiva da las compuestas. La simetría es un regalo, dice que toda flecha tiene regreso. | Una relación de equivalencia. Como es reflexiva, hay identidades. Como es transitiva, hay compuestas. Con eso ya es una categoría. Y la simetría es un regalo. Dice que toda flecha tiene regreso.
+- Solo hacia arriba | En los divisores, entre dos números hay una flecha o ninguna. Si hay de ida y de vuelta, es que eran el mismo número. | Los divisores de seis. Entre dos números hay una flecha o ninguna, y todas van hacia arriba. Si hubiera una de ida y otra de vuelta, sería porque los dos números son el mismo.
 + De los tres ejemplos, encuentra aquel en el que puede haber dos flechas distintas con el mismo principio y el mismo final. | En el triángulo. Todas sus flechas salen y llegan al mismo lugar, y aun así son seis distintas.
 Fíjate en las reglas de equivalencia. Dos de las tres coinciden con lo que pide una categoría.
 | Regla de la relación | En la categoría |
@@ -21,10 +21,10 @@ Una categoría es, entonces, **más flexible que una igualdad**. Guarda las rela
 ## total | Todos en fila | En fila | 10
 Los números se pueden formar de menor a mayor. Si se pone una flecha $a\to b$ cada vez que $a\le b$, se obtiene una categoría. La identidad dice que $a\le a$. La compuesta dice que si $a\le b$ y $b\le c$, entonces $a\le c$.
 % fila | Las flechas de una fila | El color marca cuántos escalones brinca cada flecha. Abajo, en dorado, están las identidades. | ¿Cuántas flechas hay de verdad en una fila?
-- Los vecinos | Cada número apunta al siguiente. Es lo mínimo que hay que dibujar.
-- Los que se deducen | De 1 a 3, de 1 a 4, de 2 a 5. Todas salen de encadenar vecinos.
-- Los que no se mueven | Falta un lazo por cada objeto. También son flechas y también cuentan.
-- Con más objetos | Ocho números tienen 36 flechas. Dibujando solo siete no se pierde nada.
+- Los vecinos | Cada número apunta al siguiente. Es lo mínimo que hay que dibujar. | Cinco números en fila. Cada uno apunta al siguiente. Estas cuatro flechas son lo mínimo que hay que dibujar.
+- Las que se deducen | De 1 a 3, de 1 a 4, de 2 a 5. Todas salen de encadenar vecinos. | Pero hay más. Del uno al tres, del uno al cuatro, del dos al cinco. Todas se obtienen al encadenar vecinos. El color dice cuántos lugares brinca cada una.
+- Los lazos | A cada número le falta su identidad, en dorado. También son flechas y también cuentan. Van 15. | Falta un lazo en cada número. Son las identidades. También son flechas y también cuentan. En total van quince.
+- Con más objetos | Con ocho números hay 36 flechas. Si solo se dibujan las siete entre vecinos, no se pierde nada. | Con ocho números hay treinta y seis flechas, y el dibujo ya no se entiende. Por eso solo se dibujan las siete que van de un vecino a otro. Las demás se deducen, y no se pierde nada.
 + ¿Con cuántos objetos hay exactamente 21 flechas, contando las identidades? | Con seis. Son 6 + 5 + 4 + 3 + 2 + 1, un sumando por cada tamaño de brinco.
 @ Conjunto totalmente ordenado. | Un conjunto con una relación $\le$ que es
 - reflexiva | $a\le a$.
@@ -40,17 +40,17 @@ Las dos primeras reglas ya venían con la categoría. La tercera prohíbe las vu
 ## parcial | Cuando no todo se compara | Parciales | 10
 Para hacer tamales hay que remojar las hojas antes de untarlas. También hay que batir la masa antes de untar. ¿Y qué va primero, las hojas o la masa? Da igual. **No se comparan**, y saberlo es útil, porque dos personas pueden hacer las dos cosas al mismo tiempo.
 % tamales | El orden de los tamales | Una flecha dice que una tarea tiene que terminar antes que otra. Elige dos y mira si hay camino entre ellas. | ¿Qué tareas pueden hacerse al mismo tiempo?
-- Lo que va antes | Cada flecha es una regla de la cocina. No se puede rellenar una hoja que no está untada.
-- Un camino completo | De remojar las hojas a cocer hay cuatro flechas seguidas. La compuesta dice que lo primero va antes que lo último.
-- Sin camino | Entre la masa y el guiso no hay flechas en ningún sentido. No se estorban.
-- Al revés también cuenta | Si preguntas por doblar y untar, el camino existe, pero va de la segunda a la primera.
+- Lo que va antes | Cada flecha es una regla de la cocina. Por ejemplo, no se puede rellenar una hoja que no está untada. | Cada flecha es una regla de la cocina. Dice qué tarea debe terminar antes que otra. Por ejemplo, no puedes rellenar una hoja que no está untada.
+- Un camino completo | De remojar las hojas a cocer hay cuatro flechas seguidas. La compuesta dice que lo primero va antes que lo último. | Desde remojar las hojas hasta cocer hay un camino de cuatro flechas. Al componerlas queda una sola, que dice que lo primero va antes que lo último.
+- Sin camino | Entre batir la masa y hacer el guiso no hay camino en ningún sentido. No se comparan, y se pueden hacer a la vez. | Entre batir la masa y hacer el guiso no hay camino, ni de ida ni de regreso. No se comparan. Por eso dos personas pueden hacerlos al mismo tiempo.
+- En el otro sentido | Entre doblar y untar sí hay camino, pero va de untar a doblar. Hay que revisar los dos sentidos. | ¿Y doblar y untar? Sí hay camino, pero va de untar hacia doblar. Para decir que dos tareas no se comparan, hay que revisar los dos sentidos.
 + Encuentra dos tareas que dos personas puedan hacer al mismo tiempo. | Las hojas, la masa y el guiso no se comparan entre sí. El guiso tampoco se compara con untar.
 @ Conjunto parcialmente ordenado. | También se le dice **copo**. Es un conjunto con una relación $\le$ reflexiva, transitiva y antisimétrica. No se pide que cualesquiera dos elementos se puedan comparar.
 @/
 Los divisores de un número, los tipos de cuadriláteros y los tamales son copos. Vistos como categorías comparten dos rasgos.
 * Entre dos objetos hay **a lo más una** flecha.
 * Si hay flecha de ida y flecha de regreso, los dos objetos son **el mismo**.
-Por lo primero, todos los diagramas conmutan. No importa por qué camino bajes, solo hay una flecha a la que puedes llegar.
+Por lo primero, todos los diagramas conmutan. No importa por qué camino vayas, porque entre el principio y el final solo cabe una flecha.
 : Una ayuda para organizarse | A partir de este dibujo se puede saber cuánto se tarda la receta con ayudantes. Se busca el camino más largo, porque esas tareas no se pueden encimar. En ingeniería se llama ruta crítica.
 ?? El orden «cuesta más o igual que» entre productos de una tienda, ¿es un copo? | No exactamente. Dos productos distintos pueden costar lo mismo, y entonces habría flecha de ida y de regreso sin ser el mismo producto. Falla la antisimetría. Si en lugar de productos se comparan precios, sí lo es.
 ? En el copo de los divisores de 30, ¿cuáles de estos números no se comparan? | 2 y 10 | 6 y 10 | 5 y 30 | 1 | El 6 no divide al 10 ni el 10 al 6. En el cubo están a la misma altura y ningún camino hacia arriba lleva de uno al otro. | Para cada pareja, revisa si el chico divide al grande.
