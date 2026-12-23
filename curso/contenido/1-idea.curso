@@ -1,0 +1,49 @@
+=== Primera parte. De la idea a la definición | Cuatro cartas para poder contestar qué es una categoría. Se empieza con un mapa, una familia y un reloj, y se termina con la definición completa.
+# idea | 1 | Abstraer | Abstraer | X | Abstraer es olvidar con cuidado. En este capítulo se quitan detalles, se reconoce un mismo patrón en dos lugares y se aprende a preguntar en qué mundo estamos.
+~ Una categoría es un objeto muy abstracto. Eso no significa que sea difícil ni que esté lejos de la vida diaria. Significa que para llegar a ella hay que **soltar detalles**, y eso ya lo haces cada vez que lees un mapa.
+
+## olvidar | Olvidar a propósito | Quitar detalles | 1 y 2
+El plano del metro no dice la verdad. Las líneas de adentro de la tierra no son tan rectas, las estaciones no están a la misma distancia y faltan todas las calles. Por eso sirve. Quien viaja quiere saber dónde transbordar, y para eso las curvas estorban.
+Quitar lo que estorba y conservar lo que importa se llama **abstraer**. En la figura hay un viaje de la casa a la escuela y tres preguntas sobre él. Cada pregunta aguanta una cantidad distinta de olvido.
+% mapa | Un mapa que olvida | El viaje va por la línea dorada. Con el control de detalle se borran cosas del plano. | ¿Cuánto se puede borrar sin perder la respuesta?
+- La fotografía | Aquí está casi todo, las calles, el lago, el parque y las vías con su forma real. Es mucha información para un viaje.
+- Fuera calles | Si quieres saber cuántos metros son, las calles sobran, pero las distancias no. Se suman y ya.
+- Fuera distancias | Si solo quieres contar estaciones, los metros también sobran. Las líneas se pueden enderezar sin problema.
+- Fuera estaciones | Para saber dónde transbordas basta con los cruces. Las estaciones de paso se pueden ir.
+- Quedan puntos y flechas | Lo que sobrevive son lugares y maneras de ir de uno a otro. Con eso se arma una categoría.
++ Elige una pregunta y quita detalle hasta que el mapa tenga justo lo necesario. | Eso es abstraer bien. No sobra nada y la respuesta sigue ahí.
+Fíjate en que no hay un nivel de detalle que sea el mejor. El plano que sirve para transbordar es inútil para calcular cuánto vas a caminar, y al revés. **La abstracción correcta depende de la pregunta.**
+! Una regla para abstraer | Quita todo lo que puedas sin que cambie la respuesta. Si la respuesta cambia, quitaste de más. Si puedes quitar algo y no pasa nada, todavía te sobra.
+Hay una ganancia escondida. Mientras más detalles se van, más cosas distintas caben en el mismo dibujo. El plano final ya no habla solo del metro. Podría ser una red de amistades, los pasos de una receta o las fechas de un torneo. Al olvidar, el dibujo se vuelve **más general**.
+?? Un recetario dice «agregue sal al gusto». ¿Eso es falta de información o es una abstracción? | Es una abstracción. Quien escribió la receta olvidó la cantidad a propósito, porque cambia de persona a persona y la receta funciona igual. En cambio no olvidó que la sal va antes de hornear, porque ese orden sí cambia el resultado.
+? Quieres saber si es posible llegar en metro de tu casa a la escuela, sin que importe cuánto tarde. ¿Qué necesita tu mapa como mínimo? | La distancia entre las estaciones | Qué estaciones están conectadas | El nombre de las calles de arriba | 1 | Para saber si hay algún camino basta con saber qué está unido con qué. Las distancias servirían para otra pregunta, cuánto se tarda. | ¿Cambiaría la respuesta si todas las estaciones estuvieran al doble de distancia?
+
+## patron | El mismo patrón en dos lugares | Patrones | 3
+Dos asuntos pueden no parecerse en nada y, sin embargo, **funcionar igual**. Para darse cuenta hay que dejar de ver de qué tratan y fijarse en cómo se combinan sus piezas.
+Toma un reloj que solo tiene cuatro horas, 0, 1, 2 y 3. Después del 3 sigue otra vez el 0. Ahora toma una loseta cuadrada y gírala un cuarto de vuelta, media vuelta, tres cuartos o nada. Una cosa trata del tiempo y la otra del piso. Aun así, sus tablas de combinar cuentan la misma historia.
+% patron | Dos tablas, un patrón | A la izquierda se suman horas. A la derecha se hace un movimiento y luego otro. El color marca cuál fue el resultado. | ¿Las tablas son iguales aunque hablen de cosas distintas?
+- Se suman horas | En el renglón del 2 y la columna del 3 va un 1, porque a las 2 le pasan tres horas y el reloj ya dio la vuelta.
+- Se encadenan giros | Un cuarto de vuelta y luego media vuelta son tres cuartos. Se llena la tabla con el mismo cuidado.
+- El color coincide | Si «nada» se llama 0 y cada cuarto de vuelta cuenta 1, las dos tablas quedan pintadas igual. Son la misma tabla con otros nombres.
+- No sirve cualquier nombre | Si al primer giro le llamamos 2, las tablas ya no coinciden. La traducción tiene que respetar cómo se combinan.
+- Un patrón distinto | Los volteos de un rectángulo también son cuatro, pero hacen bloques en lugar de franjas. Dos volteos iguales se cancelan, y en el reloj 1 + 1 no es 0.
++ Hay otro nombre para el giro de 90° con el que las tablas de la derecha y la izquierda también coinciden. Encuéntralo. | Si lo llamas 3, el giro va al revés que las manecillas y todo sigue cuadrando. El mismo patrón se puede traducir de dos maneras.
+Contar cuántas piezas hay no alcanza. El reloj y los volteos tienen cuatro cada uno y no funcionan igual. Lo que decide es la **estructura**, es decir, la manera en que las piezas se combinan.
+La pregunta «¿son lo mismo?» acaba de volverse más interesante. Ya no es «¿son idénticos?», porque un giro nunca va a ser una hora. Es «¿hay una traducción de ida y vuelta que respete las combinaciones?». En el capítulo 9 esa traducción tendrá nombre, **isomorfismo**, y en el 13 podremos traducir mundos completos.
+?? Los múltiplos de 3 forman una diagonal en un tablero de diez columnas. ¿Y en uno de seis? | En el de seis columnas caen en dos columnas verticales, porque 6 es múltiplo de 3 y cada renglón repite al anterior. En el de diez, cada renglón se recorre un lugar. El dibujo cambia, pero la causa es la misma: cuánto sobra al dividir el ancho entre 3.
+? Tienes cuatro movimientos y cada uno se cancela si lo repites. ¿Con cuál tabla coincide la suya? | Con la del reloj de 4 | Con la de los volteos del rectángulo | Con ninguna de las dos | 1 | En la tabla de los volteos la diagonal está pintada del color de «nada», porque hacer dos veces lo mismo regresa al inicio. En el reloj, 1 + 1 es 2. | Mira la diagonal de cada tabla. ¿Dónde es toda del mismo color?
+
+## contexto | Depende del mundo | Contexto | 4
+¿Cuánto es 9 más 5? Si son pesos, son 14. Si son las nueve de la noche y pasan cinco horas, son las 2. Las dos respuestas son correctas porque cada una vive en su propio mundo.
+Los números, como las personas, se portan distinto según dónde estén. Un 7 en el reloj de la semana es lo mismo que un 0, y un 2 en el mundo de los pares e impares también. La figura hace la misma suma en varios relojes a la vez.
+% relojes | La misma suma en otros mundos | La flecha rosa avanza tantas horas como diga el segundo número. Cuando pasa por arriba, empieza otra vuelta. | ¿En qué cambia la suma cuando cambia el reloj?
+- Un reloj de 12 | A las 9 le pasan 5 horas. Se completa una vuelta y sobran 2. En este mundo 9 + 5 = 2.
+- La semana | Con siete días, avanzar 9 es avanzar 2, porque los otros siete te regresan al mismo día. La flecha da más de una vuelta.
+- Pares e impares | Con solo dos horas, 1 + 1 = 0. Es la regla de siempre, impar más impar da par.
+- El mundo cero | Con una sola hora no hay a dónde ir. Todas las sumas dan lo mismo, porque todo es lo mismo.
++ Encuentra un reloj en el que 8 + 8 dé 1. | De 16 tiene que sobrar 1, así que el tamaño del reloj divide a 15. Sirven el 3 y el 5.
+El último mundo parece un chiste, pero enseña algo. Si alguien insiste en que 1 = 0, no hay contradicción. Simplemente vive en un mundo donde **todo** es 0, y ahí no se puede contar nada útil. Los mundos no son verdaderos ni falsos. Unos distinguen más cosas que otros.
+!! La pregunta completa | «¿9 + 5 = 2?» no se puede contestar hasta decir en qué mundo. Desde ahora, cada vez que digamos que dos cosas son iguales, que una es la mayor o que otra es única, habrá que preguntar **en dónde**.
+Ese «en dónde» es lo que una categoría pone por escrito. Una categoría es un mundo con sus habitantes y con las flechas que se permiten entre ellos. El mismo habitante puede ser muy especial en un mundo y muy común en otro.
+?? Una persona puede ser la más alta de su casa y la más baja de su equipo de básquetbol. ¿«Alta» es una propiedad de la persona? | No de ella sola. Es una propiedad de la persona **dentro de un contexto**. En el capítulo 10 pasará lo mismo con «ser el objeto terminal».
+? Hoy es jueves. ¿Qué día será dentro de 100 días? | Viernes | Sábado | Domingo | 1 | En el reloj de la semana, 100 = 14 × 7 + 2. Las 14 vueltas no cuentan y quedan 2 días después del jueves. | Quita todas las semanas completas que quepan en 100.

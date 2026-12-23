@@ -1,0 +1,110 @@
+# categoria | 4 | Categorías | Categorías | T | La definición, renglón por renglón. Unos datos, dos cosas que se pueden hacer con ellos y dos reglas que tienen que cumplir.
+~ Ya vimos familias, triángulos, divisores y relojes. En todos había cosas, flechas entre ellas y una manera de seguir una flecha después de otra. Ahora se le pone nombre a lo que tienen en común.
+
+## datos | Los datos, objetos y flechas | Datos | 8
+Una categoría empieza con dos listas. En la primera están los **objetos**. En la segunda, las **flechas**, cada una con un objeto del que sale y otro al que llega. A las flechas también se les dice **morfismos**[@2,3].
+Los objetos no tienen que ser nada en particular. Pueden ser personas, números, figuras o mundos enteros. En los dibujos se usan letras minúsculas, $a,b,c$, para recordar que por ahora **no sabemos ni nos importa** qué hay dentro.
+% datos | Cuántas flechas hay de aquí para allá | Elige de dónde salen y a dónde llegan. A la derecha aparece la lista completa. | ¿Cuántas flechas puede haber entre dos objetos?
+- Los objetos | Cuatro letras. No hay distancias ni posiciones, así que el lugar en el papel no significa nada.
+- Las flechas | Cada una sale de un objeto y llega a otro. Entre dos objetos puede haber varias.
+- Todas las de $a$ a $b$ | Aquí hay tres distintas. El conjunto de todas ellas se escribe $\C(a,b)$.
+- El regreso es otra pregunta | De $b$ a $a$ no hay ninguna. Que se pueda ir no quiere decir que se pueda volver.
+- Una que regresa | También puede haber flechas de un objeto a sí mismo, como los giros del triángulo.
++ Encuentra dos objetos distintos con una sola flecha de ida y una sola de regreso. | De $b$ a $c$ va $k$, y de $c$ a $b$ va $r$. Que haya una de cada lado no significa que una deshaga a la otra.
+@ Datos. | Una categoría $\C$ tiene
+- objetos | una colección $\ob\C$.
+- flechas | para cada par de objetos $a$ y $b$, un conjunto $\C(a,b)$. Sus elementos son las flechas de $a$ hacia $b$, y se escriben $\X f\colon a\to b$ o $a\ax{f}b$.
+@/
+Compara con el capítulo 2. En la familia, un objeto era una persona y una flecha era una relación. En los divisores había a lo más una flecha entre dos números. En el triángulo había un solo objeto. Las tres cosas caben aquí.
+!! Una flecha no es un camino en el papel | Dos flechas pueden tener el mismo principio y el mismo final y ser distintas, como $f$, $g$ y $h$ en la figura. Para que sean la misma hay que decirlo.
+?? Si mueves las letras de lugar en el dibujo y estiras las flechas sin despegarlas, ¿cambia la categoría? | No. La categoría es la información de quién sale de dónde y llega a dónde. El dibujo es solo una manera de mostrarla. Es otra vez el plano del metro.
+? En los divisores de 12, con una flecha $a\to b$ cuando $a$ divide a $b$, ¿cuántas flechas tiene $\C(4,6)$? | Ninguna | Una | Dos | 0 | El 4 no divide al 6, así que no hay flecha. Tampoco la hay de 6 a 4. Son dos objetos que no se comparan. | ¿El 6 está en la tabla del 4?
+
+## estructura | La estructura, qué se puede hacer | Estructura | 8
+Tener puntos y flechas no alcanza. Un mapa de calles también los tiene. Lo que vuelve útiles a las flechas es que **se puede hacer algo con ellas**. En una categoría se pueden hacer dos cosas.
+La primera es quedarse quieto. Cada objeto $a$ tiene una flecha especial, su **identidad** $\P{1_a}$, que va de $a$ hacia $a$. La segunda es encadenar. Si una flecha termina donde otra empieza, las dos se juntan en una sola, su **compuesta**.
+% estructura | Embonar flechas | Elige una flecha azul y luego una rosa. Si embonan, aparece la compuesta morada. | ¿Cuándo se pueden componer dos flechas?
+- Quedarse quieto | Cada objeto trae su lazo dorado. Es la flecha que en la familia sería «ella misma» y en el triángulo, «nada».
+- La punta toca la cola | $f$ llega a $b$ y $g$ sale de $b$. Por eso embonan.
+- Aparece la compuesta | El viaje completo cuenta como una sola flecha, de $a$ hacia $c$. Se escribe $\R{g\circ f}$.
+- Aquí no se puede | $g$ termina en $c$ y $f$ empieza en $a$. Entre las dos queda un hueco, así que no hay compuesta.
+- De ida y vuelta | Con $g$ y luego $r$ se regresa a $b$. La compuesta es una flecha de $b$ hacia $b$, y **no tiene por qué ser la identidad**.
++ Encuentra dos flechas distintas que se puedan componer en los dos órdenes. | Son $g$ y $r$, porque cada una empieza donde termina la otra. Una compuesta vive en $b$ y la otra en $c$, así que ni siquiera se pueden comparar.
+@ Estructura. | En una categoría $\C$ hay
+- identidades | para cada objeto $a$, una flecha $\P{1_a}\colon a\to a$.
+- composición | para cada par de flechas que embonan, $a\ax{f}b\ay{g}c$, una flecha $\R{g\circ f}\colon a\to c$. También se escribe $\R{gf}$.
+@/
+**Por qué se escribe al revés.** Al usar funciones se escribe $g(f(x))$, y la que actúa primero, $f$, queda pegada a la $x$. La notación $g\circ f$ copia ese orden. Un truco para no equivocarse es leer el circulito como «**después de**», o sea, $g$ después de $f$.
+! El color ayuda | En este curso $\X f$ es azul y $\Y g$ es rosa. Su compuesta $\R{g\circ f}$ es morada, que es lo que resulta de mezclarlas.
+?? ¿En la figura hay más flechas de las que se dibujaron? | Sí. También están $g\circ f$, $h\circ g$, $h\circ(g\circ f)$, $r\circ g$, $g\circ r$, $g\circ r\circ g$ y muchas más, porque se puede dar vueltas entre $b$ y $c$ sin parar. Se dibujan las necesarias para reconstruir las demás.
+? Si $f\colon a\to b$, $g\colon b\to c$ y $k\colon d\to b$, ¿cuál de estas compuestas existe? | $k\circ f$ | $g\circ k$ | $f\circ g$ | 1 | $k$ termina en $b$ y $g$ empieza en $b$, así que embonan y dan $g\circ k\colon d\to c$. En las otras dos, la primera flecha no termina donde empieza la segunda. | En $g\circ k$ la primera que se recorre es $k$. ¿Dónde termina?
+
+## propiedades | Las propiedades, dos reglas | Propiedades | 8
+Falta exigir que las identidades y la composición **se porten bien**. Son solo dos reglas y las dos dicen que ciertas cosas no importan. No importa si agregas pasos en los que no te mueves. Y no importa en qué orden agrupas los pasos.
+Para verlo, en la figura cada objeto es una copia de los números y cada flecha es una operación.
+% propiedades | Los paréntesis no importan | Un número entra por la izquierda y pasa por tres operaciones. Los arcos son maneras de agruparlas. | ¿Llega al mismo lugar si se agrupa distinto?
+- Tres pasos | Al 2 se le suma 3, luego se duplica y al final se le quita 1. Termina en 9.
+- Primero los de la izquierda | Se juntan $f$ y $g$ en una sola flecha y luego sigue $h$. Es el arco de arriba.
+- Primero los de la derecha | Se juntan $g$ y $h$ en una sola, y antes va $f$. Es el arco de abajo y llega al mismo número.
+- Pasos en blanco | Si en medio se agrega una identidad, no pasa nada. El número sigue igual.
+- Con cualquier número | No es suerte del 2. Con −4 también coinciden los dos arcos.
++ Encuentra dos operaciones distintas para $f$ y $g$ con las que dé lo mismo cuál va primero. | Duplicar y cambiar de signo se pueden intercambiar. Es una rareza de esas dos, no una regla. Los paréntesis siempre se pueden mover. El orden, casi nunca.
+@ La definición completa. | Una **categoría** $\C$ se da con
+- Datos | una colección de **objetos** $\ob\C$, y para cada par de objetos $a,b$ un conjunto $\C(a,b)$ de **flechas** de $a$ hacia $b$.
+- Estructura | **identidades**: para cada objeto $a$, una flecha $\P{1_a}\colon a\to a$. // **composición**: para cada $a\ax{f}b\ay{g}c$, una flecha $\R{g\circ f}\colon a\to c$.
+- Propiedades | **unidad**: para cada $\X f\colon a\to b$, // = \X f\circ\P{1_a}=\X f=\P{1_b}\circ\X f // **asociatividad**: para cada $a\ax{f}b\ay{g}c\at{h}d$, // = (\T h\circ\Y g)\circ\X f=\T h\circ(\Y g\circ\X f)
+@/
+Eso es todo. No se pidió que las flechas fueran funciones ni que los objetos tuvieran algo por dentro. Tampoco se pidió poder regresar, ni que el orden no importara.
+Gracias a la asociatividad se puede escribir $h\circ g\circ f$ sin paréntesis. Hay una sola manera de recorrer un camino de principio a fin, y por eso los dibujos con flechas en fila no son ambiguos.
+?? La resta no cumple la asociatividad, porque $(8-4)-2$ no es $8-(4-2)$. ¿Y ponerse la ropa? | Ponerse el calcetín, el zapato y el abrigo sí es asociativo. Da lo mismo pensar «primero (calcetín y zapato), luego abrigo» que «primero calcetín, luego (zapato y abrigo)», porque de cualquier modo se hace en el mismo orden. Lo que no se puede es cambiar el orden.
+? ¿Cuál de estas igualdades **no** está garantizada en una categoría? | $(h\circ g)\circ f=h\circ(g\circ f)$ | $1_b\circ f=f$ | $g\circ f=f\circ g$ | 2 | La definición no dice nada sobre cambiar el orden. Muchas veces $f\circ g$ ni siquiera existe, porque las flechas no embonan en ese sentido. | Dos de ellas están escritas en la definición. Busca la que no está.
+
+## es-categoria | ¿Es una categoría? | ¿Lo es? | 8
+Para saber si un dibujo es una categoría hay que revisarlo como quien revisa un contrato. ¿Hay identidades? ¿Cada par de flechas que embona tiene su compuesta **en el dibujo**? ¿Se cumplen las dos reglas? Lo que más se olvida es lo segundo.
+En esta figura suponemos que entre dos objetos hay a lo más una flecha. Así las reglas de unidad y asociatividad se cumplen solas, porque cualesquiera dos flechas con los mismos extremos son la misma.
+% detective | Las flechas que faltan | En rojo punteado aparecen las compuestas que hacen falta. Pulsa los botones para agregarlas. | ¿Qué le falta a este dibujo para ser una categoría?
+- Las identidades | Se dan por puestas. Casi nunca se dibujan, porque ya se sabe que ahí están.
+- Dos huecos | $f$ y $g$ embonan, pero no hay flecha de $a$ a $c$. Con $g$ y $h$ pasa lo mismo.
+- Se tapa uno | Al poner $a\to c$ aparece un hueco nuevo, porque esa flecha embona con $h$ y pide otra de $a$ a $d$.
+- Se tapa otro | Con $b\to d$ se cierra el segundo. Todavía falta la más larga.
+- Ya está completa | Con $a\to d$ no queda ningún par sin compuesta. Son diez flechas, contando las cuatro identidades.
+- Una flecha de más | Si se agrega $c\to a$, el dibujo vuelve a estar incompleto. Ahora se puede dar la vuelta y hacen falta regresos por todos lados.
++ Agrega las flechas necesarias para que sea una categoría, y ninguna de más. | Las tres que se pueden deducir de $f$, $g$ y $h$. Por eso basta con dibujar esas tres y decir que lo demás se sobreentiende.
+Este es el motivo de la regla del capítulo 2, dibujar solo las flechas que no se deducen. Cuando alguien dibuja tres flechas en fila y dice «esta categoría», está incluyendo sus identidades y todas sus compuestas.
+> ¿Y qué tan grande puede ser una categoría?
++ El problema
+Los objetos pueden ser *todos los conjuntos*. Pero «el conjunto de todos los conjuntos» lleva a una contradicción que encontró Bertrand Russell en 1901. Si existiera, se podría preguntar por el conjunto de los que no se contienen a sí mismos, y ese ni se contiene ni deja de contenerse.
++ La salida
+Por eso la definición dice **colección** de objetos y no conjunto. Una colección puede ser demasiado grande para ser un conjunto.
++ Los nombres
+Si los objetos y las flechas forman conjuntos, la categoría es **pequeña**. Si al menos entre cada par de objetos las flechas forman un conjunto, es **localmente pequeña**. Nuestra definición ya pide eso último[@5,11].
+>/
+?? Un solo punto con su identidad, sin nada más, ¿es una categoría? ¿Y ningún punto? | Las dos lo son. En la primera, la única pareja que embona es la identidad consigo misma y da la identidad. En la segunda no hay nada que revisar, así que todas las reglas se cumplen por la trampa del vacío de la lección 3.2.
+? Un dibujo tiene dos objetos $a$ y $b$, sus identidades, una flecha $f\colon a\to b$ y otra $g\colon b\to a$. ¿Qué falta decidir para que sea una categoría? | Nada, ya lo es | Quiénes son $g\circ f$ y $f\circ g$ | Solo hace falta otra flecha de $a$ a $b$ | 1 | Las dos embonan, así que deben tener compuesta. Si no hay más flechas, tienen que ser las identidades. Si no se quiere eso, hay que agregar flechas nuevas de $a$ a $a$ y de $b$ a $b$. | ¿A dónde va $g\circ f$? ¿Qué flechas hay ahí para escoger?
+
+## diagramas | Diagramas que conmutan | Conmutar | 8
+Cuando hay dos caminos de un objeto a otro, la pregunta natural es si **dan lo mismo**. Si dan lo mismo, se dice que el diagrama **conmuta**. Es la manera en que en esta materia se escriben las ecuaciones, dibujándolas.
+% conmuta | Por arriba o por abajo | Un número baja a la esquina de la derecha por dos caminos. Compara lo que llega. | ¿Los dos caminos dan el mismo resultado?
+- Cuatro operaciones | Arriba se suma 3 y abajo se suma 5. De los dos lados se multiplica por 2.
+- El camino de arriba | Primero se suma y luego se multiplica. El 2 llega convertido en 10.
+- El camino de abajo | Primero se multiplica y luego se suma. El mismo 2 llega convertido en 9. El cuadrado no conmuta.
+- Se corrige la flecha de abajo | Si abajo se suma 6 en lugar de 5, los dos caminos llegan a 10.
+- Con todos los números | Un diagrama conmuta solo si coincide **siempre**. Con el 7 también coincide, y con cualquier otro.
++ Haz que el cuadrado conmute multiplicando por algo más grande que 2. | Lo que se suma abajo tiene que ser lo de arriba multiplicado. Es la propiedad distributiva, $m(x+a)=mx+ma$, dibujada con flechas.
+El cuadrado dice con un dibujo lo que en símbolos sería una igualdad entre dos compuestas.
+= \T{t}\circ\X{f}=\Y{g}\circ\T{s}
+Con un cuadrado la ventaja es pequeña. Con un diagrama de diez flechas la ecuación se vuelve ilegible y el dibujo se sigue entendiendo.
+@ Diagrama conmutativo. | Un diagrama **conmuta** si, para cualesquiera dos objetos del dibujo, todos los caminos de uno al otro tienen la misma compuesta.
+@/
+! Los cuadrados se pegan | Si dos cuadrados que comparten un lado conmutan, el rectángulo que forman también conmuta. Así se demuestran muchas cosas en esta materia, pegando piezas que ya se sabía que conmutaban.
+> Por qué se pueden pegar
++ El camino de arriba
+En el rectángulo, el camino de arriba recorre $f$, luego $g$ y luego baja por $w$. Como el cuadrado de la derecha conmuta, $w\circ g=g'\circ v$.
+= w\circ(g\circ f)=(w\circ g)\circ f=(g'\circ v)\circ f
++ Se cambia de cuadrado
+Se mueven los paréntesis y se usa que el de la izquierda también conmuta, $v\circ f=f'\circ u$.
+= g'\circ(v\circ f)=g'\circ(f'\circ u)=(g'\circ f')\circ u
+Eso último es el camino de abajo.
+>/
+?? En una categoría donde hay a lo más una flecha entre cada par de objetos, ¿qué diagramas conmutan? | Todos. Dos caminos con los mismos extremos dan flechas con los mismos extremos, y ahí solo cabe una. Por eso en los divisores nunca hubo que preocuparse por qué camino se tomaba.
+? En un triángulo con $f\colon a\to b$, $g\colon b\to c$ y $k\colon a\to c$, ¿qué quiere decir que conmute? | Que $k=g\circ f$ | Que $k=f\circ g$ | Que $f=g$ | 0 | De $a$ a $c$ hay dos caminos, el directo $k$ y el que pasa por $b$, que es $g\circ f$. Conmutar es que sean la misma flecha. | Escribe los dos caminos que van de $a$ a $c$.

@@ -1,0 +1,90 @@
+# igualdad | 3 | Reglas claras | Igualdad | S | Cómo se escribe una idea para que nadie la entienda de otra manera. Se practica con distancias, con «para todo» y «existe», y con las muchas formas de ser iguales.
+~ Hasta aquí todo se entendió con dibujos. Ahora toca escribir las reglas. En matemáticas se escriben para que **funcionen aunque cambie el tema**, y esa es la manera en que después caben tantas cosas en una sola definición.
+
+## distancia | Qué le pedimos a una distancia | Medir | 4 y 6
+¿Qué tan lejos está tu casa de la escuela? Un pájaro y un taxi contestan distinto. El pájaro vuela en línea recta y el taxi tiene que ir por las calles. Los dos miden bien. Cada uno usa la distancia de su mundo.
+¿Qué hace que las dos merezcan llamarse «distancia»? En lugar de dar una lista de ejemplos, se escriben las **reglas** que cualquier distancia debe cumplir.
+% distancias | El pájaro y el taxi | A y B están fijos. Mueve la parada C y compara el viaje directo con el que pasa por C. | ¿Qué tienen en común dos maneras de medir tan distintas?
+- En línea recta | El pájaro mide 6.7 cuadras. Es la distancia de la regla de la escuela.
+- Por las calles | El taxi recorre 9. No puede cortar camino por en medio de las manzanas.
+- Muchas rutas, un número | Hay varias maneras de ir en taxi sin dar rodeos y todas miden 9. La distancia es el largo del mejor viaje, no el viaje.
+- Una parada en C | Pasar por otro lugar alarga los dos viajes. La barra de abajo nunca es más corta que la de arriba.
+- De paso | Aquí C no le cuesta nada al taxi y al pájaro sí, aunque sea poquito.
++ Pon la parada C donde al taxi no le cueste nada pasar, pero al pájaro sí. | Cualquier esquina dentro del rectángulo que forman A y B le queda de paso al taxi. Al pájaro solo le quedan de paso los puntos de la recta.
+@ Distancia. | Un conjunto con distancia, o **espacio métrico**, se da así.
+- Datos | un conjunto $X$, y para cada par de puntos $x,y$ un número $d(x,y)\ge 0$.
+- Propiedades | **cero**: $d(x,y)=0$ si y solo si $x=y$. // **simetría**: $d(x,y)=d(y,x)$. // **desigualdad del triángulo**: $d(x,z)\le d(x,y)+d(y,z)$.
+@/
+Mira la forma en que está escrito. Primero **los datos**, qué cosas hay. Después **las propiedades**, qué se les exige. La definición de categoría se va a escribir igual, con un renglón más en medio.
+La última regla dice en símbolos algo que ya sabías. Pasar por otro lado nunca acorta el camino. También se puede leer como una regla de flechas. Si hay un viaje de $x$ a $y$ y otro de $y$ a $z$, entonces hay uno de $x$ a $z$ que cuesta a lo más la suma.
+?? En una ciudad con calles de un solo sentido, ¿cuál de las tres reglas falla para el taxi? | La simetría. Ir puede costar 4 cuadras y regresar, 7. No es un error del taxi, es una ciudad donde las relaciones tienen dirección. Las categorías están hechas para esos casos, y por eso no van a pedir simetría.
+? Alguien propone medir la distancia entre dos palabras contando en cuántas letras difieren. Entre *gato* y *pato* hay 1, y entre *gato* y *pata* hay 2. ¿Se cumple la desigualdad del triángulo para gato, pato y pata? | No, porque son palabras | Sí, porque 2 ≤ 1 + 1 | No, porque 2 > 1 | 1 | De gato a pata hay 2. Pasando por pato hay 1 + 1. No se acortó nada, así que la regla se cumple. Esta distancia existe y se usa para corregir errores al transmitir mensajes. | Compara el viaje directo de gato a pata con el que pasa por pato.
+
+## cuantificadores | Para todo y existe | ∀ y ∃ | 6
+Compara estas dos frases. «A cada quien le gusta algún pan.» «Hay un pan que les gusta a todos.» Usan casi las mismas palabras y no dicen lo mismo. Casi todas las confusiones al leer matemáticas vienen de no notar esa diferencia.
+Para no depender del español se usan dos símbolos. $\forall$ se lee **para todo** y $\exists$ se lee **existe**. Lo que decide el significado es **el orden** en que aparecen.
+% cuantores | Quién come qué | Un corazón dice que a esa persona le gusta ese pan. Se escribe $x\to y$. | ¿Cuándo es cierta cada frase?
+- La tabla | Cada renglón es una persona y cada columna, un pan. Sol come conchas y cuernos.
+- Renglón por renglón | «Para cada persona existe un pan» se revisa por renglones. Luna no tiene ningún corazón, así que la frase es falsa.
+- Basta con uno | Con un corazón para Luna ya no queda ningún renglón vacío. Cada quien puede tener un favorito distinto.
+- Una columna completa | «Existe un pan para todos» pide una columna llena. Aquí el cuerno les gusta a los cuatro.
+- Un renglón completo | «Existe alguien a quien le gustan todos» pide un renglón lleno. Ahora es Sol, y ya no hay columna completa.
++ Haz que la primera frase y la tercera sean ciertas, pero la segunda no. | Un renglón lleno, ningún renglón vacío y ninguna columna completa. Las tres frases son independientes, salvo que la segunda obliga a la primera.
+@ Los dos símbolos. | Si $p(x)$ es una frase que habla de $x$,
+- $\forall x\ p(x)$ | la frase se cumple con **todos** los $x$. Un solo caso que falle la vuelve falsa.
+- $\exists x\ p(x)$ | hay **al menos uno** que la cumple. Con encontrar uno basta.
+- $\exists!\,x\ p(x)$ | hay uno que la cumple y **solo uno**.
+@/
+El tercer símbolo, $\exists!$, va a ser el protagonista del curso a partir del capítulo 10. Cada vez que aparezca querrá decir dos cosas a la vez, que sí hay y que no hay otro.
+: Una trampa del vacío | ¿Es cierto que «todos los unicornios de este salón saben leer»? Sí. No hay ninguno que falle. Una frase con «para todo» sobre un conjunto vacío siempre es verdadera. Suena a truco, pero gracias a eso el conjunto vacío se porta bien.
+?? ¿Cómo se niega «a todos les gusta la concha»? | Se dice «hay alguien a quien no le gusta». Al negar, el «para todo» se vuelve «existe» y el «existe» se vuelve «para todo». No hace falta que a nadie le guste. Con uno basta.
+? ¿Cuál frase es más fuerte, en el sentido de que obliga a la otra? | $\forall x\,\exists y$ obliga a $\exists y\,\forall x$ | $\exists y\,\forall x$ obliga a $\forall x\,\exists y$ | Ninguna obliga a la otra | 1 | Si hay un mismo $y$ que sirve para todos, entonces cada $x$ tiene alguno, ese mismo. Al revés no, porque cada quien podría usar uno distinto. | Si hay un pan que les gusta a todos, ¿a cada quien le gusta alguno?
+
+## equivalencia | Iguales para algo | Equivalencia | 7
+Dos monedas de diez pesos no son la misma moneda, pero en la tienda da igual cuál entregues. Dos triángulos no son el mismo, pero pueden ser congruentes. En matemáticas casi nunca interesa si dos cosas son **idénticas**. Interesa si son **iguales para lo que se está haciendo**[@14].
+¿Qué debe cumplir una relación para portarse como una igualdad? Tres reglas. Se ven muy bien con flechas.
+% equivalencia | Tres reglas para ser igual | Una flecha de $x$ a $y$ dice que $x$ está relacionado con $y$. En rojo punteado aparece lo que hace falta. | ¿Cuándo una relación se porta como una igualdad?
+- Una relación cualquiera | Las flechas pueden ponerse como sea. Aquí no se cumple ninguna de las tres reglas.
+- Reflexiva | Cada cosa debe estar relacionada consigo misma. Se agrega un lazo en cada punto.
+- Simétrica | Si hay flecha de ida, debe haber flecha de regreso. Ser igual no tiene dirección.
+- Transitiva, todavía no | De $b$ se llega a $a$ y de $a$ a $c$, pero no hay flecha directa entre $b$ y $c$. Falta cerrar ese camino.
+- Transitiva | Al agregarla, cualquier camino de dos pasos tiene su atajo. Ya se cumplen las tres.
+- Aparecen islas | Los puntos quedan partidos en grupos. Dentro de cada uno todos están relacionados con todos, y entre grupos no hay nada.
++ Consigue una relación de equivalencia con exactamente dos clases. | Cada isla tiene todas sus flechas por dentro y ninguna hacia afuera. Hay siete maneras de lograrlo con cuatro puntos.
+@ Relación de equivalencia. | Una relación $\sim$ en un conjunto $A$ es de equivalencia si, para cualesquiera $a,b,c$ de $A$, es
+- reflexiva | $a\sim a$.
+- simétrica | si $a\sim b$, entonces $b\sim a$.
+- transitiva | si $a\sim b$ y $b\sim c$, entonces $a\sim c$.
+@/
+A cada isla se le llama **clase de equivalencia**. Las clases no se enciman y entre todas cubren el conjunto. Con frecuencia lo que se quiere es olvidar los puntos y quedarse con las islas, como quien guarda calcetines por color y ya no por par.
+!! Se parece no es lo mismo | «Vivir a menos de una cuadra» es reflexiva y simétrica, pero no transitiva. Tu vecina de una cuadra tiene otra vecina a una cuadra, y esa ya queda a dos de ti. Con relaciones así, paso a pasito se llega de cualquiera a cualquiera.
+?? Dos de las tres reglas ya las conoces de las flechas de la familia y de los divisores. ¿Cuáles vas a esperar encontrar en una categoría? | La reflexiva, que se parece a la flecha que no hace nada, y la transitiva, que se parece a componer. La simétrica no, porque en una categoría las flechas pueden ir sin tener regreso.
+? ¿Cuál de estas relaciones entre personas es de equivalencia? | «Es más alta que» | «Nació el mismo mes que» | «Es amiga de» | 1 | Cada quien nació el mismo mes que sí mismo, vale de ida y de regreso, y si A coincide con B y B con C, entonces A coincide con C. Hay a lo más doce clases, una por mes. | Revisa las tres reglas una por una. ¿Alguien es más alto que sí mismo?
+
+## modulo | Trece es lo mismo que una | Módulo | 6 y 7
+Cuando alguien dice «a las 13 horas», se oye «a la una». No es que 13 y 1 sean el mismo número. Es que en el reloj **caen en el mismo lugar**. Vamos a escribirlo sin mencionar relojes.
+Toma la recta de los números enteros y enróllala alrededor de un poste, de modo que cada vuelta tenga exactamente $n$ números. Los que queden sobre el mismo rayo son los que el reloj confunde.
+% enrolla | La recta enrollada | Cada color es un rayo. Con el primer control se enrolla y se desenrolla la recta. | ¿Qué números caen en el mismo rayo?
+- En fila | Los números están en orden. El 1 y el 13 quedan lejos y no parecen tener relación.
+- Se enrolla | Con vueltas de 12, el 13 queda justo detrás del 1. Lo mismo pasa con el 2 y el 14.
+- Un rayo, una clase | Entre dos números del mismo rayo hay vueltas completas. Por eso su diferencia es un múltiplo de 12.
+- Con vueltas de 5 | Cambia el poste y cambian las clases. Ahora 4, 9, 14 y 19 están juntos.
+- Los que no coinciden | De 3 a 9 hay 6 y no se completa una vuelta de 7. Quedan en rayos distintos.
++ Encuentra una vuelta $n$ en la que 4 y 19 caigan en el mismo rayo. | La diferencia es 15, así que $n$ debe dividir a 15. En la figura sirven el 3 y el 5.
+@ Congruencia. | Dos enteros $a$ y $b$ son **congruentes módulo $n$** si su diferencia es múltiplo de $n$.
+= a\equiv b\pmod n\quad\Longleftrightarrow\quad n\mid b-a
+@/
+Con esta definición se puede **demostrar** que es una relación de equivalencia, sin dibujar ningún reloj. Cada una de las tres reglas se convierte en una cuenta corta.
+> La demostración, con las tres reglas
++ Reflexiva
+La diferencia $a-a$ es 0, y 0 es múltiplo de cualquier $n$.
++ Simétrica
+Si $n$ divide a $b-a$, también divide a $a-b$, que es el mismo número con el signo cambiado.
++ Transitiva
+Si $n$ divide a $b-a$ y a $c-b$, divide a su suma.
+= (b-a)+(c-b)=c-a
+Los términos con $b$ se cancelan y queda justo lo que se necesitaba.
+>/
+Las clases de equivalencia son los $n$ rayos. A cada una se le puede poner el nombre de su número más chico, 0, 1, 2 y así hasta $n-1$. Eso son las «horas» del capítulo 1. El reloj no es otra clase de números. Son **los de siempre, vistos con menos detalle**.
+?? ¿Qué pasa con la recta si las vueltas son de tamaño 1? | Todos los números quedan sobre el mismo rayo, así que hay una sola clase. Es el mundo cero de la lección 1.3, visto desde otro lado.
+? ¿Cuál afirmación es verdadera? | $17\equiv 5\pmod{12}$ | $17\equiv 5\pmod{7}$ | $17\equiv 5\pmod{5}$ | 0 | La diferencia es 12, que es múltiplo de 12. No es múltiplo de 7 ni de 5. | Calcula 17 − 5 y busca entre qué números se puede dividir.
