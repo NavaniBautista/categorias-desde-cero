@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.2.0 · 23 de diciembre de 2026
+
+* **Velocidad.** Las figuras empiezan a 1.5×, la voz y el dibujo por igual, y la lista de velocidades llega a 2× y 3×. Antes, a 1.5× la voz iba más despacio que el dibujo. Si la velocidad se cambia a media explicación, el dibujo sigue desde donde iba.
+* **Sin sonido.** Con la voz callada se conserva el tiempo para leer cada paso, aunque el dibujo vaya más rápido.
+
 ## 1.1.0 · 23 de diciembre de 2026
 
 * **Narración.** Una voz grabada explica los 290 pasos, con un guion escrito para oírse. Antes leía la voz del navegador, que en muchas computadoras suena mal o no existe. El dibujo se mueve al ritmo de cada frase, y la pausa, la velocidad y el silencio funcionan con las grabaciones.

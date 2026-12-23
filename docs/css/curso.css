@@ -235,6 +235,7 @@ details[open]>summary .baja-icono{transform:rotate(180deg)}
 .escena>.lab{grid-column:1/-1}
 .herramientas{display:flex;align-items:flex-start;gap:.45rem}
 :is(.herramientas,.visor-alto) :is(.voz,.ritmo,.ampliar){display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-width:2.6rem;height:2.6rem;padding:0 .75rem;border:1px solid var(--raya);border-radius:99px;background:var(--papel);font-size:.95rem;font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap}
+:is(.herramientas,.visor-alto) .ritmo{appearance:none;-webkit-appearance:none;padding-right:1.75rem;font-family:inherit;font-size:1rem;color:inherit;cursor:pointer;background:var(--papel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23807b9c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") no-repeat right .7rem center/.8rem}
 .voz[aria-pressed=true]{background:var(--caps);border-color:var(--cap);color:var(--capt)}
 .voz .con,.voz[aria-pressed=true] .sin{display:none}
 .voz[aria-pressed=true] .con{display:block}

@@ -1,10 +1,14 @@
 // La narración. Cada paso tiene su grabación en voz/<figura>-<paso>.mp3 y toda la página usa un solo reproductor,
 // porque los teléfonos solo dejan sonar al que empezó con un toque. Si una grabación no llega, lee la voz del navegador.
+// Las velocidades que se pueden elegir y la velocidad con la que empieza la página.
+export const RITMOS=[.6,1,1.5,2,3];
+export const RITMO=1.5;
+
 export function narrador(){
  const a=typeof Audio==='function'?new Audio():null,previa=a?new Audio():null,sinte=globalThis.speechSynthesis;
- let clave='',puesta='',texto='',estado='nada',reloj=0,ritmo=1,leyendo=false;
- // La voz se aprieta y se estira menos que el dibujo, para que siempre se entienda.
- const paso=()=>ritmo>1?1.35:ritmo<1?.85:1,ruta=k=>'voz/'+k+'.mp3';
+ let clave='',puesta='',texto='',estado='nada',reloj=0,ritmo=RITMO,leyendo=false;
+ // Al acelerar, la voz va tan rápido como el dibujo. Al frenar se estira menos, porque muy alargada no se entiende.
+ const paso=()=>Math.max(ritmo,.85),ruta=k=>'voz/'+k+'.mp3';
  const suelta=()=>{clearTimeout(reloj);if(leyendo){leyendo=false;sinte.cancel()}};
  function lee(){
   clearTimeout(reloj);if(estado!=='va')return;

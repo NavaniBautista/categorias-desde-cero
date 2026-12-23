@@ -57,9 +57,9 @@ A esa notación se le agregó un color para cada papel. Es el mismo en los dibuj
 
 ## La narración
 
-Una voz explica los 290 pasos de las figuras, 45 minutos en total, y el dibujo se mueve a su ritmo. El guion se escribió para oírse, así que no repite lo que ya está en la pantalla. Todo lo necesario también está escrito.
+Una voz explica los 290 pasos de las figuras y el dibujo se mueve a su ritmo. Empieza a 1.5×, media hora en total, y la velocidad se elige de 0.6× a 3×. El guion se escribió para oírse, así que no repite lo que ya está en la pantalla. Todo lo necesario también está escrito.
 
-La voz es sintética. Se escogió entre dieciséis en español midiendo qué tan natural suena y qué tan bien se entiende. De cada paso se hicieron varias tomas, se transcribieron para comprobar que dicen lo que deben y se conservó la mejor. Se puede callar, acelerar o hacer más lenta.
+La voz es sintética. Se escogió entre dieciséis en español midiendo qué tan natural suena y qué tan bien se entiende. De cada paso se hicieron varias tomas, se transcribieron para comprobar que dicen lo que deben y se conservó la mejor. También se puede callar.
 
 ## De dónde salen las palabras
 

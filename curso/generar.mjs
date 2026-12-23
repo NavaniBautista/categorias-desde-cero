@@ -7,6 +7,7 @@ import {mates,fmt,esc,voz,ecuacion} from './marcado.mjs';
 import {diagrama} from './diagrama.mjs';
 import {panelInicial} from './componentes/figuras.js';
 import {catalogo} from './componentes/catalogo.js';
+import {RITMOS,RITMO} from './componentes/voz.js';
 import {CARTAS,dibujaCarta} from './componentes/tabla.js';
 import {marcoJuego} from './componentes/juega.js';
 import {RUTAS} from './componentes/mapa.js';
@@ -26,7 +27,7 @@ const trazos={
  luna:'<path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/>',sol:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4m0 14.2v2.4M2.5 12h2.4m14.2 0h2.4M5.3 5.3 7 7m10 10 1.7 1.7m0-13.4L17 7M7 17l-1.7 1.7"/>'};
 const icono=(n,clase=n)=>`<svg class="icono ${clase}" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">${trazos[n]}</svg>`;
 const iconos=Object.fromEntries(['play','pausa','otra','izq','der','check'].map(n=>[n,icono(n)]));
-const medios=`<button type="button" class="voz" aria-pressed="true" aria-label="Narración en voz alta" title="Silenciar la narración">${icono('con')}${icono('sin')}</button><button type="button" class="ritmo" aria-label="Velocidad 1×. Cambiar" title="Velocidad de la animación">1×</button>`;
+const medios=`<button type="button" class="voz" aria-pressed="true" aria-label="Narración en voz alta" title="Silenciar la narración">${icono('con')}${icono('sin')}</button><select class="ritmo" autocomplete="off" aria-label="Velocidad" title="Velocidad de la voz y del dibujo">${RITMOS.map(r=>`<option value="${r}"${r===RITMO?' selected':''}>${r}×</option>`).join('')}</select>`;
 const cerrar=`<button class="cierra redondo" type="button" aria-label="Cerrar">${icono('cerrar')}</button>`;
 const campos=s=>s.replace(/\s\|$/,'').split(' | ').map(x=>x.trim());
 const color=T=>`style="--cap:var(--${T});--capt:var(--${T}t);--caps:var(--${T}s)"`;

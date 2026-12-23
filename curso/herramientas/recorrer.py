@@ -70,7 +70,12 @@ async def narracion(p):
     await f.locator('.toca').click(); await p.wait_for_timeout(150); a = await mira(); await p.wait_for_timeout(300); b = await mira()
     revisa(b[1] and a[0] == b[0], 'la pausa no detiene la voz')
     await f.locator('.toca').click(); await suena('mapa-1', b[0] + .1); c = await mira(); revisa(c[0] < b[0] + 2, f'al seguir, la voz salta de {b[0]:.1f} a {c[0]:.1f}')
-    await f.locator('.ritmo').click(); revisa((await mira())[3] > 1.2, 'el ritmo no cambia la voz'); await f.locator('.ritmo').click(); await f.locator('.ritmo').click()
+    revisa((await mira())[3] == 1.5, 'la voz no empieza a 1.5×')
+    brinca = await p.evaluate('''async()=>{const f=document.querySelector('figure[data-lab="mapa"]'),L=f.querySelector('.ritmo'),m=f.querySelectorAll('.tramo')[1],u=()=>Number(m.style.getPropertyValue('--u')),q=()=>new Promise(requestAnimationFrame);
+      m.click(); let k=0; while(u()<.3&&k++<900)await q(); const a=u(); L.value='3'; L.dispatchEvent(new Event('change',{bubbles:true})); await q(); await q(); return u()-a}''')
+    revisa(abs(brinca) < .15, f'al cambiar la velocidad el dibujo brinca {brinca:.2f}')
+    for v in ('3', '2', '1'): await f.locator('.ritmo').select_option(v); r = (await mira())[3]; revisa(r == float(v), f'a {v}× la voz va a {r}×')
+    await f.locator('.tramo').first.click(); await suena('mapa-1')
     await f.locator('.despues').click(); await f.locator('.despues').click(); await suena('mapa-2' if (await mira())[2] == 'mapa-2.mp3' else 'mapa-3')
     await f.locator('.voz').click(); revisa((await mira())[1], 'el botón no calla la voz')
     await p.reload(); await p.wait_for_function('document.querySelector("#cuenta").textContent')

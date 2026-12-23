@@ -1,7 +1,7 @@
 // Reproductor de escenas: explicación por pasos, controles que siempre responden y un reto que se comprueba solo.
 import {xml,entre,suave,valorEn,indiceDe,cual,uno,rotula,llana} from './dibujo.js';
 import {mezclar,igual} from './guion.js';
-import {narrador} from './voz.js';
+import {narrador,RITMO} from './voz.js';
 
 export const quietud=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
 const espera=ms=>Math.max(1700,900+ms);
@@ -36,10 +36,12 @@ export function panelInicial(nombre,e,{iconos,pregunta,relato,reto}){
 
 export function montar(catalogo,almacen,{alEmpezar=()=>{}}={}){
  const visor=document.getElementById('visor'),hueco=visor.querySelector('.visor-hueco');
- const jugadores=[],ritmos=[1,1.5,.6];
- let activo=null,abierto=null,ritmo=1,habla=almacen.voz;
+ const jugadores=[];
+ let activo=null,abierto=null,ritmo=RITMO,habla=almacen.voz;
  const narra=narrador();
  const calma=()=>Boolean(quietud?.matches);
+ // Con la voz callada hay que leer, y para eso la pausa solo se acorta arriba de la velocidad inicial.
+ const lectura=()=>ritmo>1?Math.max(1,ritmo/RITMO):ritmo;
 
  function jugador(el){
   const nombre=el.dataset.lab,e=catalogo[nombre],{estados,pasos,controles,abierto:vista,accion,asas,zonas,meta}=e;
@@ -107,6 +109,8 @@ export function montar(catalogo,almacen,{alEmpezar=()=>{}}={}){
    tarea.t+=Math.min(60,ahora-(tarea.ult??ahora));tarea.ult=ahora;
    while(tarea){
     const p=tarea.lista[tarea.i],dura=typeof p.ms==='function'?p.ms():p.ms;
+    // Si la velocidad cambia a medio tramo, se conserva la parte recorrida y el dibujo no brinca.
+    if(p.duraba&&p.duraba!==dura)tarea.t*=dura/p.duraba;p.duraba=dura;
     if(p.aguarda&&p.aguarda())tarea.t=Math.min(tarea.t,dura-1);
     const u=dura<=0?1:entre(tarea.t/dura);
     p.paso?.(u);
@@ -140,7 +144,7 @@ export function montar(catalogo,almacen,{alEmpezar=()=>{}}={}){
    const b=pasos[i],falta=difieren(e.en(i,0)),li=dicho[i+1],dura=habla?1000*(li.dataset.dura||0):0,lista=[];
    // Con narración, el movimiento se estira hasta donde alcanza la frase y el paso termina cuando la voz termina.
    const voz=()=>dura/narra.paso(),ms=()=>{const m=calma()?0:b.ms/ritmo;return dura?Math.min(m*1.9,Math.max(m,voz()*.6)):m};
-   const pausa=()=>dura?Math.max(0,voz()-ms())+500/ritmo:espera(li.textContent.length*42)/ritmo;
+   const pausa=()=>dura?Math.max(0,voz()-ms())+500/ritmo:espera(li.textContent.length*42)/lectura();
    // Se habla desde el propio toque, porque los teléfonos no dejan empezar el sonido después.
    if(habla){narra.di(nombre+'-'+(i+1),li.dataset.voz);if(i<n-1)narra.prepara(nombre+'-'+(i+2))}else narra.calla();
    if(falta.length)lista.push(hacia(e.en(i,0),falta,360));
@@ -227,10 +231,8 @@ export function montar(catalogo,almacen,{alEmpezar=()=>{}}={}){
   if(almacen.retos.has(j.nombre))j.logra();
   el.querySelector('.ampliar').addEventListener('click',()=>abrir(j));
  }
- for(const b of document.querySelectorAll('.ritmo'))b.addEventListener('click',()=>{
-  ritmo=ritmos[(ritmos.indexOf(ritmo)+1)%ritmos.length];narra.ritmo(ritmo);
-  for(const x of document.querySelectorAll('.ritmo')){x.textContent=String(ritmo)+'×';x.setAttribute('aria-label','Velocidad '+x.textContent+'. Cambiar')}
- });
+ const listas=document.querySelectorAll('.ritmo');
+ for(const b of listas)b.addEventListener('change',()=>{ritmo=Number(b.value);narra.ritmo(ritmo);for(const x of listas)x.value=b.value});
  const vozes=document.querySelectorAll('.voz'),muestraVoz=()=>{for(const x of vozes){x.setAttribute('aria-pressed',String(habla));x.title=habla?'Silenciar la narración':'Activar la narración'}};
  for(const b of vozes)b.addEventListener('click',()=>{habla=!habla;almacen.guardaVoz(habla);muestraVoz();if(habla)activo?.repite();else narra.calla()});
  muestraVoz();
@@ -249,7 +251,7 @@ export function montar(catalogo,almacen,{alEmpezar=()=>{}}={}){
  visor.addEventListener('close',cerrar);
  visor.querySelector('.reinicia').addEventListener('click',()=>abierto?.j.reinicia());
  visor.addEventListener('keydown',ev=>{
-  if(!abierto||ev.defaultPrevented||ev.ctrlKey||ev.metaKey||ev.altKey||ev.target.matches('input,textarea,a'))return;
+  if(!abierto||ev.defaultPrevented||ev.ctrlKey||ev.metaKey||ev.altKey||ev.target.matches('input,textarea,select,a'))return;
   if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){ev.preventDefault();abierto.j.paso(ev.key==='ArrowLeft'?-1:1)}
   if(ev.key===' '&&!ev.target.matches('button')){ev.preventDefault();abierto.j.alterna()}
  });
