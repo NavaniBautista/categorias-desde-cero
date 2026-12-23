@@ -26,6 +26,6 @@ export function mapa(resuelta){
   const listas=new Set([...plano.querySelectorAll('.via')].filter(v=>[...v.querySelectorAll('[data-parada]')].every(p=>p.classList.contains('hecha'))).map(v=>v.dataset.capitulo));
   for(const c of document.querySelectorAll('[data-carta]')){const ya=listas.has(c.dataset.carta);c.classList.toggle('con-frijol',ya)}
   const total=document.querySelectorAll('.tabla [data-carta]').length,aviso=document.querySelector('.cuenta-frijoles');
-  if(aviso)aviso.textContent=listas.size===0?'Resuelve los ejercicios de un capítulo y su carta gana un frijol.':listas.size<total?`Llevas ${listas.size} de ${total} cartas con frijol.`:'¡Lotería! Llenaste la tabla.';
+  if(aviso)aviso.textContent=listas.size===0?'Todavía no llevas ninguno.':listas.size<total?`Llevas ${listas.size} de ${total} cartas con frijol.`:'¡Lotería! Llenaste la tabla.';
  };
 }

@@ -1,5 +1,5 @@
 // Reproductor de escenas: explicación por pasos, controles que siempre responden y un reto que se comprueba solo.
-import {xml,entre,suave,valorEn,indiceDe,cual,uno,rotula} from './dibujo.js';
+import {xml,entre,suave,valorEn,indiceDe,cual,uno,rotula,llana} from './dibujo.js';
 import {mezclar,igual} from './guion.js';
 import {narrador} from './voz.js';
 
@@ -16,7 +16,7 @@ const mando=(nombre,p,S)=>{
   return `<div class="barra" ${color}"><label for="${id}">${rotula(p.nombre)}</label><input id="${id}" data-clave="${p.clave}" type="range" min="0" max="${p.cuenta}" step="1" value="${i}" aria-valuetext="${xml(p.ver(S[p.clave]))}" style="--lleno:${100*i/p.cuenta}%"><output for="${id}">${xml(p.ver(S[p.clave]))}</output></div>`;
  }
  const k=cual(S[p.clave]);
- return `<div class="elige" role="group" aria-label="${xml(p.nombre.replace(/<[^>]+>/g,''))}" ${color}"><span>${rotula(p.nombre)}</span><div>${p.opciones.map((o,i)=>`<button type="button" data-clave="${p.clave}" data-i="${i}" aria-pressed="${i===k}">${o}</button>`).join('')}</div></div>`;
+ return `<div class="elige" role="group" aria-label="${xml(llana(p.nombre))}" ${color}"><span>${rotula(p.nombre)}</span><div>${p.opciones.map((o,i)=>`<button type="button" data-clave="${p.clave}" data-i="${i}" aria-pressed="${i===k}">${o}</button>`).join('')}</div></div>`;
 };
 
 // HTML inicial: muestra el paso más representativo y todo el relato se puede leer sin JavaScript.
@@ -145,12 +145,18 @@ export function montar(catalogo,almacen,{alEmpezar=()=>{}}={}){
    if(habla){narra.di(nombre+'-'+(i+1),li.dataset.voz);if(i<n-1)narra.prepara(nombre+'-'+(i+2))}else narra.calla();
    if(falta.length)lista.push(hacia(e.en(i,0),falta,360));
    lista.push({ms,paso(u){S={...(u<1?e.en(i,u):final(i))};pinta();llena(i,solo?u*ms()/(ms()+pausa()):u)}});
-   if(solo)lista.push({ms:pausa,aguarda:()=>habla&&narra.hablando(),paso:u=>llena(i,(ms()+u*pausa())/(ms()+pausa()))});
+   const aguarda=()=>habla&&narra.hablando();
+   if(solo)lista.push({ms:pausa,aguarda,paso:u=>llena(i,(ms()+u*pausa())/(ms()+pausa()))});
+   else if(habla)lista.push({ms:300,aguarda}); // La figura sigue activa mientras se le oye, y se calla si se sale de la pantalla.
    corre(lista,()=>{llena(i,1);if(solo&&i<n-1)entra(i+1,true);else{luz(i===n-1?'fin':'no');if(activo===yo)activo=null}});
   }
   function pausa(){dicha=narra.pausa()||dicha;if(!tarea)return;tarea.quieta=true;cancelAnimationFrame(cuadro);cuadro=0;luz('no')}
   function alterna(){
-   if(modo==='guion'&&tarea&&!tarea.quieta){pausa();return}
+   if(modo==='guion'&&tarea&&!tarea.quieta){
+    if(lab.classList.contains('andando'))pausa();
+    else entra(k<n-1&&!difieren(final(k)).length?k+1:k,true);
+    return;
+   }
    if(modo==='guion'&&tarea?.quieta){const m=dicha;reclama();dicha=null;tarea.quieta=false;tarea.ult=undefined;luz('si');if(habla)narra.sigue(m);cuadro=requestAnimationFrame(late);return}
    entra(modo==='guion'&&k<n-1?k+1:modo==='libre'&&k>0&&k<n-1?k:0,true);
   }

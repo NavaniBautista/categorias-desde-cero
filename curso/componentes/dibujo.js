@@ -37,6 +37,8 @@ export const xml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').rep
 // Letras matemáticas dentro de los textos que se leen junto a la figura.
 export const v=s=>CAL[s]||PIZ[s]?rotula(s):`<i>${s}</i>`;
 // Las letras de categoría escritas en un nombre o en una frase, con su tipo de letra.
+// El mismo letrero sin adornos, para lectores de pantalla.
+export const llana=s=>String(s).replace(/<[^>]+>/g,'').replace(/[𝒜ℬ𝒞𝒟ℰ𝒫𝒢𝕀𝕁ℕℤℝℚ]/gu,c=>CAL[c]||PIZ[c]);
 export const rotula=s=>String(s).replace(/[𝒜ℬ𝒞𝒟ℰ𝒫𝒢𝕀𝕁ℕℤℝℚ]/gu,c=>`<i class="${CAL[c]?'cal':'piz'}">${CAL[c]||PIZ[c]}</i>`);
 export const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+(/^i|^hi/i.test(a.at(-1))?' e ':' y ')+a.at(-1);
 

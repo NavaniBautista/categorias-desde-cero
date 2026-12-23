@@ -3,8 +3,8 @@
 
     python3 curso/herramientas/recorrer.py
 
-Juega a la adivinanza, contesta todos los ejercicios, avanza todas las figuras, busca, prueba las rutas,
-el modo noche, el teclado y varios anchos de pantalla. Necesita Playwright con Chrome.
+Juega a la adivinanza, contesta todos los ejercicios, oye la narración, avanza todas las figuras, busca,
+prueba las rutas, el modo noche, el teclado y varios anchos de pantalla. Necesita Playwright con Chrome.
 """
 import asyncio, http.server, os, sys, threading
 from functools import partial
@@ -24,9 +24,11 @@ class Callado(http.server.SimpleHTTPRequestHandler):
 
 async def abre(nav, url, **k):
     ctx = await nav.new_context(**k); p = await ctx.new_page()
+    await p.add_init_script('window.__voz=[];{const A=Audio;window.Audio=function(...x){const a=new A(...x);__voz.push(a);return a}}')
     p.on('pageerror', lambda e: fallas.append(f'error en la página: {e}'))
     p.on('console', lambda m: fallas.append(f'consola: {m.text}') if m.type == 'error' else None)
-    p.on('requestfailed', lambda r: fallas.append(f'no cargó {r.url}'))
+    # Una grabación que se deja a medias, porque se pasó a otro paso, no es una falla.
+    p.on('requestfailed', lambda r: r.url.endswith('.mp3') and 'ABORTED' in (r.failure or '') or fallas.append(f'no cargó {r.url}'))
     p.on('response', lambda r: fallas.append(f'{r.status} en {r.url}') if r.status >= 400 else None)
     await p.goto(url); await p.wait_for_function('document.querySelector("#cuenta").textContent'); return p
 
@@ -56,6 +58,25 @@ async def ejercicios(p):
     await p.reload(); await p.wait_for_timeout(500)
     revisa(await p.locator('form.resuelto').count() == r[0], 'los ejercicios resueltos no se recuerdan al volver')
     return r[0]
+
+async def narracion(p):
+    """La voz empieza con el paso, se detiene, sigue donde iba, cambia de ritmo, se calla y lo recuerda."""
+    f = p.locator('figure[data-lab="mapa"]'); await f.scroll_into_view_if_needed()
+    async def mira(): return await p.evaluate('(()=>{const a=__voz[0];return [a.currentTime,a.paused,a.src.split("/").pop(),a.playbackRate]})()')
+    async def suena(cual, desde=.3):
+        try: await p.wait_for_function(f'__voz[0].src.endsWith("{cual}.mp3")&&!__voz[0].paused&&__voz[0].currentTime>{desde}', timeout=15000); return True
+        except Exception: return revisa(False, f'no se oye {cual}: {await mira()}')
+    await f.locator('.toca').click(); await suena('mapa-1')
+    await f.locator('.toca').click(); await p.wait_for_timeout(150); a = await mira(); await p.wait_for_timeout(300); b = await mira()
+    revisa(b[1] and a[0] == b[0], 'la pausa no detiene la voz')
+    await f.locator('.toca').click(); await suena('mapa-1', b[0] + .1); c = await mira(); revisa(c[0] < b[0] + 2, f'al seguir, la voz salta de {b[0]:.1f} a {c[0]:.1f}')
+    await f.locator('.ritmo').click(); revisa((await mira())[3] > 1.2, 'el ritmo no cambia la voz'); await f.locator('.ritmo').click(); await f.locator('.ritmo').click()
+    await f.locator('.despues').click(); await f.locator('.despues').click(); await suena('mapa-2' if (await mira())[2] == 'mapa-2.mp3' else 'mapa-3')
+    await f.locator('.voz').click(); revisa((await mira())[1], 'el botón no calla la voz')
+    await p.reload(); await p.wait_for_function('document.querySelector("#cuenta").textContent')
+    revisa(await f.locator('.voz').get_attribute('aria-pressed') == 'false', 'no recuerda que la voz está callada')
+    await f.locator('.despues').click(); await p.wait_for_timeout(200); revisa((await mira())[1], 'suena aunque está callada')
+    faltan = await p.evaluate('[...document.querySelectorAll("[data-lab] li[data-voz]")].filter(x=>!(x.dataset.dura>2)).length'); revisa(not faltan, f'{faltan} pasos sin grabar'); await p.reload(); await p.wait_for_function('document.querySelector("#cuenta").textContent')
 
 async def figuras(p):
     """Avanza cada figura hasta el final con el botón, y luego cambia todos sus controles."""
@@ -115,7 +136,7 @@ async def main():
     async with async_playwright() as pw:
         nav = await pw.chromium.launch(executable_path=CHROME, args=['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1'])
         p = await abre(nav, url, viewport={'width': 1280, 'height': 800}, reduced_motion='reduce')
-        await juego(p); n = await ejercicios(p); f, pasos, mal = await figuras(p); fallas.extend(mal)
+        await juego(p); n = await ejercicios(p); await narracion(p); f, pasos, mal = await figuras(p); fallas.extend(mal)
         await busca(p); await rutas(p); await visor(p)
         await p.click('#temaBtn'); revisa(await p.evaluate("document.documentElement.dataset.tema") == 'noche', 'no cambia a modo noche')
         await p.reload(); revisa(await p.evaluate("document.documentElement.dataset.tema") == 'noche', 'no recuerda el modo noche')
@@ -129,6 +150,6 @@ async def main():
         revisa(not mudos, f'botones sin nombre: {mudos[:3]}')
         await anchos(nav, url); await nav.close()
     if fallas: print('\n'.join(dict.fromkeys(fallas))); sys.exit(1)
-    print(f'Todo responde: 12 partidas, {n} ejercicios, {f} figuras con {pasos} pasos, búsqueda, rutas, teclado, modo noche y seis anchos de pantalla.')
+    print(f'Todo responde: 12 partidas, {n} ejercicios, {f} figuras con {pasos} pasos, la voz, búsqueda, rutas, teclado, modo noche y seis anchos de pantalla.')
 
 asyncio.run(main())

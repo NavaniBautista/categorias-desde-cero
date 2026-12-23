@@ -40,6 +40,8 @@ const xml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 // Letras matemáticas dentro de los textos que se leen junto a la figura.
 const v=s=>CAL[s]||PIZ[s]?rotula(s):`<i>${s}</i>`;
 // Las letras de categoría escritas en un nombre o en una frase, con su tipo de letra.
+// El mismo letrero sin adornos, para lectores de pantalla.
+const llana=s=>String(s).replace(/<[^>]+>/g,'').replace(/[𝒜ℬ𝒞𝒟ℰ𝒫𝒢𝕀𝕁ℕℤℝℚ]/gu,c=>CAL[c]||PIZ[c]);
 const rotula=s=>String(s).replace(/[𝒜ℬ𝒞𝒟ℰ𝒫𝒢𝕀𝕁ℕℤℝℚ]/gu,c=>`<i class="${CAL[c]?'cal':'piz'}">${CAL[c]||PIZ[c]}</i>`);
 const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+(/^i|^hi/i.test(a.at(-1))?' e ':' y ')+a.at(-1);
 
@@ -197,7 +199,7 @@ const elige=(clave,nombre,opciones,tipo='N')=>({clase:'elige',clave,nombre,opcio
 const valorEn=(p,i)=>Math.round((p.min+i*p.paso)*1e9)/1e9;
 const indiceDe=(p,v)=>entre(Math.round((v-p.min)/p.paso),0,p.cuenta);
 
-return {C,pintar,conPaleta,TIPOS,n2,entre,mezcla,punto2,suave,sale,fase,pulso,cifra,veces,junta,uno,cual,xml,v,rotula,lista,texto,fuerte,rotulo,romana,codigo,mat,anchoMat,rect,punto,ovalo,trazo,linea,op,mover,crece,medido,camino,curva,lazoDe,sobre,tramo,punta,ancho,ficha,valor,marco,si,no,juicio,llave,lamina,ejes,barra,elige,valorEn,indiceDe};
+return {C,pintar,conPaleta,TIPOS,n2,entre,mezcla,punto2,suave,sale,fase,pulso,cifra,veces,junta,uno,cual,xml,v,llana,rotula,lista,texto,fuerte,rotulo,romana,codigo,mat,anchoMat,rect,punto,ovalo,trazo,linea,op,mover,crece,medido,camino,curva,lazoDe,sobre,tramo,punta,ancho,ficha,valor,marco,si,no,juicio,llave,lamina,ejes,barra,elige,valorEn,indiceDe};
 })();
 const m_flechas_js=(()=>{
 // Objetos, flechas y conjuntos: las piezas con las que se dibuja una categoría.
@@ -2206,7 +2208,7 @@ return {narrador};
 })();
 const m_figuras_js=(()=>{
 // Reproductor de escenas: explicación por pasos, controles que siempre responden y un reto que se comprueba solo.
-const {xml,entre,suave,valorEn,indiceDe,cual,uno,rotula}=m_dibujo_js;
+const {xml,entre,suave,valorEn,indiceDe,cual,uno,rotula,llana}=m_dibujo_js;
 const {mezclar,igual}=m_guion_js;
 const {narrador}=m_voz_js;
 
@@ -2223,7 +2225,7 @@ const mando=(nombre,p,S)=>{
   return `<div class="barra" ${color}"><label for="${id}">${rotula(p.nombre)}</label><input id="${id}" data-clave="${p.clave}" type="range" min="0" max="${p.cuenta}" step="1" value="${i}" aria-valuetext="${xml(p.ver(S[p.clave]))}" style="--lleno:${100*i/p.cuenta}%"><output for="${id}">${xml(p.ver(S[p.clave]))}</output></div>`;
  }
  const k=cual(S[p.clave]);
- return `<div class="elige" role="group" aria-label="${xml(p.nombre.replace(/<[^>]+>/g,''))}" ${color}"><span>${rotula(p.nombre)}</span><div>${p.opciones.map((o,i)=>`<button type="button" data-clave="${p.clave}" data-i="${i}" aria-pressed="${i===k}">${o}</button>`).join('')}</div></div>`;
+ return `<div class="elige" role="group" aria-label="${xml(llana(p.nombre))}" ${color}"><span>${rotula(p.nombre)}</span><div>${p.opciones.map((o,i)=>`<button type="button" data-clave="${p.clave}" data-i="${i}" aria-pressed="${i===k}">${o}</button>`).join('')}</div></div>`;
 };
 
 // HTML inicial: muestra el paso más representativo y todo el relato se puede leer sin JavaScript.
@@ -2352,12 +2354,18 @@ function montar(catalogo,almacen,{alEmpezar=()=>{}}={}){
    if(habla){narra.di(nombre+'-'+(i+1),li.dataset.voz);if(i<n-1)narra.prepara(nombre+'-'+(i+2))}else narra.calla();
    if(falta.length)lista.push(hacia(e.en(i,0),falta,360));
    lista.push({ms,paso(u){S={...(u<1?e.en(i,u):final(i))};pinta();llena(i,solo?u*ms()/(ms()+pausa()):u)}});
-   if(solo)lista.push({ms:pausa,aguarda:()=>habla&&narra.hablando(),paso:u=>llena(i,(ms()+u*pausa())/(ms()+pausa()))});
+   const aguarda=()=>habla&&narra.hablando();
+   if(solo)lista.push({ms:pausa,aguarda,paso:u=>llena(i,(ms()+u*pausa())/(ms()+pausa()))});
+   else if(habla)lista.push({ms:300,aguarda}); // La figura sigue activa mientras se le oye, y se calla si se sale de la pantalla.
    corre(lista,()=>{llena(i,1);if(solo&&i<n-1)entra(i+1,true);else{luz(i===n-1?'fin':'no');if(activo===yo)activo=null}});
   }
   function pausa(){dicha=narra.pausa()||dicha;if(!tarea)return;tarea.quieta=true;cancelAnimationFrame(cuadro);cuadro=0;luz('no')}
   function alterna(){
-   if(modo==='guion'&&tarea&&!tarea.quieta){pausa();return}
+   if(modo==='guion'&&tarea&&!tarea.quieta){
+    if(lab.classList.contains('andando'))pausa();
+    else entra(k<n-1&&!difieren(final(k)).length?k+1:k,true);
+    return;
+   }
    if(modo==='guion'&&tarea?.quieta){const m=dicha;reclama();dicha=null;tarea.quieta=false;tarea.ult=undefined;luz('si');if(habla)narra.sigue(m);cuadro=requestAnimationFrame(late);return}
    entra(modo==='guion'&&k<n-1?k+1:modo==='libre'&&k>0&&k<n-1?k:0,true);
   }
@@ -2633,7 +2641,7 @@ function mapa(resuelta){
   const listas=new Set([...plano.querySelectorAll('.via')].filter(v=>[...v.querySelectorAll('[data-parada]')].every(p=>p.classList.contains('hecha'))).map(v=>v.dataset.capitulo));
   for(const c of document.querySelectorAll('[data-carta]')){const ya=listas.has(c.dataset.carta);c.classList.toggle('con-frijol',ya)}
   const total=document.querySelectorAll('.tabla [data-carta]').length,aviso=document.querySelector('.cuenta-frijoles');
-  if(aviso)aviso.textContent=listas.size===0?'Resuelve los ejercicios de un capítulo y su carta gana un frijol.':listas.size<total?`Llevas ${listas.size} de ${total} cartas con frijol.`:'¡Lotería! Llenaste la tabla.';
+  if(aviso)aviso.textContent=listas.size===0?'Todavía no llevas ninguno.':listas.size<total?`Llevas ${listas.size} de ${total} cartas con frijol.`:'¡Lotería! Llenaste la tabla.';
  };
 }
 
