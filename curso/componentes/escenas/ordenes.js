@@ -125,7 +125,7 @@ export const caminos=escena({
  pasos:[{ms:1700,a:{t:1}},{ms:3000,a:{p:u=>Math.sin(u*2*Math.PI)}},{ms:1700,a:{b:1}},{ms:3000,a:{z:1,e:u=>fase(u,.35,1),b:()=>0},},{ms:3400,a:{r:()=>[0,1],z:()=>1,e:u=>fase(u,.3,1)}}],
  dibuja({i,r,e,t,b,z,p}){
   const I=i[0]>.5,Q=r[0]>.5,vuelta=I!==Q;
-  let c=rect(14,34,612,290,C.niebla,'none',0,16)+punto(...FU,50,C.Zs,C.Z,3)+punto(...FU,32,'none',C.Z,1.6)+punto(...FU,15,C.Z)+texto(FU[0]+92,FU[1]+5,'fuente',C.Zt,15,'middle',`stroke="${C.niebla}" stroke-width="4" paint-order="stroke"`);
+  let c=rect(14,34,612,290,C.niebla,'none',0,16)+punto(...FU,50,C.Zs,C.Z,3)+punto(...FU,41,'none',C.Z,1.6)+texto(FU[0],FU[1]+5,'fuente',C.Zt,16,'middle','font-weight="650"');
   const ida=semi(I,p),reg=semi(Q,0).slice().reverse();
   c+=op(b*(1-z),porCamino(semi(false,0),{T:'N',g:4,guion:true}));
   if(z<.02||e<.02)c+=porCamino(recorte(ida),{T:'X',g:4.6,u:t||0});

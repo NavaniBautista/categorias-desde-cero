@@ -1,0 +1,35 @@
+# final |  | Para seguir | Final | N | Las costumbres que vale la pena conservar, qué leer después, el glosario completo y las fuentes de la terminología.
+
+## sigue | Lo que te llevas | Lo que te llevas
+Nadie recuerda todas las definiciones de un curso. Estas costumbres sí conviene conservarlas, porque sirven aunque ese día no haya ninguna categoría a la vista.
+* **Pregunta en dónde.** Antes de decir que dos cosas son iguales, que una es la mayor o que otra es única, di en qué mundo.
+* **Pregunta qué papel juega.** Una cosa se puede describir por dentro o por sus flechas. La segunda descripción se puede llevar a otros mundos.
+* **Busca el cuadrado.** Si dos operaciones dan lo mismo en cualquier orden, hay un cuadrado que conmuta. Dibújalo.
+* **Aprovecha lo que es único.** Donde solo cabe una flecha hay una propiedad universal, y con ella ya sabes casi todo de ese objeto.
+* **Voltea las flechas.** Por cada idea hay otra que sale gratis.
+* **Escoge cuánto exigir.** Igualdad, isomorfismo o equivalencia. La mejor es la más relajada que todavía contesta tu pregunta.
+### Temas que ya puedes empezar
+Todas estas tesis son de la UNAM, están en español y se consultan gratis.
+| Tema | De qué trata | Por dónde empezar |
+| Funtores adjuntos | Las parejas como liberar y olvidar. Aparecen en todas partes | Hernández Barajas[@2] |
+| Mónadas | Lo que se ve de una adjunción desde uno solo de sus lados. En programación se usan a diario | Ramírez Sartillo[@6] |
+| Gavillas | Pregavillas en las que los pedazos que coinciden se pueden pegar | Rosas Mendoza[@12] |
+| Lógica con categorías | Categorías que se portan casi como $\Set$ y tienen su propia noción de verdad | Meza Alcántara[@3] |
+| Categorías monoidales | Trenzas, coherencia y severidad | López Alvarado[@9] |
+| Grupoides y homotopía | Caminos, deformaciones y lo que se detecta con ellos | Álvarez Sánchez[@13] |
+### Libros
+* [*The Joy of Abstraction*](https://www.cambridge.org/core/books/joy-of-abstraction/00D9AFD3046A406CB85D1AFF5450E657), de Eugenia Cheng. Es el libro que sigue este curso. Trae muchas más explicaciones, ejemplos sobre la vida y la sociedad, y ejercicios resueltos.
+* [*Basic Category Theory*](https://arxiv.org/abs/1612.09375v1), de Tom Leinster. Corto, claro y gratuito. Llega a los funtores adjuntos por tres caminos.
+* [*Category Theory in Context*](https://math.jhu.edu/~eriehl/context), de Emily Riehl. Con ejemplos de toda la matemática. La autora lo comparte en su página.
+* [*Seven Sketches in Compositionality*](https://arxiv.org/pdf/1803.05316), de Brendan Fong y David Spivak. Categorías para circuitos, bases de datos y recetas. También es gratuito.
+### Otros cursos de NeoCats
+* [Juegos abiertos desde cero](https://navanibautista.github.io/juegos-abiertos-desde-cero/). Teoría de juegos hecha con cajas y cables. Son los dibujos de la lección 16.2 puestos a trabajar.
+* [Topología de la información](https://navanibautista.github.io/Topologia-de-la-informacion/). La entropía de Shannon estudiada con las herramientas de la topología y de las categorías.
+
+## glosario | Glosario | Glosario
+Cada palabra en inglés y en español. Los números llevan a la tesis o al artículo mexicano donde se usa la traducción. Donde no hay número se usa la palabra común, y no se la atribuimos a ninguna fuente.
+<glosario>
+
+## fuentes | Fuentes | Fuentes
+La primera es el libro que marca la ruta y la notación. Las demás son tesis, notas y artículos de la UNAM. De ellas se tomaron las **palabras** en español. Los textos, los ejemplos, los dibujos y los ejercicios de este curso son propios.
+<fuentes>

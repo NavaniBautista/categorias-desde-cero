@@ -960,7 +960,7 @@ const caminos=escena({
  pasos:[{ms:1700,a:{t:1}},{ms:3000,a:{p:u=>Math.sin(u*2*Math.PI)}},{ms:1700,a:{b:1}},{ms:3000,a:{z:1,e:u=>fase(u,.35,1),b:()=>0},},{ms:3400,a:{r:()=>[0,1],z:()=>1,e:u=>fase(u,.3,1)}}],
  dibuja({i,r,e,t,b,z,p}){
   const I=i[0]>.5,Q=r[0]>.5,vuelta=I!==Q;
-  let c=rect(14,34,612,290,C.niebla,'none',0,16)+punto(...FU,50,C.Zs,C.Z,3)+punto(...FU,32,'none',C.Z,1.6)+punto(...FU,15,C.Z)+texto(FU[0]+92,FU[1]+5,'fuente',C.Zt,15,'middle',`stroke="${C.niebla}" stroke-width="4" paint-order="stroke"`);
+  let c=rect(14,34,612,290,C.niebla,'none',0,16)+punto(...FU,50,C.Zs,C.Z,3)+punto(...FU,41,'none',C.Z,1.6)+texto(FU[0],FU[1]+5,'fuente',C.Zt,16,'middle','font-weight="650"');
   const ida=semi(I,p),reg=semi(Q,0).slice().reverse();
   c+=op(b*(1-z),porCamino(semi(false,0),{T:'N',g:4,guion:true}));
   if(z<.02||e<.02)c+=porCamino(recorte(ida),{T:'X',g:4.6,u:t||0});
@@ -1622,6 +1622,434 @@ const suaveU=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
 
 return {comida,forzada,mcdmcm,juntar,espacios,fibrado,lente,pegar};
 })();
+const m_escenas_funtores_js=(()=>{
+// Capítulos 13 y 14. Funtores y transformaciones naturales.
+const {C,lamina,texto,fuerte,romana,mat,rect,punto,linea,trazo,op,fase,pulso,mezcla,punto2,cual,entre,barra,elige,veces,junta,n2,rotulo,cifra,juicio,uno,si,no,sobre,v,lista,suave,curva,tramo}=m_dibujo_js;
+const {va,vuelve,obj,via,bolsa,hilo,doble,enGrados}=m_flechas_js;
+const {escena}=m_guion_js;
+const {bolita,reticula,pintaReticula,mcd,divisores}=m_escenas_comun_js;
+
+// ---------- 13.1 Un funtor ----------
+const PD=[[372,262],[496,204],[576,92],[392,100],[606,268]],AD=[[0,1],[1,2],[0,3],[3,2],[1,4]],NUM5=['1','2','3','4','5'];
+const llegaD=(a,b)=>a===b||AD.some(([p,q])=>p===a&&llegaD(q,b));
+const PCX=[[66,250],[132,120],[198,250]];
+const funtor=escena({
+ tam:[660,350],
+ controles:[elige('x','F(x)',NUM5,'Z'),elige('y','F(y)',NUM5,'Z'),elige('z','F(z)',NUM5,'Z')],
+ inicio:{x:uno(0,5),y:uno(1,5),z:uno(2,5),o:0,f:0,c:0},libre:{o:1,f:1,c:1},ajuste:{x:uno(0,5),y:uno(1,5),z:uno(2,5),o:1,f:1,c:1},
+ pasos:[{ms:1700,a:{o:1}},{ms:1600,a:{f:1}},{ms:1500,a:{c:1}},{ms:1700,a:{y:uno(0,5)}},{ms:1700,a:{x:uno(3,5),y:uno(1,5)}}],
+ dibuja({x,y,z,o,f,c:k}){
+  const I=[x,y,z].map(cual),Q={ra:20,rb:21,t:22,g:3.4},pos=w=>w.reduce((s,q,i)=>[s[0]+q*PD[i][0],s[1]+q*PD[i][1]],[0,0]),F=[x,y,z].map(pos);
+  let c=rect(22,58,222,262,C.niebla,'none',0,20)+rect(326,40,316,280,C.Zs,'none',0,20)+mat(48,90,'𝒞',{t:32})+mat(350,72,'𝒟',{t:32,color:C.Zt});
+  c+=AD.map(([a,b])=>va(PD[a],PD[b],{T:'N',ra:20,rb:21,g:2.2,o:.55})).join('');
+  c+=va(PCX[0],PCX[1],{...Q,T:'X',n:'f'})+va(PCX[1],PCX[2],{...Q,T:'Y',n:'g'})+va(PCX[0],PCX[2],{...Q,T:'R',n:'g∘f',lado:-1});
+  // La imagen de cada flecha: una flecha, una identidad, o un hueco.
+  const manda=(a,b,T,n,u,cv)=>{const i=I[a],j=I[b];return i===j?vuelve(F[a],T==='X'?200:T==='Y'?340:270,{T,r:15,R:20,u,g:3.6}):llegaD(i,j)?va(F[a],F[b],{T,ra:22,rb:23,g:4.6,c:cv,u,n,t:21,sep:17}):va(F[a],F[b],{T:'Q',ra:22,rb:23,g:3.2,c:cv,u,guion:true})};
+  c+=manda(0,2,'R','',k,36)+manda(0,1,'X','Ff',f,0)+manda(1,2,'Y','Fg',f,0);
+  c+=op(o,PCX.map((p,i)=>linea(tramo(curva(p,F[i],[-58,40,-22][i],22,24),0,1),C.Z,1.8,'none','stroke-dasharray="3 7"')).join(''));
+  c+=PCX.map((p,i)=>obj(p,'xyz'[i],{r:18,t:24})).join('')+PD.map((p,i)=>bolita(p,NUM5[i],{r:17,t:19,T:o>.5&&I.includes(i)?'Z':''})).join('');
+  c+=op(o,va([252,190],[318,190],{T:'Z',ra:2,rb:2,g:5,n:'F',t:28,sep:16}));
+  return [lamina('',c,{w:660,h:350,desc:'Un triángulo se manda a otra categoría'})];
+ },
+ lee({x,y,z}){const I=[x,y,z].map(cual),a=llegaD(I[0],I[1]),b=llegaD(I[1],I[2]);return !a||!b?`${v(a?'g':'f')} no tiene a dónde ir, porque en ${v('𝒟').replace('𝒟','D')} no hay flecha de ${I[a?1:0]+1} a ${I[a?2:1]+1}. <b>No es un funtor.</b>`:I[0]===I[2]?'Todo cae en el mismo objeto y las flechas se vuelven identidades. <b>Es un funtor</b>, el constante.':I[0]===I[1]||I[1]===I[2]?'Una de las flechas se convirtió en una identidad. Está permitido. <b>Es un funtor.</b>':'Cada flecha tiene su imagen y la compuesta va a dar a la compuesta. <b>Es un funtor.</b>'},
+ meta:({x,y,z})=>{const I=[x,y,z].map(cual);return llegaD(I[0],I[1])&&llegaD(I[1],I[2])&&I.includes(3)&&new Set(I).size===3}
+});
+
+// ---------- 13.2 Palabras libres ----------
+const PALAB=['ab','aab','abba','bbb'];
+const libre=escena({
+ tam:[640,356],
+ controles:[barra('p','La letra a vale',0,6,1,'X'),barra('q','La letra b vale',0,6,1,'Y')],
+ inicio:{p:4,q:1,t:0,s:0},libre:{t:1,s:1},ajuste:{p:4,q:1,t:1,s:1},
+ pasos:[{ms:1500,a:{t:1}},{ms:2200,a:{s:1}},{ms:1600,a:{p:5,q:2}},{ms:1600,a:{p:0,q:1}}],
+ dibuja({p,q,t,s}){
+  const P=Math.round(p),Q=Math.round(q),val=c=>c==='a'?P:Q,TT=c=>c==='a'?'X':'Y';
+  let c=bolsa(34,72,96,176,{T:'N',r:42})+mat(82,58,'{letras}',{t:19,color:C.grafito})+['a','b'].map((n,i)=>bolita([82,118+i*82],n,{T:TT(n),r:21,t:26})).join('');
+  c+=['a','b'].map((n,i)=>va([82,118+i*82],[222,118+i*82],{T:TT(n),ra:24,rb:26,g:4,u:t})+op(fase(t,.7,1),rect(200,95+i*82,46,46,C[TT(n)+'s'],C[TT(n)],2.4,12)+fuerte(223,127+i*82,String(val(n)),C[TT(n)+'t'],25))).join('')+mat(152,274,'{tú decides}',{t:18,color:C.grafito});
+  c+=PALAB.map((w,k)=>{const y=70+k*66,l=36,x0=306,tot=[...w].reduce((z,n)=>z+val(n),0),u=i=>fase(s,(k*.12)+i*.09,(k*.12)+i*.09+.25);return [...w].map((n,i)=>rect(x0+i*l,y,l-4,30,C[TT(n)+'s'],C[TT(n)],1.8,7)+mat(x0+i*l+l/2-2,y+22,n,{t:23,color:C[TT(n)+'t']})+op(u(i),fuerte(x0+i*l+l/2-2,y+50,String(val(n)),C[TT(n)+'t'],17)+(i<w.length-1?texto(x0+i*l+l-2,y+50,'+',C.suave,15):''))).join('')+op(fase(s,.55+k*.08,.8+k*.05),va([x0+w.length*l,y+15],[536,y+15],{T:'S',ra:4,rb:4,g:3,guion:true})+rect(544,y-4,60,40,C.Ss,C.S,2.4,10)+fuerte(574,y+24,String(tot),C.St,24))}).join('');
+  c+=mat(420,350,'{las palabras obedecen}',{t:18,color:C.grafito});
+  return [lamina('',c,{w:640,h:356,desc:'Dos letras con valor y cuatro palabras que se suman solas'})];
+ },
+ lee({p,q}){const P=Math.round(p),Q=Math.round(q);return `Con ${v('a')} = ${P} y ${v('b')} = ${Q}, la palabra ${v('abba')} vale <b>${2*P+2*Q}</b> y ${v('aab')} vale <b>${2*P+Q}</b>. ${P===Q&&P===1?'Así se cuentan letras.':P===1&&Q===0?'Así se cuentan solo las aes.':'No se pudo escoger nada más. El resto estaba decidido.'}`},
+ meta:({p,q})=>Math.round(p)===2&&Math.round(q)===3
+});
+
+// ---------- 13.3 La imagen inversa va al revés ----------
+const FA=[0,0,1,2,2],PQ=['p','q','r','s'];
+const alreves=escena({
+ tam:[620,350],
+ controles:[],sueltos:['k'],
+ inicio:{k:[0,0,0,0],t:0,u:0},libre:{t:1,u:1},ajuste:{k:[1,0,0,0],t:1,u:1},
+ pasos:[{ms:1700,a:{t:1}},{ms:1500,a:{k:[1,0,0,0],u:1}},{ms:1500,a:{k:[1,1,0,0]}},{ms:1500,a:{k:[1,1,1,1]}}],
+ zonas:({k})=>veces(4,j=>({x:456,y:84+j*62,r:21,nombre:`${PQ[j]}: ${k[j]>.5?'elegido':'sin elegir'}. Cambiar`,puesta:k[j]>.5,parche:{k:k.map((q,i)=>i===j?(q>.5?0:1):q)},ms:280})),
+ dibuja({k,t,u}){
+  const A=veces(5,i=>[164,72+i*52]),B=veces(4,j=>[456,84+j*62]);
+  let c=bolsa(106,40,116,268,{n:'',T:'X',r:50})+bolsa(398,40,116,268,{n:'',T:'Y',r:50})+mat(164,338,'A',{t:25,color:C.Xt})+mat(456,338,'B',{t:25,color:C.Yt});
+  c+=B.map((p,j)=>op(k[j]*u,punto(...p,29,C.P,'none',0,'opacity=".45"'))).join('')+A.map((p,i)=>op(k[FA[i]]*u,punto(...p,26,C.S,'none',0,'opacity=".4"'))).join('');
+  c+=FA.map((j,i)=>hilo(A[i],B[j],{T:k[j]>.5&&u>.5?'S':'X',ra:20,rb:22,g:k[j]>.5&&u>.5?4:2.6,u:fase(t,i/8,i/8+.5)})).join('');
+  c+=A.map((p,i)=>bolita(p,String(i+1),{r:16,t:18,T:k[FA[i]]>.5&&u>.5?'S':''})).join('')+B.map((p,j)=>bolita(p,PQ[j],{r:17,t:21,T:k[j]>.5&&u>.5?'P':''})).join('');
+  c+=va([236,24],[384,24],{T:'X',ra:2,rb:2,g:4,n:'f',t:23,u:t})+op(u,va([384,326],[236,326],{T:'S',ra:2,rb:2,g:4,n:'f^{-1}',t:22,lado:-1,sep:14}));
+  c+=op(u,mat(52,326,'𝒫A',{t:25,color:C.St})+mat(566,326,'𝒫B',{t:25,color:C.Pt}));
+  return [lamina('',c,{w:620,h:350,desc:'Una función de A hacia B, y una parte de B que se regresa a A'})];
+ },
+ lee({k}){const K=PQ.filter((_,j)=>k[j]>.5),I=[1,2,3,4,5].filter(i=>k[FA[i-1]]>.5);return `Si en ${v('B')} se elige {${K.map(v).join(', ')}}, en ${v('A')} se encienden {${I.join(', ')}}, todos los que caen ahí. ${K.length&&!I.length?`A ${v('s')} no llega nadie, así que <b>su imagen inversa es vacía</b>.`:'La función va hacia la derecha y <b>las partes viajan hacia la izquierda</b>.'}`},
+ meta:({k})=>k[3]>.5&&k[0]<.5&&k[1]<.5&&k[2]<.5
+});
+
+// ---------- 13.4 Pleno y fiel ----------
+const DS=['1','2','3'],PAN=[[0],[26,-26],[42,0,-42]];
+const plenofiel=escena({
+ tam:[660,340],
+ controles:[barra('n','Flechas en 𝒟',1,3,1,'Z'),elige('a','F(f)',DS,'X'),elige('b','F(g)',DS,'Y')],
+ inicio:{n:3,a:uno(0,3),b:uno(2,3),t:0},libre:{t:1},ajuste:{n:3,a:uno(0,3),b:uno(0,3),t:1},
+ pasos:[{ms:1700,a:{t:1}},{ms:1600,a:{b:uno(0,3)}},{ms:2000,a:{n:()=>2,a:()=>uno(0,3),b:()=>uno(1,3),t:u=>u}},{ms:2000,a:{n:()=>1,a:()=>uno(0,3),b:()=>uno(0,3),t:u=>u}}],
+ dibuja({n,a,b,t}){
+  const N=Math.round(n),I=[Math.min(cual(a),N-1),Math.min(cual(b),N-1)],x=[56,168],y=[232,168],X=[404,168],Y=[616,168],P=PAN[N-1],Q={ra:22,rb:23,g:3.6,t:23},pan=[34,-34];
+  let c=rect(20,62,248,212,C.niebla,'none',0,22)+rect(366,62,284,212,C.Zs,'none',0,22)+mat(48,94,'𝒞',{t:30})+mat(396,94,'𝒟',{t:30,color:C.Zt});
+  c+=va(x,y,{...Q,T:'X',c:pan[0],n:'f'})+va(x,y,{...Q,T:'Y',c:pan[1],n:'g',lado:-1});
+  const fiel=I[0]!==I[1],pleno=new Set(I).size===N;
+  c+=P.map((q,i)=>{const de=I.map((z,k)=>z===i?k:-1).filter(z=>z>=0),T=t>.6&&de.length?de.length===2?'R':'XY'[de[0]]:'N';return va(X,Y,{...Q,ra:26,rb:27,T,c:q,g:t>.6&&de.length?4.4:2.8})}).join('');
+  // Hilos de cada flecha a su imagen, saliendo del centro de una al centro de la otra.
+  const ma=q=>[144,168-q*1],mb=q=>[510,168-q];
+  c+=I.map((z,k)=>va(ma(pan[k]),mb(P[z]),{T:k?'Y':'X',ra:k?30:30,rb:9,c:k?-18:18,g:2,guion:true,u:t,cabeza:9})).join('');
+  c+=obj(x,'x',{r:18,t:24})+obj(y,'y',{r:18,t:24})+obj(X,'Fx',{r:18,t:22,T:'Z'})+obj(Y,'Fy',{r:18,t:22,T:'Z'});
+  c+=op(fase(t,.7,1),juicio(150,310,fiel?1:0,'fiel',{t:19})+texto(222,316,fiel?'no junta flechas':'juntó dos flechas',C.grafito,15.5,'start')+juicio(400,310,pleno?1:0,'pleno',{t:19})+texto(484,316,pleno?'las alcanza todas':'le falta alguna',C.grafito,15.5,'start'));
+  return [lamina('',c,{w:660,h:340,desc:'Dos flechas paralelas que un funtor manda a otra categoría'})];
+ },
+ lee({n,a,b}){const N=Math.round(n),I=[Math.min(cual(a),N-1),Math.min(cual(b),N-1)],f=I[0]!==I[1],p=new Set(I).size===N;return f&&p?`Entre ${v('x')} y ${v('y')} hay tantas flechas como entre ${v('Fx')} y ${v('Fy')}, y se corresponden una a una. <b>Pleno y fiel.</b>`:f?'Dos flechas distintas siguen siendo distintas, pero hay alguna que no viene de ningún lado. <b>Fiel, no pleno.</b>':p?'No se escapa ninguna, pero dos se volvieron la misma. <b>Pleno, no fiel.</b>':'Junta dos y además deja otras sin alcanzar. <b>Ni pleno ni fiel.</b>'},
+ meta:({n,a,b})=>{const N=Math.round(n),I=[Math.min(cual(a),N-1),Math.min(cual(b),N-1)];return N===2&&I[0]!==I[1]}
+});
+
+// ---------- 13.5 Quedarse con uno de cada clase ----------
+const GR=[[0,1,2],[3,4],[5]],PE=[[96,96],[166,136],[92,186],[316,86],[372,150],[262,262]],CENT=[[120,140],[344,118],[262,262]];
+const deGr=i=>GR.findIndex(g=>g.includes(i));
+const esqueleto=escena({
+ tam:[620,330],
+ controles:[barra('u','Encoger las islas',0,1,.05,'R',q=>Math.round(q*100)+' %')],sueltos:['k'],
+ inicio:{k:[1,1,1,1,1,1],u:0,t:0},libre:{t:1},ajuste:{k:[1,1,1,1,1,1],u:0,t:1},
+ pasos:[{ms:1700,a:{t:1}},{ms:1700,a:{k:[0,1,0,1,0,1]}},{ms:2000,a:{k:[1,1,1,1,1,1],u:1}},{ms:1900,a:{u:0,k:[1,0,0,0,1,0]}}],
+ zonas:({k,u})=>PE.map((p,i)=>{const q=punto2(p,CENT[deGr(i)],u);return {x:q[0],y:q[1],r:21,nombre:`Objeto ${'abcdef'[i]}: ${k[i]>.5?'se queda':'se va'}. Cambiar`,puesta:k[i]>.5,parche:{k:k.map((w,j)=>j===i?(w>.5?0:1):w)},ms:280}}),
+ dibuja({k,u,t}){
+  const P=PE.map((p,i)=>punto2(p,CENT[deGr(i)],u)),TG=['X','Y','T'];
+  let c=GR.map((g,j)=>{const ps=g.map(i=>P[i]);return ps.length===1?punto(...ps[0],38,C[TG[j]+'s']):linea(ps,C[TG[j]+'s'],76,ps.length>2?C[TG[j]+'s']:'none')}).join('');
+  // Dentro de cada isla, ida y vuelta. Entre islas, flechas que bajan.
+  for(const g of GR)for(const i of g)for(const j of g)if(i!==j)c+=op((1-u)*t,va(P[i],P[j],{T:TG[deGr(i)],c:-6,ra:19,rb:20,g:2.2,cabeza:9,o:Math.min(1,.25+.75*k[i]*k[j])}));
+  const E=[[0,1],[0,2],[1,2]];
+  for(const [a,b] of E)for(const i of GR[a])for(const j of GR[b])c+=va(P[i],P[j],{T:'N',ra:20,rb:21,g:mezcla(1.6,3.6,u),cabeza:mezcla(8,13,u),o:(u>.97&&(i!==GR[a][0]||j!==GR[b][0])?0:mezcla(.4,1,u))*Math.min(1,.2+.8*k[i]*k[j])*t});
+  c+=P.map((p,i)=>op(mezcla(.28,1,k[i])*(u>.97&&i!==GR[deGr(i)][0]?0:1),bolita(p,'abcdef'[i],{T:TG[deGr(i)],r:17,t:21}))).join('');
+  const den=GR.map(g=>g.some(i=>k[i]>.5)),n=k.filter(q=>q>.5).length,x=452;
+  c+=fuerte(x,84,'Lo que se queda',C.tinta,17,'start')+texto(x,110,n===1?'1 objeto de 6':n+' objetos de 6',C.grafito,16,'start')+den.map((q,j)=>juicio(x+10,150+j*32,q?1:0,'isla '+['azul','rosa','naranja'][j],{t:16})).join('');
+  c+=rect(x-8,250,162,44,den.every(Boolean)?C.Ss:C.Qs,'none',0,11)+texto(x+73,277,den.every(Boolean)?'equivalente':'se perdió algo',den.every(Boolean)?C.St:C.Qt,16.5,'middle','font-weight="650"');
+  return [lamina('',c,{w:620,h:330,desc:'Seis objetos en tres islas de isomorfos'})];
+ },
+ lee({k}){const den=GR.map(g=>g.some(i=>k[i]>.5)),n=k.filter(q=>q>.5).length;return !den.every(Boolean)?'Hay una isla sin nadie que la represente. Lo que quedó ya no es equivalente a la categoría original.':n===3?'Uno por isla. Ya no hay dos objetos isomorfos distintos. A esto se le llama <b>esqueleto</b> y es equivalente a la categoría completa.':`Cada isla tiene quien la represente, así que la parte elegida es equivalente al total. ${n>3?'Todavía hay objetos de más.':''}`},
+ meta:({k})=>GR.every(g=>g.filter(i=>k[i]>.5).length===1)
+});
+
+// ---------- 14.1 Naturalidad ----------
+const LST=[3,1,4,2],ALFA=[['voltear',l=>[...l].reverse()],['tomar los dos primeros',l=>l.slice(0,2)],['ordenar',l=>[...l].sort((a,b)=>a-b)]],EFE=[['duplicar',x=>2*x],['restar de 9',x=>9-x]];
+const natural=escena({
+ tam:[660,340],
+ controles:[elige('a','α es',ALFA.map(q=>q[0]),'T'),elige('f','f es',EFE.map(q=>q[0]),'X')],
+ inicio:{a:uno(0,3),f:[1,0],t:0,s:0},libre:{t:1,s:1},ajuste:{a:uno(0,3),f:[1,0],t:1,s:1},
+ pasos:[{ms:2200,a:{t:1}},{ms:2200,a:{s:1}},{ms:2600,a:{a:()=>uno(1,3),t:u=>entre(u*2),s:u=>entre(u*2-1)}},{ms:2600,a:{a:()=>uno(2,3),t:u=>entre(u*2),s:u=>entre(u*2-1)}}],
+ dibuja({a,f,t,s}){
+  const A=ALFA[cual(a)][1],F=EFE[cual(f)][1],l=LST,al=A(l),fl=l.map(F),r1=al.map(F),r2=A(fl),ig=r1.join()===r2.join(),P=[[150,66],[510,66],[150,262],[510,262]];
+  const cu=['X','Y','T','S'],col=x=>cu[LST.indexOf(x)],fil=(p,w,origen,o,dy=0)=>op(o,w.map((q,i)=>{const n=w.length,x=p[0]+(i-(n-1)/2)*42,T=col(origen[i]);return punto(x,p[1]+dy,18,C[T+'s'],C[T],2.6)+fuerte(x,p[1]+dy+6,String(q),C[T+'t'],17)}).join(''));
+  let c=fil(P[0],l,l,1)+va([246,66],[414,66],{T:'T',ra:0,rb:0,g:3.8,u:fase(t,0,.4),n:'α_A',t:23})+fil(P[1],al,al,fase(t,.35,.5))+va([510,92],[510,222],{T:'X',ra:0,rb:0,g:3.8,u:fase(t,.5,.9),n:'Gf',t:22});
+  c+=va([150,92],[150,236],{T:'X',ra:0,rb:0,g:3.8,u:fase(s,0,.4),n:'Ff',t:22,lado:-1})+fil(P[2],fl,l,fase(s,.35,.5))+va([246,262],[414,262],{T:'T',ra:0,rb:0,g:3.8,u:fase(s,.5,.9),n:'α_B',t:23,lado:-1});
+  const org=A(fl).map(q=>LST[fl.indexOf(q)]);
+  c+=fil(P[3],r1,al,fase(t,.88,1),-16)+fil(P[3],r2,org,fase(s,.88,1),26);
+  c+=op(Math.min(fase(t,.95,1),fase(s,.95,1)),ig?si(330,164,18)+texto(330,206,'da lo mismo',C.St,17,'middle','font-weight="650"'):no(330,164,18)+texto(330,206,'no coinciden',C.Qt,17,'middle','font-weight="650"'));
+  return [lamina('',c,{w:660,h:340,desc:'Un cuadrado de listas: transformar y aplicar, o aplicar y transformar'})];
+ },
+ lee({a,f}){const A=ALFA[cual(a)][1],F=EFE[cual(f)][1],r1=A(LST).map(F),r2=A(LST.map(F)),ig=r1.join()===r2.join(),k=cual(a);return ig?`Por los dos caminos sale [${r1.join(', ')}]. ${k===2?`Con duplicar funciona, pero falta probar <b>con todas</b> las ${v('f')}.`:'La operación solo mira <b>lugares</b>, no lo que hay en ellos, así que da igual con qué se rellenen.'}`:`Por arriba sale [${r1.join(', ')}] y por abajo [${r2.join(', ')}]. Ordenar mira los valores, y ${v('f')} los cambió. <b>No es natural.</b>`},
+ meta:({a,f})=>{const A=ALFA[cual(a)][1],F=EFE[cual(f)][1];return A(LST).map(F).join()!==A(LST.map(F)).join()}
+});
+
+// ---------- 14.2 Un dibujo que se desliza hasta otro ----------
+const FORMAS=[{n:'una flecha',o:[[0,.5],[1,.5]],e:[[0,1]]},{n:'un triángulo',o:[[0,.95],[.45,0],[1,.8]],e:[[0,1],[1,2],[0,2]]},{n:'un cuadrado',o:[[.1,0],[1,.05],[0,.9],[.95,1]],e:[[0,1],[0,2],[1,3],[2,3],[0,3]]}];
+const enF=q=>[56+q[0]*150,64+q[1]*130],enG=q=>[404+q[0]*168+q[1]*24,128+q[1]*116-q[0]*26];
+const prisma=escena({
+ tam:[660,350],
+ controles:[elige('w','La forma de 𝒞',FORMAS.map(q=>q.n),'N'),barra('u','Deslizar',0,1,.02,'T',q=>Math.round(q*100)+' %'),barra('k','Revisar la flecha',1,5,1,'R')],
+ inicio:{w:uno(1,3),u:0,k:1,f:0,g:0,a:0,c:0},libre:{f:1,g:1,a:1,c:1},ajuste:{w:uno(1,3),u:0,k:1,f:1,g:1,a:1,c:1},
+ pasos:[{ms:1400,a:{f:1}},{ms:1400,a:{g:1}},{ms:1600,a:{a:1}},{ms:1500,a:{c:1}},{ms:2600,a:{k:3}},{ms:2600,a:{u:1}}],
+ dibuja({w,u,k,f,g,a,c:cc}){
+  const S=FORMAS[cual(w)],P=S.o.map(enF),Q=S.o.map(enG),K=Math.min(Math.round(k),S.e.length)-1,[i,j]=S.e[K],L=['x','y','z','w'];
+  let c=op(cc,linea([P[i],P[j],Q[j],Q[i]],'none',0,C.Rs)+linea([P[i],P[j],Q[j],Q[i],P[i]],C.R,2,'none','opacity=".5"'));
+  c+=op(a,P.map((p,z)=>va(p,Q[z],{T:'T',ra:13,rb:14,g:3.4,n:z===i||z===j?`α_${L[z]}`:'',t:21,sep:13,o:cc>.5&&z!==i&&z!==j?.35:1})).join(''));
+  const fig=(R,T,n,o,e)=>op(o,S.e.map(([p,q],z)=>va(R[p],R[q],{T:cc>.5&&z===K?'R':T,ra:12,rb:13,g:cc>.5&&z===K?4.6:3.2,o:1})).join('')+R.map(p=>punto(...p,7.5,C[T],C.lamina,2)).join(''));
+  c+=fig(P,'Z','F',f)+fig(Q,'Z','G',g);
+  if(u>.01&&u<.99){const M=P.map((p,z)=>punto2(p,Q[z],u));c+=op(.95,S.e.map(([p,q])=>va(M[p],M[q],{T:'P',ra:11,rb:12,g:4})).join('')+M.map(p=>punto(...p,7.5,C.P,C.lamina,2)).join(''))}
+  c+=op(f,mat(44,40,'F',{t:28,color:C.Zt}))+op(g,mat(612,70,'G',{t:28,color:C.Zt}));
+  c+=op(cc,rect(200,300,260,38,C.Rs,'none',0,11)+texto(330,325,`cuadrado ${K+1} de ${S.e.length}`,C.Rt,17,'middle','font-weight="650"'));
+  return [lamina('',c,{w:660,h:350,desc:'Dos copias de '+S.n+' unidas por los componentes de una transformación natural'})];
+ },
+ lee({w,k}){const S=FORMAS[cual(w)],n=S.e.length;return `${v('𝒞')} tiene ${n===1?'una flecha':n+' flechas'}, sin contar identidades, así que hay <b>${n===1?'un cuadrado':n+' cuadrados'}</b> que deben conmutar.${cual(w)===2?' El quinto es el de la diagonal, que se deduce de los otros.':cual(w)===1?' El tercero es el de la compuesta, y conmuta solo si los otros dos conmutan.':''}`},
+ meta:({w,k})=>cual(w)===2&&Math.round(k)===5
+});
+
+// ---------- 14.3 Cuatro celdas, dos órdenes ----------
+const intercambio=escena({
+ tam:[640,350],
+ controles:[elige('w','Primero se pegan',['las de arriba con las de abajo','las de la izquierda con las de la derecha'],'T'),barra('u','Juntar',0,1,.05,'R',q=>Math.round(q*100)+' %')],
+ inicio:{w:[1,0],u:0},ajuste:{w:[1,0],u:.5},
+ pasos:[{ms:900,a:{u:0}},{ms:1900,a:{u:.5}},{ms:1900,a:{u:1}},{ms:3600,a:{w:()=>[0,1],u:u=>u}}],
+ dibuja({w,u}){
+  const V=cual(w)===0,p=fase(u,0,.5),q=fase(u,.5,1),dv=(V?1-p:1-q)*34,dh=(V?1-q:1-p)*54,cx=320,cy=146,L=150,H=66;
+  // Cada celda es media lente. Arriba α y γ, abajo β y δ.
+  const celda=(col,ab,T,n)=>{const x0=cx+(col?dh/2:-dh/2-L*1),x1=x0+L,y=cy+(ab?dv/2:-dv/2),s=ab?1:-1,ox=3;
+   const m=[(x0+x1)/2,y+s*H*.5];
+   return trazo(`M${n2(x0)} ${n2(y)}Q${n2((x0+x1)/2)} ${n2(y+s*H*2)} ${n2(x1)} ${n2(y)}z`,'none',0,C[T+'s'])+va([x0,y],[x1,y],{T:'N',ra:8,rb:9,g:2.6,cabeza:10})+va([x0,y],[x1,y],{T,ra:8,rb:9,g:3.4,cabeza:12,c:-s*H})+doble([m[0],m[1]-14],[m[0],m[1]+16],{T,g:2.6,ancho:6})+mat(m[0]+20,m[1]+8,n,{t:24,color:C[T+'t'],ancla:'start'})+punto(x0,y,5.5,C.tinta)+punto(x1,y,5.5,C.tinta)};
+  let c=celda(0,0,'X','α')+celda(1,0,'Y','γ')+celda(0,1,'T','β')+celda(1,1,'S','δ');
+  const f=(y,o,s,T)=>op(o,mat(320,y,s,{t:26,color:T?C[T+'t']:C.tinta}));
+  const dentro=V?'(δ∘γ) ∗ (β∘α)':'(δ∗β) ∘ (γ∗α)';
+  c+=f(296,1-p,V?'β∘α      δ∘γ'.replaceAll(' ','\u00a0'):'γ∗α      δ∗β'.replaceAll(' ','\u00a0'),'N')+f(296,p*(1-q),V?'β∘α      δ∘γ'.replaceAll(' ','\u00a0'):'γ∗α      δ∗β'.replaceAll(' ','\u00a0'),'R')+f(296,q,dentro,'R');
+  c+=op(q,texto(320,332,'la misma figura en los dos órdenes',C.grafito,16));
+  return [lamina('',c,{w:640,h:350,desc:'Cuatro transformaciones que se pegan en vertical y en horizontal'})];
+ },
+ lee({w}){return cual(w)===0?`Primero se hace ${v('β ∘ α')} de un lado y ${v('δ ∘ γ')} del otro. Después se ponen una junto a la otra.`:`Primero se junta ${v('α')} con ${v('γ')} y ${v('β')} con ${v('δ')}. Después se encima lo de arriba con lo de abajo. <b>Queda lo mismo.</b>`},
+ meta:({w,u})=>cual(w)===1&&u>.98
+});
+
+// ---------- 14.4 Conos ----------
+const D60=divisores(60),R60=reticula(60,[34,34,330,290],{lmax:100}),FORM=[['dos puntos',[12,20]],['tres puntos',[12,20,30]],['vacía',[]]];
+const conos=escena({
+ tam:[660,370],
+ controles:[elige('w','La forma de 𝕀',FORM.map(q=>q[0]),'N'),barra('v','Vértice del cono',0,11,1,'S',k=>String(D60[Math.round(k)]))],
+ inicio:{w:uno(0,3),v:1,t:0,s:0,m:0},libre:{t:1,s:1,m:1},ajuste:{w:uno(0,3),v:1,t:1,s:1,m:1},
+ pasos:[{ms:1500,a:{t:1}},{ms:1500,a:{s:1}},{ms:1600,a:{m:1}},{ms:2000,a:{v:3}},{ms:2400,a:{w:()=>uno(2,3),v:()=>5,s:u=>u}}],
+ dibuja({w,v:vi,t,s,m}){
+  const D=FORM[cual(w)][1],V=D60[Math.round(vi)],cono=D.every(d=>d%V===0),lim=D.length?D.reduce(mcd):60,P=d=>R60.nodos.find(q=>q.d===d).p,otros=D60.filter(x=>D.every(d=>d%x===0));
+  let c=op(m,otros.map(d=>punto(...P(d),24,C.Ss)).join(''));
+  c+=op(s,D.map((d,i)=>d===V?'':d%V===0?va(P(V),P(d),{T:'S',ra:20,rb:21,g:4.4,c:i%2?-14:14}):va(P(V),P(d),{T:'Q',ra:20,rb:21,g:3,c:i%2?-14:14,guion:true})).join(''));
+  c+=pintaReticula(R60,{r:15.5,tam:15.5,g:1.8,of:()=>.45,T:i=>{const d=R60.nodos[i].d;return s>.5&&d===V?(cono?'S':'Q'):t>.5&&D.includes(d)?'Z':''},brillo:i=>R60.nodos[i].d===lim&&m>.5&&V===lim?.8:0});
+  // A la derecha, la forma abstracta.
+  const x=520,n=D.length,Q=veces(n,i=>[x+(i-(n-1)/2)*78,196]),ap=[x,74];
+  c+=rect(400,34,240,196,C.niebla,'none',0,18)+op(t,Q.map((p,i)=>obj(p,String(D[i]),{T:'Z',r:19,t:20})).join('')+(n?'':texto(x,150,'no hay nada que mirar',C.suave,16)))+mat(424,216,'𝕀',{t:24,color:C.grafito});
+  c+=op(s,Q.map((p,i)=>va(ap,p,{T:D[i]%V===0?'S':'Q',ra:21,rb:23,g:3.8,guion:D[i]%V!==0})).join('')+obj(ap,String(V),{T:cono?'S':'Q',r:19,t:20}));
+  c+=op(s,juicio(424,264,cono?1:0,cono?'es un cono':'no es un cono',{t:17})+juicio(424,298,cono&&V===lim?1:0,cono&&V===lim?'es el límite':'no es el límite',{t:17}));
+  c+=op(m,texto(414,338,n?`los demás conos llegan al ${lim}`:'todo número es un cono',C.St,16,'start','font-weight="620"'));
+  return [lamina('',c,{w:660,h:370,desc:'Los divisores de 60 con un cono sobre '+(n?D.join(' y '):'el diagrama vacío')})];
+ },
+ lee({w,v:vi}){const D=FORM[cual(w)][1],V=D60[Math.round(vi)],cono=D.every(d=>d%V===0),lim=D.length?D.reduce(mcd):60;return !cono?`${V} no divide a ${lista(D.filter(d=>d%V!==0).map(String))}, así que le falta una flecha.`:V===lim?(D.length?`${V} divide a todos, y cualquier otro que los divida a todos divide también a ${V}. <b>Es el límite.</b>`:'Sin nada que mirar, cualquier objeto es un cono. El que gana es al que llegan todos, <b>el objeto terminal</b>.'):`${V} tiene flecha a ${D.length?'todos':'todos los que hacen falta, que son ninguno'}, así que es un cono. Pero no es el mejor.`},
+ meta:({w,v:vi})=>cual(w)===2&&Math.round(vi)===11
+});
+
+return {funtor,libre,alreves,plenofiel,esqueleto,natural,prisma,intercambio,conos};
+})();
+const m_escenas_yoneda_js=(()=>{
+// Capítulos 15 y 16. Yoneda y las dimensiones que siguen.
+const {C,lamina,texto,fuerte,romana,mat,rect,punto,linea,trazo,op,fase,pulso,mezcla,punto2,cual,entre,barra,elige,veces,junta,n2,rotulo,cifra,juicio,uno,si,no,sobre,v,lista,suave,camino,tramo}=m_dibujo_js;
+const {va,vuelve,obj,via,doble,enGrados,ronda}=m_flechas_js;
+const {escena}=m_guion_js;
+const {bolita,divisores,mcd}=m_escenas_comun_js;
+
+// ---------- 15.1 Lo que se ve desde cada objeto ----------
+const OY=['a','b','c','d'],PY=[[60,232],[164,96],[284,232],[388,96]];
+// 𝒞(fila, columna), con los nombres de todas las flechas.
+const HOM=[[['1'],['f'],['gf','hf'],['kgf','khf']],[[],['1'],['g','h'],['kg','kh']],[[],[],['1'],['k']],[[],[],[],['1']]];
+const miradas=escena({
+ tam:[660,350],
+ controles:[elige('x','Mirar desde',OY,'R')],
+ inicio:{x:uno(1,4),t:0,s:0},libre:{t:1,s:1},ajuste:{x:uno(1,4),t:1,s:1},
+ pasos:[{ms:1600,a:{t:1}},{ms:1500,a:{s:1}},{ms:1600,a:{x:uno(2,4)}},{ms:1600,a:{x:uno(3,4)}}],
+ dibuja({x,t,s}){
+  const X=cual(x),Q={ra:22,rb:23,t:23,g:3.2},on=(i,j)=>s>.5&&j<=X;
+  let c=va(PY[0],PY[1],{...Q,T:on(0,1)?'R':'N',n:'f',u:fase(t,0,.4)})+va(PY[1],PY[2],{...Q,T:on(1,2)?'R':'N',n:'g',c:17,u:fase(t,.2,.6)})+va(PY[1],PY[2],{...Q,T:on(1,2)?'R':'N',n:'h',c:-17,lado:-1,u:fase(t,.3,.7)})+va(PY[2],PY[3],{...Q,T:on(2,3)?'R':'N',n:'k',u:fase(t,.6,1)});
+  // El ojo que mira.
+  const [ex,ey]=x.reduce((q,w,i)=>[q[0]+w*PY[i][0],q[1]+w*PY[i][1]],[0,0]);
+  c+=op(s,trazo(`M${n2(ex-34)} ${n2(ey)}Q${n2(ex)} ${n2(ey-46)} ${n2(ex+34)} ${n2(ey)}Q${n2(ex)} ${n2(ey+46)} ${n2(ex-34)} ${n2(ey)}z`,C.R,3,C.Rs));
+  c+=PY.map((p,i)=>obj(p,OY[i],{r:18,t:25,T:s>.5&&i===X?'R':''})).join('');
+  c+=op(s,OY.map((n,i)=>{const y=70+i*62,l=HOM[i][X],w=76;return rect(446,y-24,200,50,l.length?C.Rs:C.niebla,'none',0,10)+mat(460,y+8,`𝒞(${n}, [R:${OY[X]}])`,{t:21,ancla:'start'})+(l.length?l.map((q,k)=>mat(l.length===1?592:568+k*46,y+8,q==='1'?`[P:1]_${n}`:`[R:${q}]`,{t:20})).join(''):texto(592,y+6,'nada',C.suave,15))}).join('')+mat(224,322,`H_${OY[X]} = 𝒞({_}, [R:${OY[X]}])`,{t:25}));
+  return [lamina('',c,{w:660,h:350,desc:'Cuatro objetos y las flechas que llegan a '+OY[X]})];
+ },
+ lee({x}){const X=cual(x),n=HOM.map(r=>r[X].length);return `El perfil de ${v(OY[X])} es <b>${n.join(', ')}</b>. ${['Solo lo mira él mismo.','Le llega una flecha de fuera, además de su identidad.','A cada camino se le agrega una letra más. Los de '+v('a')+' pasan por '+v('b')+'.','Todos lo miran, y se ve lo mismo que desde '+v('c')+', con '+v('k')+' al final.'][X]}`},
+ meta:({x})=>HOM.map(r=>r[cual(x)].length).join()==='2,2,1,0'
+});
+
+// ---------- 15.2 El encaje ----------
+const encaje=escena({
+ tam:[660,340],
+ controles:[barra('x','x',1,30,1,'X'),barra('y','y',1,30,1,'Y')],
+ inicio:{x:4,y:12,t:0,s:0},libre:{t:1,s:1},ajuste:{x:4,y:12,t:1,s:1},
+ pasos:[{ms:1500,a:{t:1}},{ms:1600,a:{s:1}},{ms:2000,a:{x:()=>8,t:u=>u,s:u=>u}},{ms:2000,a:{x:()=>9,y:()=>10,t:u=>u,s:u=>u}}],
+ dibuja({x,y,t,s}){
+  const X=Math.round(x),Y=Math.round(y),A=divisores(X),B=divisores(Y),com=A.filter(d=>Y%d===0),sa=A.filter(d=>Y%d),sb=B.filter(d=>X%d),adentro=!sa.length,afuera=!sb.length,T=2*Math.PI;
+  const llena=(l,cx,cy,rx,ry)=>l.map((d,i)=>{const n=l.length,k=n===1?0:Math.sqrt((i+.5)/n),a=i*2.399963;return [d,n<=3?[cx+(n===1?0:(i-(n-1)/2)*Math.min(39,rx*1.2)),cy]:[cx+rx*k*Math.cos(a),cy+ry*k*Math.sin(a)]]});
+  let c='',pts=[];
+  if(adentro&&afuera){c=punto(230,176,112,C.Rs,C.R,3);pts=llena(com,230,176,72,72)}
+  else if(adentro){c=op(s,`<ellipse cx="236" cy="180" rx="196" ry="126" fill="${C.Ys}" stroke="${C.Y}" stroke-width="3"/>`)+op(t,`<ellipse cx="156" cy="190" rx="92" ry="80" fill="${C.Xs}" stroke="${C.X}" stroke-width="3"/>`);pts=[...llena(com,156,206,56,40),...llena(sb,336,180,64,70)]}
+  else if(afuera){c=op(t,`<ellipse cx="236" cy="180" rx="196" ry="126" fill="${C.Xs}" stroke="${C.X}" stroke-width="3"/>`)+op(s,`<ellipse cx="316" cy="190" rx="92" ry="80" fill="${C.Ys}" stroke="${C.Y}" stroke-width="3"/>`);pts=[...llena(com,316,206,56,40),...llena(sa,136,180,64,70)]}
+  else{c=op(t,`<ellipse cx="166" cy="180" rx="130" ry="112" fill="${C.Xs}" stroke="${C.X}" stroke-width="3" fill-opacity=".85"/>`)+op(s,`<ellipse cx="306" cy="180" rx="130" ry="112" fill="${C.Ys}" stroke="${C.Y}" stroke-width="3" fill-opacity=".7"/>`);pts=[...llena(com,236,180,30,62),...llena(sa,104,180,46,66),...llena(sb,368,180,46,66)]}
+  c+=pts.map(([d,p])=>{const a=X%d===0,b=Y%d===0;return bolita(p,String(d),{T:a&&b?'R':a?'X':'Y',r:16.5,t:17,o:a?t:s})}).join('');
+  const lx=adentro&&!afuera?[156,146]:[70,66],ly=afuera&&!adentro?[316,146]:[402,66];
+  c+=op(t,mat(...lx,`H_{${X}}`,{t:26,color:C.Xt}))+op(s,mat(...ly,`H_{${Y}}`,{t:26,color:C.Yt}));
+  const p=[492,150],q=[610,150],hay=Y%X===0,reg=X%Y===0;
+  c+=op(s,rect(450,84,198,128,C.niebla,'none',0,16)+obj(p,String(X),{T:'X',r:21,t:22})+obj(q,String(Y),{T:'Y',r:21,t:22})+(X===Y?'':hay?va(p,q,{T:'S',ra:26,rb:27,g:4.4}):reg?va(q,p,{T:'S',ra:26,rb:27,g:4.4}):no(551,150,13))+texto(549,244,X===Y?'el mismo número':hay?`${X} divide a ${Y}`:reg?`${Y} divide a ${X}`:'no se comparan',hay||reg?C.St:C.grafito,17,'middle','font-weight="650"')+texto(549,270,X===Y?'el mismo conjunto':hay||reg?'una burbuja cabe en la otra':'las burbujas se cruzan',C.grafito,15));
+  return [lamina('',c,{w:660,h:340,desc:`Los divisores de ${X} y los de ${Y} como dos burbujas`})];
+ },
+ lee({x,y}){const X=Math.round(x),Y=Math.round(y),D=mcd(X,Y);return X===Y?'Si las dos burbujas son iguales, <b>el número es el mismo</b>, porque el más grande de cada burbuja es el propio número.':Y%X===0?`Todo lo que divide a ${X} divide también a ${Y}. La flecha ${X} → ${Y} se convirtió en <b>una contención</b>.`:X%Y===0?`Todo lo que divide a ${Y} divide también a ${X}. La flecha va de ${Y} a ${X}.`:`Comparten los divisores de ${D}, que es su producto en esta categoría.`},
+ meta:({x,y})=>{const X=Math.round(x),Y=Math.round(y);return X>10&&Y>10&&mcd(X,Y)===1}
+});
+
+// ---------- 15.3 El lema, con gráficas ----------
+const GV=[[400,90],[560,90],[400,250],[560,250]],GN=['p','q','r','s'],GE=[['m',0,1,0],['n',0,2,16],['o',0,2,-16],['i',2,3,0],['j',3,1,0],['l',3,3,0,320]];
+const lema=escena({
+ tam:[660,350],
+ controles:[elige('w','Mirar con',['una flecha','un punto'],'R'),elige('e','La flecha va a',GE.map(q=>q[0]),'T'),elige('p','El punto va a',GN,'P')],
+ inicio:{w:[1,0],e:uno(3,6),p:uno(0,4),g:0,t:0,s:0},libre:{g:1,t:1,s:1},ajuste:{w:[1,0],e:uno(3,6),p:uno(0,4),g:1,t:1,s:1},
+ pasos:[{ms:1700,a:{g:1}},{ms:1700,a:{t:1}},{ms:1600,a:{s:1}},{ms:1900,a:{e:uno(1,6)}},{ms:1900,a:{w:[0,1],p:uno(3,4)}}],
+ dibuja({w,e,p,g,t,s}){
+  const fl=cual(w)===0,E=cual(e),V=cual(p),[n,a,b,cv,ang]=GE[E],Q={ra:19,rb:20,t:23,g:3},A=[78,126],B=[78,246];
+  let c=rect(22,52,118,256,C.Rs,'none',0,22)+rect(330,38,310,282,C.Zs,'none',0,24)+mat(612,70,'F',{t:30,color:C.Zt});
+  if(fl){
+   const mid=ang!==undefined?enGrados(...GV[a],50,ang):punto2(GV[a],GV[b],.5);
+   c+=va(A,B,{T:'R',ra:16,rb:17,g:5,n:'1_E',t:24,lado:-1})+punto(...A,9,C.tinta)+punto(...B,9,C.tinta);
+   c+=op(t,va([98,186],[mid[0]-12+(cv>0?14:cv<0?-14:0),mid[1]],{T:'T',ra:4,rb:8,g:2.6,guion:true,c:a===b?-70:20,u:t}));
+   c+=op(s,va(A,GV[a],{T:'P',ra:13,rb:21,g:2.4,guion:true,c:a===3?-30:26,u:s})+va(B,GV[b],{T:'P',ra:13,rb:21,g:2.4,guion:true,c:b===1?-46:-34,u:s}));
+  }else{
+   c+=punto(78,186,11,C.R)+mat(78,226,'1_V',{t:24,color:C.Rt})+va([78,186],GV[V],{T:'P',ra:16,rb:21,g:3,guion:true,c:[26,64,-26,-64][V]});
+  }
+  c+=GE.map(([z,i,j,q,an],k)=>{const on=fl&&k===E&&t>.5;return op(fase(g,k/9,k/9+.4),an!==undefined?vuelve(GV[i],an,{T:on?'T':'N',r:20,R:18,g:on?5:3,n:z,t:23}):va(GV[i],GV[j],{...Q,T:on?'T':'N',g:on?5:3,c:q,n:z,lado:q<0?-1:1}))}).join('');
+  c+=GV.map((q,i)=>{const on=s>.5&&(fl?i===a||i===b:i===V);return bolita(q,GN[i],{r:16,t:21,T:on?'P':'',brillo:on?.5:0,o:fase(g,i/8,i/8+.3)})}).join('');
+  c+=mat(81,336,fl?'H_E':'H_V',{t:25,color:C.Rt})+op(t,mat(235,336,fl?`[R:1]_E ↦ [T:${n}]`:`[R:1]_V ↦ [P:${GN[V]}]`,{t:23}));
+  return [lamina('',c,{w:660,h:350,desc:'Una gráfica con cuatro puntos y seis flechas, y una flecha suelta que se manda a ella'})];
+ },
+ lee({w,e,p}){const fl=cual(w)===0,[n,a,b]=GE[cual(e)];return fl?`Al decidir que <b>1</b><sub>E</sub> va a ${v(n)}, los extremos ya no se escogen: van a ${v(GN[a])} y a ${v(GN[b])}. <b>Hay 6 maneras, una por cada flecha de la gráfica.</b>`:`Con un punto no hay nada más que decidir. <b>Hay 4 maneras, una por cada punto de la gráfica.</b>`},
+ meta:({w,e})=>cual(w)===0&&GE[cual(e)][1]===GE[cual(e)][2]
+});
+
+// ---------- 15.4 El código de barras ----------
+const codigo=escena({
+ tam:[660,330],
+ controles:[barra('x','x',1,30,1,'X'),barra('y','y',1,30,1,'Y')],
+ inicio:{x:12,y:15,t:0,s:0,m:0},libre:{t:1,s:1,m:1},ajuste:{x:12,y:15,t:1,s:1,m:1},
+ pasos:[{ms:1800,a:{t:1}},{ms:1800,a:{s:1}},{ms:1400,a:{m:1}},{ms:1700,a:{y:12}}],
+ dibuja({x,y,t,s,m}){
+  const X=Math.round(x),Y=Math.round(y),l=18.6,x0=78,px=d=>x0+(d-1)*l;
+  const fila=(n,y0,T,u)=>rect(x0-7,y0-4,30*l+12,78,C.caja,C[T],2.4,8)+veces(30,i=>{const d=i+1,on=n%d===0,o=fase(u,i/40,i/40+.2);return op(o,rect(px(d),y0,on?9:2.4,70,on?C[T]:C.linea,'none',0,1.5))}).join('')+mat(42,y0+47,`H_{${n}}`,{t:27,color:C[T+'t']});
+  let c=fila(X,52,'X',t)+op(s,fila(Y,190,'Y',s));
+  let dif=0;c+=veces(30,i=>{const d=i+1,a=X%d===0,b=Y%d===0;if(a===b)return op(m*(a?1:0),linea([[px(d)+4.5,130],[px(d)+4.5,184]],C.S,3));dif++;return op(m,linea([[px(d)+4.5,136],[px(d)+4.5,178]],C.Q,2.4,'none','stroke-dasharray="4 5"'))}).join('');
+  c+=veces(30,i=>i%5===4||i===0?texto(px(i+1)+4.5,284,String(i+1),C.grafito,14):'').join('');
+  c+=op(m,texto(330,314,dif?`${dif===1?'una diferencia':dif+' diferencias'}, así que no son el mismo`:'el mismo código, el mismo número',dif?C.Qt:C.St,17,'middle','font-weight="650"'));
+  return [lamina('',c,{w:660,h:330,desc:`Los divisores de ${X} y de ${Y} como códigos de barras`})];
+ },
+ lee({x,y}){const X=Math.round(x),Y=Math.round(y),a=divisores(X).length,b=divisores(Y).length;return X===Y?'Los dos códigos coinciden barra por barra. <b>Y eso solo pasa cuando los números son iguales.</b>':a===b?`Los dos tienen ${a} barras gruesas, pero en lugares distintos. <b>Contar flechas no basta. Hay que saber de quién vienen.</b>`:`${X} tiene ${a} barras gruesas y ${Y} tiene ${b}. Cada diferencia es un número que divide a uno y al otro no.`},
+ meta:({x,y})=>{const X=Math.round(x),Y=Math.round(y);return X!==Y&&divisores(X).length===divisores(Y).length&&X>5&&Y>5}
+});
+
+// ---------- 16.1 Subir de dimensión ----------
+const DIMS=[['0-celdas','1-celdas','2-celdas','3-celdas'],['puntos','caminos','deformaciones','deformaciones de deformaciones'],['categorías','funtores','transformaciones','no hay más']];
+const globo=escena({
+ tam:[660,350],
+ controles:[barra('n','Dimensión',0,3,1,'R'),elige('w','Ejemplo',['en general','un espacio','Cat'],'Z')],
+ inicio:{n:0,w:uno(0,3)},ajuste:{n:2,w:uno(0,3)},
+ pasos:[{ms:900,a:{n:0}},{ms:1600,a:{n:1}},{ms:1600,a:{n:2}},{ms:1700,a:{n:3}},{ms:1500,a:{n:2,w:uno(2,3)}}],
+ dibuja({n,w}){
+  const A=[60,176],B=[390,176],u1=entre(n),u2=entre(n-1),u3=entre(n-2),W=cual(w),H=88;
+  let c=op(u2,trazo(`M${A[0]} 176Q225 ${176-2*H} ${B[0]} 176Q225 ${176+2*H} ${A[0]} 176z`,'none',0,C.Ts));
+  c+=va(A,B,{T:'X',ra:22,rb:23,g:4.4,c:H*mezcla(.0,1,Math.max(u2,.0)),u:u1,n:u1>.5?'f':'',t:26})+op(u2,va(A,B,{T:'Y',ra:22,rb:23,g:4.4,c:-H,n:'g',t:26,lado:-1}));
+  const dx=u3*58;
+  c+=op(u2,doble([225-dx,132],[225-dx,220],{T:'T',n:'α',g:3.4,ancho:8,t:26,lado:u3>.3?-1:-1,sep:18}))+op(u3,doble([225+dx,132],[225+dx,220],{T:'T',n:'β',g:3.4,ancho:8,t:26,lado:1,sep:18}));
+  c+=op(u3,[-5,0,5].map(q=>linea([[196,176+q],[246,176+q]],C.R,2.8)).join('')+linea([[240,164],[255,176],[240,188]],C.R,2.8)+mat(224,158,'Γ',{t:23,color:C.Rt}));
+  c+=obj(A,'a',{r:18,t:25})+obj(B,'b',{r:18,t:25});
+  const x=430,T=['N','X','T','R'],k=Math.round(n);
+  c+=veces(4,i=>{const y=62+i*66,on=i<=k,hoy=i===k;return op(on?1:.35,rect(x,y-26,218,54,hoy?C[T[i]+'s']:C.niebla,hoy?C[T[i]]:'none',2.2,12)+romana(x+22,y+8,String(i),C[T[i]+'t'],23)+texto(x+44,y-2,DIMS[0][i],W?C.grafito:C[T[i]+'t'],W?14:16.5,'start',W?'':'font-weight="650"')+(W?texto(x+44,y+17,DIMS[W][i],C[T[i]+'t'],i===3&&W===1?12.5:16,'start','font-weight="650"'):texto(x+44,y+17,['objetos','flechas','flechas entre flechas','y así sucesivamente'][i],C.grafito,14,'start')))}).join('');
+  return [lamina('',c,{w:660,h:350,desc:'Un punto, una línea, una superficie y un volumen'})];
+ },
+ lee({n,w}){const k=Math.round(n),W=cual(w);return [`${W===2?'En <strong>Cat</strong>, cada punto es una categoría completa.':'Una 0-celda es un punto. Todavía no hay hacia dónde ir.'}`,`Una 1-celda va de una 0-celda a otra.${W===2?' En <strong>Cat</strong> es un <b>funtor</b>.':W===1?' En un espacio es un camino.':''}`,`Una 2-celda va de una 1-celda a otra con los mismos extremos.${W===2?' En <strong>Cat</strong> es una <b>transformación natural</b>.':W===1?' En un espacio es la película de un camino que se deforma en otro.':''}`,W===2?'<strong>Cat</strong> llega hasta la dimensión 2. Más arriba ya no hay nada nuevo.':W===1?'En un espacio siempre se puede seguir. Las deformaciones también se deforman.':'Una 3-celda va de una 2-celda a otra. Nada obliga a detenerse.'][k]},
+ meta:({n,w})=>cual(w)===1&&Math.round(n)===3
+});
+
+// ---------- 16.2 Cuerdas y cajas ----------
+const cuerdas=escena({
+ tam:[640,370],
+ controles:[barra('p','Altura de la caja f',0,1,.05,'X',q=>Math.round(q*100)+' %'),barra('q','Altura de la caja g',0,1,.05,'Y',q=>Math.round(q*100)+' %')],
+ inicio:{p:.5,q:.5,t:0,s:0},libre:{t:1,s:1},ajuste:{p:.2,q:.8,t:1,s:1},
+ pasos:[{ms:1500,a:{t:1}},{ms:1500,a:{s:1}},{ms:1700,a:{p:.15,q:.85}},{ms:2400,a:{p:.85,q:.15}}],
+ dibuja({p,q,t,s}){
+  const x1=150,x2=290,y0=48,y1=312,yf=mezcla(96,264,p),yg=mezcla(96,264,q);
+  const hebra=(x,y,Ta,Tb,na,nb,o)=>op(o,linea([[x,y0],[x,y-26]],C[Ta],6)+linea([[x,y+26],[x,y1]],C[Tb],6)+mat(x,y0-12,na,{t:24,color:C[Ta+'t']})+mat(x,y1+28,nb,{t:24,color:C[Tb+'t']}));
+  let c=hebra(x1,yf,'P','X','a','b',t)+hebra(x2,yg,'S','Y','c','d',s);
+  const caja=(x,y,n,T,o)=>op(o,rect(x-36,y-26,72,52,C[T+'s'],C[T],3,10)+mat(x,y+9,n,{t:28,color:C[T+'t']}));
+  c+=caja(x1,yf,'f','X',t)+caja(x2,yg,'g','Y',s)+op(s,mat(220,y0-12,'⊗',{t:22,color:C.suave})+mat(220,y1+28,'⊗',{t:22,color:C.suave}));
+  c+=linea([[52,y0+6],[52,y1-6]],C.suave,2)+linea([[46,y1-16],[52,y1-4],[58,y1-16]],C.suave,2)+`<text transform="translate(36 180) rotate(-90)" text-anchor="middle" font-size="15" fill="${C.grafito}">el tiempo baja</text>`;
+  const d=q-p,X=486,orden=d>.12?0:d<-.12?1:2;
+  c+=op(s,rect(X-110,96,248,60,orden===0?C.Rs:C.niebla,'none',0,13)+mat(X+14,134,'(1⊗[Y:g]) ∘ ([X:f]⊗1)',{t:23,color:orden===0?C.Rt:C.grafito})+rect(X-110,176,248,60,orden===2?C.Rs:C.niebla,'none',0,13)+mat(X+14,214,'[X:f] ⊗ [Y:g]',{t:23,color:orden===2?C.Rt:C.grafito})+rect(X-110,256,248,60,orden===1?C.Rs:C.niebla,'none',0,13)+mat(X+14,294,'([X:f]⊗1) ∘ (1⊗[Y:g])',{t:23,color:orden===1?C.Rt:C.grafito})+mat(X+14,172,'=',{t:20,color:C.St})+mat(X+14,252,'=',{t:20,color:C.St}));
+  return [lamina('',c,{w:640,h:370,desc:'Dos cuerdas verticales, cada una con una caja que sube y baja'})];
+ },
+ lee({p,q}){const d=q-p;return `${d>.12?`Primero actúa ${v('f')} y después ${v('g')}.`:d<-.12?`Primero actúa ${v('g')} y después ${v('f')}.`:'Las dos actúan al mismo tiempo.'} Como están en cuerdas distintas, <b>da lo mismo</b>.`},
+ meta:({p,q})=>q-p<-.12
+});
+
+// ---------- 16.3 El reloj de Eckmann y Hilton ----------
+const reloj=escena({
+ tam:[640,350],
+ controles:[barra('g','Girar',0,360,5,'R',q=>Math.round(q)+'°')],
+ inicio:{g:0},ajuste:{g:0},
+ pasos:[{ms:900,a:{g:0}},{ms:1600,a:{g:90}},{ms:1600,a:{g:180}},{ms:1600,a:{g:270}},{ms:1600,a:{g:360}}],
+ dibuja({g}){
+  const o=[200,176],R=66,a=(90-g)*Math.PI/180,A=[o[0]+R*Math.cos(a),o[1]-R*Math.sin(a)],B=[o[0]-R*Math.cos(a),o[1]+R*Math.sin(a)];
+  let c=rect(o[0]-136,o[1]-136,272,272,C.niebla,C.linea,2,18)+punto(...o,R,'none',C.linea,2.4,'stroke-dasharray="5 7"');
+  // Las identidades llenan los huecos.
+  c+=[[-1,-1],[1,-1],[-1,1],[1,1]].map(([x,y])=>mat(o[0]+x*112,o[1]+y*108+7,'1',{t:21,color:C.linea})).join('');
+  c+=[[A,'α','X'],[B,'β','Y']].map(([p,n,T])=>rect(p[0]-44,p[1]-44,88,88,C[T+'s'],C[T],3.4,14)+mat(p[0],p[1]+11,n,{t:36,color:C[T+'t']})).join('');
+  const HO=[[0,'β ∘ α','α arriba de β'],[90,'α ∗ β','β a la izquierda de α'],[180,'α ∘ β','β arriba de α'],[270,'β ∗ α','α a la izquierda de β']],k=((Math.round(g/90)%4)+4)%4,cerca=Math.abs(g-Math.round(g/90)*90)<8;
+  const P=ronda(4,490,164,96);
+  c+=punto(490,164,96,'none',C.linea,2)+HO.map(([z,f],i)=>{const on=i===k&&cerca,p=P[i];return rect(p[0]-46,p[1]-23,92,46,on?C.Rs:C.caja,on?C.R:C.suave,on?3:1.6,12)+mat(p[0],p[1]+8,f,{t:23,color:on?C.Rt:C.grafito})}).join('')+linea([[490,164],enGrados(490,164,58,90-g)],C.tinta,4.6)+punto(490,164,6,C.tinta);
+  c+=texto(490,326,cerca?HO[k][2]:'en el camino',cerca?C.Rt:C.suave,16.5,'middle','font-weight="600"');
+  return [lamina('',c,{w:640,h:350,desc:'Dos celdas que giran una alrededor de la otra'})];
+ },
+ lee({g}){const k=((Math.round(g/90)%4)+4)%4,c=Math.abs(g-Math.round(g/90)*90)<8;return !c?'Mientras gira, lo que rodea a las dos celdas son identidades, así que nada cambia.':g>355?'Una vuelta completa. Todo regresó a su lugar, pero el viaje de ida y el de vuelta fueron por lados distintos.':[`${v('α')} está arriba. Es la composición vertical ${v('β ∘ α')}.`,`Quedaron una junto a la otra. Es la composición horizontal ${v('α ∗ β')}. <b>Las dos composiciones coinciden.</b>`,`Ahora ${v('β')} está arriba. Es ${v('α ∘ β')}, y para llegar aquí nada se rompió. <b>El orden dejó de importar.</b>`,`Otra vez lado a lado, con los lugares cambiados. Es ${v('β ∗ α')}.`][k]},
+ meta:({g})=>Math.abs(g-180)<3
+});
+
+// ---------- 16.4 El pentágono y lo que sigue ----------
+const PENT=['((ab)c)d','(a(bc))d','a((bc)d)','a(b(cd))','(ab)(cd)'],PO=ronda(5,224,196,144,162),rec=(i,j)=>{const dx=PO[j][0]-PO[i][0],dy=PO[j][1]-PO[i][1],L=Math.hypot(dx,dy);return Math.min(56*L/Math.max(.01,Math.abs(dx)),24*L/Math.max(.01,Math.abs(dy)))};
+// Los árboles binarios con n hojas, con las coordenadas de Loday: hojas a la izquierda por hojas a la derecha.
+function arboles(n){if(n===1)return [{h:1,c:[],s:'x',k:[]}];const v_=[];for(let i=1;i<n;i++)for(const a of arboles(i))for(const b of arboles(n-i))v_.push({h:n,c:[...a.c,i*(n-i),...b.c],s:`(${a.s}${b.s})`,k:[...a.k,...b.k.map(([p,q])=>[p+i,q+i]),[0,n-1]]});return v_}
+const ARB=arboles(5).map(q=>{let i=0;return {...q,s:q.s.slice(1,-1).replace(/x/g,()=>'abcde'[i++]),k:q.k.filter(([p,z])=>z-p<4).map(z=>z.join())}});
+const BASE=[[1,-1,0,0],[1,1,-2,0],[1,1,1,-3]].map(b=>{const L=Math.hypot(...b);return b.map(z=>z/L)});
+const V3=ARB.map(q=>BASE.map(b=>b.reduce((z,w,i)=>z+w*(q.c[i]-2.5),0)));
+const CARAS=[...new Set(ARB.flatMap(q=>q.k))].map(k=>({k,v:ARB.map((q,i)=>q.k.includes(k)?i:-1).filter(i=>i>=0)})),ARIS=[];
+for(let i=0;i<14;i++)for(let j=i+1;j<14;j++)if(ARB[i].k.filter(z=>ARB[j].k.includes(z)).length===2)ARIS.push([i,j]);
+// Ordena los vértices de cada cara siguiendo aristas.
+for(const f of CARAS){const r=[f.v[0]];while(r.length<f.v.length){const u=r.at(-1),s=f.v.find(w=>!r.includes(w)&&ARIS.some(([a,b])=>(a===u&&b===w)||(a===w&&b===u)));if(s===undefined)break;r.push(s)}f.v=r}
+const asociaedro=escena({
+ tam:[660,370],
+ controles:[elige('n','Letras',['cuatro','cinco'],'N'),elige('w','Camino',['corto','largo'],'R'),barra('g','Girar',0,360,5,'Z',q=>Math.round(q)+'°')],
+ inicio:{n:[1,0],w:[1,0],g:20,t:0,s:0,u:0},libre:{t:1,s:1,u:1},ajuste:{n:[0,1],w:[1,0],g:35,t:1,s:1,u:1},
+ accion:{nombre:'Recorrer el camino',clave:'u',de:0,hasta:1,ms:2600},
+ pasos:[{ms:1600,a:{t:1}},{ms:1600,a:{s:1}},{ms:2200,a:{u:1}},{ms:2800,a:{w:()=>[0,1],u:u=>u}},{ms:5200,a:{n:()=>[0,1],g:u=>20+200*u}}],
+ dibuja({n,w,g,t,s,u}){
+  let c='';const largo=cual(w)===1;
+  if(cual(n)===0){
+   const E=[[0,1],[1,2],[2,3],[0,4],[4,3]],cor=[3,4],lar=[0,1,2],R=largo?lar:cor;
+   c+=E.map(([a,b],i)=>va(PO[a],PO[b],{T:R.includes(i)&&u>0?'R':'N',ra:rec(a,b),rb:rec(b,a)+2,g:3.4,u:s||0,n:'α',t:22,lado:i<3?1:-1,tenue:0})).join('');
+   c+=PO.map((p,i)=>op(fase(t,i/8,i/8+.4),rect(p[0]-52,p[1]-20,104,40,i===0?C.Xs:i===3?C.Ys:C.caja,i===0?C.X:i===3?C.Y:C.suave,i===0||i===3?3:1.6,20)+mat(p[0],p[1]+7,PENT[i],{t:21,color:i===0?C.Xt:i===3?C.Yt:C.tinta}))).join('');
+   if(u>0){const ps=(largo?[0,1,2,3]:[0,4,3]).map(i=>PO[i]),k=Math.min(ps.length-2,Math.floor(u*(ps.length-1))),f=u*(ps.length-1)-k,q=punto2(ps[k],ps[k+1],f);c+=u<1?punto(q[0],q[1],10,C.P,C.lamina,3):''}
+   const x=446;
+   c+=op(s,fuerte(x,120,'De una punta a la otra',C.tinta,17,'start')+rect(x-10,140,212,46,!largo?C.Rs:C.niebla,'none',0,11)+texto(x+2,169,'camino corto, 2 pasos',!largo?C.Rt:C.grafito,16,'start','font-weight="620"')+rect(x-10,196,212,46,largo?C.Rs:C.niebla,'none',0,11)+texto(x+2,225,'camino largo, 3 pasos',largo?C.Rt:C.grafito,16,'start','font-weight="620"')+texto(x-6,276,'Coherencia: dan lo mismo.',C.St,16,'start','font-weight="650"'));
+  }else{
+   const a=g*Math.PI/180,ti=.5,o=[232,186],e=47,Q=V3.map(([x,y,z])=>{const X=x*Math.cos(a)-y*Math.sin(a),Y=x*Math.sin(a)+y*Math.cos(a);return [o[0]+e*X,o[1]-e*(z*Math.cos(ti)-Y*Math.sin(ti)),z*Math.sin(ti)+Y*Math.cos(ti)]});
+   const pro=f=>f.v.reduce((z,i)=>z+Q[i][2],0)/f.v.length,TF=['X','Y','T','P','R','S'];let ip=0;
+   const cs=CARAS.map(f=>({...f,T:f.v.length===4?'S':['X','Y','R','P','T','Z'][ip++%6],z:pro(f)})).sort((p,q)=>q.z-p.z);
+   c+=cs.map(f=>linea(f.v.map(i=>Q[i]),C[f.T],2.6,C[f.T+'s'],`fill-opacity="${f.z>0?.35:.86}"`)).join('');
+   const fr=Q.reduce((k,q,i)=>q[2]<Q[k][2]?i:k,0);
+   c+=Q.map((q,i)=>q[2]<.4?punto(q[0],q[1],i===fr?10:5.5,i===fr?C.P:C.tinta,C.lamina,2):'').join('');
+   const x=446;
+   c+=fuerte(x,104,'Cinco letras',C.tinta,18,'start')+['14 maneras de agrupar','21 pasos entre ellas','9 caras en total'].map((z,i)=>texto(x,136+i*28,z,C.grafito,16.5,'start')).join('')+rect(x-10,222,214,42,C.Ts,'none',0,11)+texto(x+2,248,'6 pentágonos',C.Tt,16.5,'start','font-weight="650"')+rect(x-10,272,214,42,C.Ss,'none',0,11)+texto(x+2,298,'3 cuadrados',C.St,16.5,'start','font-weight="650"')+mat(232,356,ARB[fr].s,{t:23,color:C.Pt});
+  }
+  return [lamina('',c,{w:660,h:370,desc:cual(n)?'Un poliedro con seis pentágonos y tres cuadrados':'Un pentágono con las cinco maneras de poner paréntesis a cuatro letras'})];
+ },
+ lee({n,w}){return cual(n)?'Cada pentágono es el de cuatro letras visto en otro lugar. Cada cuadrado dice que dos cambios que no se estorban se pueden hacer en cualquier orden. <b>Con esas dos clases de cara queda cerrado.</b>':cual(w)?'Por el camino largo se mueve un par de paréntesis a la vez, en tres pasos.':'Por el camino corto bastan dos pasos. <b>El pentágono dice que llegar por un lado o por el otro es la misma flecha.</b>'},
+ meta:({n,w})=>cual(n)===0&&cual(w)===1
+});
+
+return {miradas,encaje,lema,codigo,globo,cuerdas,reloj,asociaedro};
+})();
 const m_catalogo_js=(()=>{
 const {mapa,patron,relojes}=m_escenas_idea_js;
 const {familia,simetrias,divisoresDe,cuadrilateros}=m_escenas_relaciones_js;
@@ -1631,7 +2059,9 @@ const {disfraces,enFila,tamales,palabras,estrella,caminos}=m_escenas_ordenes_js;
 const {paletas,tipos,cierra,homomorfismo,monotona,continua,matrices}=m_escenas_conjuntos_js;
 const {iso,isomundo,mono,epi,seccion,faro,unico,extremos,dual}=m_escenas_especiales_js;
 const {comida,forzada,mcdmcm,juntar,espacios,fibrado,lente,pegar}=m_escenas_universales_js;
-const catalogo={mapa,patron,relojes,familia,simetrias,divisores:divisoresDe,cuadrilateros,distancias,cuantores,equivalencia,enrolla,datos,estructura,propiedades,detective,conmuta,disfraces,fila:enFila,tamales,palabras,estrella,caminos,paletas,tipos,cierra,homomorfismo,monotona,continua,matrices,iso,isomundo,mono,epi,seccion,faro,unico,extremos,dual,comida,forzada,mcdmcm,juntar,espacios,fibrado,lente,pegar};
+const {funtor,libre,alreves,plenofiel,esqueleto,natural,prisma,intercambio,conos}=m_escenas_funtores_js;
+const {miradas,encaje,lema,codigo,globo,cuerdas,reloj,asociaedro}=m_escenas_yoneda_js;
+const catalogo={mapa,patron,relojes,familia,simetrias,divisores:divisoresDe,cuadrilateros,distancias,cuantores,equivalencia,enrolla,datos,estructura,propiedades,detective,conmuta,disfraces,fila:enFila,tamales,palabras,estrella,caminos,paletas,tipos,cierra,homomorfismo,monotona,continua,matrices,iso,isomundo,mono,epi,seccion,faro,unico,extremos,dual,comida,forzada,mcdmcm,juntar,espacios,fibrado,lente,pegar,funtor,libre,alreves,plenofiel,esqueleto,natural,prisma,intercambio,conos,miradas,encaje:encaje,lema,codigo,globo,cuerdas,reloj,asociaedro};
 
 return {catalogo};
 })();

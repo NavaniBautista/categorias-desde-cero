@@ -1,0 +1,116 @@
+=== Cuarta parte. De un mundo a otro | Cuatro cartas para traducir categorías completas, comparar las traducciones y llegar al lema de Yoneda. Al final se asoman las dimensiones que siguen.
+# funtores | 13 | Funtores | Funtores | R | Las categorías también se relacionan entre sí. Una flecha de una categoría a otra se llama funtor. Manda objetos a objetos y flechas a flechas sin romper ninguna compuesta.
+~ Hasta ahora cada mundo vivía por su lado. Los conjuntos aquí, los copos allá, los espacios en otra parte. Si el lema del curso es mirar las relaciones, falta preguntar **cómo se relacionan los mundos entre ellos**. No hay mucho que memorizar, porque la definición casi se escribe sola.
+
+## funtor | Traducir un mundo completo | Qué es un funtor | 20 y 21
+Una categoría tiene objetos, flechas, identidades y una manera de componer. Para traducirla a otra hay que decir a dónde va cada objeto y a dónde va cada flecha. Y para que la traducción sirva, lo que era una compuesta tiene que seguir siéndolo.
+En la figura, $\C$ tiene tres objetos, $x$, $y$ y $z$. Tú decides en qué objeto de $\D$ cae cada uno. Las flechas van a donde puedan.
+% funtor | Tres objetos que se mudan | Escoge a dónde va cada objeto. En $\D$ se viaja por las flechas grises, una tras otra. | ¿Cuándo se puede trasladar el triángulo completo?
+- Los objetos | $x$ va al 1, $y$ va al 2 y $z$ va al 3. Con eso apenas se empieza.
+- Las flechas | $\X f$ iba de $x$ a $y$, así que su imagen $\X{Ff}$ va de $Fx$ a $Fy$. Con $\Y g$ pasa lo mismo.
+- La compuesta | $\R{g\circ f}$ tiene que ir a dar a la compuesta de las imágenes. Eso no se escoge.
+- Se vale encimar | Si $x$ y $y$ caen en el mismo lugar, $\X f$ se convierte en una identidad. No está prohibido.
+- No siempre se puede | De 4 a 2 no hay flecha, así que $\X f$ no tiene a dónde ir. Con esta elección no hay funtor.
++ Manda los tres objetos a lugares distintos, uno de ellos al 4, y que salga un funtor. | Del 1 al 4 y del 4 al 3. Un camino de $\C$ sigue siendo un camino en $\D$.
+@ Funtor. | Un **funtor** $\Z F\colon\C\to\D$ entre dos categorías consta de
+- Datos | un objeto $Fx$ de $\D$ por cada objeto $x$ de $\C$, y una flecha $Ff\colon Fx\to Fy$ por cada flecha $f\colon x\to y$ de $\C$.
+- Propiedades | respeta la composición y las identidades. // = F(\Y g\circ\X f)=\Y{Fg}\circ\X{Ff}\qquad\text{y}\qquad F(\P{1_x})=\P{1_{Fx}}
+@/
+Esas dos ecuaciones ya las conocías con otros nombres. Si $\C$ y $\D$ tienen un solo objeto, son monoides, y un funtor es un **homomorfismo**. Si son copos, no hay ecuaciones que revisar, porque entre dos objetos cabe a lo más una flecha. Lo único que se pide es que $a\le b$ dé $Fa\le Fb$, así que un funtor es una **función que respeta el orden**. Las lecciones 8.1 y 8.2 eran la misma lección.
+> Un funtor manda isomorfismos a isomorfismos
++ Se parte de una ida y una vuelta
+Sea $f\colon x\to y$ con inversa $g$, es decir, $g\circ f=1_x$ y $f\circ g=1_y$.
++ Se aplica el funtor
+= Fg\circ Ff=F(g\circ f)=F(1_x)=1_{Fx}
+Del otro lado se hace igual, y sale $Ff\circ Fg=1_{Fy}$. Entonces $Ff$ es un isomorfismo y su inversa es $Fg$.
++ Lo que no se puede asegurar
+Con mono y epi este argumento no sirve, porque sus definiciones hablan de **todas** las flechas que llegan o salen, y en $\D$ puede haber muchas que no vengan de $\C$.
+>/
+Los funtores se componen uno tras otro, y hay uno que no mueve nada. O sea que las categorías pequeñas, con los funtores como flechas, **forman una categoría**. Se llama $\Cat$. En ella una categoría entera es un simple punto. El cambio de distancia que hicimos con los copos en la lección 8.2 ya se puede hacer con todas.
+?? ¿Cuál es el objeto terminal de $\Cat$? ¿Y el inicial? | El terminal es la categoría con un solo objeto y su pura identidad. Desde cualquier otra hay un solo funtor hacia ella, el que manda todo ahí. La inicial es la categoría vacía. Y el producto de dos categorías se arma con parejas, de objetos y de flechas.
+? $\C$ es una sola flecha, $x\to y$, y $\D$ es un copo. ¿Qué es un funtor de $\C$ a $\D$? | Un elemento de $\D$ | Una pareja de elementos con $a\le b$ | Dos elementos cualesquiera de $\D$ | 1 | Hay que escoger $Fx$ y $Fy$, y la flecha obliga a que $Fx\le Fy$. Se permite que sean el mismo. Así que los funtores que salen de esa categoría son las flechas de $\D$. | La flecha $x\to y$ tiene que caer en alguna flecha de $\D$. ¿Qué dice eso de los extremos?
+
+## olvidar-liberar | Olvidar y liberar | Olvidar y liberar | 20
+Hay funtores que casi no hacen nada. Toma un monoide y olvida su operación. Queda su conjunto de elementos. Toma un homomorfismo y olvida que respetaba algo. Queda una función. Ese es un **funtor que olvida**[@4,6,7].
+= U\colon\Mnd\to\Set
+El viaje de regreso tiene más chiste. Si te dan un conjunto de letras, sin ninguna operación, ¿cuál es la manera más honesta de convertirlo en un monoide? Lo único que se puede hacer sin inventar reglas es **escribir palabras**.
+% libre | Dos letras mandan sobre todas las palabras | Escoge cuánto vale cada letra. Debajo de cada palabra se suman los valores de sus letras. | ¿Cuánto hay que decidir para conocer el valor de cualquier palabra?
+- Dos decisiones | La $a$ vale 4 y la $b$ vale 1. Es lo único que se escoge.
+- Las palabras obedecen | Como hay que respetar la operación, *abba* vale 4 + 1 + 1 + 4. Cada flecha verde está forzada.
+- Otros valores | Cambian los totales. La regla sigue siendo la misma.
+- Contar una sola letra | Si la $a$ vale 0 y la $b$ vale 1, cada palabra vale tantas $b$ como tenga.
++ Haz que *abba* valga 10 y que *aab* valga 7. | De $2a+2b=10$ y $2a+b=7$ sale $a=2$ y $b=3$. Con dos palabras bien escogidas ya se conocen todas.
+@ Monoide libre. | Sea $A$ un conjunto. El **monoide libre** $A^*$ tiene como elementos todas las palabras con letras en $A$, contando la vacía, y su operación es pegarlas. Cumple una propiedad universal.
+- Para cada | monoide $M$ y cada función $\X f\colon A\to UM$,
+- existe un único | homomorfismo $\S k\colon A^*\to M$ que en las letras coincide con $\X f$.
+@/
+Se llama **libre** porque no cumple ninguna regla que no sea obligatoria. *ab* y *ba* son palabras distintas. En los números, en cambio, $a+b=b+a$, y esa es una regla adicional.
+Formar palabras también es un funtor, ahora de $\Set$ a $\Mnd$. A una función entre dos alfabetos le toca el homomorfismo que cambia letra por letra. El que olvida y el que libera hacen pareja, y a una pareja así se le llama **funtores adjuntos**[@2,7]. Es la gran idea que sigue después de este curso.
+: Libre de otra cosa | Con una gráfica se puede hacer lo mismo. La categoría más honesta que sale de ella tiene como flechas todos los caminos, de cualquier largo. Se llama la categoría libre de la gráfica, y es la que usamos cada vez que dibujamos dos flechas y dimos por hecho que su compuesta estaba ahí.
+?? ¿Cuál es el monoide libre en una sola letra? | Las palabras son la vacía, *a*, *aa*, *aaa* y así. Cada una se reconoce por su largo, y pegar dos es sumar sus largos. Son los naturales con la suma. Por eso un homomorfismo que sale de $\NN$ queda decidido en cuanto se sabe a dónde va el 1.
+? ¿Cuántos homomorfismos hay del monoide de las palabras en $a$ y $b$ a un monoide con 5 elementos? | 10 | 25 | 32 | 1 | Cada letra escoge uno de los cinco elementos, 5 × 5 = 25, y de ahí en adelante todo está decidido. | ¿Cuántas funciones hay de un conjunto de 2 elementos en uno de 5?
+
+## contravariante | Traducir al revés | Al revés | 20
+No todos los funtores conservan la dirección. Hay uno que ya usaste dos veces, el de la **imagen inversa**. Apareció con las funciones continuas (lección 8.3) y otra vez con los pullbacks (lección 12.2). Ahora le toca su nombre.
+A cada conjunto $A$ le asociamos $\Pow A$, el conjunto de todas sus partes. Con una función $\X f\colon A\to B$ se puede tomar una parte de $B$ y preguntar quiénes de $A$ cayeron ahí. El resultado es una parte de $A$.
+% alreves | Las partes viajan en contra | Toca los elementos de $B$ para elegir una parte. En $A$ se encienden los que caen en ella. | ¿En qué dirección viajan las partes?
+- Una función | Va de $A$ hacia $B$, como siempre.
+- Una parte de $B$ | Al elegir la $p$ se encienden en $A$ los dos que llegan a ella. La información regresó.
+- Una parte más grande | Si crece lo elegido en $B$, crece lo encendido en $A$. La contención se respeta.
+- Todo $B$ | De vuelta sale todo $A$, porque cada elemento cae en algún lado.
++ Elige una parte de $B$ que no esté vacía y cuya imagen inversa sí lo esté. | Solo la $s$. Nadie llega a ella. La imagen inversa siempre existe, aunque a veces no tenga a nadie.
+@ Funtor contravariante. | Un funtor que sale de la categoría opuesta[@4,17], $\Z F\colon\C\op\to\D$. A cada $\X f\colon a\to b$ de $\C$ le toca una flecha $Ff\colon Fb\to Fa$, y al componer se invierte el orden.
+= F(\Y g\circ\X f)=\X{Ff}\circ\Y{Fg}
+@/
+Para la imagen inversa esa ecuación dice que $(g\circ f)^{-1}(U)=f^{-1}(g^{-1}(U))$. Si quieres saber quiénes llegan a $U$ en dos pasos, primero busca quiénes llegan desde la escala y luego quiénes llegan a la escala. A los funtores que no voltean nada se les dice **covariantes**.
+! Por qué se prefiere mirar hacia atrás | La imagen inversa respeta uniones, intersecciones y complementos. La imagen directa solo respeta uniones. Dos partes separadas de $A$ pueden caer en el mismo lugar de $B$, y entonces sus imágenes se cruzan aunque ellas no.
+A un funtor $\C\op\to\Set$ se le llama **pregavilla**[@7,12]. El nombre suena a campo y la idea es como la del pronóstico del tiempo. A cada región le toca el conjunto de los mapas de temperatura que se pueden dibujar sobre ella. Si una región está dentro de otra, un mapa de la grande **se recorta** y queda uno de la chica. La región chica entra en la grande, y los mapas viajan en sentido contrario. Las pregavillas son las protagonistas del capítulo 15.
+?? ¿Qué es un funtor contravariante de un copo a otro? | Una función que voltea el orden. Si $a\le b$, entonces $Fb\le Fa$. Pasa, por ejemplo, con los requisitos de una convocatoria. Mientras más se piden, menos personas los cumplen.
+? Fija un conjunto $C$. El funtor $\Set(\_,C)$ manda a cada conjunto $A$ al conjunto de las funciones de $A$ a $C$. Si $f\colon A\to B$, ¿hacia dónde va la función que le toca? | De $\Set(A,C)$ a $\Set(B,C)$ | De $\Set(B,C)$ a $\Set(A,C)$ | No le toca ninguna | 1 | A una función $h\colon B\to C$ se le puede poner $f$ antes, y queda $h\circ f\colon A\to C$. Al revés no hay manera de usar a $f$. Este funtor vuelve en el capítulo 15 como protagonista. | Si tienes $h\colon B\to C$ y $f\colon A\to B$, ¿cómo se pueden componer?
+
+## pleno-fiel | Que no falte ni sobre ninguna flecha | Pleno y fiel | 21
+¿Qué tan buena es una traducción? Con las funciones preguntábamos si eran inyectivas o suprayectivas. Con un funtor se pregunta **sobre las flechas, una pareja de objetos a la vez**. Entre $x$ y $y$ hay un conjunto de flechas, entre $Fx$ y $Fy$ hay otro, y el funtor da una función del primero en el segundo.
+= \C(x,y)\longrightarrow\D(Fx,Fy)
+% plenofiel | Dos flechas que se mudan | En $\D$ hay una, dos o tres flechas de $Fx$ a $Fy$. Decide a dónde va cada una de las dos de $\C$. | ¿Cuándo se corresponden exactamente las flechas de los dos lados?
+- Cada una por su lado | $\X f$ y $\Y g$ siguen siendo distintas. Pero en $\D$ hay una flecha que no viene de ninguna.
+- Las dos a la misma | Ahora ya no se distinguen, y además quedan dos sin alcanzar.
+- Dos y dos | Con dos flechas de cada lado y sin encimarse, se corresponden una a una.
+- Una sola | En $\D$ no sobra nada, a cambio de juntar las dos de $\C$.
++ Consigue que ninguna se junte y que ninguna sobre. | Hacen falta exactamente dos flechas en $\D$, y que cada una reciba a una distinta.
+@ Fiel, pleno y denso. | Un funtor $\Z F\colon\C\to\D$ es
+- fiel | si no junta flechas. Cada función $\C(x,y)\to\D(Fx,Fy)$ es inyectiva.
+- pleno | si las alcanza todas. Cada una de esas funciones es suprayectiva.
+- denso | si alcanza a todos los objetos salvo isomorfismo. Para cada $z$ de $\D$ hay un $x$ de $\C$ con $Fx\cong z$.
+@/
+El que olvida, $U\colon\Mnd\to\Set$, es fiel. Dos homomorfismos distintos también son distintos como funciones. Pero no es pleno, porque hay funciones que no respetan la operación. La de contar letras distintas de la lección 8.1 es una de las que no alcanza.
+!! Fiel no quiere decir que separe a los objetos | Un funtor fiel puede mandar dos objetos distintos al mismo lugar. Lo que no puede es juntar dos flechas **con los mismos extremos**. Los enteros con la suma y los enteros con la multiplicación son dos monoides muy distintos, y al olvidar la operación queda el mismo conjunto.
+Ser pleno y fiel a la vez tiene un premio.
+> Si $F$ es pleno y fiel y $Fx\cong Fy$, entonces $x\cong y$
++ Lo que hay en D
+Sea $u\colon Fx\to Fy$ un isomorfismo, con inversa $v\colon Fy\to Fx$.
++ Se regresan las flechas
+Como $F$ es pleno, hay $f\colon x\to y$ con $Ff=u$ y hay $g\colon y\to x$ con $Fg=v$.
++ Son inversas
+$F(g\circ f)=v\circ u=1_{Fx}=F(1_x)$. Las flechas $g\circ f$ y $1_x$ van las dos de $x$ a $x$ y caen en la misma. Como $F$ es fiel, $g\circ f=1_x$. Del otro lado se hace igual.
+>/
+Guarda este resultado. En la lección 15.4 con él se explica por qué ganaste el juego del principio.
+?? ¿Cuándo es pleno y fiel un funtor entre dos copos? | Cuando $a\le b$ **exactamente** en los casos en que $Fa\le Fb$. Fiel es siempre, porque entre dos objetos hay a lo más una flecha. Ser pleno pide que no aparezcan relaciones nuevas.
+? $\C$ tiene los objetos 2 y 3 y solo sus identidades. $\D$ es el copo $2\le 3$. ¿Cómo es el funtor que manda el 2 al 2 y el 3 al 3? | Fiel, pero no pleno | Pleno, pero no fiel | Pleno y fiel | 0 | No junta nada, así que es fiel. Pero en $\D$ hay una flecha de 2 a 3 que no viene de ninguna. Es el ejemplo de la lección 8.2 en pequeño. | ¿Hay en $\D$ alguna flecha que nadie alcance?
+
+## equivalencia-cat | La misma categoría con copias de más | Equivalencia | 21 y 22
+¿Cuándo son la misma dos categorías? Se podría pedir un isomorfismo en $\Cat$, con funtores de ida y vuelta que se deshagan por completo. Eso obliga a que los objetos se correspondan uno a uno. Pero llevamos medio curso diciendo que entre objetos **la igualdad es demasiado exigente** y que basta con ser isomorfos.
+% esqueleto | Uno por isla | Dentro de cada isla, todos son isomorfos. Toca un objeto para quitarlo o regresarlo. | ¿Cuántos objetos hacen falta de verdad?
+- Seis objetos, tres islas | Dentro de una isla hay ida y vuelta. Entre islas distintas solo hay ida.
+- Quedarse con tres | Un representante por isla. Lo que hacía cada objeto que se fue lo puede hacer el que se quedó.
+- Encoger | Si cada isla se aprieta hasta volverse un punto, sale el mismo dibujo de tres.
+- Falta una isla | A la naranja no la representa nadie. Esa información ya no se puede recuperar.
++ Deja exactamente un representante en cada isla. | Hay 3 × 2 × 1 = 6 maneras de escoger, y todas dan categorías isomorfas entre sí.
+@ Equivalencia de categorías. | Dos funtores $\Z F\colon\C\to\D$ y $\Z G\colon\D\to\C$ tales que
+= GF\cong 1_{\C}\qquad\text{y}\qquad FG\cong 1_{\D}
+Se dice que $\C$ y $\D$ son **equivalentes**, $\C\simeq\D$, y que cada funtor es un **pseudoinverso** del otro.
+@/
+Donde un isomorfismo diría $=$, aquí dice $\cong$. No se pide volver al mismo objeto, sino a uno isomorfo. Falta explicar qué quiere decir $\cong$ **entre funtores**, y a eso se dedica el siguiente capítulo.
+Hay una manera más cómoda de reconocerlas. Un funtor forma parte de una equivalencia exactamente cuando es **pleno, fiel y denso**[@9,11]. No hace falta construir el regreso. Basta con revisar que no falten ni sobren flechas y que cada isla tenga representante. Para escogerlos en todas las islas a la vez se usa el axioma de elección, igual que en la lección 9.5.
+Un ejemplo que se usa a diario es el de las matrices. Con números reales, y contando al 0 entre los objetos, $\Mat$ es equivalente a la categoría de los espacios vectoriales de dimensión finita. Todos los espacios de dimensión $n$ son isomorfos a $\RR^n$, así que con el puro número $n$ basta para representarlos. Por eso el álgebra lineal se puede hacer con tablas de números.
+?? Una categoría tiene un millón de objetos y entre cada dos hay **exactamente una** flecha. ¿A qué es equivalente? | A la categoría con un solo objeto y su identidad. Entre cualesquiera dos hay ida y vuelta, y la compuesta solo puede ser la identidad. Es una isla enorme y con un representante basta.
+? ¿Cuándo son equivalentes dos copos? | Solo cuando son isomorfos | Cuando tienen el mismo número de elementos | Siempre | 0 | En un copo dos elementos distintos nunca son isomorfos, por la antisimetría. Cada isla tiene un solo habitante, así que no hay copias que quitar y equivalente es lo mismo que isomorfo. | ¿Puede haber en un copo dos objetos distintos con ida y vuelta?

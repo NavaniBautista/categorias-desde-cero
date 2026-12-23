@@ -6,4 +6,6 @@ import {disfraces,enFila,tamales,palabras,estrella,caminos} from './escenas/orde
 import {paletas,tipos,cierra,homomorfismo,monotona,continua,matrices} from './escenas/conjuntos.js';
 import {iso,isomundo,mono,epi,seccion,faro,unico,extremos,dual} from './escenas/especiales.js';
 import {comida,forzada,mcdmcm,juntar,espacios,fibrado,lente,pegar} from './escenas/universales.js';
-export const catalogo={mapa,patron,relojes,familia,simetrias,divisores:divisoresDe,cuadrilateros,distancias,cuantores,equivalencia,enrolla,datos,estructura,propiedades,detective,conmuta,disfraces,fila:enFila,tamales,palabras,estrella,caminos,paletas,tipos,cierra,homomorfismo,monotona,continua,matrices,iso,isomundo,mono,epi,seccion,faro,unico,extremos,dual,comida,forzada,mcdmcm,juntar,espacios,fibrado,lente,pegar};
+import {funtor,libre,alreves,plenofiel,esqueleto,natural,prisma,intercambio,conos} from './escenas/funtores.js';
+import {miradas,encaje,lema,codigo,globo,cuerdas,reloj,asociaedro} from './escenas/yoneda.js';
+export const catalogo={mapa,patron,relojes,familia,simetrias,divisores:divisoresDe,cuadrilateros,distancias,cuantores,equivalencia,enrolla,datos,estructura,propiedades,detective,conmuta,disfraces,fila:enFila,tamales,palabras,estrella,caminos,paletas,tipos,cierra,homomorfismo,monotona,continua,matrices,iso,isomundo,mono,epi,seccion,faro,unico,extremos,dual,comida,forzada,mcdmcm,juntar,espacios,fibrado,lente,pegar,funtor,libre,alreves,plenofiel,esqueleto,natural,prisma,intercambio,conos,miradas,encaje:encaje,lema,codigo,globo,cuerdas,reloj,asociaedro};

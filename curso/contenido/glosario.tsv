@@ -59,3 +59,42 @@ pullback	pullback	producto fibrado	pull-back	5,7,8,10,11
 pullback	pullback square	cuadrado cartesiano	-	4
 pushout	pushout	suma amalgamada	coproducto fibrado, suma fibrada	4,5,7,10,11
 pushout	pushout square	cuadrado cocartesiano	-	4
+funtor	functor	funtor	-	4,6,13
+funtor	functoriality	funtorialidad	respetar la composición y las identidades	-
+olvidar-liberar	forgetful functor	funtor que olvida	funtor olvidadizo, funtor olvido	4,6,7,10,17
+olvidar-liberar	free	libre	-	17
+olvidar-liberar	free monoid	monoide libre	-	-
+olvidar-liberar	adjoint functors	funtores adjuntos	-	2,7
+contravariante	contravariant functor	funtor contravariante	-	4,17
+contravariante	covariant functor	funtor covariante	-	4
+contravariante	powerset	conjunto potencia	conjunto de las partes	17
+contravariante	presheaf	pregavilla	-	7,12
+pleno-fiel	full	pleno	-	5,7,9,10,11
+pleno-fiel	faithful	fiel	-	5,7,9,10,11
+pleno-fiel	essentially surjective	denso	esencialmente suprayectivo	9,11
+equivalencia-cat	equivalence of categories	equivalencia de categorías	-	9,11,13
+equivalencia-cat	pseudo-inverse	pseudoinverso	-	-
+equivalencia-cat	skeleton	esqueleto	-	-
+naturalidad	natural transformation	transformación natural	-	2,4,5,6
+naturalidad	component	componente	-	-
+naturalidad	naturality square	cuadrado de naturalidad	-	-
+categoria-funtores	functor category	categoría de funtores	-	4,5,7
+categoria-funtores	natural isomorphism	isomorfismo natural	-	4,7,9,11
+intercambio	vertical, horizontal composition	composición vertical, composición horizontal	-	6,13
+intercambio	interchange law	ley de intercambio	-	13
+limites	diagram	diagrama	dibujo	7
+limites	cone	cono	-	10
+limites	limit	límite	-	5,7,10
+limites	colimit	colímite	-	5,7
+representables	representable functor	funtor representable	-	4,7
+encaje	Yoneda embedding	encaje de Yoneda	-	7
+lema	Yoneda lemma	lema de Yoneda	-	4,5,7
+dos-categorias	2-category	2-categoría	-	6,8
+dos-categorias	0-cell, 1-cell, 2-cell	0-celda, 1-celda, 2-celda	-	6
+monoidales	monoidal category	categoría monoidal	-	8,9
+monoidales	string diagram	diagrama de cuerdas	-	-
+monoidales	strict monoidal category	categoría monoidal severa	estricta	9
+eckmann	braid, braided	trenza, trenzada	-	9
+coherencia	pentagon axiom	axioma del pentágono	-	9
+coherencia	coherence	coherencia	-	8,9
+coherencia	associahedron	asociaedro	-	-

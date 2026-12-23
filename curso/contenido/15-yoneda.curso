@@ -1,0 +1,109 @@
+# yoneda | 15 | El lema de Yoneda | Yoneda | Y | Un objeto queda decidido por las flechas que recibe. Este capítulo lo dice con precisión, lo demuestra y vuelve al juego del principio.
+~ Al empezar el curso adivinaste un número sin verlo. Preguntabas quién lo dividía, y llegó un momento en que ya no quedaba duda. Ahora tenemos todas las palabras para explicar por qué funciona, y por qué funciona **en cualquier categoría**.
+
+## representables | Lo que se ve desde un objeto | Representables | 23
+Fija un objeto $x$ y ponte a mirar hacia atrás. ¿Qué flechas le llegan? De $a$ le llegan unas, de $b$ otras, de $c$ quizá ninguna. Esa lista completa es el **perfil** de $x$.
+% miradas | Cuatro puntos de vista | Escoge desde dónde mirar. A la derecha están todas las flechas que llegan, contando las compuestas. | ¿Qué le pasa al perfil cuando se avanza por una flecha?
+- Una categoría chica | Cuatro objetos y cuatro flechas dibujadas. Hay más, porque las compuestas también cuentan.
+- Desde $b$ | Le llegan $f$ desde $a$ y su propia identidad. De $c$ y de $d$ no le llega nada.
+- Desde $c$ | Por cada flecha que llegaba a $b$ ahora hay dos, porque se puede seguir por $g$ o por $h$. Y se agrega $\P{1_c}$.
+- Desde $d$ | Todo lo que llegaba a $c$ se alarga con $k$. Y se agrega $\P{1_d}$.
++ Encuentra el objeto cuyo perfil es 2, 2, 1, 0. | Es $c$. Los cuatro perfiles son distintos, así que con el perfil se sabe de quién se trata.
+@ El funtor $H_x$. | Dado un objeto $x$ de $\C$,
+= H_x=\C(\_,x)\colon\C\op\to\Set
+- En objetos | manda $a$ al conjunto $\C(a,x)$ de las flechas de $a$ hacia $x$.
+- En flechas | a $p\colon b\to a$ le toca la función $\C(a,x)\to\C(b,x)$ que pone $p$ al principio, $s\mapsto s\circ p$.
+@/
+Es contravariante. Para alargar por el principio una flecha que sale de $a$ se necesita algo que **llegue** a $a$, y el resultado sale de otro lado. También hay una versión que mira hacia adelante, con las flechas que salen de $x$. Esa es covariante y lleva el índice arriba.
+= H^x=\C(x,\_)\colon\C\to\Set
+A un funtor isomorfo a uno de estos se le llama **representable**[@4,7], y se dice que $x$ lo **representa**. En un solo objeto cabe todo lo que hace el funtor. Ya conoces varios.
+| El funtor | lo representa | porque |
+| el que olvida, $U\colon\Mnd\to\Set$ | $\NN$ con la suma | un homomorfismo que sale de $\NN$ queda decidido por a dónde va el 1 |
+| la identidad de $\Set$ | un conjunto de un elemento | un elemento de $A$ es una flecha que sale de él (lección 9.3) |
+| las partes, $\Pow\colon\Set\op\to\Set$ | un conjunto de dos elementos | una parte de $A$ es una respuesta de sí o no por cada elemento |
+!! El perfil no es una lista de tamaños | $H_x(a)$ es un **conjunto** de flechas, no un número. Y además del conjunto importa cómo se pasa de uno a otro al poner $p$ al principio. En la figura los tamaños bastan para distinguir a los cuatro. En general no.
+?? ¿Cómo se reconoce un objeto terminal por su perfil? ¿Y un producto? | El perfil del terminal tiene exactamente un elemento en cada lugar. El de $a\times b$ tiene en cada $x$ las parejas de una flecha a $a$ y otra a $b$, o sea $\C(x,a\times b)\cong\C(x,a)\times\C(x,b)$. Las propiedades universales siempre fueron frases sobre el perfil.
+? En los divisores de 12, ¿cuántos elementos tiene $H_6(4)$? | 0 | 1 | 2 | 0 | $H_6(4)$ es el conjunto de las flechas de 4 a 6. Como 4 no divide a 6, está vacío. | ¿Qué quiere decir en esa categoría que haya una flecha de 4 a 6?
+
+## encaje | Cambiar cada cosa por su perfil | El encaje | 23
+Hagámoslo con todos los objetos a la vez. Cada $x$ se cambia por su perfil $H_x$. ¿Y qué pasa con las flechas? Una flecha $\X f\colon x\to y$ convierte todo lo que llegaba a $x$ en algo que llega a $y$. Basta con seguir caminando por $\X f$.
+En los divisores esto se puede dibujar. El perfil de un número es la burbuja de sus divisores, y una flecha entre perfiles quiere decir que una burbuja **cabe** en la otra.
+% encaje | Burbujas de divisores | Cada burbuja es el perfil de un número. En morado están los divisores que comparten. | ¿Cuándo cabe una burbuja en la otra?
+- El perfil del 4 | Sus divisores son 1, 2 y 4.
+- El perfil del 12 | La burbuja del 4 queda adentro, porque todo lo que divide a 4 divide a 12.
+- Uno que no cabe | El 8 no divide a 12 y su burbuja se sale. Comparten los divisores de 4.
+- Casi nada en común | El 9 y el 10 solo comparten el 1.
++ Encuentra dos números, los dos mayores que 10, cuyas burbujas solo compartan el 1. | Se llaman **primos entre sí**, y no hace falta que ninguno de los dos sea primo. Sirven 15 y 16.
+@ Encaje de Yoneda. | Es el funtor
+= H_\bullet\colon\C\to[\C\op,\Set]
+- En objetos | manda $x$ a su perfil $H_x$.
+- En flechas | manda $\X f\colon x\to y$ a la transformación natural $H_{\X f}\colon H_x\Rightarrow H_y$ que pone $\X f$ al final, $s\mapsto\X f\circ s$.
+@/
+¿Por qué es natural? Porque agregar algo al principio y agregar algo al final no se estorban. Da lo mismo cuál se hace antes, y eso es la asociatividad, la misma de siempre.
+= \X f\circ(s\circ p)=(\X f\circ s)\circ p
+Se llama **encaje** porque es **pleno y fiel**[@7]. Al pasar a los perfiles no se pierde ninguna flecha y tampoco aparece ninguna nueva. En los divisores, esto dice algo muy concreto.
+= x\mid y\qquad\Longleftrightarrow\qquad\text{todo divisor de }x\text{ es divisor de }y
+La ida ya la vimos. El regreso se hace en una línea. El número $x$ es divisor de sí mismo, así que está en su propia burbuja. Si la burbuja completa cabe en la otra, $x$ también está ahí, y entonces $x$ divide a $y$. **Esa línea es el lema de Yoneda en miniatura.** Todo se decidió preguntando por la identidad.
+?? ¿Qué pasa si en lugar de los divisores se miran los múltiplos? | Se está mirando hacia adelante, con $H^x$. Las burbujas también funcionan, pero caben al revés. Si $x$ divide a $y$, los múltiplos de $y$ están dentro de los múltiplos de $x$. Por eso ese otro encaje sale de $\C\op$.
+? ¿Qué hace $H_f\colon H_x\Rightarrow H_y$ con la identidad $1_x$? | La manda a $1_y$ | La manda a $f$ | No la puede usar | 1 | $f\circ 1_x=f$. Con ver a dónde va la identidad ya se recupera la flecha completa. De ahí sale que el encaje es fiel. | $H_f$ pone $f$ al final. ¿Qué queda si lo haces con $1_x$?
+
+## lema | Una sola flecha lo decide todo | El lema | 23
+Falta el caso general. Ahora $F$ es **cualquier** pregavilla, no necesariamente un perfil. ¿Cuántas transformaciones naturales hay de $H_x$ a $F$? Parece que hay que revisar muchísimas condiciones, un cuadrado por cada flecha. Pero basta con mirar a dónde va la identidad.
+Para verlo usaremos gráficas. Una gráfica tiene un conjunto de flechas y uno de puntos, y dos funciones que dicen dónde empieza y dónde termina cada flecha. Eso es una pregavilla sobre una categoría de dos objetos, $V$ de vértice y $E$ de *edge*, con dos flechas de $V$ a $E$. El perfil $H_V$ es un punto solo. El perfil $H_E$ es una flecha sola con sus dos extremos.
+% lema | Meter una flecha en una gráfica | Decide a dónde va la flecha suelta. Los extremos se acomodan solos. | ¿De cuántas maneras se puede meter la flecha suelta en la gráfica?
+- La gráfica $F$ | Tiene cuatro puntos y seis flechas. Una de ellas sale y llega al mismo punto.
+- Una decisión | La flecha suelta es la identidad $\R{1_E}$. La mandamos a $\T i$.
+- Lo demás está forzado | El inicio va al inicio y el final va al final. No queda nada que escoger.
+- Otra decisión | Si va a $\T n$, los extremos cambian con ella.
+- Con un punto | Un punto suelto se puede meter en cuatro lugares, uno por cada punto de la gráfica.
++ Mete la flecha suelta de modo que sus dos extremos caigan en el mismo punto. | Va al lazo $\T l$. Dos puntos distintos se juntaron, y sigue siendo una transformación natural.
+@ Lema de Yoneda. | Sean $F\colon\C\op\to\Set$ una pregavilla y $x$ un objeto de $\C$. Entonces
+= F(x)\ \cong\ [\C\op,\Set](H_x,F)
+- Cómo | a cada transformación natural $\T\alpha\colon H_x\Rightarrow F$ le toca el elemento $\T{\alpha_x}(\P{1_x})$ de $F(x)$.
+- Además | el isomorfismo es natural en $x$ y en $F$.
+@/
+En palabras, **los elementos de $F(x)$ son las maneras de meter a $x$ en $F$**. En la figura hay seis maneras de meter la flecha porque $F(E)$ tiene seis elementos, y cuatro de meter el punto porque $F(V)$ tiene cuatro. No hizo falta saber cómo está conectada la gráfica.
+> La demostración completa
++ De la transformación al elemento
+Dada $\alpha\colon H_x\Rightarrow F$, se toma $\alpha_x(1_x)$. Es un elemento de $F(x)$, porque $1_x$ está en $H_x(x)=\C(x,x)$.
++ Del elemento a la transformación
+Dado $u$ en $F(x)$, hay que decir a dónde va cada $s\colon a\to x$. Como $F$ voltea las flechas, $Fs$ va de $F(x)$ a $F(a)$, y lo único que se puede escribir es
+= \alpha_a(s)=Fs(u)
++ Esa transformación es natural
+Para $p\colon b\to a$, el cuadrado pide $\alpha_b(s\circ p)=Fp(\alpha_a(s))$. Y se cumple, porque $F(s\circ p)(u)=Fp(Fs(u))$.
++ No había otra opción
+Si $\alpha$ es natural, el cuadrado de la flecha $s$, aplicado a $1_x$, dice que
+= \alpha_a(s)=\alpha_a(1_x\circ s)=Fs(\alpha_x(1_x))
+Al conocer $\alpha_x(1_x)$ se conoce toda la $\alpha$. Los dos viajes se deshacen uno al otro.
+>/
+Ningún paso pidió una idea ingeniosa. En cada uno había una sola cosa que se podía escribir. Es un resultado raro en eso, muy fácil de demostrar y muy difícil de creer la primera vez, porque dice demasiado.
+Ahora pon a otro perfil en el lugar de $F$. Con $F=H_y$ el lema dice
+= \C(x,y)\ \cong\ [\C\op,\Set](H_x,H_y)
+Las flechas entre dos objetos son exactamente las transformaciones entre sus perfiles. Eso es que el encaje sea pleno y fiel, y con esto queda demostrado.
+: Una estación de tren | Nobuo Yoneda le explicó esta idea a Saunders Mac Lane en París. La plática empezó en un café de la Gare du Nord y siguió dentro del vagón hasta la hora de salida. Fue Mac Lane quien la llamó lema de Yoneda. Yoneda contaba la historia muchas veces, y la escribió su colega Yoshiki Kinoshita en [un mensaje de 1996](https://mta.ca/~cat-dist/catlist/1999/yoneda).
+?? ¿Qué dice el encaje cuando $\C$ es un grupo visto como categoría? | Hay un solo objeto y su perfil es el grupo completo. Cada elemento se convierte en un movimiento de los elementos, el de ponerse al final. O sea que **todo grupo es un grupo de movimientos**. Es el teorema de Cayley, y se conocía cien años antes que el lema.
+? Una gráfica tiene 5 puntos y 8 flechas. ¿Cuántas transformaciones naturales hay de $H_E$ a ella? | 5 | 8 | 40 | 1 | Por el lema hay tantas como elementos de $F(E)$, que es el conjunto de sus flechas. | $H_E$ es una flecha suelta. ¿En cuántos lugares cabe?
+
+## adivina | Por qué ganaste el juego | De vuelta al juego | 23
+Volvamos a la adivinanza. Había un número escondido y podías preguntar quién lo dividía. En el idioma de este capítulo, estabas preguntando por su perfil, un objeto a la vez.
+% codigo | Un código de barras para cada número | Una barra gruesa en el lugar 3 quiere decir que 3 divide al número. | ¿Puede haber dos números con el mismo código?
+- El código del 12 | Las barras gruesas son 1, 2, 3, 4, 6 y 12.
+- El código del 15 | Tiene gruesas la 1, la 3, la 5 y la 15.
+- Las diferencias | Cada línea roja es una pregunta que los distingue. Hay seis.
+- El mismo número | Cuando los códigos coinciden, no queda ninguna diferencia.
++ Encuentra dos números distintos, los dos mayores que 5, con la misma cantidad de barras gruesas. | Contar no basta. Lo que identifica a un número es **de quién** le llegan las flechas, no cuántas son.
+@ Consecuencia del lema. | En cualquier categoría,
+= H_x\cong H_y\qquad\Longrightarrow\qquad x\cong y
+@/
+> La demostración, en dos renglones
++ El encaje es pleno y fiel
+Es lo que dice el lema cuando $F=H_y$.
++ Un funtor pleno y fiel no confunde a los que no son isomorfos
+Se demostró en la lección 13.4. Si $H_x\cong H_y$, entonces $x\cong y$.
+>/
+En los divisores, isomorfo quiere decir igual, y por eso en el juego el número quedaba decidido por completo. En otras categorías el objeto queda decidido **salvo isomorfismo**, que es lo más que se le puede pedir a una descripción hecha con flechas.
+Esta es la frase que resume el curso. **Un objeto es lo que es por cómo se relaciona con todos los demás.** En el capítulo 2 era una intuición sobre familias y amistades. Ahora es un teorema.
+Y por fin se ve por qué funcionan las propiedades universales. Cada una describe un perfil. Si dos objetos la cumplen, tienen perfiles isomorfos, y entonces son isomorfos. Los cuatro renglones de la lección 10.2 eran el lema de Yoneda disfrazado.
+! Hasta dónde llega el teorema | Habla de objetos y flechas de una categoría. Usarlo para hablar de personas es una comparación. Puede ser una buena comparación, pero no queda demostrada por el teorema.
+?? En el juego nunca preguntaste por los treinta números. ¿Por qué bastaron unos cuantos? | Porque algunas respuestas se deducen de otras. Si 4 lo divide, 2 también. En cada categoría se puede buscar un grupo chico de objetos que alcance para distinguir a todos. En $\Set$ basta con uno, el conjunto de un elemento, porque las flechas que salen de él son los elementos.
+? Los conjuntos $\C(a,x)$ y $\C(a,y)$ tienen el mismo número de elementos para cada objeto $a$. ¿Se puede concluir que $x\cong y$? | Sí, por el lema de Yoneda | No, faltaría que las biyecciones fueran naturales | No, porque algunos podrían estar vacíos | 1 | El lema pide un isomorfismo de funtores, es decir, biyecciones que se lleven bien con todas las flechas. Que coincidan los tamaños es pedir mucho menos. | ¿Qué más pide $H_x\cong H_y$, además de los tamaños?
