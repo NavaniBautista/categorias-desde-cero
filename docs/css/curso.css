@@ -60,6 +60,10 @@ button:active{transform:scale(.97)}
 .s-yon,.s-est{font-style:normal}
 .s-est{color:var(--estrella);-webkit-text-stroke:.055em var(--orilla);paint-order:stroke fill}
 svg .me{fill:var(--estrella);stroke:var(--orilla);stroke-width:.055em;stroke-linejoin:round;paint-order:stroke}
+/* Lo que no lleva color va en tinta, también dentro de un título o de un renglón de otro color. */
+.katex{color:var(--tinta)}
+/* El letrero que dice qué es un signo */
+#lupa{position:fixed;left:0;top:0;z-index:20;max-width:calc(100vw - 1rem);padding:.3rem .7rem .36rem;border:1.5px solid var(--c);border-radius:9px;background:var(--papel);color:var(--tinta);font:540 1rem/1.35 var(--sf);box-shadow:0 5px 22px #0f132430;pointer-events:none}
 .muestra{display:inline-block;width:1.5em;height:.32em;border-radius:9px;background:var(--c);vertical-align:.22em;margin-right:.12em}
 
 /* Barra superior */
@@ -236,6 +240,26 @@ details[open]>summary .baja-icono{transform:rotate(180deg)}
 .prueba-larga li:before{content:counter(p);position:absolute;left:0;top:.12em;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--tinta);color:var(--papel);display:grid;place-items:center;font-size:.92rem;font-weight:650;line-height:1}
 .prueba-larga li p{margin:.4rem 0}
 .prueba-larga li>b:first-child{display:block}
+
+/* La lámina: el texto a la izquierda, un dibujo a la derecha y abajo qué es cada signo */
+.lamina{width:min(var(--ancho),calc(100vw - 3.2rem));position:relative;left:50%;transform:translateX(-50%);margin:4.6rem 0 2.8rem}
+.hoja{display:grid;grid-template-columns:minmax(0,1fr) clamp(15.4rem,29%,19rem);column-gap:clamp(1rem,2.6vw,2.2rem);background:var(--lamina);border:1px solid var(--linea);border-radius:16px;font:1.24rem/1.6 var(--rm)}
+.lamina .dicho{grid-area:1/1;padding:1.9rem 0 1.5rem clamp(1.4rem,3.6vw,2.8rem)}
+.lamina h4{font-size:1.95rem;line-height:1.15;letter-spacing:-.02em;margin:1.7rem 0 .75rem}
+.lamina h4:first-child{margin-top:0}
+.lamina p{margin:.7rem 0}
+.lamina .puntos{margin:.8rem 0;gap:.55rem}
+.lamina .puntos li:before{background:var(--tinta)}
+.lamina .ecuacion{margin:.7em 0}
+.retrato{grid-area:1/2;position:relative;margin-right:clamp(.4rem,1.6vw,1.4rem)}
+.retrato img{position:absolute;inset:-2.7rem 0 0;width:100%;height:calc(100% + 2.7rem);object-fit:cover;object-position:50% 0}
+/* El corazón de atrás también está vacío de día y lleno de noche. */
+.retrato svg{position:absolute;left:50%;top:-.4rem;width:118%;transform:translateX(-52%);fill:none;stroke:var(--Zs);stroke-width:46;stroke-linejoin:round;overflow:visible}
+:root[data-tema=noche] .retrato svg{fill:var(--Zs)}
+.clave{grid-area:2/1/auto/-1;list-style:none;display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-between;gap:.5rem 1rem;margin:0;padding:1.05rem clamp(1.4rem,3.6vw,2.8rem) 1.15rem;border-top:1px solid var(--linea);background:var(--papel);border-radius:0 0 15px 15px;position:relative;font:1.02rem/1.35 var(--sf);color:var(--grafito)}
+.clave li{display:grid;grid-template-columns:2.9rem minmax(0,1fr);align-items:center;gap:.5rem}
+.clave .katex{font-size:1.42em;text-align:center}
+.lamina figcaption{font:400 1.03rem/1.5 var(--sf);color:var(--grafito);margin-top:.8rem;text-wrap:pretty}
 
 /* Figuras */
 .escena,.juego{width:min(var(--ancho),calc(100vw - 3.2rem));position:relative;left:50%;transform:translateX(-50%)}
@@ -432,6 +456,7 @@ dialog::backdrop{background:#10131f73}
 .visor-hueco .arte.una .panel{max-width:calc((100dvh - 23rem)*1.5);min-width:min(100%,34rem)}
 
 @media(hover:hover) and (pointer:fine){
+ .katex-html :is(.s-cat,.s-obj,.s-mor,.s-mor2,.s-mor3,.s-una,.s-fun,.s-nat,.s-nat2,.s-nom,.s-yon,.s-est,.s-hom){cursor:help}
  :is(a,.alta button,.texto-boton,.dialogo-pie button):hover{text-decoration:underline;text-underline-offset:4px}
  .alta button:hover{text-decoration:none;color:var(--enlace)}
  :is(.capitulos a,.paradas a,.boton,.linea-boton,.alta .nombre-corto):hover{text-decoration:none}
@@ -446,7 +471,7 @@ dialog::backdrop{background:#10131f73}
  section :is(h2,h3):hover .enlace-seccion{opacity:1}
  .temario a:hover,#hallazgos a:hover{background:var(--niebla);text-decoration:none}
 }
-@media(max-width:62rem){.capitulos{display:none}.nombre-corto{display:block}}
+@media(max-width:62rem){.capitulos{display:none}.nombre-corto{display:block}.clave{grid-template-columns:repeat(2,max-content);justify-content:start;column-gap:3rem}}
 @media(max-width:56rem){
  .juego,.parte{grid-template-columns:minmax(0,1fr);gap:1.1rem}
  .juego .dicho{min-height:7em}
@@ -457,9 +482,21 @@ dialog::backdrop{background:#10131f73}
  .via{grid-template-columns:3.6rem minmax(0,1fr)}
  .paradas{grid-column:1/-1;padding:.7rem .4rem .5rem}
 }
+@media(max-width:52rem){
+ /* En pantallas angostas el dibujo va arriba, de la cintura para arriba. */
+ .hoja{grid-template-columns:minmax(0,1fr);font-size:1.14rem}
+ .lamina .dicho{grid-area:2/1;padding:1.2rem 1.1rem 1rem}
+ .lamina h4{font-size:1.62rem}
+ .retrato{grid-area:1/1;height:16.5rem;margin:0;overflow:hidden;border-bottom:1px solid var(--linea)}
+ .retrato img{inset:.9rem auto auto 50%;width:14.5rem;height:auto;transform:translateX(-50%)}
+ .retrato svg{width:19rem;top:1rem;transform:translateX(-50%)}
+ .clave{grid-area:3/1;padding-inline:1.1rem}
+}
 @media(max-width:44rem){
+ .clave{grid-template-columns:repeat(2,minmax(0,1fr));padding-inline:.7rem;gap:.6rem .4rem}
+ .clave li{grid-template-columns:2.5rem minmax(0,1fr);gap:.35rem}
  article{font-size:1.1rem;padding-inline:1.1rem}
- .escena,.juego,.plano,.parte{width:100%;left:0;transform:none}
+ .escena,.juego,.plano,.parte,.lamina{width:100%;left:0;transform:none}
  .alta nav{padding:0 .9rem;gap:.5rem}
  #menuBtn{font-size:0;gap:0;width:2.75rem;justify-content:center}
  #buscarBtn span,#buscarBtn kbd{display:none}
@@ -498,8 +535,8 @@ dialog::backdrop{background:#10131f73}
  .tinta{content-visibility:visible}
  .alta,.salta,.ejercicio-botones,.mapa-nota,.retoma,.herramientas,.mando,.tramos,.pregunta,.explora .barra,.explora .elige,.lanzar,.sigue,.rutas,.cantor,.pie,.juego{display:none!important}
  .relato ol{gap:.6rem}.relato li:not(.pregunta){grid-area:auto;visibility:visible;opacity:1}
- .escena,.plano,.parte{width:100%;left:0;transform:none}
- .escena,.definicion,.ejercicio,.via{break-inside:avoid}
+ .escena,.plano,.parte,.lamina{width:100%;left:0;transform:none}
+ .escena,.lamina,.definicion,.ejercicio,.via{break-inside:avoid}
  .parte,.capitulo{break-before:page}.parte+.capitulo{break-before:auto}.capitulo,.leccion,.parte{margin-top:2.2rem}
  .guion{grid-template-columns:1fr}
  .portada{break-inside:avoid;break-after:page}.tabla{max-width:21rem}
@@ -507,7 +544,8 @@ dialog::backdrop{background:#10131f73}
  .pensar,.prueba-larga li,.tabla-datos tr{break-inside:avoid}
  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
-.lee i{font-family:KaTeX_Math,'Times New Roman',serif;font-size:1.1em}
+.lee i,.mandos button i{font-family:KaTeX_Math,'Times New Roman',serif;font-size:1.1em}
+.lee .s-est{font-size:.95em}
 .leyenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.55rem 1.4rem;margin:1.2rem 0;font-size:1.06rem;line-height:1.4}
 .leyenda>span{display:grid;grid-template-columns:2.4rem minmax(0,1fr);align-items:center;gap:.7rem}
 .leyenda i{height:5px;border-radius:9px;background:var(--c)}

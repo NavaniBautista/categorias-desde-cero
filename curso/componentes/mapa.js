@@ -4,7 +4,7 @@ export const RUTAS=[
  {id:'corta',nombre:'Tengo una tarde',texto:'Lo indispensable: qué es una categoría, qué dice una propiedad universal y por qué importa Yoneda.',paradas:['1.1','2.1','4.1','4.2','4.3','5.2','7.3','9.1','10.1','11.1','13.1','14.1','15.1','15.3']},
  {id:'visual',nombre:'Quiero ver dibujos',texto:'Las figuras que más se disfrutan: cubos, relojes, caminos, toros, pegados y el asociaedro.',paradas:['1.1','2.2','2.3','2.4','3.4','6.2','6.3','8.4','11.5','12.3','14.2','16.1','16.3','16.4']},
  {id:'universales',nombre:'Propiedades universales',texto:'Del objeto terminal al límite, pasando por productos, pullbacks y pushouts.',paradas:['4.2','4.5','7.3','9.3','9.4','10.1','10.2','10.3','10.4','11.1','11.2','11.3','11.4','12.1','12.2','12.3','14.4']},
- {id:'yoneda',nombre:'Voy directo a Yoneda',texto:'El camino más corto al lema, para quien ya sabe componer funciones.',paradas:['4.2','4.3','7.3','9.1','13.1','13.3','13.4','14.1','15.1','15.2','15.3','15.4']}
+ {id:'yoneda',nombre:'Voy directo a Yoneda',texto:'El camino más corto al lema, para quien ya sabe componer funciones.',paradas:['4.2','4.3','7.3','9.1','13.1','13.3','13.4','14.1','15.1','15.2','15.3','15.4','15.5']}
 ];
 export function mapa(resuelta){
  const el=document.getElementById('mapa');if(!el)return ()=>{};

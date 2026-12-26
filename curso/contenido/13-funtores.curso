@@ -97,7 +97,7 @@ Como $F$ es pleno, hay $f\colon x\to y$ con $Ff=u$ y hay $g\colon y\to x$ con $F
 + Son inversas
 $F(g\circ f)=v\circ u=1_{Fx}=F(1_x)$. Las flechas $g\circ f$ y $1_x$ van las dos de $x$ a $x$ y caen en la misma. Como $F$ es fiel, $g\circ f=1_x$. Del otro lado se hace igual.
 >/
-Guarda este resultado. En la lección 15.4 con él se explica por qué ganaste el juego del principio.
+Guarda este resultado. En la lección 15.5 con él se explica por qué ganaste el juego del principio.
 ?? ¿Cuándo es pleno y fiel un funtor entre dos copos? | Cuando $a\le b$ **exactamente** en los casos en que $Fa\le Fb$. Fiel es siempre, porque entre dos objetos hay a lo más una flecha. Ser pleno pide que no aparezcan relaciones nuevas.
 ? $\C$ tiene los objetos 2 y 3 y solo sus identidades. $\D$ es el copo $2\le 3$. ¿Cómo es el funtor que manda el 2 al 2 y el 3 al 3? | Fiel, pero no pleno | Pleno, pero no fiel | Pleno y fiel | 0 | No junta nada, así que es fiel. Pero en $\D$ hay una flecha de 2 a 3 que no viene de ninguna. Es el ejemplo de la lección 8.2 en pequeño. | ¿Hay en $\D$ alguna flecha que nadie alcance?
 

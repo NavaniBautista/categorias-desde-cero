@@ -85,8 +85,9 @@ limites	diagram	diagrama	dibujo	7
 limites	cone	cono	-	10
 limites	limit	límite	-	5,7,10
 limites	colimit	colímite	-	5,7
+representables	placeholder	lugar vacío	-	-
 representables	representable functor	funtor representable	-	4,7
-encaje	Yoneda embedding	encaje de Yoneda	-	7
+encaje	Yoneda embedding	encaje de Yoneda	inmersión de Yoneda	7
 lema	Yoneda lemma	lema de Yoneda	-	4,5,7
 dos-categorias	2-category	2-categoría	-	6,8
 dos-categorias	0-cell, 1-cell, 2-cell	0-celda, 1-celda, 2-celda	-	6

@@ -4,6 +4,7 @@ import {montar} from './figuras.js';
 import {cantar} from './tabla.js';
 import {jugar} from './juega.js';
 import {mapa} from './mapa.js';
+import {lupa} from './lupa.js';
 
 const id=x=>document.getElementById(x),todos=(q,e=document)=>[...e.querySelectorAll(q)];
 const CLAVE='categorias:';
@@ -169,6 +170,6 @@ jugar();
 const figuras=montar(catalogo,almacen);
 pintaMapa=mapa(resuelta);
 cantar({});
-tema();navegacion();ejercicios();avance();
+tema();navegacion();ejercicios();avance();lupa();
 const llegada=location.hash;lleva();pide();
 document.fonts.ready.then(()=>{pide();if(llegada&&location.hash===llegada&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')lleva()});

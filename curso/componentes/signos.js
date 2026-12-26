@@ -1,16 +1,25 @@
-// Qué clase de cosa es cada signo. De aquí salen el color de las fórmulas y lo que se lee al tocar un signo.
+// Qué clase de cosa es cada signo. De aquí salen el color de las fórmulas y lo que se lee al señalar un signo.
 // En contenido/, un renglón que empieza con «$ » reparte las letras de un capítulo o de una lección:
 //   $ objetos a b c | primera f | segunda g | tercera h | única k | funtores F G | transformaciones α | sin color x y
 export const CLASES={
  objetos:['s-obj','un objeto'],
- primera:['s-mor','un morfismo'],segunda:['s-mor2','un morfismo, el segundo de los que se siguen'],tercera:['s-mor3','un morfismo, el tercero de los que se siguen'],
- 'única':['s-una','la única flecha que existe'],
+ primera:['s-mor','un morfismo'],segunda:['s-mor2','un morfismo'],tercera:['s-mor3','un morfismo'],
+ 'única':['s-una','el único morfismo que existe'],
  funtores:['s-fun','un funtor'],
- transformaciones:['s-nat','una transformación natural'],segundas:['s-nat2','una transformación natural, la segunda'],
+ transformaciones:['s-nat','una transformación natural'],segundas:['s-nat2','una transformación natural'],
  'sin color':['','']
 };
-export const NOMBRES={...Object.fromEntries(Object.values(CLASES).filter(c=>c[0])),
- 's-cat':'una categoría','s-nom':'una categoría con nombre propio','s-yon':'el corazón, el funtor de Yoneda','s-est':'un lugar vacío. Ahí va un objeto cualquiera','s-fle':'una flecha','s-idn':'una identidad, el morfismo que no hace nada','s-ntr':'una transformación natural','s-hom':'el conjunto de los morfismos de uno a otro'};
+const NOMBRES={...Object.fromEntries(Object.values(CLASES).filter(c=>c[0])),
+ 's-cat':'una categoría','s-nom':'una categoría con nombre propio','s-yon':'el funtor de Yoneda','s-est':'un lugar vacío, para cualquiera',
+ 's-fle':'una flecha, va de uno hacia otro','s-idn':'una identidad, no mueve nada','s-ntr':'una transformación natural entre dos funtores','s-hom':'el conjunto de los morfismos'};
+const PROPIAS={Set:'los conjuntos y sus funciones',Mnd:'los monoides y sus homomorfismos',Grp:'los grupos y sus homomorfismos',Pst:'los copos y las funciones que respetan el orden',Top:'los espacios y las funciones continuas',Cat:'las categorías pequeñas y sus funtores',CAT:'todas las categorías y sus funtores',Mat:'los números naturales y las matrices'};
+// Lo que se lee al señalar un signo. De las clases que lleve, manda la más precisa, que en la lista está más abajo.
+export function nombreDe(clases,texto=''){
+ const k=Object.keys(NOMBRES).filter(c=>clases.contains(c)).at(-1);if(!k)return '';
+ const op=/op$/.test(texto);
+ if(k==='s-nom')return (PROPIAS[texto.replace(/op$/,'').trim()]||NOMBRES[k])+(op?', con las flechas al revés':'');
+ return k==='s-cat'&&op?'la categoría opuesta, con las flechas al revés':NOMBRES[k];
+}
 
 // «objetos a b | primera f» a {a:'s-obj', b:'s-obj', f:'s-mor'}. Las letras de antes se conservan si no se vuelven a nombrar.
 export function reparto(renglon,antes={}){
