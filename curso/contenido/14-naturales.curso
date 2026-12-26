@@ -1,20 +1,21 @@
 # naturales | 14 | Transformaciones naturales | Transformaciones | Z | Una flecha entre dos funtores es una manera de pasar de una traducción a otra sin favorecer a nadie. Con ella los funtores forman una categoría, y los productos y los pullbacks resultan ser una sola idea.
+$ objetos a i v x y A | primera f | funtores F G J K D | transformaciones α γ | segundas β δ
 ~ Las categorías se inventaron para hablar de esto. En 1945, Samuel Eilenberg y Saunders Mac Lane querían decir con precisión que ciertas construcciones son **naturales**, que no dependen de una elección arbitraria. Para definir eso necesitaron funtores, y para definir funtores necesitaron categorías.
 
 ## naturalidad | Un método que no mira | Naturalidad | 22
 Toma una lista y voltéala. El método es el mismo con números, con nombres o con fotos, porque solo cambia lugares y nunca se fija en lo que hay en ellos. Ordenar de menor a mayor es distinto. Para ordenar **hay que mirar**.
 Una prueba separa a los dos métodos. Cambia cada cosa de la lista por otra, antes o después de aplicar el método. Si el método no mira, da lo mismo cuándo lo hagas.
-% natural | Antes o después | Hacia la derecha se aplica el método $\T\alpha$. Hacia abajo se le aplica $\X f$ a cada número. | ¿Qué métodos no se fijan en el contenido?
-- Por arriba | $\T\alpha$ voltea la lista y luego $\X f$ duplica cada número. Sale 4, 8, 2, 6. | Empezamos con la lista tres, uno, cuatro, dos. Por arriba, primero se voltea, y después se duplica cada número. Queda cuatro, ocho, dos, seis.
+% natural | Antes o después | Hacia la derecha se aplica el método $\alpha$. Hacia abajo se le aplica $f$ a cada número. | ¿Qué métodos no se fijan en el contenido?
+- Por arriba | $\alpha$ voltea la lista y luego $f$ duplica cada número. Sale 4, 8, 2, 6. | Empezamos con la lista tres, uno, cuatro, dos. Por arriba, primero se voltea, y después se duplica cada número. Queda cuatro, ocho, dos, seis.
 - Por abajo | Primero se duplica y luego se voltea. Sale la misma lista. | Por abajo, primero se duplica cada número, y después se voltea. Queda la misma lista. Da igual cuándo se voltea, porque voltear no se fija en los números.
-- Otro método | Ahora $\T\alpha$ se queda con los dos primeros. Tampoco mira qué números son, así que también coincide. | Otro método. Quedarse con los dos primeros. Tampoco se fija en qué números son, solo en el lugar que ocupan. Los dos caminos vuelven a coincidir.
-- Uno que sí mira | Ordenar compara los números. Con duplicar coincide, porque el mayor sigue siendo el mayor. Falta probar con otra $\X f$. | Ordenar sí se fija, porque compara los números. Si solo duplicas, coincide, porque el mayor sigue siendo el mayor. Pero hay que probar con todas las funciones. Busca una que lo eche a perder.
-+ Encuentra el método que no es natural y una $\X f$ que lo demuestre. | Ordenar, con restar de 9. Lo que era menor se vuelve mayor. Un solo cuadrado que falle basta para descartarlo.
-Aquí hay un funtor escondido. Es el que manda a cada conjunto $A$ al conjunto de las listas con elementos de $A$, y a cada función $\X f$ a la que la aplica en todos los lugares. Voltear es una función de las listas de $A$ en las listas de $A$, y hay **una para cada conjunto** $A$.
-@ Transformación natural. | Dados dos funtores $F,G\colon\C\to\D$, una **transformación natural** $\T\alpha\colon F\Rightarrow G$ consta de
-- Datos | una flecha $\T{\alpha_x}\colon Fx\to Gx$ de $\D$ por cada objeto $x$ de $\C$. Son sus **componentes**.
-- Propiedad | por cada flecha $\X f\colon x\to y$ de $\C$ conmuta el **cuadrado de naturalidad**. // = \X{Gf}\circ\T{\alpha_x}=\T{\alpha_y}\circ\X{Ff}
-^ El cuadrado de naturalidad. Hacia la derecha van las componentes de alfa y hacia abajo, las imágenes de f | A:Fx 0 0, B:Gx 1.3 0, D:Fy 0 1, E:Gy 1.3 1 | A>B α_x T, D>E α_y T o, A>D Ff X o, B>E Gf X
+- Otro método | Ahora $\alpha$ se queda con los dos primeros. Tampoco mira qué números son, así que también coincide. | Otro método. Quedarse con los dos primeros. Tampoco se fija en qué números son, solo en el lugar que ocupan. Los dos caminos vuelven a coincidir.
+- Uno que sí mira | Ordenar compara los números. Con duplicar coincide, porque el mayor sigue siendo el mayor. Falta probar con otra $f$. | Ordenar sí se fija, porque compara los números. Si solo duplicas, coincide, porque el mayor sigue siendo el mayor. Pero hay que probar con todas las funciones. Busca una que lo eche a perder.
++ Encuentra el método que no es natural y una $f$ que lo demuestre. | Ordenar, con restar de 9. Lo que era menor se vuelve mayor. Un solo cuadrado que falle basta para descartarlo.
+Aquí hay un funtor escondido. Es el que manda a cada conjunto $A$ al conjunto de las listas con elementos de $A$, y a cada función $f$ a la que la aplica en todos los lugares. Voltear es una función de las listas de $A$ en las listas de $A$, y hay **una para cada conjunto** $A$.
+@ Transformación natural. | Dados dos funtores $F,G\colon\C\to\D$, una **transformación natural** $\alpha\colon F\nat G$ consta de
+- Datos | una flecha $\alpha_x\colon Fx\to Gx$ de $\D$ por cada objeto $x$ de $\C$. Son sus **componentes**.
+- Propiedad | por cada flecha $f\colon x\to y$ de $\C$ conmuta el **cuadrado de naturalidad**. // = Gf\circ\alpha_x=\alpha_y\circ Ff
+^ El cuadrado de naturalidad. Hacia la derecha van las componentes de alfa y hacia abajo, las imágenes de f | A:Fx 0 0, B:Gx 1.3 0, D:Fy 0 1, E:Gy 1.3 1 | A>B α_x, D>E α_y o, A>D Ff o, B>E Gf
 @/
 La ecuación cabe en un renglón y dice mucho. No pide que las componentes se parezcan entre ellas. Pide que se lleven bien **con todas las flechas**. Por un lado se transforma y luego se viaja, por el otro se viaja y luego se transforma, y los dos caminos llegan a lo mismo.
 | Método | ¿Es natural? | Motivo |
@@ -37,7 +38,7 @@ Un funtor $F\colon\C\to\D$ se puede ver como un **dibujo** de $\C$ hecho dentro 
 - Deslizar | La transformación completa desliza un dibujo hasta el otro. | Con todo eso, la transformación natural desliza un dibujo completo hasta el otro, sin romper nada.
 + Revisa el quinto cuadrado cuando $\C$ es un cuadrado que conmuta. | $\C$ tiene cuatro lados y una diagonal, así que son cinco. El de la diagonal sale gratis, porque la diagonal es una compuesta.
 @ Categoría de funtores. | Dadas dos categorías $\C$ y $\D$, la categoría $[\C,\D]$ tiene
-- Datos | como objetos, los funtores de $\C$ a $\D$, y como flechas de $F$ a $G$, las transformaciones naturales $F\Rightarrow G$.
+- Datos | como objetos, los funtores de $\C$ a $\D$, y como flechas de $F$ a $G$, las transformaciones naturales $F\nat G$.
 - Estructura | la composición se hace componente por componente, $(\beta\circ\alpha)_x=\beta_x\circ\alpha_x$. La identidad de $F$ tiene en cada $x$ la identidad de $Fx$.
 - Propiedades | se heredan de $\D$, una componente a la vez.
 @/
@@ -67,18 +68,18 @@ Ya se puede leer completa la definición de la lección 13.5. $GF\cong 1_{\C}$ q
 ## intercambio | Pegar en dos direcciones | Dos composiciones | 22
 Las transformaciones naturales se juntan de dos maneras. Una **debajo de otra**, cuando la primera termina en el funtor donde empieza la segunda. Y una **junto a otra**, cuando los funtores se pueden encadenar. La primera se llama composición vertical y la segunda, horizontal[@6,13].
 % intercambio | Cuatro piezas | Arriba y abajo se componen en vertical. Izquierda y derecha, en horizontal. | ¿Importa qué se pega primero?
-- Cuatro transformaciones | $\X\alpha$ y $\T\beta$ están de un lado. $\Y\gamma$ y $\S\delta$, del otro. | Cuatro transformaciones. Del lado izquierdo están alfa y beta, y del derecho, gama y delta.
+- Cuatro transformaciones | $\alpha$ y $\beta$ están de un lado. $\gamma$ y $\delta$, del otro. | Cuatro transformaciones. Del lado izquierdo están alfa y beta, y del derecho, gama y delta.
 - Primero en vertical | De cada lado se pega la de arriba con la de abajo. Quedan dos piezas, $\beta\circ\alpha$ y $\delta\circ\gamma$. | Primero peguemos en vertical. De cada lado, la de arriba con la de abajo. Quedan dos piezas.
 - Luego en horizontal | Las dos piezas se ponen una junto a la otra y la figura se cierra. | Después, en horizontal. Las dos piezas se ponen una junto a la otra, y la figura se cierra.
 - En el otro orden | Primero las de arriba entre sí y las de abajo entre sí. Luego, un renglón debajo del otro. La figura es la misma. | Ahora en el otro orden. Primero las dos de arriba entre sí, y las dos de abajo entre sí. Luego se pega un renglón debajo del otro. El resultado es la misma figura.
 + Pega primero las de la izquierda con las de la derecha, hasta que la figura quede cerrada. | El resultado no guarda memoria del orden en que se pegó.
-@ Ley de intercambio. | Sean $\X\alpha$ y $\T\beta$ transformaciones entre funtores de $\C$ a $\D$, y sean $\Y\gamma$ y $\S\delta$ transformaciones entre funtores de $\D$ a $\E$. Si se pueden pegar como en la figura, entonces
-= (\S\delta\circ\Y\gamma)*(\T\beta\circ\X\alpha)=(\S\delta*\T\beta)\circ(\Y\gamma*\X\alpha)
+@ Ley de intercambio. | Sean $\alpha$ y $\beta$ transformaciones entre funtores de $\C$ a $\D$, y sean $\gamma$ y $\delta$ transformaciones entre funtores de $\D$ a $\E$. Si se pueden pegar como en la figura, entonces
+= (\delta\circ\gamma)*(\beta\circ\alpha)=(\delta*\beta)\circ(\gamma*\alpha)
 @/
-La vertical se hace componente por componente. La horizontal pide un poco más de cuidado. Si $\X\alpha\colon F\Rightarrow G$ y $\Y\gamma\colon J\Rightarrow K$, hay que ir de $JFx$ a $KGx$, y para eso hay dos caminos.
-^ Un cuadrado de JFx a KGx. Hacia la derecha van las componentes de gama y hacia abajo, las imágenes de la componente de alfa | A:JFx 0 0, B:KFx 1.5 0, D:JGx 0 1, E:KGx 1.5 1 | A>B γ_{Fx} Y, D>E γ_{Gx} Y o, A>D J(α_x) X o, B>E K(α_x) X
+La vertical se hace componente por componente. La horizontal pide un poco más de cuidado. Si $\alpha\colon F\nat G$ y $\gamma\colon J\nat K$, hay que ir de $JFx$ a $KGx$, y para eso hay dos caminos.
+^ Un cuadrado de JFx a KGx. Hacia la derecha van las componentes de gama y hacia abajo, las imágenes de la componente de alfa | A:JFx 0 0, B:KFx 1.5 0, D:JGx 0 1, E:KGx 1.5 1 | A>B γ_{Fx}, D>E γ_{Gx} o, A>D J(α_x) o, B>E K(α_x)
 = (\gamma*\alpha)_x=K(\alpha_x)\circ\gamma_{Fx}=\gamma_{Gx}\circ J(\alpha_x)
-Los dos dan lo mismo por la naturalidad de $\Y\gamma$, aplicada a la flecha $\X{\alpha_x}$. La definición no tuvo que escoger.
+Los dos dan lo mismo por la naturalidad de $\gamma$, aplicada a la flecha $\alpha_x$. La definición no tuvo que escoger.
 Parece una curiosidad sobre dibujos. En realidad dice que **los dibujos sirven**. Se pueden pegar muchas piezas en un plano sin aclarar en qué orden se pegaron, igual que la asociatividad permite escribir varias flechas seguidas sin paréntesis.
 ?? ¿Dónde has visto otra ley de intercambio? | En cualquier tabla de números con totales. Se suman los renglones y luego esos totales, o se suman las columnas y luego esos otros totales. El gran total coincide, porque $(a+b)+(c+d)=(a+c)+(b+d)$.
 ? Hay seis transformaciones pegadas en 2 renglones y 3 columnas. ¿Qué garantiza que el resultado no dependa del orden en que se peguen? | Que se puedan cambiar de lugar | La asociatividad en cada dirección y la ley de intercambio | Que todas sean isomorfismos | 1 | La asociatividad permite agrupar como sea dentro de un renglón o de una columna, y el intercambio permite pasar de renglones a columnas. Ninguna de las dos deja mover una pieza a otro lugar. | ¿Qué regla habla de cada dirección por separado y cuál habla de las dos a la vez?
@@ -93,9 +94,9 @@ Terminal, producto, pullback. Las tres definiciones se parecen demasiado. Siempr
 - Nada que mirar | Con la forma vacía no se pide nada, así que cualquier número es un cono. El 6 lo es, pero no es el mejor. | ¿Y si no hay nada que mirar? Entonces no se pide nada, y cualquier número es un cono. El seis también. Pero no es el mejor. ¿Cuál será?
 + Con la forma vacía, encuentra el límite. | El 60. Si no se pide nada, todos participan, y gana aquel al que llegan todos. El objeto terminal es el límite de un dibujo vacío.
 @ Cono y límite. | Sea $\I$ una categoría pequeña, que será la **forma**. Un **dibujo** de forma $\I$, o diagrama, es un funtor $D\colon\I\to\C$.
-- Cono | un objeto $v$ con una flecha $\T{\alpha_i}\colon v\to Di$ por cada $i$ de $\I$, de modo que todos los triángulos conmutan. Es decir, una transformación natural $\T\alpha\colon\Delta_v\Rightarrow D$, donde $\Delta_v\colon\I\to\C$ es el funtor constante, el que manda todo a $v$.
+- Cono | un objeto $v$ con una flecha $\alpha_i\colon v\to Di$ por cada $i$ de $\I$, de modo que todos los triángulos conmutan. Es decir, una transformación natural $\alpha\colon\Delta_v\nat D$, donde $\Delta_v\colon\I\to\C$ es el funtor constante, el que manda todo a $v$.
 - Límite | un cono por el que pasan todos los demás, cada uno de **una única** manera.
-^ Desde v se mira el dibujo completo con una flecha hacia cada Di. Cualquier otro cono x llega a v con una única flecha | x 1.1 -.85, v 1.1 0 S, i:Di 0 1, j:Dj 2.2 1 | x>v . S -, v>i α_i T o, v>j α_j T, i>j . , x>i . c-34, x>j . c34
+^ Desde v se mira el dibujo completo con una flecha hacia cada Di. Cualquier otro cono x llega a v con una única flecha | x 1.1 -.85, v 1.1 0, i:Di 0 1, j:Dj 2.2 1 | x>v . -, v>i α_i o, v>j α_j, i>j . , x>i . c-34, x>j . c34
 @/
 Si se voltean todas las flechas, los conos salen del dibujo en lugar de llegar a él. El mejor se llama **colímite**[@5,7]. Y así, cambiando solo la forma, aparecen las seis construcciones de la tercera parte.
 | La forma $\I$ | Límite | Con las flechas al revés, colímite |

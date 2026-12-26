@@ -1,4 +1,5 @@
 # conjuntos | 7 | Conjuntos y funciones | Conjuntos | Z | La categoría más famosa. Sus objetos son bolsas de cosas y sus flechas son funciones. Casi todo lo que sigue nació de mirarla con cuidado.
+$ objetos A B C | primera f | segunda g | tercera h
 ~ Hasta ahora los objetos no tenían nada por dentro. Un **conjunto** sí lo tiene. Es una bolsa con elementos. Conviene verla primero de cerca y después alejarse hasta que cada bolsa sea otra vez un punto.
 
 ## funcion | Cada quien apunta a uno | Funciones | 12
@@ -38,18 +39,18 @@ Estas definiciones se asoman **dentro** de las bolsas. Hablan de elementos. En e
 
 ## set | La categoría de los conjuntos | $\mathbf{Set}$ | 12 y 13
 Dos funciones se componen como siempre, primero una y luego la otra. La identidad deja a cada elemento donde está. Con eso, los conjuntos y las funciones forman una categoría. Se llama $\Set$.
-Una vez que está armada, aparecen preguntas que se hacen con flechas. Por ejemplo, si ya tienes $\X f$ y $\T h$, ¿existe una $\Y g$ que **cierre el triángulo**?
-% cierra | Cerrar el triángulo | El color de cada elemento de $A$ dice a dónde lo manda $\T h$, al sol o a la luna. Pulsa los elementos de $B$ para cambiar $\Y g$. | ¿Siempre se puede encontrar una $\Y g$ que haga conmutar el triángulo?
-- Dos cosas fijas | $\X f$ ya está decidida. Y el color de cada letra dice a dónde la manda $\T h$. Las doradas van al sol y las otras, a la luna. | Hay dos cosas que no se mueven. La flecha azul, efe, ya está decidida. Y el color de cada letra dice a dónde la manda la flecha hache. Las doradas van al sol, y las otras, a la luna.
-- Una $\Y g$ cualquiera | $\Y g$ decide a dónde va cada número. Con esta, ninguna letra llega a donde debe. La $a$ debía ir al sol y termina en la luna. | La flecha ge decide a dónde va cada número. Con esta, ninguna letra llega a donde debe. La a, por ejemplo, tenía que ir al sol. Pasa por el uno y termina en la luna.
-- Elegida con cuidado | Cada número toma el color de las letras que le llegan. Ahora $\Y g\circ\X f=\T h$ y el triángulo conmuta. | Vamos a elegirla con cuidado. Cada número toma el color de las letras que le llegan. Ahora todas llegan a donde deben, y el triángulo conmuta.
+Una vez que está armada, aparecen preguntas que se hacen con flechas. Por ejemplo, si ya tienes $f$ y $h$, ¿existe una $g$ que **cierre el triángulo**?
+% cierra | Cerrar el triángulo | El color de cada elemento de $A$ dice a dónde lo manda $h$, al sol o a la luna. Pulsa los elementos de $B$ para cambiar $g$. | ¿Siempre se puede encontrar una $g$ que haga conmutar el triángulo?
+- Dos cosas fijas | $f$ ya está decidida. Y el color de cada letra dice a dónde la manda $h$. Las doradas van al sol y las otras, a la luna. | Hay dos cosas que no se mueven. La flecha azul, efe, ya está decidida. Y el color de cada letra dice a dónde la manda la flecha hache. Las doradas van al sol, y las otras, a la luna.
+- Una $g$ cualquiera | $g$ decide a dónde va cada número. Con esta, ninguna letra llega a donde debe. La $a$ debía ir al sol y termina en la luna. | La flecha ge decide a dónde va cada número. Con esta, ninguna letra llega a donde debe. La a, por ejemplo, tenía que ir al sol. Pasa por el uno y termina en la luna.
+- Elegida con cuidado | Cada número toma el color de las letras que le llegan. Ahora $g\circ f=h$ y el triángulo conmuta. | Vamos a elegirla con cuidado. Cada número toma el color de las letras que le llegan. Ahora todas llegan a donde deben, y el triángulo conmuta.
 - Una libertad | Al 3 no le llega ninguna letra, así que puede ir al sol o a la luna. Hay dos soluciones. | Al tres no le llega ninguna letra, así que puede ir al sol o a la luna. Las dos opciones sirven. La solución existe, pero no es única.
-- Un caso imposible | Con esta otra $\T h$, la $a$ va al sol y la $b$, a la luna. Pero $\X f$ ya las juntó en el 1, y ninguna $\Y g$ las puede separar. | Con esta otra hache, la a debe ir al sol, y la be, a la luna. Pero la flecha azul ya las juntó en el uno, y nada de lo que venga después las puede separar. No hay solución.
+- Un caso imposible | Con esta otra $h$, la $a$ va al sol y la $b$, a la luna. Pero $f$ ya las juntó en el 1, y ninguna $g$ las puede separar. | Con esta otra hache, la a debe ir al sol, y la be, a la luna. Pero la flecha azul ya las juntó en el uno, y nada de lo que venga después las puede separar. No hay solución.
 + Haz que el triángulo conmute y que el 3 vaya a la luna. | El color del 3 no afecta. Por eso la solución existe, pero no es única.
-En esa figura ya está el resto del curso en miniatura. La pregunta de si existe una flecha y la pregunta de si es la única se van a repetir una y otra vez. **Lo que $\X f$ junta, ya no se puede separar. Lo que $\X f$ no toca, queda libre.**
+En esa figura ya está el resto del curso en miniatura. La pregunta de si existe una flecha y la pregunta de si es la única se van a repetir una y otra vez. **Lo que $f$ junta, ya no se puede separar. Lo que $f$ no toca, queda libre.**
 @ La categoría $\Set$. | Con la receta del capítulo 4,
 - Datos | los objetos son los conjuntos y $\Set(A,B)$ es el conjunto de las funciones de $A$ a $B$.
-- Estructura | $\P{1_A}(a)=a$ y $(\R{g\circ f})(a)=\Y g(\X f(a))$.
+- Estructura | $1_A(a)=a$ y $(g\circ f)(a)=g(f(a))$.
 - Propiedades | se cumplen porque, elemento por elemento, los dos lados dan lo mismo.
 @/
 > Por qué es asociativa

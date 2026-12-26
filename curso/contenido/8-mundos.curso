@@ -2,25 +2,27 @@
 ~ Un monoide es una categoría chiquita. Pero también se pueden juntar **todos** los monoides y hacer con ellos una categoría enorme, donde cada monoide es un simple punto. Así se arman los grandes mundos de las matemáticas.
 
 ## homomorfismos | Contar respetando | $\mathbf{Mnd}$ y $\mathbf{Grp}$ | 13
+$ objetos M N | primera φ
 Si los objetos son monoides, ¿cuáles deben ser las flechas? No basta con una función cualquiera entre sus elementos. Queremos las que **respetan** la operación. Dicho de otro modo, da lo mismo combinar primero y traducir después que traducir primero y combinar después.
 La figura usa el monoide de las palabras y el de los números con la suma. La traducción es contar algo en cada palabra.
 % homomorfismo | Juntar y contar, o contar y sumar | Por arriba se pegan las palabras y luego se cuenta. Por abajo se cuenta cada una y luego se suma. | ¿Qué maneras de contar respetan la operación?
-- Por arriba | Se juntan «ola» y «mar». Luego $\Z\varphi$ cuenta las letras del resultado, que son 6. | El camino de arriba. Primero se juntan las palabras ola y mar. Después, la flecha fi cuenta las letras del resultado. Son seis.
-- Por abajo | Primero $\Z\varphi$ cuenta las letras de cada palabra, 3 y 3. Luego se suman, y también da 6. | El camino de abajo. Primero se cuentan las letras de cada palabra, tres y tres. Después se suman. También son seis. Los dos caminos dan lo mismo.
+- Por arriba | Se juntan «ola» y «mar». Luego $\varphi$ cuenta las letras del resultado, que son 6. | El camino de arriba. Primero se juntan las palabras ola y mar. Después, la flecha fi cuenta las letras del resultado. Son seis.
+- Por abajo | Primero $\varphi$ cuenta las letras de cada palabra, 3 y 3. Luego se suman, y también da 6. | El camino de abajo. Primero se cuentan las letras de cada palabra, tres y tres. Después se suman. También son seis. Los dos caminos dan lo mismo.
 - Contar solo las aes | También funciona. Cada a se cuenta una sola vez, esté en la palabra que esté. | ¿Y si solo contamos las letras a? También funciona. Hay una en ola y otra en mar, y dos en la palabra completa. Cada una se cuenta una sola vez.
 - Con otras palabras | «Casa» tiene dos aes y «sal», una. Juntas tienen tres. Con cualquier pareja, el cuadrado conmuta. | Con otras palabras pasa igual. Casa tiene dos, sal tiene una, y juntas tienen tres. El cuadrado conmuta con cualquier pareja. Por eso decimos que contar así respeta la operación.
 + Una de las tres maneras de contar no respeta la operación. Encuéntrala y muestra dos palabras que lo prueben. | Contar letras **distintas** falla en cuanto las dos palabras comparten alguna. Basta con un ejemplo para descartarla.
-@ Homomorfismo de monoides. | Una función $\X\varphi\colon M\to N$ que cumple
+@ Homomorfismo de monoides. | Una función $\varphi\colon M\to N$ que cumple
 = \varphi(a\circ b)=\varphi(a)\circ\varphi(b)\qquad\text{y}\qquad\varphi(1)=1
 La operación de la izquierda es la de $M$ y la de la derecha, la de $N$.
 @/
 Los monoides con sus homomorfismos forman la categoría $\Mnd$. Los grupos con los suyos forman $\Grp$. Para los grupos no hay que pedir nada más, porque los inversos se respetan solos. Si $a\circ a^{-1}=1$, entonces $\varphi(a)\circ\varphi(a^{-1})=1$, y eso obliga a que $\varphi(a^{-1})$ sea el inverso de $\varphi(a)$.
 ! La forma de la idea | Una ecuación como $\varphi(a\circ b)=\varphi(a)\circ\varphi(b)$ es un cuadrado que conmuta. Cuando veas una igualdad donde dos operaciones cambian de orden, busca el cuadrado.
-^ Un cuadrado. Hacia la derecha se combina y hacia abajo se traduce. La pareja a, b llega al mismo elemento por los dos caminos | A:(a,b) 0 0, B:a∘b 1.7 0, D:(φ(a),φ(b)) 0 1, E:φ(a∘b) 1.7 1 | A>B {combinar} . mapsto, D>E {combinar} . o mapsto, A>D φ X o mapsto, B>E φ X mapsto
+^ Un cuadrado. Hacia la derecha se combina y hacia abajo se traduce. La pareja a, b llega al mismo elemento por los dos caminos | A:(a,b) 0 0, B:a∘b 1.7 0, D:(φ(a),φ(b)) 0 1, E:φ(a∘b) 1.7 1 | A>B {combinar} . mapsto, D>E {combinar} . o mapsto, A>D φ o mapsto, B>E φ mapsto
 ?? Duplicar, $\varphi(n)=2n$, ¿es un homomorfismo de los enteros con la suma en sí mismos? ¿Y sumar 1? | Duplicar sí, porque $2(a+b)=2a+2b$. Sumar 1 no. Para empezar, manda el 0 al 1, y la identidad debería ir a la identidad.
 ? El logaritmo cumple $\log(xy)=\log x+\log y$. ¿Qué dice eso en este lenguaje? | Que es un homomorfismo de los positivos con la multiplicación a los reales con la suma | Que es un homomorfismo de los reales con la suma en sí mismos | Que no es un homomorfismo porque las operaciones son distintas | 0 | En el dominio la operación es multiplicar y en el contradominio es sumar. El homomorfismo traduce una en la otra. Por eso las reglas de cálculo antiguas multiplicaban sumando distancias. | ¿Qué operación hay dentro del logaritmo y cuál hay afuera?
 
 ## monotonas | Respetar el orden | $\mathbf{Pst}$ | 13
+$ objetos A B | primera f
 Ahora los objetos son copos, los conjuntos parcialmente ordenados del capítulo 5. La estructura que hay que respetar es el orden. Si $a\le b$, sus imágenes deben cumplir $f(a)\le f(b)$. En el dibujo, **ninguna flecha puede acabar de cabeza**.
 % monotona | Que nadie quede de cabeza | En $A$ hay dos elementos abajo que no se comparan. En $B$, los tres están en fila. | ¿Qué funciones respetan el orden?
 - Una que respeta | $a$ y $b$ van al 1 y $c$ va al 2. Las dos flechas de $A$ siguen apuntando hacia arriba. | Esta función manda la a y la be al uno, y la ce al dos. Las dos flechas que subían en la bolsa azul siguen subiendo en la rosa. Respeta el orden.
@@ -36,6 +38,7 @@ El reto esconde una sorpresa. Encontraste una función biyectiva que respeta el 
 ? ¿Cuál de estas funciones de los enteros en los enteros respeta el orden $\le$? | $f(x)=-x$ | $f(x)=x^2$ | $f(x)=x+3$ | 2 | Si $a\le b$, entonces $a+3\le b+3$. Cambiar de signo voltea el orden, y elevar al cuadrado manda −2 y 1 a 4 y 1. | Prueba con $a=-2$ y $b=1$ en cada una.
 
 ## continuas | Sin romper nada | $\mathbf{Top}$ | 13
+$ objetos X Y | primera f
 Los objetos son ahora los **espacios**, como una recta, una esfera o una dona. Las flechas son las funciones **continuas**, las que no rompen nada. Decir «que no rompe» con precisión costó siglos. La respuesta moderna mira la función al revés.
 Se escoge una ventana abierta en el lugar de llegada y se pregunta qué puntos caen en ella. Si la función no brinca, esos puntos forman un tramo abierto, sin orillas de golpe.
 % continua | La ventana que delata el brinco | La ventana verde está en el eje vertical. Abajo se marca de dónde vienen los puntos que caen en ella. | ¿Cómo se nota un brinco mirando hacia atrás?
@@ -55,18 +58,19 @@ Los espacios topológicos con las funciones continuas forman la categoría $\Top
 ? Una función continua va de un segmento a un conjunto de dos puntos separados. ¿Qué puede ser? | Cualquier función | Solo una función constante | No hay ninguna | 1 | Si alcanzara los dos puntos, en algún lugar tendría que brincar de uno al otro. El segmento es de una pieza y no se puede partir. | ¿Puedes ir de un punto al otro sin brincar?
 
 ## matrices | Cuando las flechas son matrices | Matrices | 13
-Para cerrar, un mundo distinto. Los objetos son **números**, 1, 2, 3 y los que siguen. Las flechas no son funciones ni caminos. Son **matrices**, tablas de números. Una flecha $\X F\colon m\to n$ es una matriz con $n$ renglones y $m$ columnas.
+$ objetos m n | primera F | segunda G
+Para cerrar, un mundo distinto. Los objetos son **números**, 1, 2, 3 y los que siguen. Las flechas no son funciones ni caminos. Son **matrices**, tablas de números. Una flecha $F\colon m\to n$ es una matriz con $n$ renglones y $m$ columnas.
 ¿Y la composición? Es el producto de matrices, esa regla de renglón por columna que parece caprichosa. Con una red de carreteras se entiende de dónde sale.
 % matrices | Contar rutas con escalas | A la izquierda hay salidas, en medio escalas y a la derecha llegadas. Cada matriz dice cuántos caminos hay entre dos lugares. | ¿Cuántas rutas hay de una salida a una llegada?
 - Dos tramos de carretera | De las salidas a las escalas hay varios caminos. De las escalas a las llegadas, también. | A la izquierda están las salidas, en medio las escalas y a la derecha las llegadas. En cada tramo hay varios caminos.
-- Cada tramo, una tabla | La columna dice de dónde sales y el renglón, a dónde llegas. El número cuenta los caminos. $\X F$ es el primer tramo y $\Y G$, el segundo. | Cada tramo se escribe como una tabla de números. La columna dice de dónde sales, y el renglón, a dónde llegas. El número cuenta los caminos. La azul es el primer tramo, y la rosa, el segundo.
+- Cada tramo, una tabla | La columna dice de dónde sales y el renglón, a dónde llegas. El número cuenta los caminos. $F$ es el primer tramo y $G$, el segundo. | Cada tramo se escribe como una tabla de números. La columna dice de dónde sales, y el renglón, a dónde llegas. El número cuenta los caminos. La azul es el primer tramo, y la rosa, el segundo.
 - Las rutas completas | De la salida 1 a la llegada 1 hay tres escalas posibles. En cada una se multiplican los caminos de los dos tramos, y al final se suma. Son 5 rutas. | ¿Cuántas rutas hay de la salida uno a la llegada uno? En cada escala multiplicas los caminos del primer tramo por los del segundo. Luego sumas las tres escalas. Uno, más cuatro, más cero. Son cinco.
-- Desde la otra salida | Cambia la columna de $\X F$ que se usa. El renglón de $\Y G$ sigue igual. Son 4 rutas. | Si partes de la otra salida, cambia la columna azul que se usa. El renglón rosa es el mismo. Ahora son cuatro rutas.
-- Hacia la otra llegada | Ahora cambia el renglón. Cada casilla de $\R{G\circ F}$ es un renglón de $\Y G$ por una columna de $\X F$. | Y si vas a la otra llegada, cambia el renglón rosa. Cada casilla de la tabla morada se obtiene así, un renglón por una columna. Esa es la regla para multiplicar matrices.
+- Desde la otra salida | Cambia la columna de $F$ que se usa. El renglón de $G$ sigue igual. Son 4 rutas. | Si partes de la otra salida, cambia la columna azul que se usa. El renglón rosa es el mismo. Ahora son cuatro rutas.
+- Hacia la otra llegada | Ahora cambia el renglón. Cada casilla de $G\circ F$ es un renglón de $G$ por una columna de $F$. | Y si vas a la otra llegada, cambia el renglón rosa. Cada casilla de la tabla morada se obtiene así, un renglón por una columna. Esa es la regla para multiplicar matrices.
 + Haz que de alguna salida a alguna llegada haya exactamente 7 rutas. | Hay varias maneras. En cada escala se multiplica y luego se suman las tres.
 @ La categoría $\Mat$. | Con la receta de siempre,
 - Datos | los objetos son los números naturales, y $\Mat(m,n)$ son las matrices de $n$ renglones y $m$ columnas.
-- Estructura | la composición es el producto de matrices, y $\P{1_n}$ es la matriz con unos en la diagonal y ceros en lo demás.
+- Estructura | la composición es el producto de matrices, y $1_n$ es la matriz con unos en la diagonal y ceros en lo demás.
 - Propiedades | el producto es asociativo, porque de las dos maneras se cuentan las mismas rutas con dos escalas.
 @/
 Fíjate en lo que se ganó. Que el producto de matrices sea asociativo se demuestra en los libros con tres sumatorias. Aquí se ve sin cuentas. Una ruta con dos escalas es la misma ruta, sin importar en qué orden la planees.

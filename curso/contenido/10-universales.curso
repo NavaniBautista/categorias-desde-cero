@@ -1,4 +1,5 @@
 # universales | 10 | Los que están en un extremo | Extremos | X | Un objeto puede quedar descrito por completo diciendo cómo le llegan las flechas de todos los demás. Es la idea más poderosa del curso.
+$ objetos a b c d x A B T T' I | primera f | segunda g | única k u v
 ~ Hay dos maneras de presentar a alguien. Una es describir cómo es. La otra es decir **qué papel juega**. «La que hace los mejores tamales de la cuadra» no dice nada de su cara, y aun así todos saben de quién se habla. Una propiedad universal presenta a los objetos de esa segunda manera.
 
 ## terminal | Una sola flecha desde cada quien | Terminal e inicial | 16
@@ -13,9 +14,9 @@ Contemos funciones entre conjuntos chicos. De 2 elementos a 3 hay nueve. De 3 a 
 @ Terminal e inicial. | En una categoría $\C$,
 - Terminal | un objeto $T$ es **terminal** si para cada objeto $x$ existe **una única** flecha $x\solo{}T$.
 - Inicial | un objeto $I$ es **inicial** si para cada objeto $x$ existe **una única** flecha $I\solo{}x$.
-^ De cada x sale una única flecha hacia el terminal T. Del inicial I sale una única flecha hacia cada x | x 0 0, T 1.2 0 S, I 2.2 0 S, y:x 3.4 0 | x>T . S -, I>y . S -
+^ De cada x sale una única flecha hacia el terminal T. Del inicial I sale una única flecha hacia cada x | x 0 0, T 1.2 0, I 2.2 0, y:x 3.4 0 | x>T . -, I>y . -
 @/
-En símbolos, $T$ es terminal cuando $\forall x\ \exists!\ \S k\colon x\to T$. Ahí está el $\exists!$ que prometimos en la lección 3.2.
+En símbolos, $T$ es terminal cuando $\forall x\ \exists!\ k\colon x\to T$. Ahí está el $\exists!$ que prometimos en la lección 3.2.
 En $\Set$, el conjunto vacío es inicial y cualquier conjunto de un elemento es terminal. No se dijo qué elemento es, porque no importa. Tampoco se dijo «el que tiene un elemento». Se dijo **cómo se relaciona con todos los demás**, y de ahí se deduce lo otro.
 ! Propiedad universal | Se le llama así a una descripción de este tipo, «para cada objeto que quiera jugar este papel, existe una única flecha tal que…». Es un concurso de todos contra todos, y el que gana se reconoce por las flechas que recibe.
 ?? ¿Por qué se exige que la flecha sea única y no solo que exista? | Porque si solo se pidiera que existiera, en $\Set$ serviría cualquier conjunto no vacío. La unicidad es la que obliga a que no sobre nada.
@@ -24,17 +25,17 @@ En $\Set$, el conjunto vacío es inicial y cualquier conjunto de un elemento es 
 ## unicidad | Único hasta donde importa | Unicidad | 16
 En $\Set$ hay muchísimos conjuntos de un elemento, y todos son terminales. ¿No le quita eso lo especial? No, porque **son el mismo para efectos de la categoría**. Y hay algo todavía más fuerte. No hace falta mirar dentro de ellos para demostrarlo.
 % unico | Dos faros a la vez | Supongamos que $T$ y $T'$ son terminales. Las flechas verdes son las únicas que hay. | ¿Pueden dos objetos terminales ser de verdad distintos?
-- $T$ es terminal | Le llega exactamente una flecha desde cada objeto. También una desde $T'$, que llamaremos $\S u$. | Supón que hay dos objetos terminales, el azul y el rosa. Al azul le llega exactamente una flecha desde cada objeto. También una desde el rosa.
-- $T'$ también lo es | Por la misma razón, de $T$ sale una única flecha hacia $T'$. Es $\S v$. | El rosa también es terminal. Por la misma razón, le llega una única flecha desde el azul. Ya hay una de ida y otra de regreso.
-- De ida y vuelta a $T$ | $\S u\circ\S v$ va de $T$ a $T$. Ahí solo cabe una flecha, y la identidad ya es una. Tienen que ser la misma. | Sigue las dos, una tras otra. Sales del azul y regresas al azul. Pero ahí solo cabe una flecha, y la identidad ya es una. Tienen que ser la misma.
-- Y del otro lado | Con $T'$ pasa igual. Entonces $\S u$ y $\S v$ son inversas, y además son las únicas. | Del otro lado pasa igual. Entonces una deshace a la otra, y los dos objetos son isomorfos. Además no hubo nada que escoger. Esas flechas eran las únicas.
-+ Elige dos flechas que embonen y cuya compuesta sea la identidad de $T$. | Primero $\S v$ y luego $\S u$. No hubo que calcular nada. La unicidad hizo el trabajo.
+- $T$ es terminal | Le llega exactamente una flecha desde cada objeto. También una desde $T'$, que llamaremos $u$. | Supón que hay dos objetos terminales, el azul y el rosa. Al azul le llega exactamente una flecha desde cada objeto. También una desde el rosa.
+- $T'$ también lo es | Por la misma razón, de $T$ sale una única flecha hacia $T'$. Es $v$. | El rosa también es terminal. Por la misma razón, le llega una única flecha desde el azul. Ya hay una de ida y otra de regreso.
+- De ida y vuelta a $T$ | $u\circ v$ va de $T$ a $T$. Ahí solo cabe una flecha, y la identidad ya es una. Tienen que ser la misma. | Sigue las dos, una tras otra. Sales del azul y regresas al azul. Pero ahí solo cabe una flecha, y la identidad ya es una. Tienen que ser la misma.
+- Y del otro lado | Con $T'$ pasa igual. Entonces $u$ y $v$ son inversas, y además son las únicas. | Del otro lado pasa igual. Entonces una deshace a la otra, y los dos objetos son isomorfos. Además no hubo nada que escoger. Esas flechas eran las únicas.
++ Elige dos flechas que embonen y cuya compuesta sea la identidad de $T$. | Primero $v$ y luego $u$. No hubo que calcular nada. La unicidad hizo el trabajo.
 @ Teorema. | Si $T$ y $T'$ son terminales en $\C$, hay **un único isomorfismo** entre ellos. Se dice que el objeto terminal es único **salvo isomorfismo único**.
 @/
 Ese argumento se va a repetir con productos, con pullbacks y con límites. Siempre son los mismos cuatro renglones. Hay flecha de ida, hay flecha de vuelta, y las compuestas compiten con las identidades por un lugar en el que solo cabe una.
 Compara con «hay un isomorfismo» a secas. Entre dos conjuntos de tres elementos hay seis isomorfismos, y para identificarlos habría que escoger uno. Entre dos terminales no hay que escoger. Por eso se puede hablar de **el** objeto terminal sin confundir a nadie.
 ?? ¿Y si $T$ es terminal y $a\cong T$? | Entonces $a$ también es terminal. De cada $x$ hay una flecha a $T$, y compuesta con el isomorfismo da una a $a$. Si hubiera dos, al regresarlas a $T$ serían la misma, así que también lo eran en $a$.
-? ¿Qué parte de la definición de terminal se usa para concluir que $\S u\circ\S v=1_T$? | Que existe una flecha de $T$ a $T$ | Que hay **a lo más** una flecha de $T$ a $T$ | Que $T$ tiene un solo elemento | 1 | Ya se tenían dos flechas de $T$ a $T$, la compuesta y la identidad. La unicidad obliga a que sean la misma. La existencia no ayuda aquí, y los elementos no aparecen en la prueba. | ¿Qué impide que la compuesta y la identidad sean distintas?
+? ¿Qué parte de la definición de terminal se usa para concluir que $u\circ v=1_T$? | Que existe una flecha de $T$ a $T$ | Que hay **a lo más** una flecha de $T$ a $T$ | Que $T$ tiene un solo elemento | 1 | Ya se tenían dos flechas de $T$ a $T$, la compuesta y la identidad. La unicidad obliga a que sean la misma. La existencia no ayuda aquí, y los elementos no aparecen en la prueba. | ¿Qué impide que la compuesta y la identidad sean distintas?
 
 ## terminal-mundos | El faro de cada mundo | Otros mundos | 16
 Una definición con flechas se puede llevar a cualquier categoría, a ver qué encuentra. En un copo pasa algo bonito. Que todos tengan una flecha hacia $T$ quiere decir que todos están **debajo** de $T$. Es el elemento más grande.

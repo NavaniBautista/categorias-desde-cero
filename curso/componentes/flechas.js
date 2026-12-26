@@ -1,18 +1,28 @@
 // Objetos, flechas y conjuntos: las piezas con las que se dibuja una categoría.
-import {C,n2,entre,mezcla,fase,op,punto,rect,trazo,linea,texto,fuerte,mat,curva,lazoDe,sobre,tramo,punta,ficha,veces,medido,anchoMat} from './dibujo.js';
+import {C,n2,entre,mezcla,fase,op,punto,rect,trazo,linea,texto,fuerte,mat,curva,lazoDe,sobre,tramo,punta,ficha,veces,medido,anchoMat,tono} from './dibujo.js';
 
 export const enGrados=(x,y,r,g)=>[x+r*Math.cos(g*Math.PI/180),y-r*Math.sin(g*Math.PI/180)];
 // n puntos en círculo, empezando arriba y hacia la derecha.
 export const ronda=(n,x,y,r,g0=90)=>veces(n,i=>enGrados(x,y,r,g0-360*i/n));
 
-// Pinta una flecha sobre un camino ya medido.
+// Un camino que pasa de un color a otro. En un dibujo fijo, donde los colores son variables, lo hace un degradado.
+let serie=0;
+export function dosTonos(P,a,b,g,{u=1,raya=0}={}){
+ if(u<=0)return '';
+ const guion=de=>raya?`stroke-dasharray="${n2(raya)} ${n2(raya*.9)}" stroke-dashoffset="${n2(de)}"`:'';
+ if(a[0]!=='#'){const [x,y]=P.ps[0],[X,Y]=P.ps.at(-1),id='tono'+ ++serie;return `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${n2(x)}" y1="${n2(y)}" x2="${n2(X)}" y2="${n2(Y)}"><stop offset=".2" stop-color="${a}"/><stop offset=".8" stop-color="${b}"/></linearGradient>`+linea(tramo(P,0,u),`url(#${id})`,g,'none',guion(0))}
+ const n=Math.max(1,Math.ceil(16*u)),paso=u/n;
+ return veces(n,i=>linea(tramo(P,i*paso,(i+1)*paso),tono(a,b,entre(((i+.5)*paso-.2)/.6)),g,'none',guion(i*paso*P.largo))).join('');
+}
+// Pinta una flecha sobre un camino ya medido. T es el color de su papel. Con dos letras, como XY, es una compuesta.
 function pinta(P,{T='X',n='',lado=1,u=1,g=2.8,guion=false,mono=false,epi=false,o=1,t=21,sep=14,pos=.5,tenue=0,ficha:v,uf=0,color,colorT,halo=true,brillo=0,cabeza,ligera=0}={}){
  if(o<=.004||(u<=0&&!tenue))return '';
- const col=color||C[T],k=cabeza??(4.6+g*2.7),raya=guion?`stroke-dasharray="${n2(g*2.6)} ${n2(g*2.3)}"`:'';
+ if(T==='R')T='XY';
+ const dos=!color&&T.length===2,fin_=dos?T[1]:T,col=color||(T==='N'?C.flecha:C[fin_]),k=cabeza??(4.6+g*2.7),raya=guion?`stroke-dasharray="${n2(g*2.6)} ${n2(g*2.3)}"`:'';
  const una=(w,q)=>{
   if(w<=0)return '';
   const [x,y,a]=sobre(P,w),atras=k*.62/P.largo,fin=Math.max(0,w-atras*(epi?1.9:1));
-  let s=linea(tramo(P,0,fin),q,g,'none',raya)+punta(x,y,a,q,k);
+  let s=(dos?dosTonos(P,C[T[0]],C[T[1]],g,{u:fin,raya:guion?g*2.6:0}):linea(tramo(P,0,fin),q,g,'none',raya))+punta(x,y,a,dos&&C[T[0]][0]==='#'?tono(C[T[0]],C[T[1]],entre((w-.2)/.6)):q,k);
   if(epi){const [X,Y,A]=sobre(P,Math.max(0,w-atras*1.05));s+=punta(X,Y,A,q,k)}
   if(mono){const [X,Y,A]=sobre(P,0),z=(d,h)=>[X+d*Math.cos(A)-h*Math.sin(A),Y+d*Math.sin(A)+h*Math.cos(A)];s+=linea([z(-k*.5,-k*.42),[X,Y],z(-k*.5,k*.42)],q,g)}
   return s;
@@ -20,9 +30,9 @@ function pinta(P,{T='X',n='',lado=1,u=1,g=2.8,guion=false,mono=false,epi=false,o
  let s=(brillo>.01?op(brillo*.3,linea(tramo(P,0,1),col,g+9)):'')+(tenue&&u<1?op(tenue,una(1,col)):'')+una(entre(u),col);
  if(n){
   const [x,y,a]=sobre(P,pos),nx=Math.sin(a)*lado,ny=-Math.cos(a)*lado,c=Math.abs(nx)>.62,q=entre((u-pos*.8)/.2);
-  s+=op(tenue&&u<1?Math.max(tenue*1.6,q):q,mat(x+nx*(c?sep*.8:sep*.55),y+ny*(c?sep*.4:sep)+t*(.3+(c?0:ny>0?.22:-.02)),n,{color:colorT||C[T+'t'],t,ancla:c?(nx>0?'start':'end'):'middle',halo}));
+  s+=op(tenue&&u<1?Math.max(tenue*1.6,q):q,mat(x+nx*(c?sep*.8:sep*.55),y+ny*(c?sep*.4:sep)+t*(.3+(c?0:ny>0?.22:-.02)),n,{color:colorT||(dos?C.tinta:C[T==='N'?'Xt':T+'t']),t,ancla:c?(nx>0?'start':'end'):'middle',halo}));
  }
- if(v!==undefined&&uf>0&&uf<1){const [x,y]=sobre(P,uf);s+=op(.3,linea(tramo(P,Math.max(0,uf-60/P.largo),uf),col,g+7))+ficha(x,y,v,T,{t:Math.min(16,t*.76),e:Math.min(1,.55+5*uf,.55+5*(1-uf))})}
+ if(v!==undefined&&uf>0&&uf<1){const [x,y]=sobre(P,uf);s+=op(.3,linea(tramo(P,Math.max(0,uf-60/P.largo),uf),col,g+7))+ficha(x,y,v,fin_,{t:Math.min(16,t*.76),e:Math.min(1,.55+5*uf,.55+5*(1-uf))})}
  return op(o,s);
 }
 // La flecha n: a → b. c curva la flecha hacia la izquierda de quien camina.
@@ -33,11 +43,11 @@ export const via=(a,b,{c=0,ra=20,rb=20}={})=>curva(a,b,c,ra,rb);
 export const viaLazo=(p,ang,{r=22,R=20}={})=>lazoDe(p,ang,r,R);
 export const porCamino=(ps,q)=>pinta(medido(ps),q);
 
-// Un objeto: su letra dentro de un círculo. T lo enciende con el color de un papel.
+// Un objeto: su letra, en gris, dentro de un círculo. T lo enciende con el color de un papel.
 export function obj(p,n,{T='',o=1,t=22,r=17,brillo=0,color,sub,e=1,fondo=true}={}){
  const [x,y]=p,w=Math.max(r,anchoMat(n,t)/2+7);
  const forma=(q,f,s,g)=>w>r+2?rect(x-w-q,y-r-q,2*(w+q),2*(r+q),f,s,g,r+q):punto(x,y,r+q,f,s,g);
- return op(o,(brillo>.01?op(brillo*.55,forma(6,T?C[T]:C.suave,'none',0)):'')+(fondo?forma(0,T?C[T+'s']:C.caja,T?C[T]:C.linea,T?2.2:1.6):'')+mat(x,y+t*.33,n,{color:color||(T?C[T+'t']:C.tinta),t})+(sub?texto(x,y+r+17,sub,C.grafito,14):''));
+ return op(o,(brillo>.01?op(brillo*.55,forma(6,T?C[T]:C.suave,'none',0)):'')+(fondo?forma(0,T?C[T+'s']:C.caja,T?C[T]:C.O,T?2.4:1.7):'')+mat(x,y+t*.33,n,{color:color||C.Ot,t})+(sub?texto(x,y+r+17,sub,C.grafito,14):''));
 }
 // Una 2-celda: flecha doble de p a q.
 export function doble(p,q,{T='T',n='',u=1,g=2.4,lado=1,t=21,sep=16,o=1,ancho:w=5.5}={}){

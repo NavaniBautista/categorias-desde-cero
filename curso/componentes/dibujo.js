@@ -1,22 +1,29 @@
 // Biblioteca de dibujo. Todo devuelve texto SVG, así la misma función sirve al construir la página y al animarla.
-// Regla del curso: el color dice qué papel juega cada flecha.
-//   X azul, la primera flecha (f)      Y rosa, la segunda (g)       R morado, la compuesta (azul con rosa)
-//   T naranja, la tercera (h) y las transformaciones                S verde, la única que existe
-//   P dorado, las identidades          Z cian, los funtores         Q rojo, lo que falla       N gris, lo demás
+// Regla del curso: el color dice qué clase de cosa es cada signo.
+//   M magenta, las categorías       O gris, los objetos            X azul fuerte, los morfismos
+//   Z rojo, los funtores            T morado, las transformaciones naturales (V, la segunda, en morado claro)
+//   P amarillo, el lugar vacío ★ y lo que escoge quien mueve la figura
+// Entre los morfismos, el tono dice qué papel juega cada uno.
+//   X azul fuerte, el primero       Y azul claro, el segundo       H turquesa, el tercero
+//   XY, YH, XH, una compuesta: empieza con el color de la primera y termina con el de la última. R es su azul parejo
+//   I azul delgado, las identidades                 S verde, el único que existe
+//   Q naranja, lo que falta o falla                 N lo demás. Una flecha N va en azul apagado
 
-const dia={papel:'#ffffff',lamina:'#fcfbfe',tinta:'#1f1838',grafito:'#4a4460',suave:'#6f6886',linea:'#d9d4e6',niebla:'#f3f1f8',caja:'#ffffff',borde:'#1f1838',sobre:'#ffffff',
- X:'#1267e8',Y:'#e4007c',R:'#7a2ff2',T:'#f26a00',S:'#0a9d4f',P:'#e8a400',Z:'#0699b5',Q:'#dc2626',N:'#6f6886',
- Xt:'#0b4fb8',Yt:'#b8005f',Rt:'#5f1fd0',Tt:'#a94600',St:'#05713a',Pt:'#855a00',Zt:'#046579',Qt:'#b01c1c',Nt:'#3f3a56',
- Xs:'#e0ebff',Ys:'#ffe0ef',Rs:'#ece2ff',Ts:'#ffe8d4',Ss:'#d9f5e4',Ps:'#fff1c7',Zs:'#d6f3f8',Qs:'#fde3e1',Ns:'#efedf5'};
-const noche={papel:'#17132a',lamina:'#1c1733',tinta:'#f2effa',grafito:'#c0b9d6',suave:'#9f97ba',linea:'#40395f',niebla:'#262042',caja:'#241e3f',borde:'#ddd7ee',sobre:'#17132a',
- X:'#6aa8ff',Y:'#ff6bb3',R:'#b794ff',T:'#ff9d4d',S:'#4fdb8b',P:'#ffc93d',Z:'#3fd0e8',Q:'#ff7b74',N:'#a59dc0',
- Xt:'#93c0ff',Yt:'#ff94c8',Rt:'#cbb2ff',Tt:'#ffb478',St:'#7ae6a8',Pt:'#ffd76b',Zt:'#74dff1',Qt:'#ff9f99',Nt:'#cbc4de',
- Xs:'#1a305a',Ys:'#4c1c3f',Rs:'#35235f',Ts:'#482a18',Ss:'#143c30',Ps:'#42361a',Zs:'#123d4c',Qs:'#48212b',Ns:'#2b2547'};
+const dia={papel:'#ffffff',lamina:'#fcfbfe',tinta:'#1f1838',grafito:'#4a4460',suave:'#6f6886',linea:'#d9d4e6',niebla:'#f3f1f8',caja:'#ffffff',borde:'#1f1838',sobre:'#ffffff',flecha:'#8a9bc9',estrella:'#ffc61a',orilla:'#b57600',
+ X:'#1546e0',Y:'#1593df',H:'#0a8f8a',R:'#1670e8',I:'#5c86f2',S:'#0a9d4f',P:'#f0ac00',Q:'#f07100',Z:'#e3141b',M:'#d4149a',O:'#8c8c92',T:'#8a35ec',V:'#b57bf6',N:'#6f6886',
+ Xt:'#0f3fd1',Yt:'#0a6cb0',Ht:'#086a66',Rt:'#0b55c0',It:'#0f3fd1',St:'#05713a',Pt:'#855a00',Qt:'#ad4800',Zt:'#cf0f16',Mt:'#bd0f88',Ot:'#6b6b70',Tt:'#7420d4',Vt:'#8f45dc',Nt:'#3f3a56',
+ Xs:'#e1e9ff',Ys:'#dbf0ff',Hs:'#d3f3f0',Rs:'#deebff',Is:'#e8eeff',Ss:'#d9f5e4',Ps:'#fff1c2',Qs:'#ffe9d4',Zs:'#ffe4e2',Ms:'#fde3f4',Os:'#f0f0f2',Ts:'#f0e4ff',Vs:'#f7eeff',Ns:'#efedf5'};
+const noche={papel:'#17132a',lamina:'#1c1733',tinta:'#f2effa',grafito:'#c0b9d6',suave:'#9f97ba',linea:'#40395f',niebla:'#262042',caja:'#241e3f',borde:'#ddd7ee',sobre:'#17132a',flecha:'#6d7db3',estrella:'#ffd23f',orilla:'none',
+ X:'#6f96ff',Y:'#5ccbff',H:'#3ccfc4',R:'#5fabff',I:'#5f7fe0',S:'#4fdb8b',P:'#ffd23f',Q:'#ff9d4d',Z:'#ff4a46',M:'#ff63c8',O:'#8b8b96',T:'#a97bff',V:'#d4b6ff',N:'#a59dc0',
+ Xt:'#8fadff',Yt:'#8edcff',Ht:'#7fe8df',Rt:'#93c6ff',It:'#8fadff',St:'#7ae6a8',Pt:'#ffdc6e',Qt:'#ffb478',Zt:'#ff6a66',Mt:'#ff8fd8',Ot:'#b4b4bc',Tt:'#c4a5ff',Vt:'#e2cfff',Nt:'#cbc4de',
+ Xs:'#1c2e66',Ys:'#123b57',Hs:'#113f42',Rs:'#18355f',Is:'#1b2950',Ss:'#143c30',Ps:'#45391b',Qs:'#482a18',Zs:'#521b22',Ms:'#4a1a41',Os:'#2a2834',Ts:'#37235f',Vs:'#43306b',Ns:'#2b2547'};
 export const C={...dia};
 export const pintar=oscuro=>Object.assign(C,oscuro?noche:dia);
 // Dibuja con otra paleta y la devuelve. Las cartas de la tabla siempre van impresas sobre papel claro.
 export function conPaleta(cambios,f){const antes={...C};Object.assign(C,dia,cambios);try{return f()}finally{Object.assign(C,antes)}}
-export const TIPOS=['X','Y','R','T','S','P','Z','Q','N'];
+export const TIPOS=['X','Y','H','R','I','S','P','Q','Z','M','O','T','V','N'];
+// Un color a medio camino entre otros dos. Las hojas de estilo mezclan los suyos cuando el dibujo no se vuelve a pintar.
+export const tono=(a,b,t)=>a[0]!=='#'||b[0]!=='#'?(t<.5?a:b):'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
 
 // ---------- Números y tiempo ----------
 export const n2=x=>Math.round(x*100)/100;
@@ -35,11 +42,11 @@ export const uno=(k,n)=>veces(n,i=>i===k?1:0);
 export const cual=w=>w.reduce((k,x,i)=>x>w[k]?i:k,0);
 export const xml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 // Letras matemáticas dentro de los textos que se leen junto a la figura.
-export const v=s=>CAL[s]||PIZ[s]?rotula(s):`<i>${s}</i>`;
-// Las letras de categoría escritas en un nombre o en una frase, con su tipo de letra.
+export const v=s=>CAL[s]||PIZ[s]||SIG[s]?rotula(s):`<i>${rotula(s)}</i>`;
 // El mismo letrero sin adornos, para lectores de pantalla.
-export const llana=s=>String(s).replace(/<[^>]+>/g,'').replace(/[𝒜ℬ𝒞𝒟ℰ𝒫𝒢𝕀𝕁ℕℤℝℚ]/gu,c=>CAL[c]||PIZ[c]);
-export const rotula=s=>String(s).replace(/[𝒜ℬ𝒞𝒟ℰ𝒫𝒢𝕀𝕁ℕℤℝℚ]/gu,c=>`<i class="${CAL[c]?'cal':'piz'}">${CAL[c]||PIZ[c]}</i>`);
+export const llana=s=>String(s).replace(/<[^>]+>/g,'').replace(/[𝒜ℬ𝒞𝒟ℰ𝒫𝒢𝕀𝕁ℕℤℝℚ]/gu,c=>CAL[c]||PIZ[c]).replaceAll('♡','corazón').replaceAll('★','estrella');
+// Las letras de categoría, el corazón y la estrella escritos en un nombre o en una frase, con su tipo de letra y su color.
+export const rotula=s=>String(s).replace(/[𝒜ℬ𝒞𝒟ℰ𝒫𝒢𝕀𝕁ℕℤℝℚ♡★]/gu,c=>`<i class="${CAL[c]?(c==='𝒫'?'cal s-fun':'cal s-cat'):PIZ[c]?('𝕀𝕁'.includes(c)?'piz s-cat':'piz'):SIG[c]}">${CAL[c]||PIZ[c]||c}</i>`);
 export const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+(/^i|^hi/i.test(a.at(-1))?' e ':' y ')+a.at(-1);
 
 // ---------- Texto ----------
@@ -52,33 +59,48 @@ export const rotulo=(x,y,s,color=C.tinta,t=15,ancla='middle')=>texto(x,y,s,color
 export const romana=(x,y,s,color=C.tinta,t=20,ancla='middle',extra='')=>`<text class="rm" x="${n2(x)}" y="${n2(y)}" fill="${color}" text-anchor="${ancla}" ${talla(t)}${extra?' '+extra:''}>${xml(s)}</text>`;
 export const codigo=(x,y,s,color=C.tinta,t=15,ancla='middle',extra='')=>`<text class="mt" xml:space="preserve" x="${n2(x)}" y="${n2(y)}" fill="${color}" text-anchor="${ancla}" ${talla(t)}${extra?' '+extra:''}>${xml(s)}</text>`;
 
-// Fórmulas cortas dentro del dibujo, con la notación del curso.
-//   [Y:g]∘[X:f]   un tramo con el color de una letra      a_x, a_{xy}, C^{op}   subíndices y exponentes
+// Fórmulas cortas dentro del dibujo, con la notación y los colores del curso.
+//   [Y:g]∘[X:f]   un tramo con el color de una letra      a_x, a_{xy}, α_[O:x]   subíndices y exponentes
 //   𝒞 𝒟 ℬ         categorías, en la letra de \mathscr        𝕀 ℕ ℤ                  letras de pizarrón
 //   <Set>         nombres en negritas                      {abc}                 letra derecha
-const CAL={'𝒜':'A','ℬ':'B','𝒞':'C','𝒟':'D','ℰ':'E','𝒫':'P','𝒢':'G'},PIZ={'𝕀':'I','𝕁':'J','ℕ':'N','ℤ':'Z','ℝ':'R','ℚ':'Q'};
+//   ♡ ★           el corazón de Yoneda y el lugar vacío     → ⇒                   flechas
+// Las categorías, el corazón, la estrella y las flechas traen su color puesto.
+const CAL={'𝒜':'A','ℬ':'B','𝒞':'C','𝒟':'D','ℰ':'E','𝒫':'P','𝒢':'G'},PIZ={'𝕀':'I','𝕁':'J','ℕ':'N','ℤ':'Z','ℝ':'R','ℚ':'Q'},SIG={'♡':'s-yon','★':'s-est'};
+const SUYO={'♡':'Z','→':'X','⇢':'S','⇒':'T','𝕀':'M','𝕁':'M'};
 // Ancho y vuelo de esas letras, en medidas de su tipo: el vuelo es lo que se inclina sobre la letra que sigue.
 const ANCHO={A:.803,B:.908,C:.666,D:.774,E:.562,G:.61,P:1.013},VUELO={A:.229,B:.041,C:.169,D:.094,E:.186,G:.173,P:.081};
 const memoMat=new Map();
 function tramos(s){
  let v=memoMat.get(s);if(v)return v;
- v=[];const a=[...s];let i=0,color='';
- const pon=(t,cl,niv=0)=>{const u=v.at(-1);if(u&&u.cl===cl&&u.niv===niv&&u.color===color)u.t+=t;else v.push({t,cl,niv,color})};
- const letra=(c,niv)=>{
-  if(CAL[c])pon(CAL[c],'mc',niv);else if(PIZ[c])pon(PIZ[c],'mb',niv);
-  else if(/[A-Za-zÀ-ÿα-ωΔΓΛΣΦΨΩ]/.test(c)&&!/[ΔΓΛΣΦΨΩ]/.test(c))pon(c,'mi',niv);
-  else if(c==="'")pon(niv?'’':'′','mr',niv||1);
-  else pon(c,'mr',niv);
+ v=[];const a=[...s];let i=0;
+ const pon=(t,cl,niv,color)=>{const u=v.at(-1);if(u&&u.cl===cl&&u.niv===niv&&u.color===color)u.t+=t;else v.push({t,cl,niv,color})};
+ const letra=(c,niv,color)=>{
+  if(CAL[c])pon(CAL[c],'mc',niv,color||(c==='𝒫'?'Z':'M'));else if(PIZ[c])pon(PIZ[c],'mb',niv,color||SUYO[c]||'');
+  else if(c==='★')pon(c,'me',niv,'');else if(c==='♡')pon(c,'my',niv,color||'Z');
+  else if(/[A-Za-zÀ-ÿα-ωΔΓΛΣΦΨΩ]/.test(c)&&!/[ΔΓΛΣΦΨΩ]/.test(c))pon(c,'mi',niv,color);
+  else if(c==="'")pon(niv?'’':'′','mr',niv||1,color);
+  else pon(c,'mr',niv,color||SUYO[c]||'');
  };
- while(i<a.length){
-  const c=a[i];
-  if(c==='['&&a[i+2]===':'){color=a[i+1];i+=3;continue}
-  if(c===']'&&color){color='';i++;continue}
-  if(c==='<'){let t='';i++;while(a[i]!=='>'){t+=a[i++]}i++;pon(t,'mn');continue}
-  if(c==='{'){let t='';i++;while(a[i]!=='}'){t+=a[i++]}i++;pon(t,'mr');continue}
-  if(c==='_'||c==='^'){const niv=c==='_'?-1:1;i++;if(a[i]==='{'){let t='';i++;while(a[i]!=='}')t+=a[i++];i++;if(t==='op')pon(t,'mr',niv);else for(const l of t)letra(l,niv)}else letra(a[i++],niv);continue}
-  letra(c,0);i++;
- }
+ const hasta=x=>{let t='';i++;while(i<a.length&&a[i]!==x)t+=a[i++];i++;return t};
+ const lee=(fin,niv,color)=>{
+  while(i<a.length&&a[i]!==fin){
+   const c=a[i];
+   if(c==='['&&a[i+2]===':'){const k=a[i+1];i+=3;lee(']',niv,k);i++;continue}
+   if(c==='<'){pon(hasta('>'),'mn',niv,color);continue}
+   if(c==='{'){pon(hasta('}'),'mr',niv,color);continue}
+   if(c==='_'||c==='^'){
+    const n=c==='_'?-1:1,base=v.at(-1);i++;
+    // El «op» de una categoría lleva el color de su categoría.
+    if(a.slice(i,i+4).join('')==='{op}'){i+=4;pon('op','mr',n,base?.cl==='mc'||base?.cl==='mb'?base.color:color)}
+    else if(a[i]==='{'){i++;lee('}',n,color);i++}
+    else if(a[i]==='['){const k=a[i+1];i+=3;lee(']',n,k);i++}
+    else letra(a[i++],n,color);
+    continue;
+   }
+   letra(c,niv,color);i++;
+  }
+ };
+ lee(undefined,0,'');
  if(memoMat.size>1500)memoMat.clear();
  memoMat.set(s,v);return v;
 }
@@ -92,7 +114,7 @@ export function mat(x,y,s,{color=C.tinta,t=22,ancla='middle',halo=false,extra=''
  return (halo?`<text ${at} aria-hidden="true" fill="${C.lamina}" stroke="${C.lamina}" stroke-width="6" stroke-linejoin="round" paint-order="stroke">${cuerpo(true)}</text>`:'')+`<text ${at} fill="${color}"${halo?' paint-order="stroke"':''}${extra?' '+extra:''}>${cuerpo(false)}</text>`;
 }
 // Ancho aproximado de una fórmula, para acomodar fondos.
-export const anchoMat=(s,t=22)=>tramos(s).reduce((w,p)=>w+[...p.t].reduce((q,c)=>q+(p.cl==='mc'?ANCHO[c]+VUELO[c]:/[ilj.,()'′:|!]/.test(c)?.32:/[mwMW]/.test(c)?.85:/[A-Z−+=→×∘]/.test(c)?.7:/\s/.test(c)?.25:.53),0)*(p.niv?.7:1),0)*t;
+export const anchoMat=(s,t=22)=>tramos(s).reduce((w,p)=>w+[...p.t].reduce((q,c)=>q+(p.cl==='mc'?ANCHO[c]+VUELO[c]:p.cl==='me'?.76:p.cl==='my'?.92:/[ilj.,()'′:|!]/.test(c)?.32:/[mwMW]/.test(c)?.85:/[A-Z−+=→×∘]/.test(c)?.7:/\s/.test(c)?.25:.53),0)*(p.niv?.7:1),0)*t;
 
 // ---------- Formas ----------
 export const rect=(x,y,w,h,f=C.papel,s='none',g=1,r=0,extra='')=>w<=0||h<=0?'':`<rect x="${n2(x)}" y="${n2(y)}" width="${n2(w)}" height="${n2(h)}" rx="${n2(r)}" fill="${f}" stroke="${s}" stroke-width="${g}"${extra?' '+extra:''}/>`;
@@ -103,6 +125,13 @@ export const linea=(ps,s=C.tinta,g=1.6,f='none',extra='')=>ps.length<2?'':trazo(
 export const op=(o,b)=>o<=.004||!b?'':o>=.996?b:`<g opacity="${n2(o)}">${b}</g>`;
 export const mover=(x,y,b,e=1,g=0)=>`<g transform="translate(${n2(x)} ${n2(y)})${e===1?'':` scale(${Math.round(e*1000)/1000})`}${g?` rotate(${n2(g)})`:''}">${b}</g>`;
 export const crece=(x,y,b,e)=>e===1?b:`<g transform="translate(${n2(x)} ${n2(y)}) scale(${Math.round(e*1000)/1000}) translate(${n2(-x)} ${n2(-y)})">${b}</g>`;
+
+// La estrella del lugar vacío y el corazón de Yoneda, con la misma forma que en las fórmulas. El corazón está vacío de día y lleno de noche.
+export const estrella=(x,y,r=12,{o=1,hueca=false,g}={})=>op(o,linea(Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.43:r;return [x+q*Math.cos(a),y+q*Math.sin(a)]}),hueca?C.P:C.orilla,g??(hueca?1.4:r*.13),hueca?C.lamina:C.estrella,hueca?'stroke-dasharray="2.5 3"':''));
+export function corazonDe(x,y,w,h,{color=C.Z,g=4,lleno=C.Zs}={}){
+ const p=(a,b)=>n2(x+(a-460)/816*w)+' '+n2(y+(728-b)/800*h);
+ return trazo(`M${p(460,-72)}C${p(330,62)} ${p(52,214)} ${p(52,486)}C${p(52,640)} ${p(152,728)} ${p(266,728)}C${p(356,728)} ${p(430,670)} ${p(460,578)}C${p(490,670)} ${p(564,728)} ${p(654,728)}C${p(768,728)} ${p(868,640)} ${p(868,486)}C${p(868,214)} ${p(590,62)} ${p(460,-72)}z`,color,g,C.papel==='#ffffff'?C.caja:lleno);
+}
 
 // ---------- Caminos medidos ----------
 export function medido(ps){

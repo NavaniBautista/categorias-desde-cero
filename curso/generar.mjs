@@ -3,9 +3,10 @@ import {readFileSync,writeFileSync,readdirSync,mkdirSync,existsSync} from 'node:
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {empaca} from './empacar.mjs';
-import {mates,fmt,esc,voz,ecuacion} from './marcado.mjs';
+import {mates,fmt,esc,voz,ecuacion,usa as reparte,enUso} from './marcado.mjs';
 import {diagrama} from './diagrama.mjs';
 import {panelInicial} from './componentes/figuras.js';
+import {reparto} from './componentes/signos.js';
 import {catalogo} from './componentes/catalogo.js';
 import {RITMOS,RITMO} from './componentes/voz.js';
 import {CARTAS,dibujaCarta} from './componentes/tabla.js';
@@ -51,6 +52,8 @@ let html='',cap=null,lec=null,parte=null,partes=0,pasos=0,figuras=0,ejercicios=0
 const rotulo=t=>esc(voz(t));
 const permalink=(id,t)=>`<a class="enlace-seccion" href="#${id}" aria-label="Enlace a ${rotulo(t)}" title="Enlace a esta sección">${icono('enlace')}</a>`;
 
+// La figura lleva el reparto de su lección para pintar lo que dice debajo de los controles.
+const conSignos=()=>{const r=Object.entries(enUso()).filter(x=>x[1]);return r.length?` data-signos="${esc(JSON.stringify(Object.fromEntries(r)))}"`:''};
 function figura(filas,donde){
  const [id,nombre,pie,pregunta]=campos(filas[0].slice(2));
  const e=catalogo[id];if(!e)throw Error('Falta la escena '+id);
@@ -66,7 +69,7 @@ function figura(filas,donde){
  if(!pregunta)throw Error('Falta la pregunta de '+id);
  pasos+=relato.length;figuras++;lec.figura??=id;
  const num=donde+(lec.nfig?'bcd'[lec.nfig-1]:'');lec.nfig=(lec.nfig||0)+1;
- return `<figure class="escena" data-lab="${id}" data-numero="${num}" id="${unico('fig-'+id)}" aria-label="${rotulo(nombre)}"><figcaption><strong><span>Figura ${num}</span> ${fmt(nombre)}</strong>${fmt(pie)}</figcaption><div class="herramientas">${medios}<button class="ampliar" type="button" aria-label="Ampliar la figura ${num}" aria-haspopup="dialog" title="Ampliar la figura">${icono('ampliar','')}<span>Ampliar</span></button></div>${panelInicial(id,e,{iconos,pregunta:fmt(pregunta),relato,reto})}</figure>`;
+ return `<figure class="escena" data-lab="${id}" data-numero="${num}"${conSignos()} id="${unico('fig-'+id)}" aria-label="${rotulo(nombre)}"><figcaption><strong><span>Figura ${num}</span> ${fmt(nombre)}</strong>${fmt(pie)}</figcaption><div class="herramientas">${medios}<button class="ampliar" type="button" aria-label="Ampliar la figura ${num}" aria-haspopup="dialog" title="Ampliar la figura">${icono('ampliar','')}<span>Ampliar</span></button></div>${panelInicial(id,e,{iconos,pregunta:fmt(pregunta),relato,reto,signos:enUso()})}</figure>`;
 }
 function ejercicio(s,num){
  const [q,a,b,c,r,por,pista,x]=campos(s);
@@ -90,20 +93,21 @@ for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).so
    html+=`<header class="parte" id="${parte.id}"><div><h2>${fmt(titulo)}</h2><p>${F(texto)}</p></div><!--fila-${partes}--></header>`;
   }else if(f.startsWith('# ')){
    cierraCap();const [id,n,titulo,corto,T,resumen]=campos(s);
-   cap={id:unico(id),numero:n,titulo,corto,T,parte,lecciones:[]};parte=null;capitulos.push(cap);
+   cap={id:unico(id),numero:n,titulo,corto,T,parte,lecciones:[],signos:{}};parte=null;capitulos.push(cap);reparte({});
    const k=n?CARTAS[n-1]:null;
    html+=`<section class="capitulo" id="${id}" ${color(T)}><header${n?'':' class="sin"'}>${n?`<div data-carta="${n}">${dibujaCarta(n-1)}</div>`:''}<div><h2>${n?`<span class="numero">${n}</span> `:''}${fmt(titulo)}${permalink(id,titulo)}</h2>${k?`<p class="verso">${k.verso}</p>`:''}<p>${F(resumen)}</p></div></header>`;
   }else if(f.startsWith('## ')){
-   cierraLec();const [id,titulo,corto,libro]=campos(s);
+   cierraLec();reparte(cap.signos);const [id,titulo,corto,libro]=campos(s);
    lec={id:unico(id),titulo,corto:corto||titulo,cap:cap.id,numero:cap.numero?cap.numero+'.'+(cap.lecciones.length+1):''};cap.lecciones.push(lec);lecciones.push(lec);
    html+=`<section class="leccion" id="${id}" data-corto="${esc(voz(lec.corto))}"><h3>${lec.numero?`<span class="num">${lec.numero}</span> `:''}${fmt(titulo)}${permalink(id,titulo)}</h3>${libro?`<p class="laminas">Para leer más, capítulo${/[,y]/.test(libro)?'s':''} ${esc(libro)} de Cheng<span class="citas">${cita(['1'])}</span></p>`:''}`;
-  }else if(f.startsWith('### '))html+=`<h4>${fmt(s)}</h4>`;
+  }else if(f.startsWith('$ ')){const r=reparto(s,enUso());reparte(r);if(!lec)cap.signos=r}
+  else if(f.startsWith('### '))html+=`<h4>${fmt(s)}</h4>`;
   else if(f.startsWith('~ '))html+=`<p class="entrada">${F(s)}</p>`;
   else if(f.startsWith('* '))html+=`<ul class="puntos">${hasta(/^\* /).map(x=>`<li>${F(x.slice(2))}</li>`).join('')}</ul>`;
   else if(f.startsWith('% '))html+=figura(hasta(usa),num);
   else if(f.startsWith('? ')){if(!lec.nej)html+=`<!--pal-${lec.id}-->`;html+=ejercicio(s,num)}
   else if(f.startsWith('= '))html+=ecuacion(s);
-  else if(f.startsWith('^ '))html+=diagrama(...campos(s));
+  else if(f.startsWith('^ '))html+=diagrama(enUso(),...campos(s));
   else if(f.startsWith('!! ')||f.startsWith('! ')){const [a,b]=campos(s);html+=`<p class="caja${f[1]==='!'?' ojo':''}"><b>${fmt(a)}</b> ${F(b)}</p>`}
   else if(f.startsWith(': ')){const [a,b]=campos(s);html+=`<aside class="al-margen"><b>${fmt(a)}</b> ${F(b)}</aside>`}
   // Para pensar: una pregunta abierta con su respuesta doblada.
@@ -113,13 +117,13 @@ for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).so
    const cierra=()=>{if(tabla){html+='</dl>';tabla=false}};
    while(filas[++i]!=='@/'){const g=filas[i];if(g===undefined)throw Error('Falta @/ en '+a);if(!g.trim())continue;
     if(g.startsWith('- ')){const [d,t]=campos(g.slice(2));html+=(tabla?'':'<dl class="ficha">')+`<div><dt>${fmt(d)}</dt><dd>${t.split(' // ').map(x=>x.startsWith('= ')?ecuacion(x.slice(2)):`<p>${F(x)}</p>`).join('')}</dd></div>`;tabla=true;continue}
-    cierra();html+=g.startsWith('= ')?ecuacion(g.slice(2)):g.startsWith('^ ')?diagrama(...campos(g.slice(2))):g.startsWith('* ')?`<ul class="puntos"><li>${F(g.slice(2))}</li></ul>`:`<p>${F(g)}</p>`}
+    cierra();html+=g.startsWith('= ')?ecuacion(g.slice(2)):g.startsWith('^ ')?diagrama(enUso(),...campos(g.slice(2))):g.startsWith('* ')?`<ul class="puntos"><li>${F(g.slice(2))}</li></ul>`:`<p>${F(g)}</p>`}
    cierra();html=html.replaceAll('</li></ul><ul class="puntos"><li>','</li><li>');html+='</div>';
   }else if(f.startsWith('> ')){
    html+=`<details class="prueba-larga"><summary>${icono('abajo','baja-icono')}<span>${fmt(s)}</span></summary><ol>`;let abierto=false;
    while(filas[++i]!=='>/'){const g=filas[i];if(g===undefined)throw Error('Falta >/ en '+s);if(!g.trim())continue;
     if(g.startsWith('+ ')){html+=(abierto?'</li>':'')+`<li><b>${fmt(g.slice(2))}</b>`;abierto=true}
-    else html+=g.startsWith('= ')?ecuacion(g.slice(2)):g.startsWith('^ ')?diagrama(...campos(g.slice(2))):`<p>${F(g)}</p>`}
+    else html+=g.startsWith('= ')?ecuacion(g.slice(2)):g.startsWith('^ ')?diagrama(enUso(),...campos(g.slice(2))):`<p>${F(g)}</p>`}
    html+=(abierto?'</li>':'')+'</ol></details>';
   }
   else if(f.startsWith('& '))html+=`<p class="referencia">${F(s)}</p>`;
@@ -139,6 +143,7 @@ for(const [i,l] of lecciones.entries()){
 // Cartas enlazadas a su capítulo: en la portada, en cada parte y en el mapa.
 const naipe=(c,t)=>`<a href="#${c.id}" data-carta="${c.numero}" data-titulo="${rotulo(c.titulo)}" aria-label="Capítulo ${c.numero}. ${CARTAS[c.numero-1].nombre}. ${rotulo(c.titulo)}">${dibujaCarta(c.numero-1,{t})}</a>`;
 for(let p=1;p<=partes;p++){const suyos=[];let ya=false;for(const c of capitulos){if(c.parte)ya=c.parte.n===p;if(ya&&c.numero)suyos.push(c)}html=html.replace(`<!--fila-${p}-->`,suyos.length?`<div class="fila-cartas">${suyos.map(c=>naipe(c)).join('')}</div>`:'')}
+reparte(reparto('objetos a b x y | primera f | segunda g | tercera h | única k | funtores F G | transformaciones α'));
 const intro=lee('contenido/intro.html').replace('<!--juego-->',marcoJuego(iconos)).replace(/\$\$([^$]+)\$\$/g,(_,m)=>mates(m)).replace(/\[@([\d,]+)\]/g,(_,v)=>`<span class="citas">${cita(v.split(','))}</span>`);
 for(const [,id] of (html+intro).matchAll(/href="#([^"]+)"/g))if(!ids.has(id)&&!borrador)throw Error('Falta #'+id);
 for(const r of RUTAS)for(const n of r.paradas||[])if(!cursadas.some(l=>l.numero===n)&&!borrador)throw Error('La ruta '+r.id+' pide la lección '+n);

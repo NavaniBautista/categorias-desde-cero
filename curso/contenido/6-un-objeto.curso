@@ -2,6 +2,7 @@
 ~ En el capítulo anterior había muchos objetos y pocas flechas. Ahora vamos al otro extremo, **un solo objeto con todas las flechas que quieras**. Como todas salen y llegan al mismo lugar, siempre se pueden componer.
 
 ## monoides | Encadenar sin salir de casa | Monoides | 11
+$ primera a f m | segunda b g | tercera c
 Imagina que cada flecha es una palabra. Componer es escribir una después de otra. La flecha que no hace nada es la palabra vacía. Con eso hay una categoría entera hecha de un objeto que no dice nada, y por eso se dibuja con un asterisco.
 % palabras | Un objeto, muchas palabras | Elige qué palabra va primero y cuál después. Abajo se comparan los dos órdenes. | ¿Da lo mismo el orden en que se juntan?
 - Un lazo por palabra | Todas las flechas salen del asterisco y regresan a él. La dorada es la palabra vacía. | Hay un solo objeto, el asterisco. Cada palabra es una flecha que sale de él y regresa a él. La dorada es la palabra vacía, la que no tiene letras.
@@ -21,6 +22,7 @@ Conoces varios. Los naturales con la suma, donde la identidad es 0. Los naturale
 ? En el monoide de los naturales con la multiplicación, ¿cuál es la identidad? | El 0 | El 1 | No tiene | 1 | Multiplicar por 1 no cambia ningún número. El 0 se comporta distinto, porque lo que se multiplica por él desaparece. | ¿Por cuál número puedes multiplicar sin que se note?
 
 ## grupos | Cuando todo se puede deshacer | Grupos | 11
+$ primera a
 En las palabras no hay manera de borrar. Una vez que escribiste «ja», no existe otra palabra que la quite. En un reloj es distinto. Si avanzas 5 horas de 12, avanzar otras 7 te regresa al principio. **Cada flecha tiene otra que la deshace.**
 % estrella | Las estrellas de un reloj | Se avanza siempre el mismo paso hasta regresar al 0. El recorrido dibuja una estrella. | ¿Qué pasos visitan todas las horas?
 - De uno en uno | El paso 1 recorre las doce horas en orden y regresa al 0. | Avanza siempre de uno en uno. Pasas por las doce horas en orden, y regresas al cero.
@@ -38,6 +40,7 @@ Visto con flechas, un grupo es una categoría con un solo objeto donde **todas l
 ? En el reloj de 9 horas, ¿cuál es el inverso de avanzar 4? | Avanzar 4 | Avanzar 5 | No tiene | 1 | 4 + 5 = 9, que en ese reloj es 0. Como 9 es impar, ningún paso distinto de 0 es su propio inverso. | ¿Cuánto falta para completar la vuelta?
 
 ## caminos | Puntos y caminos | Caminos | 11
+$ objetos A B
 Un espacio, como una plaza, también da lugar a una categoría. Los **objetos** son los puntos. Una **flecha** de $A$ a $B$ es un camino para ir de uno al otro. Componer es caminar primero uno y luego el otro. La identidad es quedarse parado.
 Hay un detalle. Los caminos son demasiados, porque un paso chueco ya da otro distinto. Conviene decir que dos caminos **cuentan como el mismo** si uno se puede deformar hasta el otro sin levantarlo del piso y sin mover los extremos. Esa deformación se llama **homotopía**[@13,18].
 % caminos | Una plaza con una fuente | Un hilo va de A a B y regresa. Jálalo para recogerlo y mira si la fuente lo detiene. | ¿Cuándo un camino de ida y vuelta equivale a no haberse movido?

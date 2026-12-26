@@ -1,4 +1,5 @@
 # dimensiones | 16 | Las dimensiones que siguen | Más dimensiones | X | Entre dos flechas también puede haber flechas. De ahí salen superficies, trenzas y cuerpos hechos de relaciones, y la pregunta de qué significa ser igual vuelve a empezar.
+$ objetos a b c d I | primera f | segunda g | tercera h | transformaciones α | segundas β
 ~ En el capítulo 2 había puntos y flechas. Luego aparecieron las transformaciones naturales, que son flechas **entre** flechas. Nada obliga a detenerse ahí. Este capítulo es una ventana a lo que se investiga hoy, con más dibujos que demostraciones.
 
 ## dos-categorias | Puntos, líneas y superficies | 2-categorías | 24
@@ -11,7 +12,7 @@ Un punto no mide nada. Una flecha tiene largo y une dos puntos. Una transformaci
 - El caso de $\Cat$ | Las categorías son los puntos, los funtores son las flechas y las transformaciones naturales, las superficies. | Ya conoces un ejemplo. Las categorías son los puntos, los funtores son las flechas, y las transformaciones naturales son las superficies.
 + Llega a la dimensión 3 en un ejemplo donde sí haya algo que ver ahí. | En un espacio. Un camino se deforma en otro, y esa deformación también se puede deformar.
 @ 2-categoría. | Consta de[@6,8]
-- Datos | 0-celdas $a$, $b$, …, 1-celdas $f\colon a\to b$, y 2-celdas $\T\alpha\colon f\Rightarrow g$ entre 1-celdas con los mismos extremos.
+- Datos | 0-celdas $a$, $b$, …, 1-celdas $f\colon a\to b$, y 2-celdas $\alpha\colon f\nat g$ entre 1-celdas con los mismos extremos.
 - Estructura | identidades en cada dimensión, composición de 1-celdas, y dos composiciones de 2-celdas, la vertical y la horizontal.
 - Propiedades | unidad y asociatividad en cada composición, y la ley de intercambio.
 @/
@@ -19,17 +20,17 @@ Hay una manera más corta de decir lo mismo. En una categoría, lo que hay de $a
 = \mathrm{comp}\colon\C(b,c)\times\C(a,b)\to\C(a,c)
 Que eso sea un funtor es exactamente la ley de intercambio. En $\Cat$, por ejemplo, lo que hay de $\C$ a $\D$ es la categoría de funtores $[\C,\D]$ de la lección 14.2. Ya habíamos construido una 2-categoría sin decirlo.
 ?? ¿Una categoría común es también una 2-categoría? | Sí, de un modo aburrido. Como 2-celdas se ponen solo las identidades. Eso equivale a decir que dos flechas con los mismos extremos o son iguales o no tienen nada que ver.
-? En una 2-categoría, ¿qué es la composición **vertical** de 2-celdas? | La composición dentro de la categoría $\C(a,b)$ | La composición de 1-celdas | Una operación entre 0-celdas | 0 | Los objetos de $\C(a,b)$ son las 1-celdas y sus flechas son las 2-celdas. Encadenar $f\Rightarrow g$ con $g\Rightarrow h$ es componer dos flechas de esa categoría. | Si las 1-celdas de $a$ a $b$ son objetos, ¿qué son las 2-celdas?
+? En una 2-categoría, ¿qué es la composición **vertical** de 2-celdas? | La composición dentro de la categoría $\C(a,b)$ | La composición de 1-celdas | Una operación entre 0-celdas | 0 | Los objetos de $\C(a,b)$ son las 1-celdas y sus flechas son las 2-celdas. Encadenar $f\nat g$ con $g\nat h$ es componer dos flechas de esa categoría. | Si las 1-celdas de $a$ a $b$ son objetos, ¿qué son las 2-celdas?
 
 ## monoidales | Cuerdas y cajas | Categorías monoidales | 24
 En el capítulo 6, una categoría con un solo objeto resultó ser un monoide. Hagamos lo mismo una dimensión más arriba. Una 2-categoría con **una sola 0-celda** es una categoría cuyos objetos se pueden multiplicar entre sí. Se llama **categoría monoidal** y su multiplicación se escribe $\otimes$.
 Se dibujan con cuerdas. Un objeto es una cuerda y una flecha es una caja ensartada en ella. Multiplicar es poner una cuerda junto a otra.
 % cuerdas | Dos trabajos que no se estorban | Sube y baja las cajas. Cada una vive en su propia cuerda. | ¿Importa cuál de las dos actúa primero?
-- Una cuerda con su caja | $\X f$ convierte $a$ en $b$. El tiempo corre hacia abajo. | Una cuerda con una caja. Arriba entra una cosa, la caja la convierte, y abajo sale otra. El tiempo corre hacia abajo.
-- Dos cuerdas | Al lado está $\Y g$, que convierte $c$ en $d$. Las dos juntas son $\X f\otimes\Y g$. | Junto a ella ponemos otra cuerda, con su propia caja. Poner dos cuerdas una junto a la otra es multiplicarlas.
-- Primero $\X f$ | La caja azul sube y la rosa baja. Mientras una trabaja, la otra cuerda solo espera. | Si la caja azul sube y la rosa baja, primero trabaja la azul y después la rosa. Mientras una trabaja, la otra cuerda solo espera.
-- Primero $\Y g$ | Las cajas se deslizan hasta cambiar de turno. El resultado es el mismo. | Las cajas se deslizan por sus cuerdas y cambian de turno. Ahora trabaja primero la rosa. Como no se estorban, el resultado es el mismo.
-+ Acomoda las cajas para que $\Y g$ actúe antes que $\X f$. | Es la ley de intercambio. Gracias a ella las cajas se pueden deslizar por sus cuerdas sin que nada cambie.
+- Una cuerda con su caja | $f$ convierte $a$ en $b$. El tiempo corre hacia abajo. | Una cuerda con una caja. Arriba entra una cosa, la caja la convierte, y abajo sale otra. El tiempo corre hacia abajo.
+- Dos cuerdas | Al lado está $g$, que convierte $c$ en $d$. Las dos juntas son $f\otimes g$. | Junto a ella ponemos otra cuerda, con su propia caja. Poner dos cuerdas una junto a la otra es multiplicarlas.
+- Primero $f$ | La caja azul sube y la rosa baja. Mientras una trabaja, la otra cuerda solo espera. | Si la caja azul sube y la rosa baja, primero trabaja la azul y después la rosa. Mientras una trabaja, la otra cuerda solo espera.
+- Primero $g$ | Las cajas se deslizan hasta cambiar de turno. El resultado es el mismo. | Las cajas se deslizan por sus cuerdas y cambian de turno. Ahora trabaja primero la rosa. Como no se estorban, el resultado es el mismo.
++ Acomoda las cajas para que $g$ actúe antes que $f$. | Es la ley de intercambio. Gracias a ella las cajas se pueden deslizar por sus cuerdas sin que nada cambie.
 @ Categoría monoidal. | Una categoría $\C$ con
 - Estructura | un funtor $\otimes\colon\C\times\C\to\C$ y un objeto $I$, la **unidad**.
 - Propiedades | las de un monoide, para comparar $(a\otimes b)\otimes c$ con $a\otimes(b\otimes c)$ y para comparar $I\otimes a$ y $a\otimes I$ con $a$.
@@ -47,12 +48,12 @@ Queda una decisión. Si esas comparaciones se piden con $=$, la categoría monoi
 ## eckmann | Dar la vuelta sin chocar | Eckmann y Hilton | 24
 Sigamos. Una 2-categoría con una sola 0-celda y además **una sola 1-celda** solo tiene 2-celdas. Todas embonan con todas, y hay dos maneras de componerlas. Parece un monoide con dos operaciones, y va a pasar algo que nadie pidió.
 % reloj | Dos celdas dan la vuelta | Los huecos están llenos de identidades, así que hay espacio para moverse. | ¿Qué pasa con el orden cuando hay dos direcciones para componer?
-- A las 12 | $\X\alpha$ arriba y $\Y\beta$ abajo. Es la composición vertical, primero $\X\alpha$ y luego $\Y\beta$. | A las doce, alfa está arriba y beta abajo. Es la composición vertical. Primero alfa y luego beta.
+- A las 12 | $\alpha$ arriba y $\beta$ abajo. Es la composición vertical, primero $\alpha$ y luego $\beta$. | A las doce, alfa está arriba y beta abajo. Es la composición vertical. Primero alfa y luego beta.
 - A las 3 | Giraron hasta quedar lado a lado. Ahora es una composición horizontal, y el resultado no cambió. | A las tres, giraron hasta quedar lado a lado. Ahora es una composición horizontal. Como los huecos están llenos de identidades, en el camino no cambió nada.
-- A las 6 | Siguieron girando y $\Y\beta$ quedó arriba. Cambiaron de orden sin atravesarse. | A las seis, beta quedó arriba y alfa abajo. Cambiaron de orden, y nunca tuvieron que atravesarse.
-- A las 9 | Otra vez lado a lado, ahora con $\X\alpha$ a la izquierda. | A las nueve están otra vez lado a lado, ahora con alfa a la izquierda.
+- A las 6 | Siguieron girando y $\beta$ quedó arriba. Cambiaron de orden sin atravesarse. | A las seis, beta quedó arriba y alfa abajo. Cambiaron de orden, y nunca tuvieron que atravesarse.
+- A las 9 | Otra vez lado a lado, ahora con $\alpha$ a la izquierda. | A las nueve están otra vez lado a lado, ahora con alfa a la izquierda.
 - A las 12 otra vez | Una vuelta completa. Las cuatro maneras de componer dieron lo mismo. | Y a las doce completaron la vuelta. Las cuatro maneras de componerlas dan lo mismo. Por eso, con dos direcciones, el orden deja de importar.
-+ Gira hasta que $\Y\beta$ quede arriba de $\X\alpha$. | En una línea, dos cuentas no pueden cambiar de lugar sin chocar. En un plano sí, porque hay por dónde rodear.
++ Gira hasta que $\beta$ quede arriba de $\alpha$. | En una línea, dos cuentas no pueden cambiar de lugar sin chocar. En un plano sí, porque hay por dónde rodear.
 @ Argumento de Eckmann y Hilton. | Si un conjunto tiene dos operaciones $\circ$ y $*$ con la misma identidad $1$, y entre las dos se cumple la ley de intercambio, entonces **son la misma operación** y además es **conmutativa**.
 @/
 > La vuelta al reloj, por escrito

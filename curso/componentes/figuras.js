@@ -2,6 +2,7 @@
 import {xml,entre,suave,valorEn,indiceDe,cual,uno,rotula,llana} from './dibujo.js';
 import {mezclar,igual} from './guion.js';
 import {narrador,RITMO} from './voz.js';
+import {tine} from './signos.js';
 
 export const quietud=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
 const espera=ms=>Math.max(1700,900+ms);
@@ -20,7 +21,7 @@ const mando=(nombre,p,S)=>{
 };
 
 // HTML inicial: muestra el paso más representativo y todo el relato se puede leer sin JavaScript.
-export function panelInicial(nombre,e,{iconos,pregunta,relato,reto}){
+export function panelInicial(nombre,e,{iconos,pregunta,relato,reto,signos={}}){
  const S=e.base,n=relato.length;
  const arte=e.dibuja(S).map((p,i)=>{const [,,w,h]=ventana(e,i);return p.startsWith('<svg')?`<div class="panel"><div class="tinta" style="aspect-ratio:${w}/${h}">${p}</div></div>`:`<div class="panel texto"><div class="tinta libre">${p}</div></div>`}).join('');
  const marcas=relato.map(({titulo},i)=>`<button type="button" class="tramo" aria-label="Paso ${i+1} de ${n}. ${titulo.llano}" title="${titulo.llano}"><i></i></button>`).join('');
@@ -30,7 +31,7 @@ export function panelInicial(nombre,e,{iconos,pregunta,relato,reto}){
  return `<div class="lab"><div class="arte ${e.forma}">${arte}</div>
 <div class="guion"><div class="mando"><button type="button" class="redondo antes" aria-label="Paso anterior">${iconos.izq}</button><button type="button" class="toca" aria-label="Reproducir la explicación">${iconos.pausa}${iconos.play}${iconos.otra}</button><button type="button" class="redondo despues" aria-label="Paso siguiente">${iconos.der}</button></div>
 <div class="relato"><div class="tramos" role="group" aria-label="Pasos de la explicación">${marcas}</div><ol aria-live="polite"><li class="pregunta activo"><strong>${pregunta}</strong><span>Pulsa ▶ para ver y oír la explicación en ${n} pasos, o avanza con las flechas a tu ritmo.</span></li>${dicho}</ol></div></div>
-<div class="explora"><h4>Explora</h4><div class="mandos">${mandos}${accion}<p class="lee" aria-live="off">${e.lee(S)}</p></div></div>
+<div class="explora"><h4>Explora</h4><div class="mandos">${mandos}${accion}<p class="lee" aria-live="off">${tine(e.lee(S),signos)}</p></div></div>
 <div class="reto"><h4>Reto</h4><p><span class="meta">${reto.texto}</span> <span class="logro" hidden>${iconos.check}${reto.listo}</span></p></div></div>`;
 }
 
@@ -45,7 +46,7 @@ export function montar(catalogo,almacen,{alEmpezar=()=>{}}={}){
 
  function jugador(el){
   const nombre=el.dataset.lab,e=catalogo[nombre],{estados,pasos,controles,abierto:vista,accion,asas,zonas,meta}=e;
-  const lab=el.querySelector('.lab'),n=pasos.length;
+  const lab=el.querySelector('.lab'),n=pasos.length,signos=JSON.parse(el.dataset.signos||'{}');
   const tintas=[...lab.querySelectorAll('.tinta')],paneles=[...lab.querySelectorAll('.panel')];
   const marcas=[...lab.querySelectorAll('.tramo')],dicho=[...lab.querySelectorAll('.relato li')];
   const boton=lab.querySelector('.toca'),antes=lab.querySelector('.antes'),despues=lab.querySelector('.despues');
@@ -80,7 +81,7 @@ export function montar(catalogo,almacen,{alEmpezar=()=>{}}={}){
   const ajusta=p=>{const s={...p};for(const {p:q} of barras)if(q.clave in s)s[q.clave]=valorEn(q,indiceDe(q,s[q.clave]));return s};
 
   function pinta(listo=false){
-   if(!listo){const a=e.dibuja(S);tintas.forEach((x,i)=>{x.innerHTML=a[i]});lee.innerHTML=e.lee(S)}
+   if(!listo){const a=e.dibuja(S);tintas.forEach((x,i)=>{x.innerHTML=a[i]});lee.innerHTML=tine(e.lee(S),signos)}
    for(const b of barras){
     const i=indiceDe(b.p,S[b.p.clave]),x=(S[b.p.clave]-b.p.min)/b.p.paso;
     if(b.visto!==x){

@@ -1,29 +1,30 @@
 # fibrados | 12 | Pullbacks y pushouts | Pullbacks | S | Un producto con condiciones y un coproducto con pegamento. Con ellos se combinan prendas, se intersecan conjuntos y se arma una esfera con dos discos.
+$ objetos a b c x v A B C X Y | primera f s p | segunda g t q | única k
 ~ A veces no se quieren todas las parejas, sino solo las que **se ponen de acuerdo** en algo. Y a veces no basta con poner dos cosas juntas, sino que hay que **pegarlas**. Son dos construcciones duales, y cada una se dibuja con un cuadrado.
 
 ## pullback | Solo las que combinan | Pullback | 19
 Tienes cuatro playeras y cuatro pantalones, y solo te pones los que combinan de color. No quieres las 16 parejas del producto. Quieres las que mandan al mismo color.
-La condición también es un diagrama. Hay una función $\X s$ que dice el color de cada playera y otra, $\Y t$, que dice el de cada pantalón. Las dos apuntan al mismo conjunto, el de los colores.
+La condición también es un diagrama. Hay una función $s$ que dice el color de cada playera y otra, $t$, que dice el de cada pantalón. Las dos apuntan al mismo conjunto, el de los colores.
 % fibrado | El clóset | Se quedan las parejas en las que playera y pantalón tienen el mismo color. | ¿Cuántas parejas sobreviven a la condición?
 - Todas las parejas | Con 4 playeras y 4 pantalones hay 4 × 4 = 16 parejas. Ese es el producto. | Cuatro playeras y cuatro pantalones. Si se vale cualquier combinación, hay dieciséis parejas. Ese es el producto.
-- Las que combinan | Se apagan las que no son del mismo color. Quedan 5, y eso es el **pullback**. En el cuadrado, $\X s$ y $\Y t$ dicen el color de cada prenda. | Pero solo queremos las que combinan de color. Se apagan las demás, y quedan cinco. Eso es el producto fibrado. En el cuadrado de la izquierda, las dos flechas que llegan a la misma esquina dicen el color de cada prenda.
+- Las que combinan | Se apagan las que no son del mismo color. Quedan 5, y eso es el **pullback**. En el cuadrado, $s$ y $t$ dicen el color de cada prenda. | Pero solo queremos las que combinan de color. Se apagan las demás, y quedan cinco. Eso es el producto fibrado. En el cuadrado de la izquierda, las dos flechas que llegan a la misma esquina dicen el color de cada prenda.
 - Al cambiar un color | Se cuenta color por color. Con 2 playeras y 2 pantalones rosas hay 4 parejas rosas. En total son 6. | Cambiemos un pantalón a rosa. Se cuenta color por color. Dos playeras rosas por dos pantalones rosas son cuatro parejas. Con la azul y la naranja, son seis.
 - Nada combina | Si no comparten ningún color, no queda ninguna pareja. El conjunto vacío también puede ser un pullback. | Y si no comparten ningún color, no queda ninguna pareja. El resultado es el conjunto vacío, y eso también es una respuesta válida.
 + Cambia los colores hasta que haya exactamente 6 parejas que combinen. | Una manera es 2 × 2 + 1 × 1 + 1 × 1. Otra es 3 × 2 + 0. Lo que se suma son productos, uno por color.
-@ Pullback. | También se le dice **producto fibrado**[@7,8,10]. Dadas dos flechas que llegan al mismo lugar, $\X s\colon a\to c$ y $\Y t\colon b\to c$, un pullback es un objeto $v$ con flechas $p\colon v\to a$ y $q\colon v\to b$ tales que $\X s\circ p=\Y t\circ q$, y que gana el concurso.
-- Para cada | $x$ con $f\colon x\to a$ y $g\colon x\to b$ tales que $\X s\circ f=\Y t\circ g$,
-- existe una única | $\S k\colon x\to v$ con $p\circ\S k=f$ y $q\circ\S k=g$.
-^ Un cuadrado con v en la esquina. De v salen p hacia a y q hacia b, y de ahí s y t llegan a c. Cualquier otro x llega a v con una única flecha k | x -.8 -.75, v 0 0 S, a 1.1 0, b 0 1, c 1.1 1 | x>v k S -, x>a f c28, x>b g c-28 o, v>a p, v>b q o, a>c s X, b>c t Y o, esquina v 1 1
+@ Pullback. | También se le dice **producto fibrado**[@7,8,10]. Dadas dos flechas que llegan al mismo lugar, $s\colon a\to c$ y $t\colon b\to c$, un pullback es un objeto $v$ con flechas $p\colon v\to a$ y $q\colon v\to b$ tales que $s\circ p=t\circ q$, y que gana el concurso.
+- Para cada | $x$ con $f\colon x\to a$ y $g\colon x\to b$ tales que $s\circ f=t\circ g$,
+- existe una única | $k\colon x\to v$ con $p\circ k=f$ y $q\circ k=g$.
+^ Un cuadrado con v en la esquina. De v salen p hacia a y q hacia b, y de ahí s y t llegan a c. Cualquier otro x llega a v con una única flecha k | x -.8 -.75, v 0 0, a 1.1 0, b 0 1, c 1.1 1 | x>v k -, x>a f c28, x>b g c-28 o, v>a p, v>b q o, a>c s, b>c t o, esquina v 1 1
 @/
 En $\Set$ es el conjunto de parejas que cumplen la condición.
-= a\times_c b=\{\,(x,y)\in a\times b\ \mid\ \X s(x)=\Y t(y)\,\}
+= a\times_c b=\{\,(x,y)\in a\times b\ \mid\ s(x)=t(y)\,\}
 La raya vertical se lee «tales que». En los dibujos se pone una **esquina** junto a $v$ para avisar que el cuadrado no solo conmuta, sino que es el mejor de los que conmutan.
 ! El producto es un caso | Si $c$ tiene un solo elemento, todas las prendas mandan al mismo color y la condición no quita nada. El pullback sobre un objeto terminal es el producto de siempre.
 ?? En una base de datos hay una tabla de alumnos con su grupo y otra de maestros con su grupo. ¿Qué es la lista de parejas alumno y maestro del mismo grupo? | Un pullback sobre el conjunto de los grupos. En bases de datos se llama *join*, y es una de las operaciones más usadas del mundo.
 ? Hay 3 playeras azules y 1 roja, y 2 pantalones azules y 2 rojos. ¿Cuántas parejas combinan? | 16 | 8 | 7 | 1 | Azul, 3 × 2 = 6. Rojo, 1 × 2 = 2. En total 8. | Cuenta por color y luego suma.
 
 ## interseccion | Cruzar y unir | Intersección | 19
-Aplica la definición a dos partes de un mismo plano, $A$ y $B$. Las flechas $\X s$ y $\Y t$ solo dicen «este punto está en el plano». Una pareja se pone de acuerdo cuando sus dos puntos **son el mismo**. O sea que el pullback es la intersección.
+Aplica la definición a dos partes de un mismo plano, $A$ y $B$. Las flechas $s$ y $t$ solo dicen «este punto está en el plano». Una pareja se pone de acuerdo cuando sus dos puntos **son el mismo**. O sea que el pullback es la intersección.
 Y si a partir de la intersección se hace lo dual, pegar $A$ y $B$ por donde coinciden, sale la unión.
 % lente | Un cuadrado que se lee de los dos lados | En cada esquina está dibujado el conjunto que le toca. Aleja o acerca los discos. | ¿Qué hay en cada esquina del cuadrado?
 - La intersección | Cada punto verde está en los dos discos. Una flecha lo mira como punto de $A$ y la otra, como punto de $B$. | Arriba a la izquierda está la intersección, los puntos que están en los dos discos. Una flecha los mira como puntos del disco azul, y la otra, como puntos del disco rosa.
@@ -35,7 +36,7 @@ Ese cuadrado es a la vez pullback y pushout, y por eso trae dos esquinas. Para c
 = |A\cup B|=|A|+|B|-|A\cap B|
 La suma cuenta dos veces lo que está en los dos lados. Restar la intersección es la manera de decir con números que esa parte quedó pegada.
 Otro caso famoso es la **imagen inversa**. Si $f\colon X\to Y$ y $B$ es una parte de $Y$, el pullback de $f$ con la inclusión de $B$ son los puntos de $X$ que caen en $B$. Es la ventana de la lección 8.3.
-^ La imagen inversa de B es la esquina de un pullback. Entra en X, igual que B entra en Y, y la función f baja por la orilla | v:f^{-1}(B) 0 0 S, B 1.5 0, X 0 1, Y 1.5 1 | v>B . , v>X . mono, B>Y . mono, X>Y f X o, esquina v 1 1
+^ La imagen inversa de B es la esquina de un pullback. Entra en X, igual que B entra en Y, y la función f baja por la orilla | v:f^{-1}(B) 0 0, B 1.5 0, X 0 1, Y 1.5 1 | v>B . , v>X . mono, B>Y . mono, X>Y f o, esquina v 1 1
 ?? ¿Qué es el pullback de una función consigo misma, $f\colon A\to B$ y otra vez $f\colon A\to B$? | Las parejas $(a,a')$ con $f(a)=f(a')$. Son los que $f$ no distingue, y forman una relación de equivalencia. La función es inyectiva exactamente cuando ahí solo están las parejas $(a,a)$.
 ? En los divisores de 60, $c=60$. ¿Cuál es el pullback de las flechas $12\to 60$ y $20\to 60$? | 60 | 4 | 240 | 1 | Todos los cuadrados conmutan, así que la condición no agrega nada y el pullback es el producto, el máximo común divisor de 12 y 20. | En un copo, ¿la condición $s\circ p=t\circ q$ puede fallar?
 
@@ -48,10 +49,10 @@ Volteemos el cuadrado. Ahora $c$ tiene flechas **hacia** $a$ y **hacia** $b$. Ca
 - Con un solo punto | Si $c$ tiene un solo punto, los arcos se unen por un lado y forman uno más largo. | Con un solo punto de pegamento, los arcos se unen nada más por un lado, y forman un arco más largo.
 - Dos discos por la orilla | El pegamento es un círculo completo. Los discos se abomban, se cierran y sale una **esfera**. | Ahora son dos discos, y el pegamento es todo el círculo de la orilla. Los discos se abomban, se cierran y sale una esfera.
 + Pega dos discos hasta formar una esfera. | Los discos por sí solos se podrían aplastar hasta un punto. La esfera no. Al pegar apareció algo nuevo.
-@ Pushout. | Dadas $\X s\colon c\to a$ y $\Y t\colon c\to b$, un pushout es un objeto $v$ con flechas $p\colon a\to v$ y $q\colon b\to v$ tales que $p\circ\X s=q\circ\Y t$, y que gana el concurso entre los que lo cumplen.
-^ Un cuadrado con v en la última esquina. De c salen s hacia a y t hacia b, y de ahí p y q llegan a v. De v sale una única flecha k hacia cualquier otro x | c 0 0, a 1.1 0, b 0 1, v 1.1 1 S, x 1.9 1.75 | c>a s X, c>b t Y o, a>v p, b>v q o, v>x k S -, a>x f c28, b>x g c-28 o, esquina v -1 -1
+@ Pushout. | Dadas $s\colon c\to a$ y $t\colon c\to b$, un pushout es un objeto $v$ con flechas $p\colon a\to v$ y $q\colon b\to v$ tales que $p\circ s=q\circ t$, y que gana el concurso entre los que lo cumplen.
+^ Un cuadrado con v en la última esquina. De c salen s hacia a y t hacia b, y de ahí p y q llegan a v. De v sale una única flecha k hacia cualquier otro x | c 0 0, a 1.1 0, b 0 1, v 1.1 1, x 1.9 1.75 | c>a s, c>b t o, a>v p, b>v q o, v>x k -, a>x f c28, b>x g c-28 o, esquina v -1 -1
 @/
-En $\Set$ se hace en dos pasos. Primero se juntan con etiquetas, $a\sqcup b$. Luego se declaran iguales los puntos que ordena el pegamento, $\X s(z)\sim\Y t(z)$ para cada $z$ de $c$, y se toman las clases de equivalencia.
+En $\Set$ se hace en dos pasos. Primero se juntan con etiquetas, $a\sqcup b$. Luego se declaran iguales los puntos que ordena el pegamento, $s(z)\sim t(z)$ para cada $z$ de $c$, y se toman las clases de equivalencia.
 = a\sqcup_c b=(a\sqcup b)\,/\!\sim
 Aquí se usan las tres reglas del capítulo 3. Si $z$ pega un punto con otro, y $w$ pega ese otro con un tercero, los tres quedan juntos por transitividad, aunque nadie lo haya pedido directamente.
 : Así se arman los espacios | Un topólogo construye casi todo de este modo. Puntos, luego segmentos pegados por sus extremos, luego discos pegados por su orilla, y así dimensión tras dimensión. La dona sale de pegar un cuadrado consigo mismo.

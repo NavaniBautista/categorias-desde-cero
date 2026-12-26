@@ -1,19 +1,20 @@
 === Tercera parte. Propiedades que se dicen con flechas | Hasta aquí las flechas unían cosas. Ahora van a servir para describirlas, sin asomarse nunca adentro de ningún objeto.
 # especiales | 9 | Iso, mono y epi | Iso, mono, epi | P | Qué flechas tienen regreso, cuáles no juntan nada y cuáles no dejan nada sin cubrir. Todo dicho sin mencionar elementos.
+$ objetos a b c m A B | primera f | segunda g s k | tercera h t
 ~ En el capítulo 7 definimos función biyectiva, inyectiva y suprayectiva mirando los elementos. En una categoría los objetos pueden no tener elementos. Hay que decir lo mismo **desde afuera**, hablando solo de flechas.
 
 ## iso | Ir y volver sin que nada cambie | Isomorfismo | 14
 ¿Cuándo dos objetos son «el mismo» para una categoría? Cuando se puede ir de uno al otro y regresar, y el viaje redondo equivale a no haberse movido. Es la idea de traducción de la lección 1.2, ahora sin tablas.
-% iso | El viaje redondo | Se va con $\X f$, se vuelve con $\Y g$ y se va otra vez con $\X f$. El color de $a$, $b$ y $c$ permite seguirlos. | ¿Cuándo $\Y g$ deshace lo que hizo $\X f$?
-- Una ida | $\X f$ cambia de lugar a los tres. Nadie se junta con nadie. | La flecha efe lleva las letras a los números. Los revuelve, pero nadie se junta con nadie.
-- Un regreso cualquiera | Con esta $\Y g$, dos números regresan a la $b$ y ninguno a la $c$. El viaje redondo no es la identidad. | Ahora hay que regresar. Con esta ge, dos números caen en la be, y ninguno llega a la ce. Al ir y volver, las letras no quedan en su lugar. Esta ge no deshace a efe.
-- El regreso correcto | Ahora cada letra vuelve a donde empezó. Entonces $\Y g\circ\X f=\P{1_A}$. | Con esta otra, cada letra vuelve a donde empezó. Sigue los colores. Ir y volver equivale a no haberse movido.
-- También del otro lado | Falta revisar el viaje que empieza en $B$. También ahí todo queda en su lugar, $\X f\circ\Y g=\P{1_B}$. | Falta revisar el viaje que empieza en los números, va a las letras y regresa. También ahí todo queda en su lugar. Se cumplen las dos condiciones, y efe es un isomorfismo.
-+ Encuentra la $\Y g$ que deshace a $\X f$. | Solo hay una. Tiene que mandar a cada elemento de $B$ al lugar de donde vino.
-@ Isomorfismo. | Una flecha $\X f\colon a\to b$ es un **isomorfismo** si existe $\Y g\colon b\to a$ tal que
-= \Y g\circ\X f=\P{1_a}\qquad\text{y}\qquad\X f\circ\Y g=\P{1_b}
-^ La flecha f va de a hacia b y la g regresa. Al ir y volver queda la identidad de cada lado | a 0 0, b 1.3 0 | a>b f X c20, b>a g Y c20, a>a 1_a P lazo180, b>b 1_b P lazo0
-Entonces $\Y g$ es la **inversa** de $\X f$, y se dice que $a$ y $b$ son **isomorfos**, $a\cong b$.
+% iso | El viaje redondo | Se va con $f$, se vuelve con $g$ y se va otra vez con $f$. El color de $a$, $b$ y $c$ permite seguirlos. | ¿Cuándo $g$ deshace lo que hizo $f$?
+- Una ida | $f$ cambia de lugar a los tres. Nadie se junta con nadie. | La flecha efe lleva las letras a los números. Los revuelve, pero nadie se junta con nadie.
+- Un regreso cualquiera | Con esta $g$, dos números regresan a la $b$ y ninguno a la $c$. El viaje redondo no es la identidad. | Ahora hay que regresar. Con esta ge, dos números caen en la be, y ninguno llega a la ce. Al ir y volver, las letras no quedan en su lugar. Esta ge no deshace a efe.
+- El regreso correcto | Ahora cada letra vuelve a donde empezó. Entonces $g\circ f=1_A$. | Con esta otra, cada letra vuelve a donde empezó. Sigue los colores. Ir y volver equivale a no haberse movido.
+- También del otro lado | Falta revisar el viaje que empieza en $B$. También ahí todo queda en su lugar, $f\circ g=1_B$. | Falta revisar el viaje que empieza en los números, va a las letras y regresa. También ahí todo queda en su lugar. Se cumplen las dos condiciones, y efe es un isomorfismo.
++ Encuentra la $g$ que deshace a $f$. | Solo hay una. Tiene que mandar a cada elemento de $B$ al lugar de donde vino.
+@ Isomorfismo. | Una flecha $f\colon a\to b$ es un **isomorfismo** si existe $g\colon b\to a$ tal que
+= g\circ f=1_a\qquad\text{y}\qquad f\circ g=1_b
+^ La flecha f va de a hacia b y la g regresa. Al ir y volver queda la identidad de cada lado | a 0 0, b 1.3 0 | a>b f c20, b>a g c20, a>a 1_a lazo180, b>b 1_b lazo0
+Entonces $g$ es la **inversa** de $f$, y se dice que $a$ y $b$ son **isomorfos**, $a\cong b$.
 @/
 La definición no menciona elementos, así que sirve en cualquier categoría. En $\Set$ los isomorfismos son las funciones biyectivas. En un grupo visto como categoría, todas las flechas son isomorfismos. En un copo, solo las identidades.
 > La inversa es única
@@ -47,18 +48,18 @@ En los dos primeros renglones basta con ser biyectiva, porque el regreso se port
 ? ¿Cuál pareja es isomorfa en $\Set$ pero **no** en $\Pst$? | Los divisores de 10 y los de 15 | Los divisores de 12 y los de 32 | Los divisores de 16 y los de 81 | 1 | 12 = 2²·3 forma una cuadrícula de 3 por 2 y 32 = 2⁵ forma una torre de 6 pisos. Los dos tienen seis divisores. En las otras parejas coinciden las formas. | Escribe cada número como producto de primos y dibuja su forma.
 
 ## mono | Flechas que no juntan nada | Mono | 15
-Una función es inyectiva si no manda a dos elementos al mismo lugar. Para decirlo con flechas se usa un truco. En lugar de elementos, se usan **dos flechas que llegan** a $a$, y se pregunta si $\X f$ las confunde.
-% mono | Dos apuntadores | $\Y s$ y $\T t$ señalan cada una a un elemento de $a$. Luego $\X f$ los lleva a $b$. | ¿Puede $\X f$ hacer que dos flechas distintas parezcan la misma?
-- La flecha que se examina | Esta $\X f$ manda al 1 y al 2 al mismo lugar. | Vamos a examinar la flecha azul. Manda al uno y al dos al mismo lugar. Queremos notarlo usando solo flechas, sin hablar de elementos.
-- Dos que llegan | $\Y s$ señala al 1 y $\T t$ señala al 3. Después de $\X f$ se siguen distinguiendo. | Usamos dos flechas que llegan, la rosa y la naranja. La rosa señala al uno, y la naranja, al tres. Después de aplicar efe terminan en lugares distintos. Se siguen distinguiendo.
-- Aquí se confunden | Si señalan al 1 y al 2, las dos compuestas son iguales, aunque $\Y s$ y $\T t$ sean distintas. Esta $\X f$ **no es mono**. | Pero si señalan al uno y al dos, después de efe terminan en el mismo lugar. Las compuestas son iguales, aunque las flechas eran distintas. Efe las confundió. Por eso no es mono.
-- Una que no confunde | Esta otra $\X f$ no junta a nadie. Si $\Y s$ y $\T t$ son distintas, lo siguen siendo después. **Sí es mono**. | Esta otra efe no junta a nadie. Si las dos flechas que llegan son distintas, después siguen siendo distintas. Esta sí es mono.
-+ Con la $\X f$ que junta a dos, encuentra $\Y s$ y $\T t$ distintas que queden iguales después de $\X f$. | Tienen que señalar a los dos que $\X f$ junta. Esa pareja es la prueba de que no es mono.
-@ Mono. | Una flecha $\X f\colon a\to b$ es **mono**, o un **monomorfismo**, si para cualesquiera $\Y s,\T t\colon m\to a$,
-^ Dos flechas, s y t, llegan de m hacia a, y después sigue f de a hacia b | m 0 0, a 1.15 0, b 2.3 0 | m>a s Y c14, m>a t T c-14 o, a>b f X
-= \X f\circ\Y s=\X f\circ\T t\quad\Rightarrow\quad \Y s=\T t
+Una función es inyectiva si no manda a dos elementos al mismo lugar. Para decirlo con flechas se usa un truco. En lugar de elementos, se usan **dos flechas que llegan** a $a$, y se pregunta si $f$ las confunde.
+% mono | Dos apuntadores | $s$ y $t$ señalan cada una a un elemento de $a$. Luego $f$ los lleva a $b$. | ¿Puede $f$ hacer que dos flechas distintas parezcan la misma?
+- La flecha que se examina | Esta $f$ manda al 1 y al 2 al mismo lugar. | Vamos a examinar la flecha azul. Manda al uno y al dos al mismo lugar. Queremos notarlo usando solo flechas, sin hablar de elementos.
+- Dos que llegan | $s$ señala al 1 y $t$ señala al 3. Después de $f$ se siguen distinguiendo. | Usamos dos flechas que llegan, la rosa y la naranja. La rosa señala al uno, y la naranja, al tres. Después de aplicar efe terminan en lugares distintos. Se siguen distinguiendo.
+- Aquí se confunden | Si señalan al 1 y al 2, las dos compuestas son iguales, aunque $s$ y $t$ sean distintas. Esta $f$ **no es mono**. | Pero si señalan al uno y al dos, después de efe terminan en el mismo lugar. Las compuestas son iguales, aunque las flechas eran distintas. Efe las confundió. Por eso no es mono.
+- Una que no confunde | Esta otra $f$ no junta a nadie. Si $s$ y $t$ son distintas, lo siguen siendo después. **Sí es mono**. | Esta otra efe no junta a nadie. Si las dos flechas que llegan son distintas, después siguen siendo distintas. Esta sí es mono.
++ Con la $f$ que junta a dos, encuentra $s$ y $t$ distintas que queden iguales después de $f$. | Tienen que señalar a los dos que $f$ junta. Esa pareja es la prueba de que no es mono.
+@ Mono. | Una flecha $f\colon a\to b$ es **mono**, o un **monomorfismo**, si para cualesquiera $s,t\colon m\to a$,
+^ Dos flechas, s y t, llegan de m hacia a, y después sigue f de a hacia b | m 0 0, a 1.15 0, b 2.3 0 | m>a s c14, m>a t c-14 o, a>b f
+= f\circ s=f\circ t\quad\Rightarrow\quad s=t
 @/
-Otra manera de decirlo es que $\X f$ **se puede cancelar por la izquierda**, como cuando de $3x=3y$ se concluye que $x=y$. No hace falta que $\X f$ tenga inversa. Basta con que no borre información.
+Otra manera de decirlo es que $f$ **se puede cancelar por la izquierda**, como cuando de $3x=3y$ se concluye que $x=y$. No hace falta que $f$ tenga inversa. Basta con que no borre información.
 > En $\mathbf{Set}$, mono es lo mismo que inyectiva
 + Si es inyectiva, es mono
 Supón que $f\circ s=f\circ t$. Para cada $z$ se tiene $f(s(z))=f(t(z))$. Como $f$ es inyectiva, $s(z)=t(z)$. Eso pasa con todos, así que $s=t$.
@@ -70,18 +71,18 @@ Fíjate en la segunda parte. Un elemento de $A$ es lo mismo que **una flecha des
 ? Si $g\circ f$ es mono, ¿qué se puede asegurar? | Que $f$ es mono | Que $g$ es mono | Que las dos lo son | 0 | Si $f\circ s=f\circ t$, al aplicar $g$ siguen siendo iguales, y como $g\circ f$ es mono, $s=t$. De $g$ no se sabe nada, porque puede confundir cosas a las que $f$ nunca llega. | ¿Quién actúa primero, $f$ o $g$? Si $f$ juntara a dos, ¿$g$ podría separarlos?
 
 ## epi | Flechas que no dejan nada sin ver | Epi | 15
-Ahora la otra idea. Una función es suprayectiva si cubre todo $b$. Con flechas se dice usando **dos que salen** de $b$, y preguntando si $\X f$ alcanza a notar la diferencia entre ellas.
+Ahora la otra idea. Una función es suprayectiva si cubre todo $b$. Con flechas se dice usando **dos que salen** de $b$, y preguntando si $f$ alcanza a notar la diferencia entre ellas.
 Imagina una calle con cuatro casas y dos maneras de pintarla. Desde tu ventana no siempre se ve toda la calle.
 % epi | La calle desde la ventana | Cada casa está pintada a la mitad por $s$ y a la mitad por $t$, para compararlas. Pulsa los puntos para cambiar los colores. | ¿Puedes notar desde la ventana que son dos maneras distintas de pintar?
-- Lo que se ve | $\X f$ dice a qué casas alcanza la ventana. La casa 3 no se ve. | Desde la ventana se ven tres casas. Las flechas azules dicen cuáles. La tercera está escondida.
+- Lo que se ve | $f$ dice a qué casas alcanza la ventana. La casa 3 no se ve. | Desde la ventana se ven tres casas. Las flechas azules dicen cuáles. La tercera está escondida.
 - Dos maneras de pintar | $s$ pinta la mitad izquierda de cada casa y $t$, la derecha. Las casas 1 y 4 quedan de dos colores, y desde la ventana se nota. | Hay dos maneras de pintar la calle. Para compararlas, una pinta la mitad izquierda de cada casa, y la otra, la derecha. La uno y la cuatro quedan de dos colores. Desde la ventana se nota que no son iguales.
 - Iguales en todo | Si coinciden en las cuatro casas, son la misma manera de pintar. | Si las dos coinciden en las cuatro casas, son la misma manera de pintar.
-- Distintas sin que se note | Ahora solo difieren en la casa 3, la escondida. Desde la ventana parecen iguales y no lo son. Esta $\X f$ **no es epi**. | Ahora solo son distintas en la casa tres, la escondida. Desde la ventana parecen iguales, y no lo son. Por eso esta efe no es epi.
-- Con toda la calle a la vista | Si se ven todas las casas, cualquier diferencia se nota. Esta $\X f$ **sí es epi**. | Si desde la ventana se ve toda la calle, cualquier diferencia se nota. Esta flecha sí es epi.
+- Distintas sin que se note | Ahora solo difieren en la casa 3, la escondida. Desde la ventana parecen iguales y no lo son. Esta $f$ **no es epi**. | Ahora solo son distintas en la casa tres, la escondida. Desde la ventana parecen iguales, y no lo son. Por eso esta efe no es epi.
+- Con toda la calle a la vista | Si se ven todas las casas, cualquier diferencia se nota. Esta $f$ **sí es epi**. | Si desde la ventana se ve toda la calle, cualquier diferencia se nota. Esta flecha sí es epi.
 + Con la ventana que solo ve tres casas, pinta de dos maneras distintas que desde ahí parezcan iguales. | La única diferencia tiene que estar en la casa que no se ve. Por eso esa flecha no es epi.
-@ Epi. | Una flecha $\X f\colon a\to b$ es **epi**, o un **epimorfismo**, si para cualesquiera $\Y s,\T t\colon b\to c$,
-^ Primero va f de a hacia b, y de b salen dos flechas hacia c, s y t | a 0 0, b 1.15 0, c 2.3 0 | a>b f X, b>c s Y c14, b>c t T c-14 o
-= \Y s\circ\X f=\T t\circ\X f\quad\Rightarrow\quad \Y s=\T t
+@ Epi. | Una flecha $f\colon a\to b$ es **epi**, o un **epimorfismo**, si para cualesquiera $s,t\colon b\to c$,
+^ Primero va f de a hacia b, y de b salen dos flechas hacia c, s y t | a 0 0, b 1.15 0, c 2.3 0 | a>b f, b>c s c14, b>c t c-14 o
+= s\circ f=t\circ f\quad\Rightarrow\quad s=t
 @/
 Es la definición de mono con las flechas volteadas. En $\Set$, ser epi es lo mismo que ser suprayectiva. Pero no en todos lados.
 !! Una sorpresa en $\mathbf{Mnd}$ | La inclusión de los naturales en los enteros, con la suma, **es epi y no es suprayectiva**. Si dos homomorfismos coinciden en 1, coinciden en −1, porque $-1$ es el inverso de 1 y los inversos se respetan. Entonces coinciden en todos los enteros. Desde los naturales «se ve» todo, aunque no se toque.
@@ -90,20 +91,20 @@ De ahí la ventaja de definir con flechas. Epi no pregunta si se cubre todo. Pre
 ? ¿Cuál de estas funciones de los reales en los reales es epi en $\Set$? | $f(x)=x^2$ | $f(x)=x+1$ | $f(x)=|x|$ | 1 | Cubre todos los reales, porque para llegar a $y$ se parte de $y-1$. Las otras dos no llegan a ningún negativo. | ¿Cuál de las tres alcanza el número −5?
 
 ## escindidas | Regresos a medias | Escindidos | 15
-Un isomorfismo se deshace por los dos lados. ¿Y si solo se puede por uno? Pasa mucho. En la figura, $\X f$ baja cada cosa a su columna. Bajar junta a varios, así que no se puede deshacer por completo. Pero sí se puede **escoger un representante** de cada columna y subir.
-% seccion | Subir y bajar | $\X f$ baja cada letra a su número. Tú decides a dónde sube cada número. | ¿Cuándo se regresa al mismo lugar al subir y luego bajar?
-- Bajar | $\X f$ baja cada letra al número de su columna. Varias letras bajan al mismo número. | La flecha efe baja cada letra al número de su columna. En la primera columna hay dos letras, en la segunda tres, y en la tercera una.
-- Subir mal | $\Y s$ escoge una letra para cada número. Desde el 2 sube a la columna del 1, y al bajar se llega al 1, no al 2. | La flecha rosa sube. Escoge una letra para cada número. Pero mira el dos. Sube a la columna del uno, y al bajar no regresa al dos. Así no funciona.
+Un isomorfismo se deshace por los dos lados. ¿Y si solo se puede por uno? Pasa mucho. En la figura, $f$ baja cada cosa a su columna. Bajar junta a varios, así que no se puede deshacer por completo. Pero sí se puede **escoger un representante** de cada columna y subir.
+% seccion | Subir y bajar | $f$ baja cada letra a su número. Tú decides a dónde sube cada número. | ¿Cuándo se regresa al mismo lugar al subir y luego bajar?
+- Bajar | $f$ baja cada letra al número de su columna. Varias letras bajan al mismo número. | La flecha efe baja cada letra al número de su columna. En la primera columna hay dos letras, en la segunda tres, y en la tercera una.
+- Subir mal | $s$ escoge una letra para cada número. Desde el 2 sube a la columna del 1, y al bajar se llega al 1, no al 2. | La flecha rosa sube. Escoge una letra para cada número. Pero mira el dos. Sube a la columna del uno, y al bajar no regresa al dos. Así no funciona.
 - Subir bien | Si cada número sube a su propia columna, al bajar regresa a donde estaba. Eso es una **sección**. | Si cada número sube a su propia columna, al bajar regresa a donde estaba. Subir y luego bajar equivale a no moverse. Eso es una sección.
 - Otra también sirve | En cada columna se puede escoger cualquier letra. Hay 2 × 3 × 1 = 6 secciones. | Dentro de cada columna puedes escoger la letra que quieras. Por eso hay varias secciones. Con dos, tres y una letras, son seis.
-+ Elige a dónde sube cada número para que $\X f\circ\Y s$ sea la identidad. | Cada número a su columna. En cambio, bajar y luego subir no siempre te deja donde estabas.
-@ Secciones y retracciones. | Si $\Y s\colon b\to a$ y $\X f\colon a\to b$ cumplen
-^ Se sube de b hacia a con s y se baja de a hacia b con f. El viaje completo es la identidad de b | b 0 0, a 1.15 0, B:b 2.3 0 | b>a s Y, a>B f X, b>B 1_b P c-38 o
-= \X f\circ\Y s=\P{1_b}
-entonces $\Y s$ es una **sección** de $\X f$, y $\X f$ es una **retracción** de $\Y s$. Se dice que $\Y s$ es un mono **escindido** y que $\X f$ es un epi **escindido**[@11].
++ Elige a dónde sube cada número para que $f\circ s$ sea la identidad. | Cada número a su columna. En cambio, bajar y luego subir no siempre te deja donde estabas.
+@ Secciones y retracciones. | Si $s\colon b\to a$ y $f\colon a\to b$ cumplen
+^ Se sube de b hacia a con s y se baja de a hacia b con f. El viaje completo es la identidad de b | b 0 0, a 1.15 0, B:b 2.3 0 | b>a s, a>B f, b>B 1_b c-38 o
+= f\circ s=1_b
+entonces $s$ es una **sección** de $f$, y $f$ es una **retracción** de $s$. Se dice que $s$ es un mono **escindido** y que $f$ es un epi **escindido**[@11].
 @/
-Ser escindido es más fuerte que ser mono o epi. Si $\X f\circ\Y s=\P{1_b}$, entonces $\Y s$ no puede juntar nada, porque $\X f$ lo vuelve a separar. Y $\X f$ no puede dejar nada sin cubrir, porque para llegar a cada elemento basta con pasar por $\Y s$.
-| Si $\X f$ es | entonces es |
+Ser escindido es más fuerte que ser mono o epi. Si $f\circ s=1_b$, entonces $s$ no puede juntar nada, porque $f$ lo vuelve a separar. Y $f$ no puede dejar nada sin cubrir, porque para llegar a cada elemento basta con pasar por $s$.
+| Si $f$ es | entonces es |
 | isomorfismo | mono escindido y epi escindido |
 | mono escindido | mono |
 | epi escindido | epi |

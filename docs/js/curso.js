@@ -2,24 +2,31 @@
 (()=>{
 const m_dibujo_js=(()=>{
 // Biblioteca de dibujo. Todo devuelve texto SVG, así la misma función sirve al construir la página y al animarla.
-// Regla del curso: el color dice qué papel juega cada flecha.
-//   X azul, la primera flecha (f)      Y rosa, la segunda (g)       R morado, la compuesta (azul con rosa)
-//   T naranja, la tercera (h) y las transformaciones                S verde, la única que existe
-//   P dorado, las identidades          Z cian, los funtores         Q rojo, lo que falla       N gris, lo demás
+// Regla del curso: el color dice qué clase de cosa es cada signo.
+//   M magenta, las categorías       O gris, los objetos            X azul fuerte, los morfismos
+//   Z rojo, los funtores            T morado, las transformaciones naturales (V, la segunda, en morado claro)
+//   P amarillo, el lugar vacío ★ y lo que escoge quien mueve la figura
+// Entre los morfismos, el tono dice qué papel juega cada uno.
+//   X azul fuerte, el primero       Y azul claro, el segundo       H turquesa, el tercero
+//   XY, YH, XH, una compuesta: empieza con el color de la primera y termina con el de la última. R es su azul parejo
+//   I azul delgado, las identidades                 S verde, el único que existe
+//   Q naranja, lo que falta o falla                 N lo demás. Una flecha N va en azul apagado
 
-const dia={papel:'#ffffff',lamina:'#fcfbfe',tinta:'#1f1838',grafito:'#4a4460',suave:'#6f6886',linea:'#d9d4e6',niebla:'#f3f1f8',caja:'#ffffff',borde:'#1f1838',sobre:'#ffffff',
- X:'#1267e8',Y:'#e4007c',R:'#7a2ff2',T:'#f26a00',S:'#0a9d4f',P:'#e8a400',Z:'#0699b5',Q:'#dc2626',N:'#6f6886',
- Xt:'#0b4fb8',Yt:'#b8005f',Rt:'#5f1fd0',Tt:'#a94600',St:'#05713a',Pt:'#855a00',Zt:'#046579',Qt:'#b01c1c',Nt:'#3f3a56',
- Xs:'#e0ebff',Ys:'#ffe0ef',Rs:'#ece2ff',Ts:'#ffe8d4',Ss:'#d9f5e4',Ps:'#fff1c7',Zs:'#d6f3f8',Qs:'#fde3e1',Ns:'#efedf5'};
-const noche={papel:'#17132a',lamina:'#1c1733',tinta:'#f2effa',grafito:'#c0b9d6',suave:'#9f97ba',linea:'#40395f',niebla:'#262042',caja:'#241e3f',borde:'#ddd7ee',sobre:'#17132a',
- X:'#6aa8ff',Y:'#ff6bb3',R:'#b794ff',T:'#ff9d4d',S:'#4fdb8b',P:'#ffc93d',Z:'#3fd0e8',Q:'#ff7b74',N:'#a59dc0',
- Xt:'#93c0ff',Yt:'#ff94c8',Rt:'#cbb2ff',Tt:'#ffb478',St:'#7ae6a8',Pt:'#ffd76b',Zt:'#74dff1',Qt:'#ff9f99',Nt:'#cbc4de',
- Xs:'#1a305a',Ys:'#4c1c3f',Rs:'#35235f',Ts:'#482a18',Ss:'#143c30',Ps:'#42361a',Zs:'#123d4c',Qs:'#48212b',Ns:'#2b2547'};
+const dia={papel:'#ffffff',lamina:'#fcfbfe',tinta:'#1f1838',grafito:'#4a4460',suave:'#6f6886',linea:'#d9d4e6',niebla:'#f3f1f8',caja:'#ffffff',borde:'#1f1838',sobre:'#ffffff',flecha:'#8a9bc9',
+ X:'#1546e0',Y:'#1593df',H:'#0a8f8a',R:'#1670e8',I:'#5c86f2',S:'#0a9d4f',P:'#f0ac00',Q:'#f07100',Z:'#e3141b',M:'#d4149a',O:'#8c8c92',T:'#8a35ec',V:'#b57bf6',N:'#6f6886',
+ Xt:'#0f3fd1',Yt:'#0a6cb0',Ht:'#086a66',Rt:'#0b55c0',It:'#0f3fd1',St:'#05713a',Pt:'#855a00',Qt:'#ad4800',Zt:'#cf0f16',Mt:'#bd0f88',Ot:'#6b6b70',Tt:'#7420d4',Vt:'#8f45dc',Nt:'#3f3a56',
+ Xs:'#e1e9ff',Ys:'#dbf0ff',Hs:'#d3f3f0',Rs:'#deebff',Is:'#e8eeff',Ss:'#d9f5e4',Ps:'#fff1c2',Qs:'#ffe9d4',Zs:'#ffe4e2',Ms:'#fde3f4',Os:'#f0f0f2',Ts:'#f0e4ff',Vs:'#f7eeff',Ns:'#efedf5'};
+const noche={papel:'#17132a',lamina:'#1c1733',tinta:'#f2effa',grafito:'#c0b9d6',suave:'#9f97ba',linea:'#40395f',niebla:'#262042',caja:'#241e3f',borde:'#ddd7ee',sobre:'#17132a',flecha:'#6d7db3',
+ X:'#6f96ff',Y:'#5ccbff',H:'#3ccfc4',R:'#5fabff',I:'#5f7fe0',S:'#4fdb8b',P:'#ffd23f',Q:'#ff9d4d',Z:'#ff4a46',M:'#ff63c8',O:'#8b8b96',T:'#a97bff',V:'#d4b6ff',N:'#a59dc0',
+ Xt:'#8fadff',Yt:'#8edcff',Ht:'#7fe8df',Rt:'#93c6ff',It:'#8fadff',St:'#7ae6a8',Pt:'#ffdc6e',Qt:'#ffb478',Zt:'#ff6a66',Mt:'#ff8fd8',Ot:'#b4b4bc',Tt:'#c4a5ff',Vt:'#e2cfff',Nt:'#cbc4de',
+ Xs:'#1c2e66',Ys:'#123b57',Hs:'#113f42',Rs:'#18355f',Is:'#1b2950',Ss:'#143c30',Ps:'#45391b',Qs:'#482a18',Zs:'#521b22',Ms:'#4a1a41',Os:'#2a2834',Ts:'#37235f',Vs:'#43306b',Ns:'#2b2547'};
 const C={...dia};
 const pintar=oscuro=>Object.assign(C,oscuro?noche:dia);
 // Dibuja con otra paleta y la devuelve. Las cartas de la tabla siempre van impresas sobre papel claro.
 function conPaleta(cambios,f){const antes={...C};Object.assign(C,dia,cambios);try{return f()}finally{Object.assign(C,antes)}}
-const TIPOS=['X','Y','R','T','S','P','Z','Q','N'];
+const TIPOS=['X','Y','H','R','I','S','P','Q','Z','M','O','T','V','N'];
+// Un color a medio camino entre otros dos. Las hojas de estilo mezclan los suyos cuando el dibujo no se vuelve a pintar.
+const tono=(a,b,t)=>a[0]!=='#'||b[0]!=='#'?(t<.5?a:b):'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
 
 // ---------- Números y tiempo ----------
 const n2=x=>Math.round(x*100)/100;
@@ -38,11 +45,11 @@ const uno=(k,n)=>veces(n,i=>i===k?1:0);
 const cual=w=>w.reduce((k,x,i)=>x>w[k]?i:k,0);
 const xml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 // Letras matemáticas dentro de los textos que se leen junto a la figura.
-const v=s=>CAL[s]||PIZ[s]?rotula(s):`<i>${s}</i>`;
-// Las letras de categoría escritas en un nombre o en una frase, con su tipo de letra.
+const v=s=>CAL[s]||PIZ[s]||SIG[s]?rotula(s):`<i>${rotula(s)}</i>`;
 // El mismo letrero sin adornos, para lectores de pantalla.
-const llana=s=>String(s).replace(/<[^>]+>/g,'').replace(/[𝒜ℬ𝒞𝒟ℰ𝒫𝒢𝕀𝕁ℕℤℝℚ]/gu,c=>CAL[c]||PIZ[c]);
-const rotula=s=>String(s).replace(/[𝒜ℬ𝒞𝒟ℰ𝒫𝒢𝕀𝕁ℕℤℝℚ]/gu,c=>`<i class="${CAL[c]?'cal':'piz'}">${CAL[c]||PIZ[c]}</i>`);
+const llana=s=>String(s).replace(/<[^>]+>/g,'').replace(/[𝒜ℬ𝒞𝒟ℰ𝒫𝒢𝕀𝕁ℕℤℝℚ]/gu,c=>CAL[c]||PIZ[c]).replaceAll('♡','corazón').replaceAll('★','estrella');
+// Las letras de categoría, el corazón y la estrella escritos en un nombre o en una frase, con su tipo de letra y su color.
+const rotula=s=>String(s).replace(/[𝒜ℬ𝒞𝒟ℰ𝒫𝒢𝕀𝕁ℕℤℝℚ♡★]/gu,c=>`<i class="${CAL[c]?(c==='𝒫'?'cal s-fun':'cal s-cat'):PIZ[c]?('𝕀𝕁'.includes(c)?'piz s-cat':'piz'):SIG[c]}">${CAL[c]||PIZ[c]||c}</i>`);
 const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+(/^i|^hi/i.test(a.at(-1))?' e ':' y ')+a.at(-1);
 
 // ---------- Texto ----------
@@ -55,33 +62,48 @@ const rotulo=(x,y,s,color=C.tinta,t=15,ancla='middle')=>texto(x,y,s,color,t,ancl
 const romana=(x,y,s,color=C.tinta,t=20,ancla='middle',extra='')=>`<text class="rm" x="${n2(x)}" y="${n2(y)}" fill="${color}" text-anchor="${ancla}" ${talla(t)}${extra?' '+extra:''}>${xml(s)}</text>`;
 const codigo=(x,y,s,color=C.tinta,t=15,ancla='middle',extra='')=>`<text class="mt" xml:space="preserve" x="${n2(x)}" y="${n2(y)}" fill="${color}" text-anchor="${ancla}" ${talla(t)}${extra?' '+extra:''}>${xml(s)}</text>`;
 
-// Fórmulas cortas dentro del dibujo, con la notación del curso.
-//   [Y:g]∘[X:f]   un tramo con el color de una letra      a_x, a_{xy}, C^{op}   subíndices y exponentes
+// Fórmulas cortas dentro del dibujo, con la notación y los colores del curso.
+//   [Y:g]∘[X:f]   un tramo con el color de una letra      a_x, a_{xy}, α_[O:x]   subíndices y exponentes
 //   𝒞 𝒟 ℬ         categorías, en la letra de \mathscr        𝕀 ℕ ℤ                  letras de pizarrón
 //   <Set>         nombres en negritas                      {abc}                 letra derecha
-const CAL={'𝒜':'A','ℬ':'B','𝒞':'C','𝒟':'D','ℰ':'E','𝒫':'P','𝒢':'G'},PIZ={'𝕀':'I','𝕁':'J','ℕ':'N','ℤ':'Z','ℝ':'R','ℚ':'Q'};
+//   ♡ ★           el corazón de Yoneda y el lugar vacío     → ⇒                   flechas
+// Las categorías, el corazón, la estrella y las flechas traen su color puesto.
+const CAL={'𝒜':'A','ℬ':'B','𝒞':'C','𝒟':'D','ℰ':'E','𝒫':'P','𝒢':'G'},PIZ={'𝕀':'I','𝕁':'J','ℕ':'N','ℤ':'Z','ℝ':'R','ℚ':'Q'},SIG={'♡':'s-yon','★':'s-est'};
+const SUYO={'♡':'Z','→':'X','⇢':'S','⇒':'T','𝕀':'M','𝕁':'M'};
 // Ancho y vuelo de esas letras, en medidas de su tipo: el vuelo es lo que se inclina sobre la letra que sigue.
 const ANCHO={A:.803,B:.908,C:.666,D:.774,E:.562,G:.61,P:1.013},VUELO={A:.229,B:.041,C:.169,D:.094,E:.186,G:.173,P:.081};
 const memoMat=new Map();
 function tramos(s){
  let v=memoMat.get(s);if(v)return v;
- v=[];const a=[...s];let i=0,color='';
- const pon=(t,cl,niv=0)=>{const u=v.at(-1);if(u&&u.cl===cl&&u.niv===niv&&u.color===color)u.t+=t;else v.push({t,cl,niv,color})};
- const letra=(c,niv)=>{
-  if(CAL[c])pon(CAL[c],'mc',niv);else if(PIZ[c])pon(PIZ[c],'mb',niv);
-  else if(/[A-Za-zÀ-ÿα-ωΔΓΛΣΦΨΩ]/.test(c)&&!/[ΔΓΛΣΦΨΩ]/.test(c))pon(c,'mi',niv);
-  else if(c==="'")pon(niv?'’':'′','mr',niv||1);
-  else pon(c,'mr',niv);
+ v=[];const a=[...s];let i=0;
+ const pon=(t,cl,niv,color)=>{const u=v.at(-1);if(u&&u.cl===cl&&u.niv===niv&&u.color===color)u.t+=t;else v.push({t,cl,niv,color})};
+ const letra=(c,niv,color)=>{
+  if(CAL[c])pon(CAL[c],'mc',niv,color||(c==='𝒫'?'Z':'M'));else if(PIZ[c])pon(PIZ[c],'mb',niv,color||SUYO[c]||'');
+  else if(c==='★')pon(c,'me',niv,'');else if(c==='♡')pon(c,'my',niv,color||'Z');
+  else if(/[A-Za-zÀ-ÿα-ωΔΓΛΣΦΨΩ]/.test(c)&&!/[ΔΓΛΣΦΨΩ]/.test(c))pon(c,'mi',niv,color);
+  else if(c==="'")pon(niv?'’':'′','mr',niv||1,color);
+  else pon(c,'mr',niv,color||SUYO[c]||'');
  };
- while(i<a.length){
-  const c=a[i];
-  if(c==='['&&a[i+2]===':'){color=a[i+1];i+=3;continue}
-  if(c===']'&&color){color='';i++;continue}
-  if(c==='<'){let t='';i++;while(a[i]!=='>'){t+=a[i++]}i++;pon(t,'mn');continue}
-  if(c==='{'){let t='';i++;while(a[i]!=='}'){t+=a[i++]}i++;pon(t,'mr');continue}
-  if(c==='_'||c==='^'){const niv=c==='_'?-1:1;i++;if(a[i]==='{'){let t='';i++;while(a[i]!=='}')t+=a[i++];i++;if(t==='op')pon(t,'mr',niv);else for(const l of t)letra(l,niv)}else letra(a[i++],niv);continue}
-  letra(c,0);i++;
- }
+ const hasta=x=>{let t='';i++;while(i<a.length&&a[i]!==x)t+=a[i++];i++;return t};
+ const lee=(fin,niv,color)=>{
+  while(i<a.length&&a[i]!==fin){
+   const c=a[i];
+   if(c==='['&&a[i+2]===':'){const k=a[i+1];i+=3;lee(']',niv,k);i++;continue}
+   if(c==='<'){pon(hasta('>'),'mn',niv,color);continue}
+   if(c==='{'){pon(hasta('}'),'mr',niv,color);continue}
+   if(c==='_'||c==='^'){
+    const n=c==='_'?-1:1,base=v.at(-1);i++;
+    // El «op» de una categoría lleva el color de su categoría.
+    if(a.slice(i,i+4).join('')==='{op}'){i+=4;pon('op','mr',n,base?.cl==='mc'||base?.cl==='mb'?base.color:color)}
+    else if(a[i]==='{'){i++;lee('}',n,color);i++}
+    else if(a[i]==='['){const k=a[i+1];i+=3;lee(']',n,k);i++}
+    else letra(a[i++],n,color);
+    continue;
+   }
+   letra(c,niv,color);i++;
+  }
+ };
+ lee(undefined,0,'');
  if(memoMat.size>1500)memoMat.clear();
  memoMat.set(s,v);return v;
 }
@@ -95,7 +117,7 @@ function mat(x,y,s,{color=C.tinta,t=22,ancla='middle',halo=false,extra=''}={}){
  return (halo?`<text ${at} aria-hidden="true" fill="${C.lamina}" stroke="${C.lamina}" stroke-width="6" stroke-linejoin="round" paint-order="stroke">${cuerpo(true)}</text>`:'')+`<text ${at} fill="${color}"${halo?' paint-order="stroke"':''}${extra?' '+extra:''}>${cuerpo(false)}</text>`;
 }
 // Ancho aproximado de una fórmula, para acomodar fondos.
-const anchoMat=(s,t=22)=>tramos(s).reduce((w,p)=>w+[...p.t].reduce((q,c)=>q+(p.cl==='mc'?ANCHO[c]+VUELO[c]:/[ilj.,()'′:|!]/.test(c)?.32:/[mwMW]/.test(c)?.85:/[A-Z−+=→×∘]/.test(c)?.7:/\s/.test(c)?.25:.53),0)*(p.niv?.7:1),0)*t;
+const anchoMat=(s,t=22)=>tramos(s).reduce((w,p)=>w+[...p.t].reduce((q,c)=>q+(p.cl==='mc'?ANCHO[c]+VUELO[c]:p.cl==='me'?.76:p.cl==='my'?.92:/[ilj.,()'′:|!]/.test(c)?.32:/[mwMW]/.test(c)?.85:/[A-Z−+=→×∘]/.test(c)?.7:/\s/.test(c)?.25:.53),0)*(p.niv?.7:1),0)*t;
 
 // ---------- Formas ----------
 const rect=(x,y,w,h,f=C.papel,s='none',g=1,r=0,extra='')=>w<=0||h<=0?'':`<rect x="${n2(x)}" y="${n2(y)}" width="${n2(w)}" height="${n2(h)}" rx="${n2(r)}" fill="${f}" stroke="${s}" stroke-width="${g}"${extra?' '+extra:''}/>`;
@@ -199,24 +221,34 @@ const elige=(clave,nombre,opciones,tipo='N')=>({clase:'elige',clave,nombre,opcio
 const valorEn=(p,i)=>Math.round((p.min+i*p.paso)*1e9)/1e9;
 const indiceDe=(p,v)=>entre(Math.round((v-p.min)/p.paso),0,p.cuenta);
 
-return {C,pintar,conPaleta,TIPOS,n2,entre,mezcla,punto2,suave,sale,fase,pulso,cifra,veces,junta,uno,cual,xml,v,llana,rotula,lista,texto,fuerte,rotulo,romana,codigo,mat,anchoMat,rect,punto,ovalo,trazo,linea,op,mover,crece,medido,camino,curva,lazoDe,sobre,tramo,punta,ancho,ficha,valor,marco,si,no,juicio,llave,lamina,ejes,barra,elige,valorEn,indiceDe};
+return {C,pintar,conPaleta,TIPOS,tono,n2,entre,mezcla,punto2,suave,sale,fase,pulso,cifra,veces,junta,uno,cual,xml,v,llana,rotula,lista,texto,fuerte,rotulo,romana,codigo,mat,anchoMat,rect,punto,ovalo,trazo,linea,op,mover,crece,medido,camino,curva,lazoDe,sobre,tramo,punta,ancho,ficha,valor,marco,si,no,juicio,llave,lamina,ejes,barra,elige,valorEn,indiceDe};
 })();
 const m_flechas_js=(()=>{
 // Objetos, flechas y conjuntos: las piezas con las que se dibuja una categoría.
-const {C,n2,entre,mezcla,fase,op,punto,rect,trazo,linea,texto,fuerte,mat,curva,lazoDe,sobre,tramo,punta,ficha,veces,medido,anchoMat}=m_dibujo_js;
+const {C,n2,entre,mezcla,fase,op,punto,rect,trazo,linea,texto,fuerte,mat,curva,lazoDe,sobre,tramo,punta,ficha,veces,medido,anchoMat,tono}=m_dibujo_js;
 
 const enGrados=(x,y,r,g)=>[x+r*Math.cos(g*Math.PI/180),y-r*Math.sin(g*Math.PI/180)];
 // n puntos en círculo, empezando arriba y hacia la derecha.
 const ronda=(n,x,y,r,g0=90)=>veces(n,i=>enGrados(x,y,r,g0-360*i/n));
 
-// Pinta una flecha sobre un camino ya medido.
+// Un camino que pasa de un color a otro. En un dibujo fijo, donde los colores son variables, lo hace un degradado.
+let serie=0;
+function dosTonos(P,a,b,g,{u=1,raya=0}={}){
+ if(u<=0)return '';
+ const guion=de=>raya?`stroke-dasharray="${n2(raya)} ${n2(raya*.9)}" stroke-dashoffset="${n2(de)}"`:'';
+ if(a[0]!=='#'){const [x,y]=P.ps[0],[X,Y]=P.ps.at(-1),id='tono'+ ++serie;return `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${n2(x)}" y1="${n2(y)}" x2="${n2(X)}" y2="${n2(Y)}"><stop offset=".2" stop-color="${a}"/><stop offset=".8" stop-color="${b}"/></linearGradient>`+linea(tramo(P,0,u),`url(#${id})`,g,'none',guion(0))}
+ const n=Math.max(1,Math.ceil(16*u)),paso=u/n;
+ return veces(n,i=>linea(tramo(P,i*paso,(i+1)*paso),tono(a,b,entre(((i+.5)*paso-.2)/.6)),g,'none',guion(i*paso*P.largo))).join('');
+}
+// Pinta una flecha sobre un camino ya medido. T es el color de su papel. Con dos letras, como XY, es una compuesta.
 function pinta(P,{T='X',n='',lado=1,u=1,g=2.8,guion=false,mono=false,epi=false,o=1,t=21,sep=14,pos=.5,tenue=0,ficha:v,uf=0,color,colorT,halo=true,brillo=0,cabeza,ligera=0}={}){
  if(o<=.004||(u<=0&&!tenue))return '';
- const col=color||C[T],k=cabeza??(4.6+g*2.7),raya=guion?`stroke-dasharray="${n2(g*2.6)} ${n2(g*2.3)}"`:'';
+ if(T==='R')T='XY';
+ const dos=!color&&T.length===2,fin_=dos?T[1]:T,col=color||(T==='N'?C.flecha:C[fin_]),k=cabeza??(4.6+g*2.7),raya=guion?`stroke-dasharray="${n2(g*2.6)} ${n2(g*2.3)}"`:'';
  const una=(w,q)=>{
   if(w<=0)return '';
   const [x,y,a]=sobre(P,w),atras=k*.62/P.largo,fin=Math.max(0,w-atras*(epi?1.9:1));
-  let s=linea(tramo(P,0,fin),q,g,'none',raya)+punta(x,y,a,q,k);
+  let s=(dos?dosTonos(P,C[T[0]],C[T[1]],g,{u:fin,raya:guion?g*2.6:0}):linea(tramo(P,0,fin),q,g,'none',raya))+punta(x,y,a,dos&&C[T[0]][0]==='#'?tono(C[T[0]],C[T[1]],entre((w-.2)/.6)):q,k);
   if(epi){const [X,Y,A]=sobre(P,Math.max(0,w-atras*1.05));s+=punta(X,Y,A,q,k)}
   if(mono){const [X,Y,A]=sobre(P,0),z=(d,h)=>[X+d*Math.cos(A)-h*Math.sin(A),Y+d*Math.sin(A)+h*Math.cos(A)];s+=linea([z(-k*.5,-k*.42),[X,Y],z(-k*.5,k*.42)],q,g)}
   return s;
@@ -224,9 +256,9 @@ function pinta(P,{T='X',n='',lado=1,u=1,g=2.8,guion=false,mono=false,epi=false,o
  let s=(brillo>.01?op(brillo*.3,linea(tramo(P,0,1),col,g+9)):'')+(tenue&&u<1?op(tenue,una(1,col)):'')+una(entre(u),col);
  if(n){
   const [x,y,a]=sobre(P,pos),nx=Math.sin(a)*lado,ny=-Math.cos(a)*lado,c=Math.abs(nx)>.62,q=entre((u-pos*.8)/.2);
-  s+=op(tenue&&u<1?Math.max(tenue*1.6,q):q,mat(x+nx*(c?sep*.8:sep*.55),y+ny*(c?sep*.4:sep)+t*(.3+(c?0:ny>0?.22:-.02)),n,{color:colorT||C[T+'t'],t,ancla:c?(nx>0?'start':'end'):'middle',halo}));
+  s+=op(tenue&&u<1?Math.max(tenue*1.6,q):q,mat(x+nx*(c?sep*.8:sep*.55),y+ny*(c?sep*.4:sep)+t*(.3+(c?0:ny>0?.22:-.02)),n,{color:colorT||(dos?C.tinta:C[T==='N'?'Xt':T+'t']),t,ancla:c?(nx>0?'start':'end'):'middle',halo}));
  }
- if(v!==undefined&&uf>0&&uf<1){const [x,y]=sobre(P,uf);s+=op(.3,linea(tramo(P,Math.max(0,uf-60/P.largo),uf),col,g+7))+ficha(x,y,v,T,{t:Math.min(16,t*.76),e:Math.min(1,.55+5*uf,.55+5*(1-uf))})}
+ if(v!==undefined&&uf>0&&uf<1){const [x,y]=sobre(P,uf);s+=op(.3,linea(tramo(P,Math.max(0,uf-60/P.largo),uf),col,g+7))+ficha(x,y,v,fin_,{t:Math.min(16,t*.76),e:Math.min(1,.55+5*uf,.55+5*(1-uf))})}
  return op(o,s);
 }
 // La flecha n: a → b. c curva la flecha hacia la izquierda de quien camina.
@@ -237,11 +269,11 @@ const via=(a,b,{c=0,ra=20,rb=20}={})=>curva(a,b,c,ra,rb);
 const viaLazo=(p,ang,{r=22,R=20}={})=>lazoDe(p,ang,r,R);
 const porCamino=(ps,q)=>pinta(medido(ps),q);
 
-// Un objeto: su letra dentro de un círculo. T lo enciende con el color de un papel.
+// Un objeto: su letra, en gris, dentro de un círculo. T lo enciende con el color de un papel.
 function obj(p,n,{T='',o=1,t=22,r=17,brillo=0,color,sub,e=1,fondo=true}={}){
  const [x,y]=p,w=Math.max(r,anchoMat(n,t)/2+7);
  const forma=(q,f,s,g)=>w>r+2?rect(x-w-q,y-r-q,2*(w+q),2*(r+q),f,s,g,r+q):punto(x,y,r+q,f,s,g);
- return op(o,(brillo>.01?op(brillo*.55,forma(6,T?C[T]:C.suave,'none',0)):'')+(fondo?forma(0,T?C[T+'s']:C.caja,T?C[T]:C.linea,T?2.2:1.6):'')+mat(x,y+t*.33,n,{color:color||(T?C[T+'t']:C.tinta),t})+(sub?texto(x,y+r+17,sub,C.grafito,14):''));
+ return op(o,(brillo>.01?op(brillo*.55,forma(6,T?C[T]:C.suave,'none',0)):'')+(fondo?forma(0,T?C[T+'s']:C.caja,T?C[T]:C.O,T?2.4:1.7):'')+mat(x,y+t*.33,n,{color:color||C.Ot,t})+(sub?texto(x,y+r+17,sub,C.grafito,14):''));
 }
 // Una 2-celda: flecha doble de p a q.
 function doble(p,q,{T='T',n='',u=1,g=2.4,lado=1,t=21,sep=16,o=1,ancho:w=5.5}={}){
@@ -280,7 +312,7 @@ function cuadros(x,y,l,n,m,f,{sep=3,r=6,t=17}={}){
 // Una figura humana sencilla.
 const persona=(x,y,{color=C.tinta,e=1,o=1}={})=>op(o,`<g transform="translate(${n2(x)} ${n2(y)}) scale(${e})">${punto(0,-13,8.5,color)}${trazo('M-15 16v-4a12 12 0 0 1 12-12h6a12 12 0 0 1 12 12v4z',color,1,color)}</g>`);
 
-return {enGrados,ronda,va,vuelve,via,viaLazo,porCamino,obj,doble,esquina,bolsa,elem,hilo,cuadros,persona};
+return {enGrados,ronda,dosTonos,va,vuelve,via,viaLazo,porCamino,obj,doble,esquina,bolsa,elem,hilo,cuadros,persona};
 })();
 const m_guion_js=(()=>{
 // Una escena es una función pura del estado: ningún cuadro depende del anterior.
@@ -2210,11 +2242,57 @@ function narrador(){
 
 return {RITMOS,RITMO,narrador};
 })();
+const m_signos_js=(()=>{
+// Qué clase de cosa es cada signo. De aquí salen el color de las fórmulas y lo que se lee al tocar un signo.
+// En contenido/, un renglón que empieza con «$ » reparte las letras de un capítulo o de una lección:
+//   $ objetos a b c | primera f | segunda g | tercera h | única k | funtores F G | transformaciones α | sin color x y
+const CLASES={
+ objetos:['s-obj','un objeto'],
+ primera:['s-mor','un morfismo'],segunda:['s-mor2','un morfismo, el segundo de los que se siguen'],tercera:['s-mor3','un morfismo, el tercero de los que se siguen'],
+ 'única':['s-una','la única flecha que existe'],
+ funtores:['s-fun','un funtor'],
+ transformaciones:['s-nat','una transformación natural'],segundas:['s-nat2','una transformación natural, la segunda'],
+ 'sin color':['','']
+};
+const NOMBRES={...Object.fromEntries(Object.values(CLASES).filter(c=>c[0])),
+ 's-cat':'una categoría','s-nom':'una categoría con nombre propio','s-yon':'el corazón, el funtor de Yoneda','s-est':'un lugar vacío. Ahí va un objeto cualquiera','s-fle':'una flecha','s-idn':'una identidad, el morfismo que no hace nada','s-ntr':'una transformación natural','s-hom':'el conjunto de los morfismos de uno a otro'};
+
+// «objetos a b | primera f» a {a:'s-obj', b:'s-obj', f:'s-mor'}. Las letras de antes se conservan si no se vuelven a nombrar.
+function reparto(renglon,antes={}){
+ const r={...antes};
+ for(const p of renglon.split('|').map(x=>x.trim()).filter(Boolean)){
+  const k=Object.keys(CLASES).find(c=>p===c||p.startsWith(c+' '));if(!k)throw Error('No sé qué clase es «'+p+'»');
+  for(const l of p.slice(k.length).trim().split(/\s+/).filter(Boolean))r[l]=CLASES[k][0];
+ }
+ return r;
+}
+
+// Pinta las letras que van en cursiva dentro de una frase: <i>g ∘ f</i>.
+const GRIEGA=/[α-ω]/,LETRA=/[A-Za-zα-ωΔ]/;
+function tine(html,mapa){
+ return html.replace(/<i>([^<]*)<\/i>/g,(_,t)=>'<i>'+letras(t,mapa)+'</i>');
+}
+function letras(t,mapa){
+ let s='';const a=[...t];
+ for(let i=0;i<a.length;i++){
+  const c=a[i],k=a[i+1]==="'"&&mapa[c+"'"]!==undefined?c+"'":c,cl=mapa[k]??(k!==c?mapa[c]:undefined);
+  // Una palabra completa no es una fórmula.
+  if(LETRA.test(c)&&LETRA.test(a[i+1]||'')&&!GRIEGA.test(c)&&mapa[a[i+1]]===undefined&&cl===undefined){let w=c;while(LETRA.test(a[i+1]||''))w+=a[++i];s+=w;continue}
+  if(c==='→')s+='<span class="s-fle s-mor">→</span>';
+  else if(cl){let w=k;i+=k.length-1;s+=`<span class="${cl}">${w}</span>`}
+  else s+=c;
+ }
+ return s;
+}
+
+return {CLASES,NOMBRES,reparto,tine};
+})();
 const m_figuras_js=(()=>{
 // Reproductor de escenas: explicación por pasos, controles que siempre responden y un reto que se comprueba solo.
 const {xml,entre,suave,valorEn,indiceDe,cual,uno,rotula,llana}=m_dibujo_js;
 const {mezclar,igual}=m_guion_js;
 const {narrador,RITMO}=m_voz_js;
+const {tine}=m_signos_js;
 
 const quietud=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
 const espera=ms=>Math.max(1700,900+ms);
@@ -2233,7 +2311,7 @@ const mando=(nombre,p,S)=>{
 };
 
 // HTML inicial: muestra el paso más representativo y todo el relato se puede leer sin JavaScript.
-function panelInicial(nombre,e,{iconos,pregunta,relato,reto}){
+function panelInicial(nombre,e,{iconos,pregunta,relato,reto,signos={}}){
  const S=e.base,n=relato.length;
  const arte=e.dibuja(S).map((p,i)=>{const [,,w,h]=ventana(e,i);return p.startsWith('<svg')?`<div class="panel"><div class="tinta" style="aspect-ratio:${w}/${h}">${p}</div></div>`:`<div class="panel texto"><div class="tinta libre">${p}</div></div>`}).join('');
  const marcas=relato.map(({titulo},i)=>`<button type="button" class="tramo" aria-label="Paso ${i+1} de ${n}. ${titulo.llano}" title="${titulo.llano}"><i></i></button>`).join('');
@@ -2243,7 +2321,7 @@ function panelInicial(nombre,e,{iconos,pregunta,relato,reto}){
  return `<div class="lab"><div class="arte ${e.forma}">${arte}</div>
 <div class="guion"><div class="mando"><button type="button" class="redondo antes" aria-label="Paso anterior">${iconos.izq}</button><button type="button" class="toca" aria-label="Reproducir la explicación">${iconos.pausa}${iconos.play}${iconos.otra}</button><button type="button" class="redondo despues" aria-label="Paso siguiente">${iconos.der}</button></div>
 <div class="relato"><div class="tramos" role="group" aria-label="Pasos de la explicación">${marcas}</div><ol aria-live="polite"><li class="pregunta activo"><strong>${pregunta}</strong><span>Pulsa ▶ para ver y oír la explicación en ${n} pasos, o avanza con las flechas a tu ritmo.</span></li>${dicho}</ol></div></div>
-<div class="explora"><h4>Explora</h4><div class="mandos">${mandos}${accion}<p class="lee" aria-live="off">${e.lee(S)}</p></div></div>
+<div class="explora"><h4>Explora</h4><div class="mandos">${mandos}${accion}<p class="lee" aria-live="off">${tine(e.lee(S),signos)}</p></div></div>
 <div class="reto"><h4>Reto</h4><p><span class="meta">${reto.texto}</span> <span class="logro" hidden>${iconos.check}${reto.listo}</span></p></div></div>`;
 }
 
@@ -2258,7 +2336,7 @@ function montar(catalogo,almacen,{alEmpezar=()=>{}}={}){
 
  function jugador(el){
   const nombre=el.dataset.lab,e=catalogo[nombre],{estados,pasos,controles,abierto:vista,accion,asas,zonas,meta}=e;
-  const lab=el.querySelector('.lab'),n=pasos.length;
+  const lab=el.querySelector('.lab'),n=pasos.length,signos=JSON.parse(el.dataset.signos||'{}');
   const tintas=[...lab.querySelectorAll('.tinta')],paneles=[...lab.querySelectorAll('.panel')];
   const marcas=[...lab.querySelectorAll('.tramo')],dicho=[...lab.querySelectorAll('.relato li')];
   const boton=lab.querySelector('.toca'),antes=lab.querySelector('.antes'),despues=lab.querySelector('.despues');
@@ -2293,7 +2371,7 @@ function montar(catalogo,almacen,{alEmpezar=()=>{}}={}){
   const ajusta=p=>{const s={...p};for(const {p:q} of barras)if(q.clave in s)s[q.clave]=valorEn(q,indiceDe(q,s[q.clave]));return s};
 
   function pinta(listo=false){
-   if(!listo){const a=e.dibuja(S);tintas.forEach((x,i)=>{x.innerHTML=a[i]});lee.innerHTML=e.lee(S)}
+   if(!listo){const a=e.dibuja(S);tintas.forEach((x,i)=>{x.innerHTML=a[i]});lee.innerHTML=tine(e.lee(S),signos)}
    for(const b of barras){
     const i=indiceDe(b.p,S[b.p.clave]),x=(S[b.p.clave]-b.p.min)/b.p.paso;
     if(b.visto!==x){

@@ -33,6 +33,7 @@ El movimiento «nada» parece inútil, pero hace falta. Es lo que resulta al gir
 ? Volteas el triángulo sobre un eje, lo giras un tercio y lo vuelves a voltear sobre otro eje. ¿Qué tipo de movimiento resulta? | Un giro o nada | Un volteo | Depende del orden en que se agrupen | 0 | Cada volteo cambia de cara al papel y los giros no. Con dos volteos el papel queda de frente, así que solo puede ser un giro o no hacer nada. | ¿De qué lado queda el papel al final?
 
 ## divisores | El dibujo de los divisores | Divisores | 5 y 6
+$ objetos a b
 Entre números también hay flechas. Pongamos una de $a$ hacia $b$ cuando $a$ **divide** a $b$, es decir, cuando $b$ es un múltiplo de $a$. Se escribe $a\mid b$. Por ejemplo, $3\mid 12$, pero 5 no divide a 12.
 Si dibujamos así todos los divisores de 12, el papel se llena de flechas. Pero muchas sobran. Como 2 divide a 4 y 4 divide a 12, ya se sabe que 2 divide a 12. Basta con dibujar los saltos que no se pueden partir en otros más chicos, los que multiplican por un número primo.
 % divisores | Un número visto por dentro | Cada primo es una dirección con su color. Subir por una flecha es multiplicar por ese primo. | ¿Qué forma tiene un número?

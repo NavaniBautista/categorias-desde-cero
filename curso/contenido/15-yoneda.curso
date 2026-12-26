@@ -1,4 +1,5 @@
 # yoneda | 15 | El lema de Yoneda | Yoneda | Y | Un objeto queda decidido por las flechas que recibe. Este capítulo lo dice con precisión, lo demuestra y vuelve al juego del principio.
+$ objetos a b c d x y A E V | primera f k | segunda g s | tercera h p | funtores F U | transformaciones α
 ~ Al empezar el curso adivinaste un número sin verlo. Preguntabas quién lo dividía, y llegó un momento en que ya no quedaba duda. Ahora tenemos todas las palabras para explicar por qué funciona, y por qué funciona **en cualquier categoría**.
 
 ## representables | Lo que se ve desde un objeto | Representables | 23
@@ -6,14 +7,14 @@ Fija un objeto $x$ y ponte a mirar hacia atrás. ¿Qué flechas le llegan? De $a
 % miradas | Cuatro puntos de vista | Escoge desde dónde mirar. A la derecha están todas las flechas que llegan, contando las compuestas. | ¿Qué le pasa al perfil cuando se avanza por una flecha?
 - Una categoría chica | Cuatro objetos y cuatro flechas dibujadas. Hay más, porque las compuestas y las identidades también cuentan. | Una categoría chica, con cuatro objetos. Se dibujaron cuatro flechas, pero hay más, porque también cuentan las compuestas y las identidades.
 - Desde $b$ | Le llegan $f$ desde $a$ y su propia identidad. De $c$ y de $d$ no le llega nada. | Ponte en la be y mira quién llega. Desde la a llega la flecha efe. Desde la propia be, su identidad. De los otros dos no llega nada. Esa lista es su perfil.
-- Desde $c$ | Cada flecha que llegaba a $b$ se puede seguir por $g$ o por $h$, así que ahora hay dos. Y se agrega $\P{1_c}$. | Ahora ponte en la ce. Todo lo que llegaba a la be puede seguir por ge o por hache. Por eso, donde había una flecha, ahora hay dos. Y se agrega la identidad de la ce.
-- Desde $d$ | Todo lo que llegaba a $c$ se alarga con $k$. Y se agrega $\P{1_d}$. | Y desde el último objeto, todo lo que llegaba a la ce puede seguir por la última flecha. También se agrega su propia identidad.
+- Desde $c$ | Cada flecha que llegaba a $b$ se puede seguir por $g$ o por $h$, así que ahora hay dos. Y se agrega $1_c$. | Ahora ponte en la ce. Todo lo que llegaba a la be puede seguir por ge o por hache. Por eso, donde había una flecha, ahora hay dos. Y se agrega la identidad de la ce.
+- Desde $d$ | Todo lo que llegaba a $c$ se alarga con $k$. Y se agrega $1_d$. | Y desde el último objeto, todo lo que llegaba a la ce puede seguir por la última flecha. También se agrega su propia identidad.
 + Encuentra el objeto cuyo perfil es 2, 2, 1, 0. | Es $c$. Los cuatro perfiles son distintos, así que con el perfil se sabe de quién se trata.
 @ El funtor $H_x$. | Dado un objeto $x$ de $\C$,
 = H_x=\C(\_,x)\colon\C\op\to\Set
 - En objetos | manda $a$ al conjunto $\C(a,x)$ de las flechas de $a$ hacia $x$.
-- En flechas | a $\X p\colon b\to a$ le toca la función $\C(a,x)\to\C(b,x)$ que pone $\X p$ al principio, $\Y s\mapsto\R{s\circ p}$.
-^ La flecha s llega de a hacia x. Al poner p al principio queda una flecha que llega de b hacia x | b 0 0, a 1.15 0, x 2.3 0 | b>a p X, a>x s Y, b>x s∘p R c-36 o
+- En flechas | a $p\colon b\to a$ le toca la función $\C(a,x)\to\C(b,x)$ que pone $p$ al principio, $s\mapsto s\circ p$.
+^ La flecha s llega de a hacia x. Al poner p al principio queda una flecha que llega de b hacia x | b 0 0, a 1.15 0, x 2.3 0 | b>a p, a>x s, b>x s∘p c-36 o
 @/
 En $\C(\_,x)$ la raya guarda el lugar del objeto que falta, y ahí se va poniendo cada uno. Este funtor es contravariante. Para alargar por el principio una flecha que sale de $a$ se necesita algo que **llegue** a $a$, y el resultado sale de otro lado. También hay una versión que mira hacia adelante, con las flechas que salen de $x$. Esa es covariante y lleva el índice arriba.
 = H^x=\C(x,\_)\colon\C\to\Set
@@ -27,7 +28,7 @@ A un funtor isomorfo a uno de estos se le llama **representable**[@4,7], y se di
 ? En los divisores de 12, ¿cuántos elementos tiene $H_6(4)$? | 0 | 1 | 2 | 0 | $H_6(4)$ es el conjunto de las flechas de 4 a 6. Como 4 no divide a 6, está vacío. | ¿Qué quiere decir en esa categoría que haya una flecha de 4 a 6?
 
 ## encaje | Cambiar cada cosa por su perfil | El encaje | 23
-Hagámoslo con todos los objetos a la vez. Cada $x$ se cambia por su perfil $H_x$. ¿Y qué pasa con las flechas? Una flecha $\X f\colon x\to y$ convierte todo lo que llegaba a $x$ en algo que llega a $y$. Basta con seguir caminando por $\X f$.
+Hagámoslo con todos los objetos a la vez. Cada $x$ se cambia por su perfil $H_x$. ¿Y qué pasa con las flechas? Una flecha $f\colon x\to y$ convierte todo lo que llegaba a $x$ en algo que llega a $y$. Basta con seguir caminando por $f$.
 En los divisores esto se puede dibujar. El perfil de un número es la burbuja de sus divisores, y una flecha entre perfiles quiere decir que una burbuja **cabe** en la otra.
 % encaje | Burbujas de divisores | Cada burbuja es el perfil de un número. En morado están los divisores que comparten. | ¿Cuándo cabe una burbuja en la otra?
 - El perfil del 4 | Al 4 le llegan flechas desde sus divisores, 1, 2 y 4. Esa es su burbuja. | En los divisores, el perfil de un número es el conjunto de los que lo dividen. El del cuatro es una burbuja con el uno, el dos y el cuatro.
@@ -38,36 +39,36 @@ En los divisores esto se puede dibujar. El perfil de un número es la burbuja de
 @ Encaje de Yoneda. | Es el funtor
 = H_\bullet\colon\C\to[\C\op,\Set]
 - En objetos | manda $x$ a su perfil $H_x$.
-- En flechas | manda $\X f\colon x\to y$ a la transformación natural $H_{\X f}\colon H_x\Rightarrow H_y$ que pone $\X f$ al final, $s\mapsto\X f\circ s$.
+- En flechas | manda $f\colon x\to y$ a la transformación natural $H_{f}\colon H_x\nat H_y$ que pone $f$ al final, $s\mapsto f\circ s$.
 @/
 ¿Por qué es natural? Porque agregar algo al principio y agregar algo al final no se estorban. Da lo mismo cuál se hace antes, y eso es la asociatividad, la misma de siempre.
-^ Cuatro objetos en fila, b, a, x, y. La flecha s va de a hacia x. Al principio se agrega p, y al final, f | b 0 0, a 1 0, x 2 0, y 3 0 | b>a p, a>x s, x>y f X, b>x s∘p R c38, a>y f∘s R c-38 o
-= \X f\circ(s\circ p)=(\X f\circ s)\circ p
+^ Cuatro objetos en fila, b, a, x, y. La flecha s va de a hacia x. Al principio se agrega p, y al final, f | b 0 0, a 1 0, x 2 0, y 3 0 | b>a p, a>x s, x>y f, b>x s∘p c38, a>y f∘s c-38 o
+= f\circ(s\circ p)=(f\circ s)\circ p
 Se llama **encaje** porque es **pleno y fiel**[@7]. Al pasar a los perfiles no se pierde ninguna flecha y tampoco aparece ninguna nueva. En los divisores, esto dice algo muy concreto.
 = x\mid y\qquad\Longleftrightarrow\qquad\text{todo divisor de }x\text{ es divisor de }y
 La ida ya la vimos. El regreso se hace en una línea. El número $x$ es divisor de sí mismo, así que está en su propia burbuja. Si la burbuja completa cabe en la otra, $x$ también está ahí, y entonces $x$ divide a $y$. **Esa línea es el lema de Yoneda en miniatura.** Todo se decidió preguntando por la identidad.
 ?? ¿Qué pasa si en lugar de los divisores se miran los múltiplos? | Se está mirando hacia adelante, con $H^x$. Las burbujas también funcionan, pero caben al revés. Si $x$ divide a $y$, los múltiplos de $y$ están dentro de los múltiplos de $x$. Por eso ese otro encaje sale de $\C\op$.
-? ¿Qué hace $H_f\colon H_x\Rightarrow H_y$ con la identidad $1_x$? | La manda a $1_y$ | La manda a $f$ | No la puede usar | 1 | $f\circ 1_x=f$. Con ver a dónde va la identidad ya se recupera la flecha completa. De ahí sale que el encaje es fiel. | $H_f$ pone $f$ al final. ¿Qué queda si lo haces con $1_x$?
+? ¿Qué hace $H_f\colon H_x\nat H_y$ con la identidad $1_x$? | La manda a $1_y$ | La manda a $f$ | No la puede usar | 1 | $f\circ 1_x=f$. Con ver a dónde va la identidad ya se recupera la flecha completa. De ahí sale que el encaje es fiel. | $H_f$ pone $f$ al final. ¿Qué queda si lo haces con $1_x$?
 
 ## lema | Una sola flecha lo decide todo | El lema | 23
 Falta el caso general. Ahora $F$ es **cualquier** pregavilla, no necesariamente un perfil. ¿Cuántas transformaciones naturales hay de $H_x$ a $F$? Parece que hay que revisar muchísimas condiciones, un cuadrado por cada flecha. Pero basta con mirar a dónde va la identidad.
 Para verlo usaremos gráficas. Una gráfica tiene un conjunto de flechas y uno de puntos, y dos funciones que dicen dónde empieza y dónde termina cada flecha. Eso es una pregavilla sobre una categoría de dos objetos, $V$ de vértice y $E$ de *edge*, arista en inglés, con dos flechas de $V$ a $E$. El perfil $H_V$ es un punto solo. El perfil $H_E$ es una flecha sola con sus dos extremos.
 % lema | Meter una flecha en una gráfica | Decide a dónde va la flecha suelta. Los extremos se acomodan solos. | ¿De cuántas maneras se puede meter la flecha suelta en la gráfica?
 - La gráfica $F$ | Tiene cuatro puntos y seis flechas, una de ellas en forma de lazo. A la izquierda está $H_E$, una flecha suelta con sus dos extremos. | A la derecha hay una gráfica con cuatro puntos y seis flechas. A la izquierda, una flecha suelta con sus dos extremos. ¿De cuántas maneras se puede meter en la gráfica?
-- Una decisión | La flecha suelta es la identidad $\R{1_E}$. La mandamos a $\T i$. | Hay que tomar una sola decisión. A dónde va la flecha suelta. Por ejemplo, a la de abajo, la que está encendida.
-- Lo demás está forzado | El inicio va al inicio de $\T i$ y el final va al final. No queda nada que escoger. | Lo demás está forzado. Su inicio va al inicio, y su final, al final. No queda nada que escoger.
-- Otra decisión | Si va a $\T n$, los extremos cambian con ella. Hay seis maneras, una por cada flecha de la gráfica. | Si la mandas a otra flecha, los extremos cambian con ella. Como la gráfica tiene seis flechas, hay exactamente seis maneras.
+- Una decisión | La flecha suelta es la identidad $1_E$. La mandamos a $i$. | Hay que tomar una sola decisión. A dónde va la flecha suelta. Por ejemplo, a la de abajo, la que está encendida.
+- Lo demás está forzado | El inicio va al inicio de $i$ y el final va al final. No queda nada que escoger. | Lo demás está forzado. Su inicio va al inicio, y su final, al final. No queda nada que escoger.
+- Otra decisión | Si va a $n$, los extremos cambian con ella. Hay seis maneras, una por cada flecha de la gráfica. | Si la mandas a otra flecha, los extremos cambian con ella. Como la gráfica tiene seis flechas, hay exactamente seis maneras.
 - Con un punto | Un punto suelto se puede meter en cuatro lugares, uno por cada punto de la gráfica. | Con un punto suelto pasa lo mismo. Se puede meter en cuatro lugares, uno por cada punto de la gráfica. Eso es lo que dice el lema de Yoneda.
-+ Mete la flecha suelta de modo que sus dos extremos caigan en el mismo punto. | Va al lazo $\T l$. Dos puntos distintos se juntaron, y sigue siendo una transformación natural.
++ Mete la flecha suelta de modo que sus dos extremos caigan en el mismo punto. | Va al lazo $l$. Dos puntos distintos se juntaron, y sigue siendo una transformación natural.
 @ Lema de Yoneda. | Sean $F\colon\C\op\to\Set$ una pregavilla y $x$ un objeto de $\C$. El conjunto de las transformaciones naturales de $H_x$ a $F$ se escribe $[\C\op,\Set](H_x,F)$, porque son las flechas entre ellos en la categoría de funtores. Entonces
 = F(x)\ \cong\ [\C\op,\Set](H_x,F)
-- Cómo | a cada transformación natural $\T\alpha\colon H_x\Rightarrow F$ le toca el elemento $\T{\alpha_x}(\P{1_x})$ de $F(x)$.
+- Cómo | a cada transformación natural $\alpha\colon H_x\nat F$ le toca el elemento $\alpha_x(1_x)$ de $F(x)$.
 - Además | el isomorfismo es natural en $x$ y en $F$.
 @/
 En palabras, **los elementos de $F(x)$ son las maneras de meter a $x$ en $F$**. En la figura hay seis maneras de meter la flecha porque $F(E)$ tiene seis elementos, y cuatro de meter el punto porque $F(V)$ tiene cuatro. No hizo falta saber cómo está conectada la gráfica.
 > La demostración completa
 + De la transformación al elemento
-Dada $\alpha\colon H_x\Rightarrow F$, se toma $\alpha_x(1_x)$. Es un elemento de $F(x)$, porque $1_x$ está en $H_x(x)=\C(x,x)$.
+Dada $\alpha\colon H_x\nat F$, se toma $\alpha_x(1_x)$. Es un elemento de $F(x)$, porque $1_x$ está en $H_x(x)=\C(x,x)$.
 + Del elemento a la transformación
 Dado $u$ en $F(x)$, hay que decir a dónde va cada $s\colon a\to x$. Como $F$ voltea las flechas, $Fs$ va de $F(x)$ a $F(a)$, y lo único que se puede escribir es
 = \alpha_a(s)=Fs(u)
@@ -75,9 +76,9 @@ Dado $u$ en $F(x)$, hay que decir a dónde va cada $s\colon a\to x$. Como $F$ vo
 Para $p\colon b\to a$, el cuadrado pide $\alpha_b(s\circ p)=Fp(\alpha_a(s))$. Y se cumple, porque $F(s\circ p)(u)=Fp(Fs(u))$.
 + No había otra opción
 Si $\alpha$ es natural, el cuadrado de la flecha $s\colon a\to x$ conmuta. A la izquierda se pone $s$ al principio y a la derecha se aplica $Fs$.
-^ El cuadrado de naturalidad de la flecha s, de los perfiles a la pregavilla F | A:H_x(x) 0 0, B:F(x) 1.6 0, D:H_x(a) 0 1, E:F(a) 1.6 1 | A>B α_x T, D>E α_a T o, A>D –∘s . o, B>E Fs X
+^ El cuadrado de naturalidad de la flecha s, de los perfiles a la pregavilla F | A:H_x(x) 0 0, B:F(x) 1.6 0, D:H_x(a) 0 1, E:F(a) 1.6 1 | A>B α_x, D>E α_a o, A>D –∘s . o, B>E Fs
 Ahora mete $1_x$ en la esquina de arriba a la izquierda y síguelo por los dos caminos.
-^ El mismo cuadrado con elementos. La identidad de x va a dar a alfa de la identidad, y baja a la flecha s. Los dos caminos terminan en alfa de s | A:1_x 0 0 P, B:α_x(1_x) 1.8 0 T, D:s 0 1, E:α_a(s) 1.8 1 | A>B . T mapsto, D>E . T mapsto, A>D –∘s . o mapsto, B>E Fs X mapsto
+^ El mismo cuadrado con elementos. La identidad de x va a dar a alfa de la identidad, y baja a la flecha s. Los dos caminos terminan en alfa de s | A:1_x 0 0, B:α_x(1_x) 1.8 0, D:s 0 1, E:α_a(s) 1.8 1 | A>B . mapsto, D>E . mapsto, A>D –∘s . o mapsto, B>E Fs mapsto
 Eso dice que
 = \alpha_a(s)=\alpha_a(1_x\circ s)=Fs(\alpha_x(1_x))
 Al conocer $\alpha_x(1_x)$ se conoce toda la $\alpha$. Los dos viajes se deshacen uno al otro.

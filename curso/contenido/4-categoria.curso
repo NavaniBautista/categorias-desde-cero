@@ -1,7 +1,9 @@
 # categoria | 4 | Categorías | Categorías | T | La definición, renglón por renglón. Unos datos, dos cosas que se pueden hacer con ellos y dos reglas que tienen que cumplir.
+$ objetos a b c d a' b' c' | primera f f' | segunda g g' | tercera h | funtores F G
 ~ Ya vimos familias, triángulos, divisores y relojes. En todos había cosas, flechas entre ellas y una manera de seguir una flecha después de otra. Ahora se le pone nombre a lo que tienen en común.
 
 ## datos | Los datos, objetos y flechas | Datos | 8
+$ primera f g h k r u
 Una categoría empieza con dos listas. En la primera están los **objetos**. En la segunda, las **flechas**, cada una con un objeto del que sale y otro al que llega. A las flechas también se les dice **morfismos**[@2,3].
 Los objetos no tienen que ser nada en particular. Pueden ser personas, números, figuras o mundos enteros. En los dibujos se usan letras minúsculas, $a,b,c$, para recordar que por ahora **no sabemos ni nos importa** qué hay dentro. La categoría completa se nombra con una letra manuscrita, como $\C$ o $\D$.
 % datos | Cuántas flechas hay de aquí para allá | Elige de dónde salen y a dónde llegan. A la derecha aparece la lista completa. | ¿Cuántas flechas puede haber entre dos objetos?
@@ -13,7 +15,7 @@ Los objetos no tienen que ser nada en particular. Pueden ser personas, números,
 + Encuentra dos objetos distintos con una sola flecha de ida y una sola de regreso. | De $b$ a $c$ va $k$, y de $c$ a $b$ va $r$. Que haya una de cada lado no significa que una deshaga a la otra.
 @ Datos. | Una categoría $\C$ tiene
 - objetos | una colección $\ob\C$.
-- flechas | para cada par de objetos $a$ y $b$, un conjunto $\C(a,b)$. Sus elementos son las flechas de $a$ hacia $b$, y se escriben $\X f\colon a\to b$ o $a\ax{f}b$.
+- flechas | para cada par de objetos $a$ y $b$, un conjunto $\C(a,b)$. Sus elementos son las flechas de $a$ hacia $b$, y se escriben $f\colon a\to b$ o $a\va{f}b$.
 @/
 Compara con el capítulo 2. En la familia, un objeto era una persona y una flecha era una relación. En los divisores había a lo más una flecha entre dos números. En el triángulo había un solo objeto. Las tres cosas caben aquí.
 !! Una flecha no es un camino en el papel | Dos flechas pueden tener el mismo principio y el mismo final y ser distintas, como $f$, $g$ y $h$ en la figura. Para que sean la misma hay que decirlo.
@@ -21,22 +23,23 @@ Compara con el capítulo 2. En la familia, un objeto era una persona y una flech
 ? En los divisores de 12, con una flecha $a\to b$ cuando $a$ divide a $b$, ¿cuántas flechas tiene $\C(4,6)$? | Ninguna | Una | Dos | 0 | El 4 no divide al 6, así que no hay flecha. Tampoco la hay de 6 a 4. Son dos objetos que no se comparan. | ¿El 6 está en la tabla del 4?
 
 ## estructura | La estructura, qué se puede hacer | Estructura | 8
+$ primera f k | segunda g | tercera h r
 Tener puntos y flechas no alcanza. Un mapa de calles también los tiene. Lo que vuelve útiles a las flechas es que **se puede hacer algo con ellas**. En una categoría se pueden hacer dos cosas.
-La primera es quedarse quieto. Cada objeto $a$ tiene una flecha especial, su **identidad** $\P{1_a}$, que va de $a$ hacia $a$. La segunda es encadenar. Si una flecha termina donde otra empieza, las dos se juntan en una sola, su **compuesta**.
+La primera es quedarse quieto. Cada objeto $a$ tiene una flecha especial, su **identidad** $1_a$, que va de $a$ hacia $a$. La segunda es encadenar. Si una flecha termina donde otra empieza, las dos se juntan en una sola, su **compuesta**.
 % estructura | Embonar flechas | Elige una flecha azul y luego una rosa. Si embonan, aparece la compuesta morada. | ¿Cuándo se pueden componer dos flechas?
 - Quedarse quieto | Cada objeto trae su lazo dorado, la identidad. En la familia sería «ella misma» y en el triángulo, «nada». | Cada objeto trae un lazo dorado. Es su identidad, la flecha de quedarse quieto. En la familia sería ella misma, y en el triángulo, no hacer nada.
 - La punta toca la cola | $f$ llega a $b$ y $g$ sale de $b$. Por eso embonan. | La flecha efe llega a la be, y la flecha ge sale de la be. La punta de una toca la cola de la otra. Por eso embonan.
-- Aparece la compuesta | El viaje completo cuenta como una sola flecha, de $a$ hacia $c$. Se escribe $\R{g\circ f}$. | El viaje completo cuenta como una sola flecha. Sale de la a y llega a la ce. Es la compuesta. Se lee ge después de efe.
+- Aparece la compuesta | El viaje completo cuenta como una sola flecha, de $a$ hacia $c$. Se escribe $g\circ f$. | El viaje completo cuenta como una sola flecha. Sale de la a y llega a la ce. Es la compuesta. Se lee ge después de efe.
 - Aquí no se puede | $g$ termina en $c$ y $f$ empieza en $a$. Entre las dos queda un hueco, así que no hay compuesta. | En el otro orden no se puede. La flecha ge termina en la ce, y la flecha efe empieza en la a. Entre las dos queda un hueco, así que no hay compuesta.
 - De ida y vuelta | Con $g$ y luego $r$ se regresa a $b$. La compuesta va de $b$ hacia $b$, y **no tiene por qué ser la identidad**. | Con ge y luego erre, se regresa a la be. La compuesta sale de la be y llega a la be. Pero cuidado. No tiene por qué ser la identidad. Dar la vuelta no siempre es lo mismo que no moverse.
 + Encuentra dos flechas distintas que se puedan componer en los dos órdenes. | Son $g$ y $r$, porque cada una empieza donde termina la otra. Una compuesta vive en $b$ y la otra en $c$, así que ni siquiera se pueden comparar.
 @ Estructura. | En una categoría $\C$ hay
-- identidades | para cada objeto $a$, una flecha $\P{1_a}\colon a\to a$.
-- composición | para cada par de flechas que embonan, $a\ax{f}b\ay{g}c$, una flecha $\R{g\circ f}\colon a\to c$. También se escribe $\R{gf}$.
-^ Tres objetos con sus identidades. La flecha f va de a hacia b, la g de b hacia c, y la compuesta, g después de f, va directo de a hacia c | a 0 0, b 1.15 0, c 2.3 0 | a>b f X, b>c g Y, a>c g∘f R c-36 o, a>a 1_a P lazo180, b>b 1_b P lazo90, c>c 1_c P lazo0
+- identidades | para cada objeto $a$, una flecha $1_a\colon a\to a$.
+- composición | para cada par de flechas que embonan, $a\va{f}b\va{g}c$, una flecha $g\circ f\colon a\to c$. También se escribe $gf$.
+^ Tres objetos con sus identidades. La flecha f va de a hacia b, la g de b hacia c, y la compuesta, g después de f, va directo de a hacia c | a 0 0, b 1.15 0, c 2.3 0 | a>b f, b>c g, a>c g∘f c-36 o, a>a 1_a lazo180, b>b 1_b lazo90, c>c 1_c lazo0
 @/
 **Por qué se escribe al revés.** Al usar funciones se escribe $g(f(x))$, y la que actúa primero, $f$, queda pegada a la $x$. La notación $g\circ f$ copia ese orden. Un truco para no equivocarse es leer el circulito como «**después de**», o sea, $g$ después de $f$.
-! El color ayuda | En este curso $\X f$ es azul y $\Y g$ es rosa. Su compuesta $\R{g\circ f}$ es morada, que es lo que resulta de mezclarlas.
+! El color ayuda | En este curso $f$ es azul y $g$ es rosa. Su compuesta $g\circ f$ es morada, que es lo que resulta de mezclarlas.
 ?? ¿En la figura hay más flechas de las que se dibujaron? | Sí. También están $g\circ f$, $h\circ g$, $h\circ(g\circ f)$, $r\circ g$, $g\circ r$, $g\circ r\circ g$ y muchas más, porque se puede dar vueltas entre $b$ y $c$ sin parar. Se dibujan las necesarias para reconstruir las demás.
 ? Si $f\colon a\to b$, $g\colon b\to c$ y $k\colon d\to b$, ¿cuál de estas compuestas existe? | $k\circ f$ | $g\circ k$ | $f\circ g$ | 1 | $k$ termina en $b$ y $g$ empieza en $b$, así que embonan y dan $g\circ k\colon d\to c$. En las otras dos, la primera flecha no termina donde empieza la segunda. | En $g\circ k$ la primera que se recorre es $k$. ¿Dónde termina?
 
@@ -52,9 +55,9 @@ Para verlo, en la figura cada objeto es una copia de los números y cada flecha 
 + Encuentra dos operaciones distintas para $f$ y $g$ con las que dé lo mismo cuál va primero. | Duplicar y cambiar de signo se pueden intercambiar. Es una rareza de esas dos, no una regla. Los paréntesis siempre se pueden mover. El orden, casi nunca.
 @ La definición completa. | Una **categoría** $\C$ se da con
 - Datos | una colección de **objetos** $\ob\C$, y para cada par de objetos $a,b$ un conjunto $\C(a,b)$ de **flechas** de $a$ hacia $b$.
-- Estructura | **identidades**: para cada objeto $a$, una flecha $\P{1_a}\colon a\to a$. // **composición**: para cada $a\ax{f}b\ay{g}c$, una flecha $\R{g\circ f}\colon a\to c$.
-- Propiedades | **unidad**: para cada $\X f\colon a\to b$, // = \X f\circ\P{1_a}=\X f=\P{1_b}\circ\X f // **asociatividad**: para cada $a\ax{f}b\ay{g}c\at{h}d$, // = (\T h\circ\Y g)\circ\X f=\T h\circ(\Y g\circ\X f)
-^ Tres flechas en fila, f, g y h. Por arriba se juntan f y g. Por abajo se juntan g y h. De los dos modos el viaje completo es la misma flecha de a hacia d | a 0 0, b 1 0, c 2 0, d 3 0 | a>b f X, b>c g Y, c>d h T, a>c g∘f R c38, b>d h∘g R c-38 o
+- Estructura | **identidades**: para cada objeto $a$, una flecha $1_a\colon a\to a$. // **composición**: para cada $a\va{f}b\va{g}c$, una flecha $g\circ f\colon a\to c$.
+- Propiedades | **unidad**: para cada $f\colon a\to b$, // = f\circ1_a=f=1_b\circ f // **asociatividad**: para cada $a\va{f}b\va{g}c\va{h}d$, // = (h\circ g)\circ f=h\circ(g\circ f)
+^ Tres flechas en fila, f, g y h. Por arriba se juntan f y g. Por abajo se juntan g y h. De los dos modos el viaje completo es la misma flecha de a hacia d | a 0 0, b 1 0, c 2 0, d 3 0 | a>b f, b>c g, c>d h, a>c g∘f c38, b>d h∘g c-38 o
 @/
 Eso es todo. No se pidió que las flechas fueran funciones ni que los objetos tuvieran algo por dentro. Tampoco se pidió poder regresar, ni que el orden no importara.
 Gracias a la asociatividad se puede escribir $h\circ g\circ f$ sin paréntesis. Hay una sola manera de recorrer un camino de principio a fin, y por eso los dibujos con flechas en fila no son ambiguos.
@@ -85,6 +88,7 @@ Si los objetos y las flechas forman conjuntos, la categoría es **pequeña**. Si
 ? Un dibujo tiene dos objetos $a$ y $b$, sus identidades, una flecha $f\colon a\to b$ y otra $g\colon b\to a$. ¿Qué falta decidir para que sea una categoría? | Nada, ya lo es | Quiénes son $g\circ f$ y $f\circ g$ | Solo hace falta otra flecha de $a$ a $b$ | 1 | Las dos embonan, así que deben tener compuesta. Si no hay más flechas, tienen que ser las identidades. Si no se quiere eso, hay que agregar flechas nuevas de $a$ a $a$ y de $b$ a $b$. | ¿A dónde va $g\circ f$? ¿Qué flechas hay ahí para escoger?
 
 ## diagramas | Diagramas que conmutan | Conmutar | 8
+$ primera k | tercera s t u v w
 Cuando hay dos caminos de un objeto a otro, la pregunta natural es si **dan lo mismo**. Si dan lo mismo, se dice que el diagrama **conmuta**. Es la manera en que en esta materia se escriben las ecuaciones, dibujándolas.
 % conmuta | Por arriba o por abajo | Un número baja a la esquina de la derecha por dos caminos. Compara lo que llega. | ¿Los dos caminos dan el mismo resultado?
 - Cuatro operaciones | Arriba se suma 3 y abajo se suma 5. En los dos lados se multiplica por 2. | Un cuadrado con cuatro operaciones. Arriba se suma tres, abajo se suma cinco, y en los dos lados se multiplica por dos.
@@ -94,8 +98,8 @@ Cuando hay dos caminos de un objeto a otro, la pregunta natural es si **dan lo m
 - Con todos los números | Un diagrama conmuta cuando los caminos coinciden **siempre**. Con el 7 los dos llegan a 20, y con cualquier otro número también coinciden. | Para decir que conmuta, tiene que coincidir siempre, no solo con un número. Con el siete, los dos caminos llegan a veinte. Y así pasa con todos. Este cuadrado sí conmuta.
 + Haz que el cuadrado conmute multiplicando por algo más grande que 2. | Lo que se suma abajo tiene que ser lo de arriba multiplicado. Es la propiedad distributiva, $m(x+a)=mx+ma$, dibujada con flechas.
 El cuadrado dice con un dibujo lo que en símbolos sería una igualdad entre dos compuestas.
-^ Un cuadrado. Arriba va f de a hacia b y abajo g de c hacia d. De a baja s hacia c, y de b baja t hacia d | a 0 0, b 1.2 0, c 0 1, d 1.2 1 | a>b f X, a>c s T o, b>d t T, c>d g Y o
-= \T{t}\circ\X{f}=\Y{g}\circ\T{s}
+^ Un cuadrado. Arriba va f de a hacia b y abajo g de c hacia d. De a baja s hacia c, y de b baja t hacia d | a 0 0, b 1.2 0, c 0 1, d 1.2 1 | a>b f, a>c s o, b>d t, c>d g o
+= t\circ f=g\circ s
 Con un cuadrado la ventaja es pequeña. Con un diagrama de diez flechas la ecuación se vuelve ilegible y el dibujo se sigue entendiendo.
 @ Diagrama conmutativo. | Un diagrama **conmuta** si, para cualesquiera dos objetos del dibujo, todos los caminos de uno al otro tienen la misma compuesta.
 @/
@@ -103,7 +107,7 @@ Con un cuadrado la ventaja es pequeña. Con un diagrama de diez flechas la ecuac
 > Por qué se pueden pegar
 + Los dos cuadrados
 Se ponen uno junto al otro. La flecha $v$ es el lado que comparten.
-^ Dos cuadrados pegados. Arriba van f y g, abajo f prima y g prima, y bajan u, v y w | a 0 0, b 1.1 0, c 2.2 0, A:a' 0 1, B:b' 1.1 1, D:c' 2.2 1 | a>b f X, b>c g Y, A>B f' X o, B>D g' Y o, a>A u T o, b>B v T o, c>D w T
+^ Dos cuadrados pegados. Arriba van f y g, abajo f prima y g prima, y bajan u, v y w | a 0 0, b 1.1 0, c 2.2 0, A:a' 0 1, B:b' 1.1 1, D:c' 2.2 1 | a>b f, b>c g, A>B f' o, B>D g' o, a>A u o, b>B v o, c>D w
 Hay que probar que del $a$ de arriba al $c'$ de abajo da lo mismo ir por la orilla de arriba que por la de abajo.
 + El camino de arriba
 Recorre $f$, luego $g$ y al final baja por $w$. Como el cuadrado de la derecha conmuta, $w\circ g=g'\circ v$.

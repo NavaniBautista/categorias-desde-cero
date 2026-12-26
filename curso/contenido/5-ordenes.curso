@@ -1,5 +1,6 @@
 === Segunda parte. Un paseo por los mundos | La definición ya está. Ahora hay que llenarla de ejemplos, desde los que caben en una servilleta hasta los que contienen a todos los conjuntos.
 # ordenes | 5 | Órdenes | Órdenes | R | Las categorías más sencillas son las que tienen a lo más una flecha entre dos objetos. Son las que dicen quién va antes que quién.
+$ objetos a b c x y | primera f | segunda g
 ~ Una definición tan general sirve de poco hasta que se llena de ejemplos. Empecemos por revisar los que ya teníamos. Resulta que llevábamos tres capítulos **usando categorías sin decirlo**.
 
 ## disfraces | Las que ya conocías | Disfraces | 9
@@ -11,8 +12,8 @@ Toma tres ejemplos de los capítulos anteriores, las simetrías del triángulo, 
 + De los tres ejemplos, encuentra aquel en el que puede haber dos flechas distintas con el mismo principio y el mismo final. | En el triángulo. Todas sus flechas salen y llegan al mismo lugar, y aun así son seis distintas.
 Fíjate en las reglas de equivalencia. Dos de las tres coinciden con lo que pide una categoría.
 | Regla de la relación | En la categoría |
-| reflexiva, $a\sim a$ | la identidad $\P{1_a}\colon a\to a$ |
-| transitiva, si $a\sim b$ y $b\sim c$, entonces $a\sim c$ | la compuesta $\R{g\circ f}\colon a\to c$ |
+| reflexiva, $a\sim a$ | la identidad $1_a\colon a\to a$ |
+| transitiva, si $a\sim b$ y $b\sim c$, entonces $a\sim c$ | la compuesta $g\circ f\colon a\to c$ |
 | simétrica, si $a\sim b$, entonces $b\sim a$ | no se pide |
 Una categoría es, entonces, **más flexible que una igualdad**. Guarda las relaciones aunque no tengan regreso, y permite que haya más de una entre los mismos dos objetos.
 ?? En los números hay otra categoría escondida, con un solo objeto y una flecha por cada número entero. ¿Cuál sería la composición? | La suma. La identidad es el 0, porque sumar 0 no hace nada, y la suma es asociativa. En el capítulo 6 se estudia con calma.
