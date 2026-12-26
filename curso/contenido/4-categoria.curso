@@ -97,7 +97,7 @@ Cuando hay dos caminos de un objeto a otro, la pregunta natural es si **dan lo m
 - El camino de abajo | Primero se multiplica y luego se suma. El mismo 2 llega convertido en 9. El cuadrado **no conmuta**. | Por el camino de abajo, primero se multiplica y luego se suma. El dos se vuelve cuatro, y el cuatro se vuelve nueve. Por un lado llegó un diez, y por el otro, un nueve. El cuadrado no conmuta.
 - Se corrige la flecha de abajo | Si abajo se suma 6 en lugar de 5, los dos caminos llegan a 10. | Cambiemos la flecha de abajo, para que sume seis. Ahora los dos caminos llegan a diez.
 - Con todos los números | Un diagrama conmuta cuando los caminos coinciden **siempre**. Con el 7 los dos llegan a 20, y con cualquier otro número también coinciden. | Para decir que conmuta, tiene que coincidir siempre, no solo con un número. Con el siete, los dos caminos llegan a veinte. Y así pasa con todos. Este cuadrado sí conmuta.
-+ Haz que el cuadrado conmute multiplicando por algo más grande que 2. | Lo que se suma abajo tiene que ser lo de arriba multiplicado. Es la propiedad distributiva, $m(x+a)=mx+ma$, dibujada con flechas.
++ Haz que el cuadrado conmute multiplicando por algo más grande que 2. | Lo que se suma abajo tiene que ser lo de arriba multiplicado. Es la propiedad distributiva, $\N{m(x+a)=mx+ma}$, dibujada con flechas.
 El cuadrado dice con un dibujo lo que en símbolos sería una igualdad entre dos compuestas.
 ^ Un cuadrado. Arriba va f de a hacia b y abajo g de c hacia d. De a baja s hacia c, y de b baja t hacia d | a 0 0, b 1.2 0, c 0 1, d 1.2 1 | a>b f, a>c s o, b>d t, c>d g o
 = t\circ f=g\circ s

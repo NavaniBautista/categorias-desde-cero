@@ -64,7 +64,7 @@ Otra manera de decirlo es que $f$ **se puede cancelar por la izquierda**, como c
 + Si es inyectiva, es mono
 Supón que $f\circ s=f\circ t$. Para cada $z$ se tiene $f(s(z))=f(t(z))$. Como $f$ es inyectiva, $s(z)=t(z)$. Eso pasa con todos, así que $s=t$.
 + Si es mono, es inyectiva
-Supón que $f(a)=f(a')$. Toma un conjunto de un solo elemento y dos funciones, una que señale a $a$ y otra a $a'$. Después de $f$ son iguales. Como $f$ es mono, ya lo eran, y entonces $a=a'$.
+Supón que $f(\N{a})=f(\N{a'})$. Toma un conjunto de un solo elemento y dos funciones, una que señale a $\N{a}$ y otra a $\N{a'}$. Después de $f$ son iguales. Como $f$ es mono, ya lo eran, y entonces $\N{a}=\N{a'}$.
 >/
 Fíjate en la segunda parte. Un elemento de $A$ es lo mismo que **una flecha desde un conjunto de un solo elemento**. Con esa idea se puede hablar de elementos sin abrir la bolsa.
 ?? En un copo visto como categoría, ¿cuáles flechas son mono? | Todas. Si $s$ y $t$ tienen los mismos extremos, ya son la misma, porque solo cabe una. No hay nada que confundir. Así que mono no siempre se parece a «inyectiva».

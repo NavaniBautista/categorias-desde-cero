@@ -1,5 +1,5 @@
 # naturales | 14 | Transformaciones naturales | Transformaciones | T | Una flecha entre dos funtores es una manera de pasar de una traducción a otra sin favorecer a nadie. Con ella los funtores forman una categoría, y los productos y los pullbacks resultan ser una sola idea.
-$ objetos a i v x y A | primera f | funtores F G J K D | transformaciones α γ | segundas β δ
+$ objetos a i j v x y A | primera f | funtores F G J K D | transformaciones α γ | segundas β δ
 ~ Las categorías se inventaron para hablar de esto. En 1945, Samuel Eilenberg y Saunders Mac Lane querían decir con precisión que ciertas construcciones son **naturales**, que no dependen de una elección arbitraria. Para definir eso necesitaron funtores, y para definir funtores necesitaron categorías.
 
 ## naturalidad | Un método que no mira | Naturalidad | 22
@@ -82,7 +82,7 @@ La vertical se hace componente por componente. La horizontal pide un poco más d
 = (\gamma*\alpha)_x=K(\alpha_x)\circ\gamma_{Fx}=\gamma_{Gx}\circ J(\alpha_x)
 Los dos dan lo mismo por la naturalidad de $\gamma$, aplicada a la flecha $\alpha_x$. La definición no tuvo que escoger.
 Parece una curiosidad sobre dibujos. En realidad dice que **los dibujos sirven**. Se pueden pegar muchas piezas en un plano sin aclarar en qué orden se pegaron, igual que la asociatividad permite escribir varias flechas seguidas sin paréntesis.
-?? ¿Dónde has visto otra ley de intercambio? | En cualquier tabla de números con totales. Se suman los renglones y luego esos totales, o se suman las columnas y luego esos otros totales. El gran total coincide, porque $(a+b)+(c+d)=(a+c)+(b+d)$.
+?? ¿Dónde has visto otra ley de intercambio? | En cualquier tabla de números con totales. Se suman los renglones y luego esos totales, o se suman las columnas y luego esos otros totales. El gran total coincide, porque $\N{(a+b)+(c+d)=(a+c)+(b+d)}$.
 ? Hay seis transformaciones pegadas en 2 renglones y 3 columnas. ¿Qué garantiza que el resultado no dependa del orden en que se peguen? | Que se puedan cambiar de lugar | La asociatividad en cada dirección y la ley de intercambio | Que todas sean isomorfismos | 1 | La asociatividad permite agrupar como sea dentro de un renglón o de una columna, y el intercambio permite pasar de renglones a columnas. Ninguna de las dos deja mover una pieza a otro lugar. | ¿Qué regla habla de cada dirección por separado y cuál habla de las dos a la vez?
 
 ## limites | Una sola idea para todos | Límites | 22
@@ -97,7 +97,7 @@ Terminal, producto, pullback. Las tres definiciones se parecen demasiado. Siempr
 @ Cono y límite. | Sea $\I$ una categoría pequeña, que será la **forma**. Un **dibujo** de forma $\I$, o diagrama, es un funtor $D\colon\I\to\C$.
 - Cono | un objeto $v$ con una flecha $\alpha_i\colon v\to Di$ por cada $i$ de $\I$, de modo que todos los triángulos conmutan. Es decir, una transformación natural $\alpha\colon\Delta_v\nat D$, donde $\Delta_v\colon\I\to\C$ es el funtor constante, el que manda todo a $v$.
 - Límite | un cono por el que pasan todos los demás, cada uno de **una única** manera.
-^ Desde v se mira el dibujo completo con una flecha hacia cada Di. Cualquier otro cono x llega a v con una única flecha | x 1.1 -.85, v 1.1 0, i:Di 0 1, j:Dj 2.2 1 | x>v . -, v>i α_i o, v>j α_j, i>j . , x>i . c-34, x>j . c34
+^ Desde v se mira el dibujo completo con una flecha hacia cada Di. Cualquier otro cono x llega a v con una única flecha | x 1.1 -.85, v 1.1 0, i:Di 0 1, j:Dj 2.2 1 | x>v . - S, v>i α_i o, v>j α_j, i>j . , x>i . V c-34, x>j . V c34
 @/
 Si se voltean todas las flechas, los conos salen del dibujo en lugar de llegar a él. El mejor se llama **colímite**[@5,7]. Y así, cambiando solo la forma, aparecen las seis construcciones de la tercera parte.
 | La forma $\I$ | Límite | Con las flechas al revés, colímite |

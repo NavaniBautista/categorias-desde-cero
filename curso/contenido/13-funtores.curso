@@ -1,6 +1,6 @@
 === Cuarta parte. De un mundo a otro | Cuatro cartas para traducir categorías completas, comparar las traducciones y llegar al lema de Yoneda. Al final se asoman las dimensiones que siguen.
 # funtores | 13 | Funtores | Funtores | Z | Las categorías también se relacionan entre sí. Una flecha de una categoría a otra se llama funtor. Manda objetos a objetos y flechas a flechas sin romper ninguna compuesta.
-$ objetos a b x y z A B C M | primera f | segunda g h | tercera u v | única k | funtores F G U
+$ objetos a b c x y z A B C M | primera f | segunda g h | tercera u v | única k | funtores F G U
 ~ Hasta ahora cada mundo vivía por su lado. Los conjuntos aquí, los copos allá, los espacios en otra parte. Si el lema del curso es mirar las relaciones, falta preguntar **cómo se relacionan los mundos entre ellos**. No hay mucho que memorizar, porque la definición casi se escribe sola.
 
 ## funtor | Traducir un mundo completo | Qué es un funtor | 20 y 21
@@ -55,6 +55,7 @@ Formar palabras también es un funtor, ahora de $\Set$ a $\Mnd$. A una función 
 ? ¿Cuántos homomorfismos hay del monoide de las palabras en $a$ y $b$ a un monoide con 5 elementos? | 10 | 25 | 32 | 1 | Cada letra escoge uno de los cinco elementos, 5 × 5 = 25, y de ahí en adelante todo está decidido. | ¿Cuántas funciones hay de un conjunto de 2 elementos en uno de 5?
 
 ## contravariante | Traducir al revés | Al revés | 20
+$ sin color U
 No todos los funtores conservan la dirección. Hay uno que ya usaste dos veces, el de la **imagen inversa**. Apareció con las funciones continuas (lección 8.3) y otra vez con los pullbacks (lección 12.2). Ahora le toca su nombre.
 A cada conjunto $A$ le asociamos $\Pow A$, el conjunto de todas sus partes. Con una función $f\colon A\to B$ se puede tomar una parte de $B$ y preguntar quiénes de $A$ cayeron ahí. El resultado es una parte de $A$.
 % alreves | Las partes viajan en contra | Toca los elementos de $B$ para elegir una parte. En $A$ se encienden los que caen en ella. | ¿En qué dirección viajan las partes?

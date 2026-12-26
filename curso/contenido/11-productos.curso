@@ -19,7 +19,7 @@ de modo que para cada objeto $x$ con flechas $f\colon x\to a$ y $g\colon x\to b$
 = p\circ k=f\qquad\text{y}\qquad q\circ k=g
 @/
 Léelo como un concurso. Muchos objetos pueden tener un par de flechas hacia $a$ y $b$. El producto es el que las tiene de la mejor manera posible, porque **todos los demás pasan por él**, y de un solo modo.
-En $\Set$, la solución es el conjunto de parejas ordenadas, $k(x)=(f(x),g(x))$. En $\Top$, en $\Grp$ y en $\Pst$ también se hace con parejas, y las operaciones se hacen lugar por lugar.
+En $\Set$, la solución es el conjunto de parejas ordenadas, $k(\N{x})=(f(\N{x}),g(\N{x}))$. En $\Top$, en $\Grp$ y en $\Pst$ también se hace con parejas, y las operaciones se hacen lugar por lugar.
 ?? La definición no dice que $a\times b$ esté hecho de parejas. ¿Por qué es una ventaja? | Porque sirve donde no hay parejas. En un copo los objetos no tienen elementos, y aun así tienen producto. Y porque, si se te ocurre otra manera de construirlo, el teorema de unicidad dice que es isomorfa a la primera.
 ? ¿Cuántos elementos tiene el producto de un conjunto de 5 con uno de 4? | 9 | 20 | 625 | 1 | Una casilla por cada pareja, 5 × 4 = 20. De ahí viene el nombre. El 9 saldrá con el coproducto. | Dibuja una cuadrícula con cinco columnas y cuatro renglones.
 

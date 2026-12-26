@@ -14,7 +14,7 @@ Contemos funciones entre conjuntos chicos. De 2 elementos a 3 hay nueve. De 3 a 
 @ Terminal e inicial. | En una categoría $\C$,
 - Terminal | un objeto $T$ es **terminal** si para cada objeto $x$ existe **una única** flecha $x\solo{}T$.
 - Inicial | un objeto $I$ es **inicial** si para cada objeto $x$ existe **una única** flecha $I\solo{}x$.
-^ De cada x sale una única flecha hacia el terminal T. Del inicial I sale una única flecha hacia cada x | x 0 0, T 1.2 0, I 2.2 0, y:x 3.4 0 | x>T . -, I>y . -
+^ De cada x sale una única flecha hacia el terminal T. Del inicial I sale una única flecha hacia cada x | x 0 0, T 1.2 0, I 2.2 0, y:x 3.4 0 | x>T . - S, I>y . - S
 @/
 En símbolos, $T$ es terminal cuando $\forall x\ \exists!\ k\colon x\to T$. Ahí está el $\exists!$ que prometimos en la lección 3.2.
 En $\Set$, el conjunto vacío es inicial y cualquier conjunto de un elemento es terminal. No se dijo qué elemento es, porque no importa. Tampoco se dijo «el que tiene un elemento». Se dijo **cómo se relaciona con todos los demás**, y de ahí se deduce lo otro.

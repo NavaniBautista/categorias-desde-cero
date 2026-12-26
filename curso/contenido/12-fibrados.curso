@@ -17,7 +17,7 @@ La condición también es un diagrama. Hay una función $s$ que dice el color de
 ^ Un cuadrado con v en la esquina. De v salen p hacia a y q hacia b, y de ahí s y t llegan a c. Cualquier otro x llega a v con una única flecha k | x -.8 -.75, v 0 0, a 1.1 0, b 0 1, c 1.1 1 | x>v k -, x>a f c28, x>b g c-28 o, v>a p, v>b q o, a>c s, b>c t o, esquina v 1 1
 @/
 En $\Set$ es el conjunto de parejas que cumplen la condición.
-= a\times_c b=\{\,(x,y)\in a\times b\ \mid\ s(x)=t(y)\,\}
+= a\times_c b=\{\,(\N{x},\N{y})\in a\times b\ \mid\ s(\N{x})=t(\N{y})\,\}
 La raya vertical se lee «tales que». En los dibujos se pone una **esquina** junto a $v$ para avisar que el cuadrado no solo conmuta, sino que es el mejor de los que conmutan.
 ! El producto es un caso | Si $c$ tiene un solo elemento, todas las prendas mandan al mismo color y la condición no quita nada. El pullback sobre un objeto terminal es el producto de siempre.
 ?? En una base de datos hay una tabla de alumnos con su grupo y otra de maestros con su grupo. ¿Qué es la lista de parejas alumno y maestro del mismo grupo? | Un pullback sobre el conjunto de los grupos. En bases de datos se llama *join*, y es una de las operaciones más usadas del mundo.
@@ -37,7 +37,7 @@ Ese cuadrado es a la vez pullback y pushout, y por eso trae dos esquinas. Para c
 La suma cuenta dos veces lo que está en los dos lados. Restar la intersección es la manera de decir con números que esa parte quedó pegada.
 Otro caso famoso es la **imagen inversa**. Si $f\colon X\to Y$ y $B$ es una parte de $Y$, el pullback de $f$ con la inclusión de $B$ son los puntos de $X$ que caen en $B$. Es la ventana de la lección 8.3.
 ^ La imagen inversa de B es la esquina de un pullback. Entra en X, igual que B entra en Y, y la función f baja por la orilla | v:f^{-1}(B) 0 0, B 1.5 0, X 0 1, Y 1.5 1 | v>B . , v>X . mono, B>Y . mono, X>Y f o, esquina v 1 1
-?? ¿Qué es el pullback de una función consigo misma, $f\colon A\to B$ y otra vez $f\colon A\to B$? | Las parejas $(a,a')$ con $f(a)=f(a')$. Son los que $f$ no distingue, y forman una relación de equivalencia. La función es inyectiva exactamente cuando ahí solo están las parejas $(a,a)$.
+?? ¿Qué es el pullback de una función consigo misma, $f\colon A\to B$ y otra vez $f\colon A\to B$? | Las parejas $(\N{a},\N{a'})$ con $f(\N{a})=f(\N{a'})$. Son los que $f$ no distingue, y forman una relación de equivalencia. La función es inyectiva exactamente cuando ahí solo están las parejas $(\N{a},\N{a})$.
 ? En los divisores de 60, $c=60$. ¿Cuál es el pullback de las flechas $12\to 60$ y $20\to 60$? | 60 | 4 | 240 | 1 | Todos los cuadrados conmutan, así que la condición no agrega nada y el pullback es el producto, el máximo común divisor de 12 y 20. | En un copo, ¿la condición $s\circ p=t\circ q$ puede fallar?
 
 ## pushout | Pegar por la orilla | Pushout | 19

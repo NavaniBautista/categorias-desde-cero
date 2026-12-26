@@ -1,5 +1,5 @@
 # yoneda | 15 | El lema de Yoneda | Yoneda | Z | Un objeto queda decidido por las flechas que recibe. Este capítulo lo dice con precisión, lo demuestra y vuelve al juego del principio.
-$ objetos a b c d x y A E V | primera f k | segunda g s | tercera h p | funtores F U | transformaciones α
+$ objetos a b c d x y A E V | primera f k p | segunda g s | tercera h | funtores F U | transformaciones α
 ~ Al empezar el curso adivinaste un número sin verlo. Preguntabas quién lo dividía, y llegó un momento en que ya no quedaba duda. Ahora tenemos todas las palabras para explicar por qué funciona, y por qué funciona **en cualquier categoría**.
 
 ## representables | Lo que se ve desde un objeto | Representables | 23
@@ -30,6 +30,7 @@ A un funtor isomorfo a uno de estos se le llama **representable**[@4,7], y se di
 ? En los divisores de 12, ¿cuántos elementos tiene $\yo(6)(4)$? | 0 | 1 | 2 | 0 | $\yo(6)(4)$ es el conjunto de las flechas de 4 a 6. Como 4 no divide a 6, está vacío. | ¿Qué quiere decir en esa categoría que haya una flecha de 4 a 6?
 
 ## encaje | Cambiar cada cosa por su perfil | El encaje | 23
+$ tercera p
 Hagámoslo con todos los objetos a la vez. Cada $x$ se cambia por su perfil $\yo(x)$. ¿Y qué pasa con las flechas? Una flecha $f\colon x\to y$ convierte todo lo que llegaba a $x$ en algo que llega a $y$. Basta con seguir caminando por $f$.
 En los divisores esto se puede dibujar. El perfil de un número es la burbuja de sus divisores, y una flecha entre perfiles quiere decir que una burbuja **cabe** en la otra.
 % encaje | Burbujas de divisores | Cada burbuja es el perfil de un número. En verde están los divisores que comparten. | ¿Cuándo cabe una burbuja en la otra?
@@ -81,7 +82,7 @@ Para $p\colon b\to a$, el cuadrado pide $\alpha_b(s\circ p)=Fp(\alpha_a(s))$. Y 
 Si $\alpha$ es natural, el cuadrado de la flecha $s\colon a\to x$ conmuta. A la izquierda se pone $s$ al principio y a la derecha se aplica $Fs$.
 ^ El cuadrado de naturalidad de la flecha s, de los perfiles a la pregavilla F | A:♡(x)(x) 0 0, B:F(x) 1.8 0, D:♡(x)(a) 0 1, E:F(a) 1.8 1 | A>B α_x, D>E α_a o, A>D ★∘s . o, B>E Fs
 Ahora mete $1_x$ en la esquina de arriba a la izquierda y síguelo por los dos caminos.
-^ El mismo cuadrado con elementos. La identidad de x va a dar a alfa de la identidad, y baja a la flecha s. Los dos caminos terminan en alfa de s | A:1_x 0 0, B:α_x(1_x) 1.8 0, D:s 0 1, E:α_a(s) 1.8 1 | A>B . mapsto, D>E . mapsto, A>D ★∘s . o mapsto, B>E Fs mapsto
+^ El mismo cuadrado con elementos. La identidad de x va a dar a alfa de la identidad, y baja a la flecha s. Los dos caminos terminan en alfa de s | A:1_x 0 0, B:α_x(1_x) 1.8 0, D:s 0 1, E:α_a(s) 1.8 1 | A>B . T mapsto, D>E . T mapsto, A>D ★∘s . o mapsto, B>E Fs mapsto
 Eso dice que
 = \alpha_a(s)=\alpha_a(1_x\circ s)=Fs(\alpha_x(1_x))
 Al conocer $\alpha_x(1_x)$ se conoce toda la $\alpha$. Los dos viajes se deshacen uno al otro.
