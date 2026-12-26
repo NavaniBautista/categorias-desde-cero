@@ -28,6 +28,10 @@ Nada de lo siguiente está copiado aquí. Se tomaron ideas o palabras, y se cita
 | [*The Joy of Abstraction*](https://www.cambridge.org/core/books/joy-of-abstraction/00D9AFD3046A406CB85D1AFF5450E657), de Eugenia Cheng (Cambridge University Press, 2022) | El orden de los temas y la notación |
 | 17 tesis, notas y artículos de la UNAM, enlistados al [final del curso](https://navanibautista.github.io/categorias-desde-cero/#fuentes) | La terminología en español |
 
+## Lo que es propio
+
+La lámina del lema de Yoneda es de NeoCats, que también aportó el dibujo de Olivia Caramello (`docs/assets/olivia.webp`). La letra del corazón y la estrella (`docs/css/fonts/signos-*`) se dibujó para este curso con `curso/herramientas/signos.py`.
+
 El motor de la página es el mismo de [Juegos abiertos desde cero](https://github.com/NavaniBautista/juegos-abiertos-desde-cero), también de NeoCats.
 
 Si encuentras algo mal atribuido, [abre un aviso](https://github.com/NavaniBautista/categorias-desde-cero/issues) y se corrige.

@@ -25,4 +25,4 @@ El glosario está en `curso/contenido/glosario.tsv` y las fuentes en `curso/cont
 * Un término técnico se explica la primera vez que aparece.
 * Los ejemplos son de la vida diaria siempre que la idea sea exactamente la misma. Si solo se parece, se dice que es una comparación.
 * Lo que está en el libro de Eugenia Cheng no se copia ni se traduce. Se explica con ejemplos propios y se dice en qué capítulo leer más.
-* Los colores significan siempre lo mismo. La lista está en la [guía](curso/LEEME.md#los-colores).
+* El color dice qué clase de cosa es cada signo, y significa siempre lo mismo. La lista está en la [guía](curso/LEEME.md#los-colores).

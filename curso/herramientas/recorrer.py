@@ -3,8 +3,8 @@
 
     python3 curso/herramientas/recorrer.py
 
-Juega a la adivinanza, contesta todos los ejercicios, oye la narración, avanza todas las figuras, busca,
-prueba las rutas, el modo noche, el teclado y varios anchos de pantalla. Necesita Playwright con Chrome.
+Juega a la adivinanza, contesta todos los ejercicios, oye la narración, avanza todas las figuras, señala
+signos con el ratón y con el dedo, busca, prueba las rutas, el modo noche, el teclado y varios anchos de pantalla. Necesita Playwright con Chrome.
 """
 import asyncio, http.server, os, sys, threading
 from functools import partial
@@ -128,6 +128,18 @@ async def visor(p):
     revisa(i >= 1, 'las flechas no mueven la figura ampliada'); await p.keyboard.press('Escape'); await p.wait_for_timeout(100)
     revisa(await f.locator('.lab').count() == 1, 'la figura no regresa a su lugar al cerrar')
 
+async def signos(p, nav, url):
+    """Al señalar un signo de color, o al tocarlo en un teléfono, aparece qué clase de cosa es."""
+    letrero = "(()=>{const c=document.querySelector('#lupa');return c&&!c.hidden?c.textContent:''})()"
+    await p.locator('#signos .lamina').scroll_into_view_if_needed(); await p.wait_for_timeout(300) # al desplazarse, el letrero se quita
+    for clase, dice in {'s-cat': 'una categoría', 's-obj': 'un objeto', 's-mor:not(.s-fle)': 'un morfismo', 's-fun': 'un funtor', 's-yon': 'el funtor de Yoneda', 's-est': 'un lugar vacío', 's-nom': 'los conjuntos'}.items():
+        await p.mouse.move(4, 4); await p.locator(f'#signos .lamina .{clase}:visible').first.hover(); await p.wait_for_timeout(240)
+        t = await p.evaluate(letrero); revisa(dice in t, f'al señalar .{clase} dice «{t}»')
+    t = await abre(nav, url, viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True)
+    s = t.locator('#signos .lamina .dicho .s-est:visible').first; await s.scroll_into_view_if_needed(); await t.wait_for_timeout(300); await s.tap(); await t.wait_for_timeout(120)
+    revisa('un lugar vacío' in await t.evaluate(letrero), 'al tocar la estrella no dice qué es')
+    await t.locator('#signos h3').first.scroll_into_view_if_needed(); await t.wait_for_timeout(150); revisa(await t.evaluate(letrero) == '', 'el letrero no se quita al moverse'); await t.context.close()
+
 async def anchos(nav, url):
     for w, h in ((320, 640), (390, 844), (768, 1024), (1024, 768), (1440, 900), (1920, 1080)):
         for noche in ('light', 'dark'):
@@ -142,7 +154,7 @@ async def main():
         nav = await pw.chromium.launch(executable_path=CHROME, args=['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1'])
         p = await abre(nav, url, viewport={'width': 1280, 'height': 800}, reduced_motion='reduce')
         await juego(p); n = await ejercicios(p); await narracion(p); f, pasos, mal = await figuras(p); fallas.extend(mal)
-        await busca(p); await rutas(p); await visor(p)
+        await signos(p, nav, url); await busca(p); await rutas(p); await visor(p)
         await p.click('#temaBtn'); revisa(await p.evaluate("document.documentElement.dataset.tema") == 'noche', 'no cambia a modo noche')
         await p.reload(); revisa(await p.evaluate("document.documentElement.dataset.tema") == 'noche', 'no recuerda el modo noche')
         await p.click('#menuBtn'); await p.click('#indice a[href="#yoneda"]'); await p.wait_for_timeout(250)
@@ -155,6 +167,6 @@ async def main():
         revisa(not mudos, f'botones sin nombre: {mudos[:3]}')
         await anchos(nav, url); await nav.close()
     if fallas: print('\n'.join(dict.fromkeys(fallas))); sys.exit(1)
-    print(f'Todo responde: 12 partidas, {n} ejercicios, {f} figuras con {pasos} pasos, la voz, búsqueda, rutas, teclado, modo noche y seis anchos de pantalla.')
+    print(f'Todo responde: 12 partidas, {n} ejercicios, {f} figuras con {pasos} pasos, la voz, los signos, búsqueda, rutas, teclado, modo noche y seis anchos de pantalla.')
 
 asyncio.run(main())

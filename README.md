@@ -23,7 +23,7 @@ Está dibujado como una tabla de lotería. Cada carta es un capítulo, su verso 
 
 ## Qué hay en el curso
 
-Son 63 lecciones en 16 capítulos. Cada lección trae
+Son 64 lecciones en 16 capítulos. Cada lección trae
 
 * una figura que se explica por pasos, con voz, y que se puede tocar,
 * un reto que se comprueba solo,
@@ -38,32 +38,42 @@ Son 63 lecciones en 16 capítulos. Cada lección trae
 | Propiedades que se dicen con flechas | El espejo, El faro, La cuadrícula, La esquina | Isomorfismos, mono y epi, objetos terminales, productos, pullbacks y pushouts |
 | De un mundo a otro | El puente, El cuadrado, El ojo, El globo | Funtores, transformaciones naturales, límites, el lema de Yoneda y las dimensiones que siguen |
 
-Quien no quiera leerlo completo puede escoger una de las cinco rutas del [mapa](https://navanibautista.github.io/categorias-desde-cero/#mapa). La más corta tiene 12 lecciones.
+Quien no quiera leerlo completo puede escoger una de las cinco rutas del [mapa](https://navanibautista.github.io/categorias-desde-cero/#mapa). La más corta tiene 13 lecciones.
 
 La página se adapta al teléfono, tiene modo noche, se maneja con el teclado y se puede imprimir. Lo que cada quien avanza se guarda en su navegador. No hay cuentas ni rastreo.
 
-## La notación y los colores
+## El color dice qué es cada cosa
 
-La notación es la de *The Joy of Abstraction*, de Eugenia Cheng. $\mathscr{C}(a,b)$ son las flechas de $a$ hacia $b$, $g\circ f$ es primero $f$ y luego $g$, $\mathscr{C}^{\mathrm{op}}$ es la categoría opuesta y $H_x$ son las flechas que llegan a $x$. La [tabla completa](https://navanibautista.github.io/categorias-desde-cero/#motivacion) está al principio del curso.
+En una fórmula, en un dibujo o en un control, un color significa siempre lo mismo. Si señalas un signo con el ratón, o lo tocas en el teléfono, aparece qué es. Así se ve el lema de Yoneda en la lección 15.4.
 
-A esa notación se le agregó un color para cada papel. Es el mismo en los dibujos, en las fórmulas y en los controles.
+<a href="https://navanibautista.github.io/categorias-desde-cero/#signos"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/lamina-noche.webp"><img src="imagenes/lamina-dia.webp" width="100%" alt="Lección 15.4. Una lámina con el lema de Yoneda. Las categorías van en magenta, los objetos en gris, las flechas en azul y los funtores en rojo. El funtor de Yoneda es un corazón y el lugar vacío es una estrella amarilla. A un lado, un dibujo de Olivia Caramello con bata blanca."></picture></a>
 
-| | Papel | | Papel |
-| --- | --- | --- | --- |
-| 🔵 azul | la primera flecha, f | 🟢 verde, punteada | la única que existe |
-| 🌸 rosa | la segunda, g | 🟡 dorado | las identidades |
-| 🟣 morado | la compuesta, g∘f, porque azul con rosa da morado | 🩵 cian | los funtores |
-| 🟠 naranja | la tercera y las transformaciones | 🔴 rojo | lo que falta o falla |
+| Color | Qué lo lleva |
+| --- | --- |
+| Magenta | Las categorías. Las que tienen nombre propio, como **Set**, van en negritas |
+| Gris | Los objetos |
+| Azul fuerte | Las flechas. Si se siguen varias, la segunda va en celeste y la tercera en turquesa |
+| Del azul al celeste | Una compuesta. Empieza con el color de la primera flecha y termina con el de la última |
+| Verde | La única flecha que existe |
+| Rojo | Los funtores |
+| Morado | Las transformaciones naturales. Son flechas entre funtores, y azul con rojo da morado |
+| Amarillo | Un lugar vacío, y lo que escoge quien mueve la figura |
+| Naranja | Lo que falta o falla |
+
+La notación es la de *The Joy of Abstraction*, de Eugenia Cheng. $\mathscr{C}(a,b)$ son las flechas de $a$ hacia $b$, $g\circ f$ es primero $f$ y luego $g$, y $\mathscr{C}^{\mathrm{op}}$ es la categoría opuesta. La [tabla completa](https://navanibautista.github.io/categorias-desde-cero/#motivacion) está al principio del curso. Dos signos son propios.
+
+* **El corazón ♡** es el funtor de Yoneda, y ♡(x) son todas las flechas que llegan a x. Está vacío en la hoja blanca y lleno en el modo noche. En el libro de Cheng se escribe $H_x$.
+* **La estrella ★** es un lugar vacío, para un objeto cualquiera. En otros libros hay ahí un guion o un punto.
 
 ## La narración
 
-Una voz explica los 290 pasos de las figuras y el dibujo se mueve a su ritmo. Empieza a 1.5×, media hora en total, y la velocidad se elige de 0.6× a 3×. El guion se escribió para oírse, así que no repite lo que ya está en la pantalla. Todo lo necesario también está escrito.
+Una voz explica los 295 pasos de las figuras y el dibujo se mueve a su ritmo. Empieza a 1.5×, media hora en total, y la velocidad se elige de 0.6× a 3×. El guion se escribió para oírse, así que no repite lo que ya está en la pantalla. Todo lo necesario también está escrito.
 
 La voz es sintética. Se escogió entre dieciséis en español midiendo qué tan natural suena y qué tan bien se entiende. De cada paso se hicieron varias tomas, se transcribieron para comprobar que dicen lo que deben y se conservó la mejor. También se puede callar.
 
 ## De dónde salen las palabras
 
-El [glosario](https://navanibautista.github.io/categorias-desde-cero/#glosario) tiene 98 términos en inglés y en español. Las traducciones se buscaron en 17 tesis, notas y artículos de la UNAM, y cada una lleva el número de las fuentes donde se encontró. Por eso aquí se dice *flecha*, *funtor que olvida*, *pregavilla* o *categoría monoidal severa*. Las que no llevan número son palabras de uso común que no se atribuyen a nadie.
+El [glosario](https://navanibautista.github.io/categorias-desde-cero/#glosario) tiene 99 términos en inglés y en español. Las traducciones se buscaron en 17 tesis, notas y artículos de la UNAM, y cada una lleva el número de las fuentes donde se encontró. Por eso aquí se dice *flecha*, *funtor que olvida*, *pregavilla* o *categoría monoidal severa*. Las que no llevan número son palabras de uso común que no se atribuyen a nadie.
 
 ## Qué es propio y qué no
 
@@ -94,8 +104,8 @@ La [guía de la página](curso/LEEME.md) explica cómo escribir una lección y c
 
 ## Cómo se comprueba
 
-* **Las figuras.** `npm test` dibuja 6 353 cuadros en busca de errores y encuentra una solución para cada uno de los 63 retos.
-* **La página.** `recorrer.py` la usa como una persona. Juega a la adivinanza, contesta los 63 ejercicios, avanza todas las figuras, busca, prueba las rutas y revisa seis anchos de pantalla en claro y en oscuro.
+* **Las figuras.** `npm test` dibuja 6 459 cuadros en busca de errores y encuentra una solución para cada uno de los 64 retos.
+* **La página.** `recorrer.py` la usa como una persona. Juega a la adivinanza, contesta los 64 ejercicios, avanza todas las figuras, señala los signos, busca, prueba las rutas y revisa seis anchos de pantalla en claro y en oscuro.
 * **Los letreros.** `letreros.py` recorre cada paso de cada figura y avisa si un letrero tapa a otro, en una computadora y en un teléfono.
 * **La voz.** `narrar.py` graba los pasos, transcribe cada grabación y la compara con el guion. La página no se arma si a un paso le falta su voz o si su texto cambió después de grabarlo.
 
@@ -105,6 +115,6 @@ GitHub arma la cita con el botón **Cite this repository**, a partir de [CITATIO
 
 ## Créditos
 
-El curso es de **NeoCats**. Las fórmulas se componen con [KaTeX](https://katex.org), las letras son Latin Modern y Figtree, y la voz se generó con [Supertonic 3](https://github.com/supertone-inc/supertonic). Sus licencias están en [LICENCIAS-DE-TERCEROS.md](LICENCIAS-DE-TERCEROS.md).
+El curso es de **NeoCats**, igual que la lámina con Olivia Caramello. Las fórmulas se componen con [KaTeX](https://katex.org), las letras son Latin Modern y Figtree, y la voz se generó con [Supertonic 3](https://github.com/supertone-inc/supertonic). Sus licencias están en [LICENCIAS-DE-TERCEROS.md](LICENCIAS-DE-TERCEROS.md).
 
-De la misma casa: [Juegos abiertos desde cero](https://github.com/NavaniBautista/juegos-abiertos-desde-cero) y [Topología de la información](https://github.com/NavaniBautista/Topologia-de-la-informacion).
+De la misma casa: [Topos desde cero](https://github.com/NavaniBautista/topos-desde-cero), [Juegos abiertos desde cero](https://github.com/NavaniBautista/juegos-abiertos-desde-cero) y [Topología de la información](https://github.com/NavaniBautista/Topologia-de-la-informacion).

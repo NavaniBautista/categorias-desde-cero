@@ -2197,7 +2197,7 @@ const recortes={
  disfraces:[8,25,645,288],
  fila:[24,70,591,237],
  tamales:[7,23,608,298],
- palabras:[27,39,645,244],
+ palabras:[27,39,646,244],
  estrella:[32,0,511,326],
  caminos:[5,25,630,308],
  paletas:[24,12,608,320],

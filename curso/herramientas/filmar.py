@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Filma la tabla y algunas figuras para el README, y la imagen que se ve al compartir el enlace.
+"""Filma la tabla y algunas figuras para el README, y retrata la lámina de Yoneda y la imagen que se ve al compartir el enlace.
 
     python3 curso/herramientas/filmar.py                 todo
     python3 curso/herramientas/filmar.py espacios        una figura
     python3 curso/herramientas/filmar.py tabla           solo imagenes/tabla.gif
+    python3 curso/herramientas/filmar.py lamina          solo imagenes/lamina-dia.webp y lamina-noche.webp
     python3 curso/herramientas/filmar.py compartir       solo docs/assets/portada.png
 
 Necesita Playwright con Chrome y ffmpeg. Cada figura es una función del tiempo, así que se piden los
@@ -102,6 +103,20 @@ async def compartir(pagina):
     await pagina.evaluate('k=>cartel(k)', {'alto': 630, 'hechas': 4, 'titulo': '', 'verso': f'{n} lecciones animadas, de las relaciones de todos los días al lema de Yoneda'})
     await pagina.locator('#cartel').screenshot(path=str(RAIZ/'docs/assets/portada.png')); print('docs/assets/portada.png')
 
+async def lamina(nav, url):
+    """La lámina de la lección 15.4, tal como se ve en la página ya construida."""
+    for noche in (False, True):
+        ctx = await nav.new_context(viewport={'width': 1180, 'height': 900}, color_scheme='dark' if noche else 'light', reduced_motion='reduce', device_scale_factor=1.6)
+        p = await ctx.new_page(); await p.goto(url+'/docs/index.html'); await p.wait_for_function('document.querySelector("#cuenta").textContent')
+        # Olivia sale un poco por arriba de la hoja, así que se retrata todo lo que ocupan las dos, sin fondo.
+        await p.add_style_tag(content='.alta{display:none!important}html,body{background:none!important}body *{visibility:hidden}#signos .lamina .hoja,#signos .lamina .hoja *{visibility:visible}')
+        await p.evaluate("Promise.all([document.fonts.ready,(i=>(i.loading='eager',i.decode()))(document.querySelector('#signos .lamina img'))]).then(()=>0)")
+        zona = await p.evaluate("""()=>{const h=document.querySelector('#signos .lamina .hoja'),i=h.querySelector('img');h.scrollIntoView({block:'center'});
+          const a=h.getBoundingClientRect(),y=Math.floor(Math.min(a.top,i.getBoundingClientRect().top))-2;return {x:Math.floor(a.left),y,width:Math.ceil(a.width)+1,height:Math.ceil(a.bottom-y)+1}}"""); await p.wait_for_timeout(300)
+        f = RAIZ/f'imagenes/lamina-{"noche" if noche else "dia"}.webp'; foto = await p.screenshot(clip=zona, omit_background=True)
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', '-', '-c:v', 'libwebp', '-quality', '90', '-pix_fmt', 'yuva420p', str(f)], input=foto, check=True)
+        print(f.relative_to(RAIZ), round(f.stat().st_size/1024), 'KB'); await ctx.close()
+
 async def main():
     pide = sys.argv[1:]
     s = http.server.ThreadingHTTPServer(('127.0.0.1', 0), partial(Servidor, directory=str(RAIZ)))
@@ -113,6 +128,7 @@ async def main():
         await pagina.goto(url+'/filmar'); await pagina.wait_for_function('window.lista')
         await pagina.evaluate("Promise.all(['700 20px LM','400 20px Figtree','700 20px Figtree'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>0)")
         if not pide or 'compartir' in pide: await compartir(pagina)
+        if not pide or 'lamina' in pide: await lamina(nav, url)
         if not pide or 'tabla' in pide: await tabla(pagina, tmp)
         for n in FIGURAS:
             if not pide or n in pide:
