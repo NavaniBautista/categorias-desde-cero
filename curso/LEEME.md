@@ -35,7 +35,7 @@ Cada capítulo es un archivo `.curso` de texto sencillo. Lo primero del renglón
 | `! título \| texto`, `!! título \| texto` | Una caja y una advertencia |
 | `: título \| texto` | Una nota al margen |
 | `\| a \| b \|` | Una tabla. El primer renglón es el encabezado |
-| `<lamina> dibujo \| ancho alto \| descripción \| pie` … `</lamina>` | Una lámina, con texto de un lado y un dibujo de `docs/assets` del otro. Dentro, `# título`, `* lista`, `= fórmula` y, para la lista de abajo, `$ signo \| qué es` |
+| `<lamina> dibujo \| ancho alto \| descripción \| pie` … `</lamina>` | Una lámina, con texto de un lado y un dibujo de `docs/assets` del otro. Dentro sirven `# título`, `* lista` y `= fórmula` |
 | `<glosario>`, `<fuentes>` | El glosario y la lista de fuentes |
 
 Dentro del texto sirven `**negritas**`, `*cursivas*`, `$fórmulas$`, `[enlaces](https://…)` y `[@4,7]`, que cita las fuentes 4 y 7.

@@ -106,14 +106,6 @@ Dada una categoría localmente pequeña $\C$, definimos la **inmersión de Yoned
 Sea $F\colon\C\op\to\Set$ un funtor. Para cualquier objeto $c\in\ob(\C)$ tenemos una biyección
 = \Hom_{[\C\op,\Set]}(\yo_{\C}(c),F)\ \cong\ F(c)
 natural en $c$ y en $F$.
-$ \C | una categoría
-$ a | un objeto
-$ f | un morfismo
-$ F | un funtor
-$ \Set | una categoría con nombre
-$ \hueco | un lugar vacío
-$ \Hom | los morfismos
-$ \yo | el funtor de Yoneda
 </lamina>
 ### Tres detalles
 * **Una flecha azul puede unir dos categorías.** En $\yo_{\C}\colon\C\to[\C\op,\Set]$ la flecha es azul porque un funtor es un morfismo de $\Cat$ (lección 13.1). La letra que lo nombra es roja, y la flecha dice de dónde a dónde va.

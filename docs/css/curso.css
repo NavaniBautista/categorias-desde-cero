@@ -256,9 +256,6 @@ details[open]>summary .baja-icono{transform:rotate(180deg)}
 /* El corazón de atrás también está vacío de día y lleno de noche. */
 .retrato svg{position:absolute;left:50%;top:-.4rem;width:118%;transform:translateX(-52%);fill:none;stroke:var(--Zs);stroke-width:46;stroke-linejoin:round;overflow:visible}
 :root[data-tema=noche] .retrato svg{fill:var(--Zs)}
-.clave{grid-area:2/1/auto/-1;list-style:none;display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-between;gap:.5rem 1rem;margin:0;padding:1.05rem clamp(1.4rem,3.6vw,2.8rem) 1.15rem;border-top:1px solid var(--linea);background:var(--papel);border-radius:0 0 15px 15px;position:relative;font:1.02rem/1.35 var(--sf);color:var(--grafito)}
-.clave li{display:grid;grid-template-columns:2.9rem minmax(0,1fr);align-items:center;gap:.5rem}
-.clave .katex{font-size:1.42em;text-align:center}
 .lamina figcaption{font:400 1.03rem/1.5 var(--sf);color:var(--grafito);margin-top:.8rem;text-wrap:pretty}
 
 /* Figuras */
@@ -471,7 +468,7 @@ dialog::backdrop{background:#10131f73}
  section :is(h2,h3):hover .enlace-seccion{opacity:1}
  .temario a:hover,#hallazgos a:hover{background:var(--niebla);text-decoration:none}
 }
-@media(max-width:62rem){.capitulos{display:none}.nombre-corto{display:block}.clave{grid-template-columns:repeat(2,max-content);justify-content:start;column-gap:3rem}}
+@media(max-width:62rem){.capitulos{display:none}.nombre-corto{display:block}}
 @media(max-width:56rem){
  .juego,.parte{grid-template-columns:minmax(0,1fr);gap:1.1rem}
  .juego .dicho{min-height:7em}
@@ -490,11 +487,8 @@ dialog::backdrop{background:#10131f73}
  .retrato{grid-area:1/1;height:16.5rem;margin:0;overflow:hidden;border-bottom:1px solid var(--linea)}
  .retrato img{inset:.9rem auto auto 50%;width:14.5rem;height:auto;transform:translateX(-50%)}
  .retrato svg{width:19rem;top:1rem;transform:translateX(-50%)}
- .clave{grid-area:3/1;padding-inline:1.1rem}
 }
 @media(max-width:44rem){
- .clave{grid-template-columns:repeat(2,minmax(0,1fr));padding-inline:.7rem;gap:.6rem .4rem}
- .clave li{grid-template-columns:2.5rem minmax(0,1fr);gap:.35rem}
  article{font-size:1.1rem;padding-inline:1.1rem}
  .escena,.juego,.plano,.parte,.lamina{width:100%;left:0;transform:none}
  .alta nav{padding:0 .9rem;gap:.5rem}

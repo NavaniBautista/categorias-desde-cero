@@ -127,17 +127,16 @@ for(const archivo of readdirSync('contenido').filter(x=>x.endsWith('.curso')).so
    html+=(abierto?'</li>':'')+'</ol></details>';
   }
   else if(f.startsWith('& '))html+=`<p class="referencia">${F(s)}</p>`;
-  // Una lámina: texto a la izquierda, un dibujo a la derecha y, abajo, qué es cada signo («$ signo | nombre»).
+  // Una lámina: texto a la izquierda y un dibujo a la derecha.
   else if(f.startsWith('<lamina> ')){
-   const [img,talla,alt,pie]=campos(s),[an,al]=talla.split(' ');let hoja='',clave='',puntos=false;
+   const [img,talla,alt,pie]=campos(s),[an,al]=talla.split(' ');let hoja='',puntos=false;
    if(!existsSync(sitio+'/assets/'+img))throw Error('Falta el dibujo '+img);
    const cierra=()=>{if(puntos){hoja+='</ul>';puntos=false}};
    while(filas[++i]!=='</lamina>'){const g=filas[i];if(g===undefined)throw Error('Falta </lamina>');if(!g.trim())continue;
-    if(g.startsWith('$ ')){const [x,y]=campos(g.slice(2));clave+=`<li>${mates(x)}<span>${fmt(y)}</span></li>`;continue}
     if(g.startsWith('* ')){hoja+=(puntos?'':'<ul class="puntos">')+`<li>${F(g.slice(2))}</li>`;puntos=true;continue}
     cierra();hoja+=g.startsWith('# ')?`<h4>${fmt(g.slice(2))}</h4>`:g.startsWith('= ')?ecuacion(g.slice(2)):`<p>${F(g)}</p>`}
    cierra();
-   html+=`<figure class="lamina"><div class="hoja"><div class="retrato"><svg viewBox="0 0 920 1000" aria-hidden="true"><path d="M460 872C330 738 52 586 52 314C52 160 152 72 266 72C356 72 430 130 460 222C490 130 564 72 654 72C768 72 868 160 868 314C868 586 590 738 460 872z"/></svg><img src="./assets/${img}" width="${an}" height="${al}" alt="${esc(alt)}" loading="lazy" decoding="async"></div><div class="dicho">${hoja}</div>${clave?`<ul class="clave" aria-label="Qué es cada signo">${clave}</ul>`:''}</div><figcaption>${F(pie)}</figcaption></figure>`;
+   html+=`<figure class="lamina"><div class="hoja"><div class="retrato"><svg viewBox="0 0 920 1000" aria-hidden="true"><path d="M460 872C330 738 52 586 52 314C52 160 152 72 266 72C356 72 430 130 460 222C490 130 564 72 654 72C768 72 868 160 868 314C868 586 590 738 460 872z"/></svg><img src="./assets/${img}" width="${an}" height="${al}" alt="${esc(alt)}" loading="lazy" decoding="async"></div><div class="dicho">${hoja}</div></div><figcaption>${F(pie)}</figcaption></figure>`;
   }
   else if(f==='<glosario>')html+=`<div class="tabla-datos glosario"><table><thead><tr><th>En inglés</th><th>En este curso</th><th>También se dice</th><th>Fuentes</th></tr></thead><tbody>${[...glosario].sort((a,b)=>a.ingles.localeCompare(b.ingles,'en')).map(g=>`<tr><td lang="en">${esc(g.ingles)}</td><td><a href="#${g.lec}">${esc(g.espanol)}</a>${g.tambien?`<small>o ${esc(g.tambien)}</small>`:''}</td><td>${esc(g.tambien)}</td><td><span class="citas">${cita(g.de)}</span></td></tr>`).join('')}</tbody></table></div>`;
   else if(f==='<fuentes>')html+=`<ol class="fuentes">${fuentes.map(x=>`<li id="fuente-${x.id}" value="${x.id}">${fmt(x.cita)}${x.url?` <a href="${x.url}" rel="noopener">Consultar</a>`:''}</li>`).join('')}</ol>`;
