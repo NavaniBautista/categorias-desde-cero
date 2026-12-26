@@ -1,4 +1,4 @@
-# categoria | 4 | Categorías | Categorías | T | La definición, renglón por renglón. Unos datos, dos cosas que se pueden hacer con ellos y dos reglas que tienen que cumplir.
+# categoria | 4 | Categorías | Categorías | M | La definición, renglón por renglón. Unos datos, dos cosas que se pueden hacer con ellos y dos reglas que tienen que cumplir.
 $ objetos a b c d a' b' c' | primera f f' | segunda g g' | tercera h | funtores F G
 ~ Ya vimos familias, triángulos, divisores y relojes. En todos había cosas, flechas entre ellas y una manera de seguir una flecha después de otra. Ahora se le pone nombre a lo que tienen en común.
 
@@ -17,6 +17,7 @@ Los objetos no tienen que ser nada en particular. Pueden ser personas, números,
 - objetos | una colección $\ob\C$.
 - flechas | para cada par de objetos $a$ y $b$, un conjunto $\C(a,b)$. Sus elementos son las flechas de $a$ hacia $b$, y se escriben $f\colon a\to b$ o $a\va{f}b$.
 @/
+! El color dice qué es cada cosa | Desde aquí, las **categorías** van en magenta, los **objetos** en gris y las **flechas** en azul. Pasa lo mismo en las fórmulas, en los dibujos y en los controles. Si señalas o tocas una letra de una fórmula, aparece qué es.
 Compara con el capítulo 2. En la familia, un objeto era una persona y una flecha era una relación. En los divisores había a lo más una flecha entre dos números. En el triángulo había un solo objeto. Las tres cosas caben aquí.
 !! Una flecha no es un camino en el papel | Dos flechas pueden tener el mismo principio y el mismo final y ser distintas, como $f$, $g$ y $h$ en la figura. Para que sean la misma hay que decirlo.
 ?? Si mueves las letras de lugar en el dibujo y estiras las flechas sin despegarlas, ¿cambia la categoría? | No. La categoría es la información de quién sale de dónde y llega a dónde. El dibujo es solo una manera de mostrarla. Es otra vez el plano del metro.
@@ -26,8 +27,8 @@ Compara con el capítulo 2. En la familia, un objeto era una persona y una flech
 $ primera f k | segunda g | tercera h r
 Tener puntos y flechas no alcanza. Un mapa de calles también los tiene. Lo que vuelve útiles a las flechas es que **se puede hacer algo con ellas**. En una categoría se pueden hacer dos cosas.
 La primera es quedarse quieto. Cada objeto $a$ tiene una flecha especial, su **identidad** $1_a$, que va de $a$ hacia $a$. La segunda es encadenar. Si una flecha termina donde otra empieza, las dos se juntan en una sola, su **compuesta**.
-% estructura | Embonar flechas | Elige una flecha azul y luego una rosa. Si embonan, aparece la compuesta morada. | ¿Cuándo se pueden componer dos flechas?
-- Quedarse quieto | Cada objeto trae su lazo dorado, la identidad. En la familia sería «ella misma» y en el triángulo, «nada». | Cada objeto trae un lazo dorado. Es su identidad, la flecha de quedarse quieto. En la familia sería ella misma, y en el triángulo, no hacer nada.
+% estructura | Embonar flechas | Elige dos flechas. Si embonan, aparece la compuesta, que pasa del color de la primera al de la segunda. | ¿Cuándo se pueden componer dos flechas?
+- Quedarse quieto | Cada objeto trae un lazo delgado, su identidad. En la familia sería «ella misma» y en el triángulo, «nada». | Cada objeto trae un lazo. Es su identidad, la flecha de quedarse quieto. En la familia sería ella misma, y en el triángulo, no hacer nada.
 - La punta toca la cola | $f$ llega a $b$ y $g$ sale de $b$. Por eso embonan. | La flecha efe llega a la be, y la flecha ge sale de la be. La punta de una toca la cola de la otra. Por eso embonan.
 - Aparece la compuesta | El viaje completo cuenta como una sola flecha, de $a$ hacia $c$. Se escribe $g\circ f$. | El viaje completo cuenta como una sola flecha. Sale de la a y llega a la ce. Es la compuesta. Se lee ge después de efe.
 - Aquí no se puede | $g$ termina en $c$ y $f$ empieza en $a$. Entre las dos queda un hueco, así que no hay compuesta. | En el otro orden no se puede. La flecha ge termina en la ce, y la flecha efe empieza en la a. Entre las dos queda un hueco, así que no hay compuesta.
@@ -39,7 +40,7 @@ La primera es quedarse quieto. Cada objeto $a$ tiene una flecha especial, su **i
 ^ Tres objetos con sus identidades. La flecha f va de a hacia b, la g de b hacia c, y la compuesta, g después de f, va directo de a hacia c | a 0 0, b 1.15 0, c 2.3 0 | a>b f, b>c g, a>c g∘f c-36 o, a>a 1_a lazo180, b>b 1_b lazo90, c>c 1_c lazo0
 @/
 **Por qué se escribe al revés.** Al usar funciones se escribe $g(f(x))$, y la que actúa primero, $f$, queda pegada a la $x$. La notación $g\circ f$ copia ese orden. Un truco para no equivocarse es leer el circulito como «**después de**», o sea, $g$ después de $f$.
-! El color ayuda | En este curso $f$ es azul y $g$ es rosa. Su compuesta $g\circ f$ es morada, que es lo que resulta de mezclarlas.
+! El color también dice el orden | Las dos son flechas y las dos son azules. La primera, $f$, va en azul fuerte y la segunda, $g$, en celeste. Su compuesta empieza con el color de $f$ y termina con el de $g$, así que se ve de dónde viene. Las identidades son azules y más delgadas.
 ?? ¿En la figura hay más flechas de las que se dibujaron? | Sí. También están $g\circ f$, $h\circ g$, $h\circ(g\circ f)$, $r\circ g$, $g\circ r$, $g\circ r\circ g$ y muchas más, porque se puede dar vueltas entre $b$ y $c$ sin parar. Se dibujan las necesarias para reconstruir las demás.
 ? Si $f\colon a\to b$, $g\colon b\to c$ y $k\colon d\to b$, ¿cuál de estas compuestas existe? | $k\circ f$ | $g\circ k$ | $f\circ g$ | 1 | $k$ termina en $b$ y $g$ empieza en $b$, así que embonan y dan $g\circ k\colon d\to c$. En las otras dos, la primera flecha no termina donde empieza la segunda. | En $g\circ k$ la primera que se recorre es $k$. ¿Dónde termina?
 
@@ -50,7 +51,7 @@ Para verlo, en la figura cada objeto es una copia de los números y cada flecha 
 - Tres pasos | Al 2 se le suma 3, luego se duplica y al final se le quita 1. Termina en 9. | Entra un dos. La flecha efe le suma tres, y queda cinco. La flecha ge lo duplica, y queda diez. La flecha hache le quita uno, y termina en nueve.
 - Primero los de la izquierda | Se juntan $f$ y $g$ en una sola flecha y luego sigue $h$. Es el arco grande de arriba. | Una manera de agrupar. Se juntan efe y ge en una sola flecha, y después se sigue con hache. Es el arco grande de arriba.
 - Primero los de la derecha | Se juntan $g$ y $h$ en una sola, y antes va $f$. Es el arco grande de abajo y llega al mismo 9. | Otra manera. Se juntan ge y hache en una sola, y antes va efe. Es el arco grande de abajo. También llega al nueve.
-- Pasos en blanco | En las identidades no pasa nada. Antes de $f$ o después de ella, el número queda igual. | Los lazos dorados son identidades, pasos en los que no pasa nada. Puedes poner uno antes de efe o después de ella. El número queda igual.
+- Pasos en blanco | En las identidades no pasa nada. Antes de $f$ o después de ella, el número queda igual. | Los lazos son identidades, pasos en los que no pasa nada. Puedes poner uno antes de efe o después de ella. El número queda igual.
 - Con cualquier número | No es suerte del 2. Con −4 los dos arcos también coinciden, y llegan a −3. | ¿Habrá sido suerte? Prueba con menos cuatro. Los dos arcos llegan a menos tres. Coinciden con cualquier número, porque los paréntesis no cambian el orden de los pasos.
 + Encuentra dos operaciones distintas para $f$ y $g$ con las que dé lo mismo cuál va primero. | Duplicar y cambiar de signo se pueden intercambiar. Es una rareza de esas dos, no una regla. Los paréntesis siempre se pueden mover. El orden, casi nunca.
 @ La definición completa. | Una **categoría** $\C$ se da con
@@ -67,9 +68,9 @@ Gracias a la asociatividad se puede escribir $h\circ g\circ f$ sin paréntesis. 
 ## es-categoria | ¿Es una categoría? | ¿Lo es? | 8
 Para saber si un dibujo es una categoría hay que revisarlo como quien revisa un contrato. ¿Hay identidades? ¿Cada par de flechas que embona tiene su compuesta **en el dibujo**? ¿Se cumplen las dos reglas? Lo que más se olvida es lo segundo.
 En esta figura suponemos que entre dos objetos hay a lo más una flecha. Así las reglas de unidad y asociatividad se cumplen solas, porque cualesquiera dos flechas con los mismos extremos son la misma.
-% detective | Las flechas que faltan | En rojo punteado aparecen las compuestas que hacen falta. Pulsa los botones para agregarlas. | ¿Qué le falta a este dibujo para ser una categoría?
-- Las identidades | Se dan por puestas. Casi nunca se dibujan, porque ya se sabe que ahí están. | Las identidades, en dorado, se dan por puestas. Casi nunca se dibujan, porque ya se sabe que ahí están.
-- Dos huecos | $f$ y $g$ embonan, pero no hay flecha de $a$ a $c$. Con $g$ y $h$ pasa lo mismo, falta la de $b$ a $d$. | Efe y ge embonan, pero falta la flecha que sale de la a y llega a la ce. Con ge y hache pasa lo mismo. Faltan dos compuestas. Son las rojas.
+% detective | Las flechas que faltan | En naranja punteado aparecen las compuestas que hacen falta. Pulsa los botones para agregarlas. | ¿Qué le falta a este dibujo para ser una categoría?
+- Las identidades | Se dan por puestas. Casi nunca se dibujan, porque ya se sabe que ahí están. | Las identidades, que son los lazos, se dan por puestas. Casi nunca se dibujan, porque ya se sabe que ahí están.
+- Dos huecos | $f$ y $g$ embonan, pero no hay flecha de $a$ a $c$. Con $g$ y $h$ pasa lo mismo, falta la de $b$ a $d$. | Efe y ge embonan, pero falta la flecha que sale de la a y llega a la ce. Con ge y hache pasa lo mismo. Faltan dos compuestas. Son las naranjas.
 - Se tapa uno | Al poner $a\to c$ aparece un hueco nuevo. Esa flecha embona con $h$, y hace falta otra de $a$ a $d$. | Pongamos la que sale de la a y llega a la ce. Al hacerlo aparece un hueco nuevo, porque esa flecha embona con hache. Ahora hace falta otra, la que está abajo.
 - Se tapa otro | Con $b\to d$ se cierra otro hueco. Todavía falta la que recorre todo el camino, de $a$ a $d$. | Con esta otra diagonal se cierra otro hueco. Todavía falta una, la que recorre todo el camino, desde el primer objeto hasta el último.
 - Ya está completa | Con $a\to d$ cada par que embona tiene su compuesta. Son diez flechas, contando las cuatro identidades. | Con la última, cada par de flechas que embona tiene su compuesta. Ya es una categoría. Tiene diez flechas, contando las cuatro identidades.

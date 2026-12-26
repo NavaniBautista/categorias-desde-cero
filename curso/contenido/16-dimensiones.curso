@@ -28,8 +28,8 @@ Se dibujan con cuerdas. Un objeto es una cuerda y una flecha es una caja ensarta
 % cuerdas | Dos trabajos que no se estorban | Sube y baja las cajas. Cada una vive en su propia cuerda. | ¿Importa cuál de las dos actúa primero?
 - Una cuerda con su caja | $f$ convierte $a$ en $b$. El tiempo corre hacia abajo. | Una cuerda con una caja. Arriba entra una cosa, la caja la convierte, y abajo sale otra. El tiempo corre hacia abajo.
 - Dos cuerdas | Al lado está $g$, que convierte $c$ en $d$. Las dos juntas son $f\otimes g$. | Junto a ella ponemos otra cuerda, con su propia caja. Poner dos cuerdas una junto a la otra es multiplicarlas.
-- Primero $f$ | La caja azul sube y la rosa baja. Mientras una trabaja, la otra cuerda solo espera. | Si la caja azul sube y la rosa baja, primero trabaja la azul y después la rosa. Mientras una trabaja, la otra cuerda solo espera.
-- Primero $g$ | Las cajas se deslizan hasta cambiar de turno. El resultado es el mismo. | Las cajas se deslizan por sus cuerdas y cambian de turno. Ahora trabaja primero la rosa. Como no se estorban, el resultado es el mismo.
+- Primero $f$ | La caja azul sube y la celeste baja. Mientras una trabaja, la otra cuerda solo espera. | Si la caja azul sube y la celeste baja, primero trabaja la azul y después la celeste. Mientras una trabaja, la otra cuerda solo espera.
+- Primero $g$ | Las cajas se deslizan hasta cambiar de turno. El resultado es el mismo. | Las cajas se deslizan por sus cuerdas y cambian de turno. Ahora trabaja primero la celeste. Como no se estorban, el resultado es el mismo.
 + Acomoda las cajas para que $g$ actúe antes que $f$. | Es la ley de intercambio. Gracias a ella las cajas se pueden deslizar por sus cuerdas sin que nada cambie.
 @ Categoría monoidal. | Una categoría $\C$ con
 - Estructura | un funtor $\otimes\colon\C\times\C\to\C$ y un objeto $I$, la **unidad**.

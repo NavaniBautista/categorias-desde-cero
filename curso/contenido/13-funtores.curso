@@ -1,15 +1,15 @@
 === Cuarta parte. De un mundo a otro | Cuatro cartas para traducir categorías completas, comparar las traducciones y llegar al lema de Yoneda. Al final se asoman las dimensiones que siguen.
-# funtores | 13 | Funtores | Funtores | R | Las categorías también se relacionan entre sí. Una flecha de una categoría a otra se llama funtor. Manda objetos a objetos y flechas a flechas sin romper ninguna compuesta.
+# funtores | 13 | Funtores | Funtores | Z | Las categorías también se relacionan entre sí. Una flecha de una categoría a otra se llama funtor. Manda objetos a objetos y flechas a flechas sin romper ninguna compuesta.
 $ objetos a b x y z A B C M | primera f | segunda g h | tercera u v | única k | funtores F G U
 ~ Hasta ahora cada mundo vivía por su lado. Los conjuntos aquí, los copos allá, los espacios en otra parte. Si el lema del curso es mirar las relaciones, falta preguntar **cómo se relacionan los mundos entre ellos**. No hay mucho que memorizar, porque la definición casi se escribe sola.
 
 ## funtor | Traducir un mundo completo | Qué es un funtor | 20 y 21
 Una categoría tiene objetos, flechas, identidades y una manera de componer. Para traducirla a otra hay que decir a dónde va cada objeto y a dónde va cada flecha. Y para que la traducción sirva, lo que era una compuesta tiene que seguir siéndolo.
 En la figura, $\C$ tiene tres objetos, $x$, $y$ y $z$. Tú decides en qué objeto de $\D$ cae cada uno. Las flechas van a donde puedan.
-% funtor | Tres objetos que se mudan | Escoge a dónde va cada objeto. En $\D$ se viaja por las flechas grises, una tras otra. | ¿Cuándo se puede trasladar el triángulo completo?
+% funtor | Tres objetos que se mudan | Escoge a dónde va cada objeto. En $\D$ se viaja por las flechas delgadas, una tras otra. | ¿Cuándo se puede trasladar el triángulo completo?
 - Los objetos | $x$ va al 1, $y$ va al 2 y $z$ va al 3. Es el primer paso. | Un funtor primero decide a dónde va cada objeto. Equis va al uno, ye va al dos y zeta va al tres. Las líneas punteadas lo indican.
-- Las flechas | $f$ iba de $x$ a $y$, así que su imagen $Ff$ va de $Fx$ a $Fy$, o sea del 1 al 2. Con $g$ pasa lo mismo. | Luego decide a dónde va cada flecha. La azul iba de equis a ye, así que su imagen tiene que ir del uno al dos. La imagen de la rosa va del dos al tres.
-- La compuesta | $g\circ f$ tiene que ir a dar a la compuesta de las imágenes, la que va del 1 al 3. Eso no se escoge. | La compuesta, la morada, va a dar a la compuesta de las imágenes, del uno al tres. Eso ya no se escoge. Es la regla que debe cumplir un funtor.
+- Las flechas | $f$ iba de $x$ a $y$, así que su imagen $Ff$ va de $Fx$ a $Fy$, o sea del 1 al 2. Con $g$ pasa lo mismo. | Luego decide a dónde va cada flecha. La azul iba de equis a ye, así que su imagen tiene que ir del uno al dos. La imagen de la celeste va del dos al tres.
+- La compuesta | $g\circ f$ tiene que ir a dar a la compuesta de las imágenes, la que va del 1 al 3. Eso no se escoge. | La compuesta, la de abajo, va a dar a la compuesta de las imágenes, del uno al tres. Eso ya no se escoge. Es la regla que debe cumplir un funtor.
 - Se vale encimar | $x$ y $y$ pueden caer en el mismo lugar. Entonces $f$ se convierte en una identidad. | También se vale encimar. Si equis y ye caen en el mismo lugar, la flecha azul se convierte en una identidad. No está prohibido.
 - No siempre se puede | Aquí $x$ va al 4 y $y$, al 2. Del 4 al 2 no hay flecha, así que $f$ no tiene a dónde ir. No hay funtor. | Pero no cualquier elección sirve. Si equis va al cuatro y ye va al dos, la flecha azul no tiene a dónde ir, porque del cuatro al dos no hay flecha. Así no hay funtor.
 + Manda los tres objetos a lugares distintos, uno de ellos al 4, y que salga un funtor. | Del 1 al 4 y del 4 al 3. Un camino de $\C$ sigue siendo un camino en $\D$.
@@ -18,6 +18,7 @@ En la figura, $\C$ tiene tres objetos, $x$, $y$ y $z$. Tú decides en qué objet
 - Propiedades | respeta la composición y las identidades. // = F(g\circ f)=Fg\circ Ff\qquad\text{y}\qquad F(1_x)=1_{Fx}
 ^ Arriba, dos flechas seguidas en la primera categoría. Abajo, sus imágenes en la segunda, también seguidas y en el mismo orden | x 0 0, y 1.15 0, z 2.3 0, X:Fx 0 1, Y:Fy 1.15 1, Z:Fz 2.3 1 | x>y f, y>z g, X>Y Ff o, Y>Z Fg o, x>X F - o, y>Y F - o, z>Z F -
 @/
+! El rojo es de los funtores | $F$ va en rojo porque es un funtor. En $Ff$, la letra roja dice quién traduce y la azul, qué flecha se tradujo. En $Fx$ la segunda letra es gris, así que lo traducido es un objeto.
 Esas dos ecuaciones ya las conocías con otros nombres. Si $\C$ y $\D$ tienen un solo objeto, son monoides, y un funtor es un **homomorfismo**. Si son copos, no hay ecuaciones que revisar, porque entre dos objetos cabe a lo más una flecha. Lo único que se pide es que $a\le b$ dé $Fa\le Fb$, así que un funtor es una **función que respeta el orden**. Las lecciones 8.1 y 8.2 eran la misma lección.
 > Un funtor manda isomorfismos a isomorfismos
 + Se parte de una ida y una vuelta
@@ -33,6 +34,7 @@ Los funtores se componen uno tras otro, y hay uno que no mueve nada. O sea que l
 ? $\C$ es una sola flecha, $x\to y$, y $\D$ es un copo. ¿Qué es un funtor de $\C$ a $\D$? | Un elemento de $\D$ | Una pareja de elementos con $a\le b$ | Dos elementos cualesquiera de $\D$ | 1 | Hay que escoger $Fx$ y $Fy$, y la flecha obliga a que $Fx\le Fy$. Se permite que sean el mismo. Así que los funtores que salen de esa categoría son las flechas de $\D$. | La flecha $x\to y$ tiene que caer en alguna flecha de $\D$. ¿Qué dice eso de los extremos?
 
 ## olvidar-liberar | Olvidar y liberar | Olvidar y liberar | 20
+$ sin color a b
 Hay funtores que casi no hacen nada. Toma un monoide y olvida su operación. Queda su conjunto de elementos. Toma un homomorfismo y olvida que respetaba algo. Queda una función. Ese es un **funtor que olvida**[@4,6,7].
 = U\colon\Mnd\to\Set
 El viaje de regreso tiene más chiste. Si te dan un conjunto de letras, sin ninguna operación, ¿cuál es la manera más honesta de convertirlo en un monoide? Lo único que se puede hacer sin inventar reglas es **escribir palabras**.
@@ -57,7 +59,7 @@ No todos los funtores conservan la dirección. Hay uno que ya usaste dos veces, 
 A cada conjunto $A$ le asociamos $\Pow A$, el conjunto de todas sus partes. Con una función $f\colon A\to B$ se puede tomar una parte de $B$ y preguntar quiénes de $A$ cayeron ahí. El resultado es una parte de $A$.
 % alreves | Las partes viajan en contra | Toca los elementos de $B$ para elegir una parte. En $A$ se encienden los que caen en ella. | ¿En qué dirección viajan las partes?
 - Una función | $f$ va de $A$ hacia $B$, como siempre. | Una función manda cada número a una letra. Va de izquierda a derecha, como siempre.
-- Una parte de $B$ | Se elige la $p$. En $A$ se encienden el 1 y el 2, los que llegan a ella. La información viajó de $B$ hacia $A$. | Ahora elige una parte del conjunto rosa, la letra pe. En el azul se encienden los que llegan a ella, el uno y el dos. La información viajó en sentido contrario, de derecha a izquierda.
+- Una parte de $B$ | Se elige la $p$. En $A$ se encienden el 1 y el 2, los que llegan a ella. La información viajó de $B$ hacia $A$. | Ahora elige una parte del conjunto de la derecha, la letra pe. En el de la izquierda se encienden los que llegan a ella, el uno y el dos. La información viajó en sentido contrario, de derecha a izquierda.
 - Una parte más grande | Al agregar la $q$ se enciende también el 3. Si crece lo elegido en $B$, crece lo encendido en $A$. | Si agregas otra letra, se enciende también el tres. Cuando crece la parte elegida, crece la encendida.
 - Todo $B$ | Al elegir todo $B$ se enciende todo $A$, porque cada elemento cae en algún lado. | Si eliges todo, se enciende todo, porque cada número cae en algún lado. Así, las partes viajan en contra de la función.
 + Elige una parte de $B$ que no esté vacía y cuya imagen inversa sí lo esté. | Solo la $s$. Nadie llega a ella. La imagen inversa siempre existe, aunque a veces no tenga a nadie.
@@ -69,13 +71,13 @@ Para la imagen inversa esa ecuación dice que $(g\circ f)^{-1}(U)=f^{-1}(g^{-1}(
 ! Por qué se prefiere mirar hacia atrás | La imagen inversa respeta uniones, intersecciones y complementos. La imagen directa solo respeta uniones. Dos partes separadas de $A$ pueden caer en el mismo lugar de $B$, y entonces sus imágenes se cruzan aunque ellas no.
 A un funtor $\C\op\to\Set$ se le llama **pregavilla**[@7,12]. El nombre suena a campo y la idea es como la del pronóstico del tiempo. A cada región le toca el conjunto de los mapas de temperatura que se pueden dibujar sobre ella. Si una región está dentro de otra, un mapa de la grande **se recorta** y queda uno de la chica. La región chica entra en la grande, y los mapas viajan en sentido contrario. Las pregavillas son las protagonistas del capítulo 15.
 ?? ¿Qué es un funtor contravariante de un copo a otro? | Una función que voltea el orden. Si $a\le b$, entonces $Fb\le Fa$. Pasa, por ejemplo, con los requisitos de una convocatoria. Mientras más se piden, menos personas los cumplen.
-? Fija un conjunto $C$. El funtor $\Set(\_,C)$ manda a cada conjunto $A$ al conjunto de las funciones de $A$ a $C$. Si $f\colon A\to B$, ¿hacia dónde va la función que le toca? | De $\Set(A,C)$ a $\Set(B,C)$ | De $\Set(B,C)$ a $\Set(A,C)$ | No le toca ninguna | 1 | A una función $h\colon B\to C$ se le puede poner $f$ antes, y queda $h\circ f\colon A\to C$. Al revés no hay manera de usar a $f$. Este funtor vuelve en el capítulo 15 como protagonista. | Si tienes $h\colon B\to C$ y $f\colon A\to B$, ¿cómo se pueden componer?
+? Fija un conjunto $C$. En el funtor $\Set(\hueco,C)$ la estrella guarda un lugar vacío. Ese funtor manda a cada conjunto $A$ al conjunto de las funciones de $A$ a $C$. Si $f\colon A\to B$, ¿hacia dónde va la función que le toca? | De $\Set(A,C)$ a $\Set(B,C)$ | De $\Set(B,C)$ a $\Set(A,C)$ | No le toca ninguna | 1 | A una función $h\colon B\to C$ se le puede poner $f$ antes, y queda $h\circ f\colon A\to C$. Al revés no hay manera de usar a $f$. Este funtor vuelve en el capítulo 15 como protagonista. | Si tienes $h\colon B\to C$ y $f\colon A\to B$, ¿cómo se pueden componer?
 
 ## pleno-fiel | Que no falte ni sobre ninguna flecha | Pleno y fiel | 21
 ¿Qué tan buena es una traducción? Con las funciones preguntábamos si eran inyectivas o suprayectivas. Con un funtor se pregunta **sobre las flechas, una pareja de objetos a la vez**. Entre $x$ y $y$ hay un conjunto de flechas, entre $Fx$ y $Fy$ hay otro, y el funtor da una función del primero en el segundo.
 = \C(x,y)\longrightarrow\D(Fx,Fy)
 % plenofiel | Dos flechas que se mudan | En $\D$ hay una, dos o tres flechas de $Fx$ a $Fy$. Decide a dónde va cada una de las dos de $\C$. | ¿Cuándo se corresponden exactamente las flechas de los dos lados?
-- Cada una por su lado | $f$ y $g$ siguen siendo distintas. Es fiel. Pero en $\D$ hay una flecha que no viene de ninguna, y por eso no es pleno. | La azul y la rosa van a dar a flechas distintas. Ninguna se junta, así que el funtor es fiel. Pero del lado derecho hay una flecha a la que nadie llega. No es pleno.
+- Cada una por su lado | $f$ y $g$ siguen siendo distintas. Es fiel. Pero en $\D$ hay una flecha que no viene de ninguna, y por eso no es pleno. | La azul y la celeste van a dar a flechas distintas. Ninguna se junta, así que el funtor es fiel. Pero del lado derecho hay una flecha a la que nadie llega. No es pleno.
 - Las dos a la misma | Ahora ya no se distinguen, y además quedan dos sin alcanzar. No es pleno ni fiel. | Si las dos van a dar a la misma, ya no se distinguen. No es fiel. Y como quedan dos flechas sin alcanzar, tampoco es pleno.
 - Dos y dos | Con dos flechas de cada lado y sin encimarse, se corresponden una a una. Es pleno y fiel. | Con dos flechas de cada lado, y cada una a la suya, se corresponden una a una. No falta ni sobra ninguna. Es pleno y fiel.
 - Una sola | Si en $\D$ solo hay una, no sobra nada, a cambio de juntar las dos de $\C$. Es pleno, pero no fiel. | Si del lado derecho solo hay una, no sobra nada. Es pleno. Pero las dos se tuvieron que juntar, así que no es fiel.
@@ -107,7 +109,7 @@ Guarda este resultado. En la lección 15.5 con él se explica por qué ganaste e
 - Seis objetos, tres islas | Dentro de una isla hay flechas de ida y de vuelta. Entre islas distintas solo hay de ida. | Seis objetos repartidos en tres islas. Dentro de cada isla hay flechas de ida y de vuelta, así que todos son isomorfos. Entre una isla y otra solo hay flechas de ida.
 - Quedarse con tres | Basta un representante por isla. Lo que hacía cada objeto que se fue lo puede hacer el que se quedó. | ¿Hacen falta los seis? No. Basta con un representante de cada isla. Lo que hacían los que se fueron, lo puede hacer el que se quedó.
 - Encoger | Si cada isla se aprieta hasta volverse un punto, sale el mismo dibujo de tres. | Otra manera de verlo es encoger cada isla hasta que se vuelva un punto. Sale el mismo dibujo, con tres objetos y sus flechas.
-- Falta una isla | A la naranja no la representa nadie. Esa información ya no se puede recuperar, y no hay equivalencia. | Pero si una isla se queda sin representante, como la naranja, esa información se pierde. Lo que queda ya no es equivalente a la categoría completa.
+- Falta una isla | A la morada no la representa nadie. Esa información ya no se puede recuperar, y no hay equivalencia. | Pero si una isla se queda sin representante, como la morada, esa información se pierde. Lo que queda ya no es equivalente a la categoría completa.
 + Deja exactamente un representante en cada isla. | Hay 3 × 2 × 1 = 6 maneras de escoger, y todas dan categorías isomorfas entre sí.
 @ Equivalencia de categorías. | Dos funtores $F\colon\C\to\D$ y $G\colon\D\to\C$ tales que
 = GF\cong 1_{\C}\qquad\text{y}\qquad FG\cong 1_{\D}

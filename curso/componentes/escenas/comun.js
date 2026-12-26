@@ -10,7 +10,7 @@ export function primos(n){const v=[];for(let p=2;p*p<=n;p++){let e=0;while(n%p==
 const SUBE=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
 export const factores=n=>n===1?'1':primos(n).map(([p,e])=>p+(e>1?SUBE[e]:'')).join('·');
 // Un color por primo: en el dibujo, cada primo es una dirección.
-export const TPRIMO=p=>({2:'X',3:'Y',5:'T',7:'S',11:'R',13:'Z'})[p]||'P';
+export const TPRIMO=p=>({2:'X',3:'Y',5:'H',7:'S',11:'T',13:'Q'})[p]||'P';
 const RUMBO=[[1,-.28],[-.62,-.5],[0,-1.15]];
 // El dibujo de los divisores de n dentro de una caja: [{d,p:[x,y]}], y las flechas inmediatas [i,j,primo].
 export function reticula(n,[x,y,w,h],{lmax=98,rumbo=RUMBO}={}){

@@ -25,9 +25,9 @@ En $\Set$, el conjunto vacío es inicial y cualquier conjunto de un elemento es 
 ## unicidad | Único hasta donde importa | Unicidad | 16
 En $\Set$ hay muchísimos conjuntos de un elemento, y todos son terminales. ¿No le quita eso lo especial? No, porque **son el mismo para efectos de la categoría**. Y hay algo todavía más fuerte. No hace falta mirar dentro de ellos para demostrarlo.
 % unico | Dos faros a la vez | Supongamos que $T$ y $T'$ son terminales. Las flechas verdes son las únicas que hay. | ¿Pueden dos objetos terminales ser de verdad distintos?
-- $T$ es terminal | Le llega exactamente una flecha desde cada objeto. También una desde $T'$, que llamaremos $u$. | Supón que hay dos objetos terminales, el azul y el rosa. Al azul le llega exactamente una flecha desde cada objeto. También una desde el rosa.
-- $T'$ también lo es | Por la misma razón, de $T$ sale una única flecha hacia $T'$. Es $v$. | El rosa también es terminal. Por la misma razón, le llega una única flecha desde el azul. Ya hay una de ida y otra de regreso.
-- De ida y vuelta a $T$ | $u\circ v$ va de $T$ a $T$. Ahí solo cabe una flecha, y la identidad ya es una. Tienen que ser la misma. | Sigue las dos, una tras otra. Sales del azul y regresas al azul. Pero ahí solo cabe una flecha, y la identidad ya es una. Tienen que ser la misma.
+- $T$ es terminal | Le llega exactamente una flecha desde cada objeto. También una desde $T'$, que llamaremos $u$. | Supón que hay dos objetos terminales, uno a la izquierda y otro a la derecha. Al de la izquierda le llega exactamente una flecha desde cada objeto. También una desde el de la derecha.
+- $T'$ también lo es | Por la misma razón, de $T$ sale una única flecha hacia $T'$. Es $v$. | El de la derecha también es terminal. Por la misma razón, le llega una única flecha desde el de la izquierda. Ya hay una de ida y otra de regreso.
+- De ida y vuelta a $T$ | $u\circ v$ va de $T$ a $T$. Ahí solo cabe una flecha, y la identidad ya es una. Tienen que ser la misma. | Sigue las dos, una tras otra. Sales del de la izquierda y regresas a él. Pero ahí solo cabe una flecha, y la identidad ya es una. Tienen que ser la misma.
 - Y del otro lado | Con $T'$ pasa igual. Entonces $u$ y $v$ son inversas, y además son las únicas. | Del otro lado pasa igual. Entonces una deshace a la otra, y los dos objetos son isomorfos. Además no hubo nada que escoger. Esas flechas eran las únicas.
 + Elige dos flechas que embonen y cuya compuesta sea la identidad de $T$. | Primero $v$ y luego $u$. No hubo que calcular nada. La unicidad hizo el trabajo.
 @ Teorema. | Si $T$ y $T'$ son terminales en $\C$, hay **un único isomorfismo** entre ellos. Se dice que el objeto terminal es único **salvo isomorfismo único**.
@@ -39,7 +39,7 @@ Compara con «hay un isomorfismo» a secas. Entre dos conjuntos de tres elemento
 
 ## terminal-mundos | El faro de cada mundo | Otros mundos | 16
 Una definición con flechas se puede llevar a cualquier categoría, a ver qué encuentra. En un copo pasa algo bonito. Que todos tengan una flecha hacia $T$ quiere decir que todos están **debajo** de $T$. Es el elemento más grande.
-% extremos | Quitar y poner divisores | Verde es el terminal y azul, el inicial. A veces no hay. | ¿Siempre hay alguien hasta arriba de todos?
+% extremos | Quitar y poner divisores | El terminal está relleno de verde y el inicial solo tiene la orilla verde. A veces no hay. | ¿Siempre hay alguien hasta arriba de todos?
 - Los divisores de 12 | Al 12 le llega flecha desde todos. Es el terminal. Del 1 sale flecha hacia todos. Es el inicial. | En los divisores de doce, al doce le llegan flechas desde todos. Es el terminal. Y del uno salen flechas hacia todos. Es el inicial.
 - Sin el 12 | Hasta arriba quedan el 4 y el 6, que no se comparan. A ninguno le llegan flechas desde todos, así que no hay terminal. | Si quitamos el doce, hasta arriba quedan el cuatro y el seis. Pero no se comparan. A ninguno le llegan flechas desde todos. Ya no hay terminal.
 - Sin el 1 | Hasta abajo quedan el 2 y el 3, que tampoco se comparan. De ninguno salen flechas hacia todos, así que no hay inicial. | Si el que falta es el uno, abajo quedan el dos y el tres, que tampoco se comparan. De ninguno salen flechas hacia todos. No hay inicial.

@@ -546,10 +546,13 @@ dialog::backdrop{background:#10131f73}
 }
 .lee i,.mandos button i{font-family:KaTeX_Math,'Times New Roman',serif;font-size:1.1em}
 .lee .s-est{font-size:.95em}
-.leyenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.55rem 1.4rem;margin:1.2rem 0;font-size:1.06rem;line-height:1.4}
-.leyenda>span{display:grid;grid-template-columns:2.4rem minmax(0,1fr);align-items:center;gap:.7rem}
-.leyenda i{height:5px;border-radius:9px;background:var(--c)}
-.leyenda i.raya{background:repeating-linear-gradient(to right,var(--c) 0 .5rem,transparent .5rem .8rem)}
+.leyenda{list-style:none;display:grid;gap:0;margin:1.2rem 0;font-size:1.08rem;line-height:1.42}
+.leyenda>li{display:grid;grid-template-columns:4.4rem minmax(0,1fr);align-items:center;gap:.9rem;border-top:1px solid var(--linea);padding:.5rem 0}
+.leyenda>li:last-child{border-bottom:1px solid var(--linea)}
+.leyenda>li>.katex{font-size:1.5em;text-align:center}
+.leyenda b{color:var(--tinta)}
+.ecuacion.prueba{text-align:center}
+.ecuacion.prueba .katex{font-size:1.5em}
 .guia+.guia{margin-top:0;border-top:0}
 .lee .cal,.mandos .cal{font-family:KaTeX_Script,cursive;font-style:normal;font-weight:400;padding-right:.12em}
 .lee .piz,.mandos .piz{font-family:KaTeX_AMS,serif;font-style:normal;font-weight:400}

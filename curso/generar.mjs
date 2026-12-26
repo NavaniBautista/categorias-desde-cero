@@ -209,7 +209,7 @@ const pagina=`<!doctype html>
 </header>
 <nav class="tabla" aria-label="Los ${numerados.length} capítulos">${numerados.map(c=>naipe(c)).join('')}</nav>
 </div></div>
-<p class="firma">Un curso de <b>NeoCats</b>. Sigue la ruta y la notación de <a href="#fuente-1"><i>The Joy of Abstraction</i></a>, de Eugenia Cheng, con explicaciones, ejemplos, dibujos y ejercicios propios. La narración es una voz sintética.</p>
+<p class="firma">Un curso de <b>NeoCats</b>. Sigue la ruta y la notación de <a href="#fuente-1"><i>The Joy of Abstraction</i></a>, de Eugenia Cheng, con un código de colores y dos signos propios, el corazón y la estrella. Las explicaciones, los ejemplos, los dibujos y los ejercicios también son propios. La narración es una voz sintética.</p>
 <article id="curso"><section id="motivacion" class="intro">${intro}</section>
 ${mapa}
 ${html}</article></main>

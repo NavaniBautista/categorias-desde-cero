@@ -6,15 +6,28 @@
 <h3 class="sub">Una tabla, dieciséis cartas</h3>
 <p>El curso está dibujado como una tabla de lotería. Cada carta es un capítulo, y su nombre es una pista de lo que enseña. Cuando resuelves todos los ejercicios de un capítulo, su carta gana un frijol. <span class="cuenta-frijoles"></span></p>
 <ul class="puntos"><li><strong>Verás y oirás</strong> cada idea en una figura que se mueve, con una voz que la explica paso a paso.</li><li><strong>Moverás</strong> la figura con tus propios valores y resolverás un reto que se comprueba solo.</li><li><strong>Leerás</strong> la definición completa, con la misma notación que usan los libros.</li><li><strong>Practicarás</strong> con un ejercicio al final de cada lección.</li></ul>
-<h3 class="sub">El color dice qué papel juega cada flecha</h3>
-<p>En los dibujos, en las fórmulas y en los controles los colores significan siempre lo mismo. La primera flecha es azul y la segunda es rosa. Su compuesta es morada, porque azul con rosa da morado.</p>
-<div class="leyenda"><span><i style="--c:var(--X)"></i><span>la primera, $$f$$</span></span><span><i style="--c:var(--Y)"></i><span>la segunda, $$g$$</span></span><span><i style="--c:var(--R)"></i><span>la compuesta, $$g\circ f$$</span></span><span><i style="--c:var(--T)"></i><span>la tercera, $$h$$, y las transformaciones</span></span><span><i style="--c:var(--P)"></i><span>las identidades, $$1_a$$</span></span><span><i style="--c:var(--S)" class="raya"></i><span>la única que existe, $$k$$</span></span><span><i style="--c:var(--Z)"></i><span>los funtores, $$F$$</span></span><span><i style="--c:var(--Q)"></i><span>lo que falta o falla</span></span></div>
+<h3 class="sub">El color dice qué es cada cosa</h3>
+<p>En las fórmulas, en los dibujos y en los controles, un color significa siempre lo mismo. Así se puede mirar una fórmula por primera vez y saber cuáles letras son objetos, cuáles son flechas y quién traduce a quién.</p>
+<ul class="leyenda" aria-label="Qué significa cada color">
+<li>$$\C$$<span><b>Magenta</b>, las categorías. Las que tienen nombre propio van en negritas, como $$\Set$$</span></li>
+<li>$$a$$<span><b>Gris</b>, los objetos</span></li>
+<li>$$f$$<span><b>Azul fuerte</b>, las flechas. Si se siguen varias, la segunda va en $$\Y{\text{celeste}}$$ y la tercera en $$\H{\text{turquesa}}$$</span></li>
+<li>$$g\circ f$$<span><b>Del azul al celeste</b>, la compuesta. Empieza con el color de la primera y termina con el de la última</span></li>
+<li>$$\solo{k}$$<span><b>Verde</b>, la única flecha que existe</span></li>
+<li>$$F$$<span><b>Rojo</b>, los funtores</span></li>
+<li>$$\alpha$$<span><b>Morado</b>, las transformaciones naturales. Son flechas entre funtores, y azul con rojo da morado</span></li>
+<li>$$\yo$$<span>El <b>corazón</b> es el funtor de Yoneda. Está vacío en la hoja blanca y lleno en el modo noche</span></li>
+<li>$$\hueco$$<span>La <b>estrella amarilla</b> es un lugar vacío, para un objeto cualquiera. También va en amarillo lo que tú escoges</span></li>
+<li>$$\Q{\boldsymbol{?}}$$<span><b>Naranja</b>, lo que falta o falla</span></li>
+</ul>
+<p>Si señalas un signo con el ratón, o lo tocas en el teléfono, aparece qué es. Pruébalo con esta fórmula del capítulo 13.</p>
+<div class="ecuacion prueba"><div class="formula">$$F(g\circ f)=Fg\circ Ff$$</div></div>
 <details class="guia"><summary>La notación, en una tabla</summary>
 <p>No hace falta aprenderla ahora. Cada símbolo se explica cuando aparece, y aquí la puedes consultar después.</p>
 <div class="tabla-datos"><table><thead><tr><th>Se escribe</th><th>Se lee</th></tr></thead><tbody>
 <tr><td>$$\C,\ \D$$</td><td>dos categorías</td></tr>
 <tr><td>$$f\colon a\to b$$</td><td>una flecha <i>f</i> que va de <i>a</i> hacia <i>b</i></td></tr>
-<tr><td>$$\C(a,b)$$</td><td>el conjunto de todas las flechas de <i>a</i> hacia <i>b</i></td></tr>
+<tr><td>$$\C(a,b)$$ o $$\Hom_{\C}(a,b)$$</td><td>el conjunto de todas las flechas de <i>a</i> hacia <i>b</i></td></tr>
 <tr><td>$$g\circ f$$ o $$gf$$</td><td>primero <i>f</i>, después <i>g</i></td></tr>
 <tr><td>$$1_a$$</td><td>la identidad de <i>a</i></td></tr>
 <tr><td>$$a\cong b$$</td><td><i>a</i> y <i>b</i> son isomorfos</td></tr>
@@ -24,7 +37,9 @@
 <tr><td>$$F\colon\C\to\D$$</td><td>un funtor</td></tr>
 <tr><td>$$\alpha\colon F\nat G$$</td><td>una transformación natural</td></tr>
 <tr><td>$$[\C,\D]$$</td><td>la categoría de los funtores de $$\C$$ a $$\D$$</td></tr>
-<tr><td>$$H_x=\C(\_,x)$$</td><td>todas las flechas que llegan a <i>x</i></td></tr>
+<tr><td>$$\hueco$$</td><td>un lugar vacío, para quien le toque</td></tr>
+<tr><td>$$\yo(x)=\C(\hueco,x)$$</td><td>corazón de <i>x</i>, todas las flechas que llegan a <i>x</i></td></tr>
+<tr><td>$$\yo_{\C}$$</td><td>la inmersión de Yoneda, que cambia cada objeto por su corazón</td></tr>
 </tbody></table></div></details>
 <details class="guia"><summary>Cómo estudiar este curso</summary>
 <p>No necesitas saber matemáticas de la universidad. Basta con sumar, multiplicar y tener paciencia para mirar un dibujo dos veces. Si ya conoces funciones o grupos, muchos ejemplos te sonarán y podrás ir más rápido.</p>

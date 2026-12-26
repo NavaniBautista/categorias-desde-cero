@@ -1,5 +1,5 @@
 === Segunda parte. Un paseo por los mundos | La definición ya está. Ahora hay que llenarla de ejemplos, desde los que caben en una servilleta hasta los que contienen a todos los conjuntos.
-# ordenes | 5 | Órdenes | Órdenes | R | Las categorías más sencillas son las que tienen a lo más una flecha entre dos objetos. Son las que dicen quién va antes que quién.
+# ordenes | 5 | Órdenes | Órdenes | T | Las categorías más sencillas son las que tienen a lo más una flecha entre dos objetos. Son las que dicen quién va antes que quién.
 $ objetos a b c x y | primera f | segunda g
 ~ Una definición tan general sirve de poco hasta que se llena de ejemplos. Empecemos por revisar los que ya teníamos. Resulta que llevábamos tres capítulos **usando categorías sin decirlo**.
 
@@ -21,10 +21,10 @@ Una categoría es, entonces, **más flexible que una igualdad**. Guarda las rela
 
 ## total | Todos en fila | En fila | 10
 Los números se pueden formar de menor a mayor. Si se pone una flecha $a\to b$ cada vez que $a\le b$, se obtiene una categoría. La identidad dice que $a\le a$. La compuesta dice que si $a\le b$ y $b\le c$, entonces $a\le c$.
-% fila | Las flechas de una fila | El color marca cuántos escalones brinca cada flecha. Abajo, en dorado, están las identidades. | ¿Cuántas flechas hay de verdad en una fila?
+% fila | Las flechas de una fila | El color marca cuántos escalones brinca cada flecha. Abajo, más delgadas, están las identidades. | ¿Cuántas flechas hay de verdad en una fila?
 - Los vecinos | Cada número apunta al siguiente. Es lo mínimo que hay que dibujar. | Cinco números en fila. Cada uno apunta al siguiente. Estas cuatro flechas son lo mínimo que hay que dibujar.
 - Las que se deducen | De 1 a 3, de 1 a 4, de 2 a 5. Todas salen de encadenar vecinos. | Pero hay más. Del uno al tres, del uno al cuatro, del dos al cinco. Todas se obtienen al encadenar vecinos. El color dice cuántos lugares brinca cada una.
-- Los lazos | A cada número le falta su identidad, en dorado. También son flechas y también cuentan. Van 15. | Falta un lazo en cada número. Son las identidades. También son flechas y también cuentan. En total van quince.
+- Los lazos | A cada número le falta su identidad, el lazo de abajo. También son flechas y también cuentan. Van 15. | Falta un lazo en cada número. Son las identidades. También son flechas y también cuentan. En total van quince.
 - Con más objetos | Con ocho números hay 36 flechas. Si solo se dibujan las siete entre vecinos, no se pierde nada. | Con ocho números hay treinta y seis flechas, y el dibujo ya no se entiende. Por eso solo se dibujan las siete que van de un vecino a otro. Las demás se deducen, y no se pierde nada.
 + ¿Con cuántos objetos hay exactamente 21 flechas, contando las identidades? | Con seis. Son 6 + 5 + 4 + 3 + 2 + 1, un sumando por cada tamaño de brinco.
 @ Conjunto totalmente ordenado. | Un conjunto con una relación $\le$ que es

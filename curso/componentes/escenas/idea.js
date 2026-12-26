@@ -7,9 +7,9 @@ import {mod} from './comun.js';
 // ---------- 1.1 Un mapa que olvida ----------
 const EST={A1:[[58,240],[60,176]],A2:[[120,206],[124,176]],T1:[[198,196],[190,176]],A3:[[262,146],[270,176]],T2:[[338,158],[350,176]],A4:[[420,192],[425,176]],A5:[[500,134],[500,176]],
  B1:[[150,66],[190,66]],B2:[[214,116],[190,120]],B3:[[172,262],[190,236]],T3:[[320,286],[350,286]],B5:[[482,268],[500,286]],C1:[[374,62],[350,66]],C2:[[318,106],[350,120]],C3:[[396,226],[350,232]]};
-const LINEAS=[['X',['A1','A2','T1','A3','T2','A4','A5']],['Y',['B1','B2','T1','B3','T3','B5']],['S',['C1','C2','T2','C3','T3']]];
+const LINEAS=[['X',['A1','A2','T1','A3','T2','A4','A5']],['Z',['B1','B2','T1','B3','T3','B5']],['S',['C1','C2','T2','C3','T3']]];
 const RUTA=['A1','A2','T1','B3','T3','B5'],METROS=[650,820,700,1500,1600],FIJAS=new Set(['A1','A5','B1','B5','C1','T1','T2','T3']);
-const PREG=['¿Cuántos metros son?','¿Cuántas estaciones faltan?','¿Dónde transbordo?'],HACEN=[2,1,0],RESP=['5 270 metros','5 estaciones','una vez, donde se cruzan la azul y la rosa'];
+const PREG=['¿Cuántos metros son?','¿Cuántas estaciones faltan?','¿Dónde transbordo?'],HACEN=[2,1,0],RESP=['5 270 metros','5 estaciones','una vez, donde se cruzan la azul y la roja'];
 const NIVEL=['Transbordos','Estaciones','Distancias','Fotografía'],SOBRA=['','las estaciones de paso','las distancias','las calles y los parques'];
 export const mapa=escena({
  tam:[560,340],
@@ -30,7 +30,7 @@ export const mapa=escena({
   c+=op(dist,METROS.map((m,i)=>{const a=P(RUTA[i]),b=P(RUTA[i+1]),x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),l=i===2||i===1?1:-1;return rotulo(x+dy/L*(i===2?32:i===1?8:24)*l,y-dx/L*(i===1?20:22)*l+5,m+' m',C.Pt,15)}).join(''));
   const A=P('A1'),B=P('B5');
   c+=rotulo(A[0],A[1]+28,'casa',C.tinta,16)+rotulo(B[0]+2,B[1]+(g>.5?30:29),'escuela',C.tinta,16);
-  c+=op(fin,['A1','T1','T3','B5'].map((k,i,v)=>i?porCamino(traza([[v[i-1]],[k]].flat()).ps.length?recortado(P(v[i-1]),P(k)):[],{T:'R',g:4}):'').join(''));
+  c+=op(fin,['A1','T1','T3','B5'].map((k,i,v)=>i?porCamino(traza([[v[i-1]],[k]].flat()).ps.length?recortado(P(v[i-1]),P(k)):[],{T:'X',g:4}):'').join(''));
   return [lamina('',c,{desc:'Plano del metro con tres líneas y una ruta de la casa a la escuela'})];
  },
  lee({q,d}){const k=cual(q),n=Math.round(d),m=HACEN[k];return n<m?`Con este mapa <b>ya no se puede</b> contestar. Le falta ${['las estaciones de paso','las distancias'][m-1]}.`:n===m?`<b>Justo lo necesario.</b> La respuesta es ${RESP[k]}.`:`Se puede contestar: ${RESP[k]}. Pero todavía sobran ${veces(n-m,i=>SOBRA[n-i]).join(' y ')}.`},
@@ -39,7 +39,7 @@ export const mapa=escena({
 const recortado=(a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),u=16/L;return [punto2(a,b,u),punto2(a,b,1-u)]};
 
 // ---------- 1.2 El mismo patrón ----------
-const TC=['N','X','Y','P'];
+const TC=['N','X','S','P'];
 // Un cuadrado o un rectángulo con una esquina marcada, ya movido.
 function pieza(x,y,tipo,k,l=26){
  const w=tipo?l*1.15:l,h=tipo?l*.72:l,[sx,sy,g]=tipo?[[1,1,0],[-1,1,0],[1,-1,0],[-1,-1,0]][k]:[1,1,90*k];
@@ -77,7 +77,7 @@ export const patron=escena({
 const RELOJES=[[0,'números de siempre'],[12,'reloj de 12'],[7,'días de la semana'],[2,'pares e impares'],[1,'el mundo cero']];
 export const relojes=escena({
  tam:[600,340],
- controles:[barra('n','Horas del reloj',1,12,1,'R'),barra('a','Empieza en',0,12,1,'X'),barra('b','Avanza',0,12,1,'Y')],
+ controles:[barra('n','Horas del reloj',1,12,1,'N'),barra('a','Empieza en',0,12,1,'N'),barra('b','Avanza',0,12,1,'X')],
  inicio:{n:12,a:9,b:5,t:0},libre:{t:1},ajuste:{n:12,a:9,b:5,t:1},
  pasos:[{ms:2200,a:{t:1}},{ms:2600,a:{n:()=>7,a:()=>5,b:()=>9,t:u=>u}},{ms:2000,a:{n:()=>2,a:()=>1,b:()=>1,t:u=>u}},{ms:1800,a:{n:()=>1,a:()=>1,b:()=>1,t:u=>u}}],
  dibuja({n,a,b,t}){
@@ -85,13 +85,13 @@ export const relojes=escena({
   let c=punto(...o,r+24,C.caja,C.linea,2);
   // La espiral de la suma: cada vuelta completa se acerca un poco al centro.
   const total=B*t,ps=veces(Math.max(2,Math.ceil(total*Math.max(4,40/n))+1),i=>{const q=i/Math.max(1,Math.ceil(total*Math.max(4,40/n))),h=total*q;return enGrados(...o,r-30-13*h/n,ang(A+h))});
-  if(total>.02)c+=porCamino(ps,{T:'Y',g:4.6});
-  c+=junta(n,k=>{const p=enGrados(...o,r,ang(k)),es=k===fin&&t>.98,sal=k===k0;return punto(...p,n>9?16:19,es?C.Rs:sal?C.Xs:C.niebla,es?C.R:sal?C.X:C.linea,es||sal?3:1.6)+mat(p[0],p[1]+6.5,String(k),{t:19,color:es?C.Rt:sal?C.Xt:C.tinta})});
+  if(total>.02)c+=porCamino(ps,{T:'X',g:4.6});
+  c+=junta(n,k=>{const p=enGrados(...o,r,ang(k)),es=k===fin&&t>.98,sal=k===k0;return punto(...p,n>9?16:19,es?C.Ss:sal?C.Ns:C.niebla,es?C.S:sal?C.N:C.linea,es||sal?3:1.6)+mat(p[0],p[1]+6.5,String(k),{t:19,color:es?C.St:C.tinta})});
   c+=linea([o,enGrados(...o,48,ang(A+total))],C.tinta,5)+punto(...o,7,C.tinta);
   const s=A+B,x=352;
-  c+=mat(x,66,`[X:${A}]+[Y:${B}]=`,{t:33,ancla:'start'})+op(fase(t,.9,1),mat(x+[...`${A}+${B}=`].length*18.5+8,66,`[R:${fin}]`,{t:33,ancla:'start'}));
+  c+=mat(x,66,`${A}+[X:${B}]=`,{t:33,ancla:'start'})+op(fase(t,.9,1),mat(x+[...`${A}+${B}=`].length*18.5+8,66,`[S:${fin}]`,{t:33,ancla:'start'}));
   c+=texto(x,104,'La misma cuenta en otros mundos',C.grafito,15,'start');
-  c+=RELOJES.map(([m,nombre],i)=>{const y=136+i*36,yo=m===n,v=m?mod(s,m):s;return rect(x-10,y-22,232,31,yo?C.Rs:'none',yo?C.R:'none',1.6,8)+texto(x,y,nombre,yo?C.Rt:C.grafito,16,'start',yo?'font-weight="650"':'')+op(yo?fase(t,.9,1):1,fuerte(x+210,y,String(v),yo?C.Rt:C.tinta,18,'end'))}).join('');
+  c+=RELOJES.map(([m,nombre],i)=>{const y=136+i*36,yo=m===n,v=m?mod(s,m):s;return rect(x-10,y-22,232,31,yo?C.Ss:'none',yo?C.S:'none',1.6,8)+texto(x,y,nombre,yo?C.St:C.grafito,16,'start',yo?'font-weight="650"':'')+op(yo?fase(t,.9,1):1,fuerte(x+210,y,String(v),yo?C.St:C.tinta,18,'end'))}).join('');
   return [lamina('',c,{w:600,h:340,desc:'Un reloj de '+n+' horas y una suma que da vueltas'})];
  },
  lee({n,a,b}){n=Math.round(n);const s=a+b,v=mod(s,n),q=Math.floor(s/n);return `${a} + ${b} son ${s} pasos desde el cero. ${n===1?'Con una sola hora todo cae en el mismo lugar.':q===0?`No alcanza a dar la vuelta, así que queda en <b>${v}</b>.`:`${q===1?'Es una vuelta':'Son '+q+' vueltas'} al reloj de ${n} y sobran <b>${v}</b>.`}`},

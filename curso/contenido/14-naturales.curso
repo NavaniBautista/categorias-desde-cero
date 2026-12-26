@@ -1,4 +1,4 @@
-# naturales | 14 | Transformaciones naturales | Transformaciones | Z | Una flecha entre dos funtores es una manera de pasar de una traducción a otra sin favorecer a nadie. Con ella los funtores forman una categoría, y los productos y los pullbacks resultan ser una sola idea.
+# naturales | 14 | Transformaciones naturales | Transformaciones | T | Una flecha entre dos funtores es una manera de pasar de una traducción a otra sin favorecer a nadie. Con ella los funtores forman una categoría, y los productos y los pullbacks resultan ser una sola idea.
 $ objetos a i v x y A | primera f | funtores F G J K D | transformaciones α γ | segundas β δ
 ~ Las categorías se inventaron para hablar de esto. En 1945, Samuel Eilenberg y Saunders Mac Lane querían decir con precisión que ciertas construcciones son **naturales**, que no dependen de una elección arbitraria. Para definir eso necesitaron funtores, y para definir funtores necesitaron categorías.
 
@@ -17,6 +17,7 @@ Aquí hay un funtor escondido. Es el que manda a cada conjunto $A$ al conjunto d
 - Propiedad | por cada flecha $f\colon x\to y$ de $\C$ conmuta el **cuadrado de naturalidad**. // = Gf\circ\alpha_x=\alpha_y\circ Ff
 ^ El cuadrado de naturalidad. Hacia la derecha van las componentes de alfa y hacia abajo, las imágenes de f | A:Fx 0 0, B:Gx 1.3 0, D:Fy 0 1, E:Gy 1.3 1 | A>B α_x, D>E α_y o, A>D Ff o, B>E Gf
 @/
+! Azul con rojo da morado | Una transformación natural es una flecha, y las flechas son azules. Va de un funtor a otro, y los funtores son rojos. Por eso $\alpha$ y $\nat$ van en morado.
 La ecuación cabe en un renglón y dice mucho. No pide que las componentes se parezcan entre ellas. Pide que se lleven bien **con todas las flechas**. Por un lado se transforma y luego se viaja, por el otro se viaja y luego se transforma, y los dos caminos llegan a lo mismo.
 | Método | ¿Es natural? | Motivo |
 | voltear una lista | sí | solo mueve lugares |
@@ -32,7 +33,7 @@ Un funtor $F\colon\C\to\D$ se puede ver como un **dibujo** de $\C$ hecho dentro 
 % prisma | De un dibujo a otro | Cada punto del dibujo $F$ viaja por su componente hasta el punto que le toca en $G$. | ¿Cuántos cuadrados hay que revisar?
 - El primer dibujo | $F$ pone una copia de $\C$ en $\D$. Aquí $\C$ tiene forma de triángulo. | Un funtor se puede ver como un dibujo. Este dibuja un triángulo.
 - El segundo | $G$ pone otra copia, con la misma forma y en otro lugar. | Un segundo funtor dibuja otro triángulo, con la misma forma, en otro lugar.
-- Las componentes | Una flecha naranja por cada objeto de $\C$, desde su lugar en $F$ hasta su lugar en $G$. Aquí son tres. | Las flechas naranjas llevan cada punto del primer dibujo al que le corresponde en el segundo. Son las componentes, una por cada objeto. Aquí son tres.
+- Las componentes | Una flecha morada por cada objeto de $\C$, desde su lugar en $F$ hasta su lugar en $G$. Aquí son tres. | Las flechas moradas llevan cada punto del primer dibujo al que le corresponde en el segundo. Son las componentes, una por cada objeto. Aquí son tres.
 - Los cuadrados | Por cada flecha de $\C$ hay un cuadrado, y todos deben conmutar. Son los costados del prisma. | Por cada lado del triángulo se forma un cuadrado, como el que está pintado. Todos deben conmutar. Son los costados del prisma.
 - El de la compuesta | El tercero se deduce de los otros dos. Si dos cuadrados pegados conmutan, el rectángulo también. | El tercer cuadrado, el de la compuesta, sale gratis. Si dos cuadrados pegados conmutan, el rectángulo que forman también.
 - Deslizar | La transformación completa desliza un dibujo hasta el otro. | Con todo eso, la transformación natural desliza un dibujo completo hasta el otro, sin romper nada.

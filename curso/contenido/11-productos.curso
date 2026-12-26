@@ -1,4 +1,4 @@
-# productos | 11 | Productos y coproductos | Productos | T | Cómo juntar dos objetos en uno. Hay dos maneras, una hecha de parejas y otra hecha de etiquetas, y cada una es la otra con las flechas al revés.
+# productos | 11 | Productos y coproductos | Productos | Q | Cómo juntar dos objetos en uno. Hay dos maneras, una hecha de parejas y otra hecha de etiquetas, y cada una es la otra con las flechas al revés.
 $ objetos a b c x v w A B T | primera f p p' | segunda g q q' | única k h
 ~ Multiplicar es acomodar en una cuadrícula. Tres renglones de cuatro son doce. En este capítulo esa idea se dice con flechas, y al decirla así aparece en lugares donde no hay nada que multiplicar, como el **máximo común divisor** o una dona.
 
@@ -8,10 +8,10 @@ Cuando una persona pide, dice las dos cosas por separado. Pero en la cocina se o
 % comida | La comida corrida | La flecha $f$ dice qué agua se pide y $g$, qué guisado. La verde va directo a la casilla. | ¿Cómo se juntan dos pedidos en uno solo?
 - Todas las parejas | Hay una casilla por cada combinación de agua y guisado. Esa cuadrícula es $a\times b$. | Tres aguas y cuatro guisados. Por cada combinación hay una casilla, así que son doce. Esta cuadrícula es el producto.
 - Las sombras | Cada casilla deja una sombra abajo, su agua, y otra a la izquierda, su guisado. Esas dos proyecciones se llaman $p$ y $q$. | Cada casilla deja dos sombras. Una cae abajo y dice qué agua es. La otra cae a la izquierda y dice qué guisado. A esas dos sombras se les llama proyecciones.
-- Dos pedidos sueltos | La persona $x$ pide agua de jamaica con $f$ y tinga con $g$. Todavía no hay casilla. | Llega una persona y pide dos cosas por separado. La flecha azul dice agua de jamaica. La rosa dice tinga. Todavía no hay una casilla.
+- Dos pedidos sueltos | La persona $x$ pide agua de jamaica con $f$ y tinga con $g$. Todavía no hay casilla. | Llega una persona y pide dos cosas por separado. La flecha azul dice agua de jamaica. La celeste dice tinga. Todavía no hay una casilla.
 - Una sola casilla | Solo una casilla tiene esas dos sombras. Por eso la flecha verde está obligada. Existe y es la única. | ¿Qué casilla tiene esas dos sombras? Solo una. Por eso la flecha verde está obligada a llegar ahí. Existe, y es la única.
 - Si cambia el pedido | Con horchata y rajas la casilla se mueve. A cada par de pedidos sueltos le toca una flecha verde, y nada más una. | Si el pedido cambia a horchata y rajas, la casilla se mueve con él. A cada par de pedidos sueltos le corresponde una flecha verde, y nada más una.
-+ Haz el pedido que cae en la casilla de la estrella. | Limón y nopal. Para llegar a una casilla hay que decir sus dos sombras, y con eso basta.
++ Haz el pedido que cae en la casilla de la bandera. | Limón y nopal. Para llegar a una casilla hay que decir sus dos sombras, y con eso basta.
 @ Producto. | Un **producto** de $a$ y $b$ es un objeto $a\times b$ con dos flechas, las **proyecciones**
 = a\xleftarrow{\;p\;}a\times b\xrightarrow{\;q\;}b
 de modo que para cada objeto $x$ con flechas $f\colon x\to a$ y $g\colon x\to b$ existe **una única** $k\colon x\to a\times b$ tal que
@@ -48,7 +48,7 @@ De ahí salen gratis varias cuentas que se aprenden en la primaria. $a\times b\c
 
 ## mcd | Multiplicar sin multiplicar | Mcd y mcm | 18
 Llevemos la definición a los divisores. Un objeto con flechas hacia $a$ y hacia $b$ es un número que **divide a los dos**. El producto es el mejor de ellos, al que llegan todos los demás. Eso ya lo conocías desde la secundaria.
-% mcdmcm | El producto de dos números que no se multiplican | En azul está $a$ y en rosa $b$. Lo verde queda debajo de los dos y lo morado, arriba. | ¿Quién gana el concurso entre los divisores comunes?
+% mcdmcm | El producto de dos números que no se multiplican | En azul está $a$ y en amarillo $b$. Lo verde queda debajo de los dos y lo morado, arriba. | ¿Quién gana el concurso entre los divisores comunes?
 - Dos números | El 4 y el 6 no se comparan. Ninguno divide al otro. | En los divisores de doce escogemos el cuatro y el seis. No se comparan. Ninguno divide al otro.
 - Los que dividen a los dos | Quedan marcados el 1 y el 2. Son los que tienen flecha hacia el 4 y también hacia el 6. | ¿Quién tiene flechas hacia los dos? El uno y el dos, que dividen al cuatro y también al seis. Son los candidatos a producto.
 - El que gana | Del 1 hay flecha al 2, así que gana el 2. Es el **máximo común divisor**, y es el producto en esta categoría. | Del uno hay una flecha hacia el dos, así que gana el dos. Es el máximo común divisor. En esta categoría, ese es el producto de cuatro y seis.
@@ -96,8 +96,8 @@ En $\Top$ el producto también son parejas, y las parejas de puntos se pueden **
 - Círculo por segmento | Las copias del segmento se acomodan alrededor del círculo. Sale un cilindro. | Si el primero es un círculo, las copias del segmento se acomodan a su alrededor. Sale un cilindro.
 - Círculo por círculo | En cada punto del primer círculo hay otro círculo. Es una **dona**, que en matemáticas se llama toro. | ¿Y un círculo por otro círculo? En cada punto del primero va una copia del segundo. Se forma una dona. En matemáticas se llama toro.
 - Mover el punto de $A$ | La pareja viaja a lo largo de la dona. La curva azul son las parejas con el mismo punto de $B$. | Cada punto de la dona es una pareja, un punto de cada círculo. Si se mueve el punto del círculo azul, la pareja viaja a lo largo de la dona, por la curva azul.
-- Mover el punto de $B$ | Ahora da la vuelta por el tubo. La curva rosa son las parejas con el mismo punto de $A$. | Si se mueve el del círculo rosa, la pareja da la vuelta alrededor del tubo, por la curva rosa. Con esos dos movimientos llegas a cualquier lugar de la dona.
-+ Arma una dona. | Un círculo por un círculo. Las curvas azul y rosa son copias de los dos factores.
+- Mover el punto de $B$ | Ahora da la vuelta por el tubo. La curva amarilla son las parejas con el mismo punto de $A$. | Si se mueve el del círculo amarillo, la pareja da la vuelta alrededor del tubo, por la curva amarilla. Con esos dos movimientos llegas a cualquier lugar de la dona.
++ Arma una dona. | Un círculo por un círculo. Las curvas azul y amarilla son copias de los dos factores. Azul con amarillo da verde, el color de la dona.
 Los juegos de video viejos ocurren en una dona. Si la nave sale por la derecha, aparece por la izquierda, y si sale por arriba, aparece por abajo. Cada dirección es un círculo. La pantalla plana es solo el mapa.
 Las dos sombras siguen ahí. De un punto de la dona se olvida cuánto avanzó por el tubo y queda un punto del primer círculo, o al revés. Y una trayectoria en la dona es exactamente **un par de trayectorias**, una en cada círculo. Esa es la propiedad universal, dicha con movimiento.
 ?? ¿Una esfera es un producto de dos espacios más sencillos? | No es un producto de círculos ni de segmentos. Uno piensa en latitud y longitud, pero en los polos la longitud deja de tener sentido. Todas las longitudes caen en el mismo punto, así que ahí las parejas se repiten.
