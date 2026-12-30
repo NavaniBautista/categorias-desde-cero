@@ -26,7 +26,7 @@ export const funtor=escena({
   c+=op(o,va([252,190],[318,190],{T:'Z',ra:2,rb:2,g:5,n:'F',t:28,sep:16}));
   return [lamina('',c,{w:660,h:350,desc:'Un triángulo se manda a otra categoría'})];
  },
- lee({x,y,z}){const I=[x,y,z].map(cual),a=llegaD(I[0],I[1]),b=llegaD(I[1],I[2]);return !a||!b?`${v(a?'g':'f')} no tiene a dónde ir, porque en ${v('𝒟')} no hay flecha de ${I[a?1:0]+1} a ${I[a?2:1]+1}. <b>No es un funtor.</b>`:I[0]===I[2]?'Todo cae en el mismo objeto y las flechas se vuelven identidades. <b>Es un funtor</b>, el constante.':I[0]===I[1]||I[1]===I[2]?'Una de las flechas se convirtió en una identidad. Está permitido. <b>Es un funtor.</b>':'Cada flecha tiene su imagen y la compuesta va a dar a la compuesta. <b>Es un funtor.</b>'},
+ lee({x,y,z,f,c}){const I=[x,y,z].map(cual),a=llegaD(I[0],I[1]),b=llegaD(I[1],I[2]);return !a||!b?`${v(a?'g':'f')} no tiene a dónde ir, porque en ${v('𝒟')} no hay flecha de ${I[a?1:0]+1} a ${I[a?2:1]+1}. <b>No es un funtor.</b>`:f<.5?'Ya se decidió a dónde va cada objeto. Falta decir a dónde va cada flecha.':c<.5?`Ya tienen imagen ${v('f')} y ${v('g')}. Falta la compuesta.`:I[0]===I[2]?'Todo cae en el mismo objeto, y ahí solo hay una flecha, la identidad. <b>Es un funtor</b>, el constante.':I[0]===I[1]||I[1]===I[2]?'Una de las flechas cayó en una identidad, porque ahí no hay otra. Está permitido. <b>Es un funtor.</b>':'Cada flecha tiene su imagen y la compuesta va a dar a la compuesta de las imágenes. <b>Es un funtor.</b>'},
  meta:({x,y,z})=>{const I=[x,y,z].map(cual);return llegaD(I[0],I[1])&&llegaD(I[1],I[2])&&I.includes(3)&&new Set(I).size===3}
 });
 
@@ -45,7 +45,7 @@ export const libre=escena({
   c+=mat(420,350,'{las palabras obedecen}',{t:18,color:C.grafito});
   return [lamina('',c,{w:640,h:356,desc:'Dos letras con valor y cuatro palabras que se suman solas'})];
  },
- lee({p,q}){const P=Math.round(p),Q=Math.round(q);return `Con ${v('a')} = ${P} y ${v('b')} = ${Q}, la palabra ${v('abba')} vale <b>${2*P+2*Q}</b> y ${v('aab')} vale <b>${2*P+Q}</b>. ${P===Q&&P===1?'Así se cuentan letras.':P===1&&Q===0?'Así se cuentan solo las aes.':'No se pudo escoger nada más. El resto estaba decidido.'}`},
+ lee({p,q,s}){const P=Math.round(p),Q=Math.round(q);if(s<.5)return `Ya se escogió ${v('a')} = ${P} y ${v('b')} = ${Q}. Falta ver cuánto valen las palabras.`;return `Con ${v('a')} = ${P} y ${v('b')} = ${Q}, la palabra ${v('abba')} vale <b>${2*P+2*Q}</b> y ${v('aab')} vale <b>${2*P+Q}</b>. ${P===Q&&P===1?'Así se cuentan letras.':P===1&&Q===0?'Así se cuentan solo las aes.':P===0&&Q===1?'Así se cuentan solo las bes.':'Nada de esto se escoge. Sale de sumar los valores de las letras.'}`},
  meta:({p,q})=>Math.round(p)===2&&Math.round(q)===3
 });
 
@@ -117,7 +117,7 @@ export const esqueleto=escena({
   c+=rect(x-8,250,162,44,den.every(Boolean)?C.Ss:C.Qs,'none',0,11)+texto(x+73,277,den.every(Boolean)?'equivalente':'se perdió algo',den.every(Boolean)?C.St:C.Qt,16.5,'middle','font-weight="650"');
   return [lamina('',c,{w:620,h:330,desc:'Seis objetos en tres islas de isomorfos'})];
  },
- lee({k}){const den=GR.map(g=>g.some(i=>k[i]>.5)),n=k.filter(q=>q>.5).length;return !den.every(Boolean)?'Hay una isla sin nadie que la represente. Lo que quedó ya no es equivalente a la categoría original.':n===3?'Uno por isla. Ya no hay dos objetos isomorfos distintos. A esto se le llama <b>esqueleto</b> y es equivalente a la categoría completa.':`Cada isla tiene quien la represente, así que la parte elegida es equivalente al total. ${n>3?'Todavía hay objetos de más.':''}`},
+ lee({k,u}){const den=GR.map(g=>g.some(i=>k[i]>.5)),n=k.filter(q=>q>.5).length;return !den.every(Boolean)?'Hay una isla sin nadie que la represente. Lo que quedó ya no es equivalente a la categoría original.':u>.6?'Cada isla se volvió un punto. Quedan tres objetos y ya no hay dos distintos que sean isomorfos.':n===3?'Uno por isla. Ya no hay dos objetos isomorfos distintos. A esto se le llama <b>esqueleto</b> y es equivalente a la categoría completa.':`Cada isla tiene quien la represente, así que la parte elegida es equivalente al total. ${n>3?'Todavía hay objetos de más.':''}`},
  meta:({k})=>GR.every(g=>g.filter(i=>k[i]>.5).length===1)
 });
 
@@ -141,7 +141,7 @@ export const natural=escena({
   c+=op(Math.min(fase(t,.95,1),fase(s,.95,1)),ig?si(330,150,18)+texto(330,192,'da lo mismo',C.St,17,'middle','font-weight="650"'):no(330,150,18)+texto(330,192,'no coinciden',C.Qt,17,'middle','font-weight="650"'));
   return [lamina('',c,{w:660,h:340,desc:'Un cuadrado de listas: transformar y aplicar, o aplicar y transformar'})];
  },
- lee({a,f}){const A=ALFA[cual(a)][1],F=EFE[cual(f)][1],r1=A(LST).map(F),r2=A(LST.map(F)),ig=r1.join()===r2.join(),k=cual(a);return ig?`Por los dos caminos sale [${r1.join(', ')}]. ${k===2?`Con duplicar funciona, pero falta probar <b>con todas</b> las ${v('f')}.`:'La operación solo mira <b>lugares</b>, no lo que hay en ellos, así que da igual con qué se rellenen.'}`:`Por arriba sale [${r1.join(', ')}] y por abajo [${r2.join(', ')}]. Ordenar mira los valores, y ${v('f')} los cambió. <b>No es natural.</b>`},
+ lee({a,f,t,s}){const A=ALFA[cual(a)][1],F=EFE[cual(f)][1],r1=A(LST).map(F),r2=A(LST.map(F)),ig=r1.join()===r2.join(),k=cual(a);return t<.5?`Se empieza con la lista [${LST.join(', ')}].`:s<.5?`Por arriba sale [${r1.join(', ')}]. Falta el camino de abajo.`:ig?`Por los dos caminos sale [${r1.join(', ')}]. ${k===2?`Con duplicar funciona, pero falta probar <b>con todas</b> las ${v('f')}.`:'El método solo mira <b>lugares</b>, no lo que hay en ellos, así que da igual con qué se rellenen.'}`:`Por arriba sale [${r1.join(', ')}] y por abajo [${r2.join(', ')}]. Ordenar mira los valores, y ${v('f')} los cambió. <b>No es natural.</b>`},
  meta:({a,f})=>{const A=ALFA[cual(a)][1],F=EFE[cual(f)][1];return A(LST).map(F).join()!==A(LST.map(F)).join()}
 });
 
@@ -166,7 +166,7 @@ export const prisma=escena({
   c+=op(cc,rect(200,300,260,38,C.Xs,'none',0,11)+texto(330,325,`cuadrado ${K+1} de ${S.e.length}`,C.Xt,17,'middle','font-weight="650"'));
   return [lamina('',c,{w:660,h:350,desc:'Dos copias de '+S.n+' unidas por los componentes de una transformación natural'})];
  },
- lee({w,k}){const S=FORMAS[cual(w)],n=S.e.length;return `${v('𝒞')} tiene ${n===1?'una flecha':n+' flechas'}, sin contar identidades, así que hay <b>${n===1?'un cuadrado':n+' cuadrados'}</b> que deben conmutar.${cual(w)===2?' El quinto es el de la diagonal, que se deduce de los otros.':cual(w)===1?' El tercero es el de la compuesta, y conmuta en cuanto conmutan los otros dos.':''}`},
+ lee({w,g,a,c}){const S=FORMAS[cual(w)],n=S.e.length;return g<.5?`${v('F')} dibuja en ${v('𝒟')} ${S.n}, la forma de ${v('𝒞')}.`:a<.5?`${v('F')} y ${v('G')} dibujan la misma forma en dos lugares.`:c<.5?`Hay una componente por cada objeto de ${v('𝒞')}. Son <b>${S.o.length}</b>.`:`${v('𝒞')} tiene ${n===1?'una flecha':n+' flechas'}, sin contar identidades, así que hay <b>${n===1?'un cuadrado':n+' cuadrados'}</b> que deben conmutar.${cual(w)===2?' El quinto es el de la diagonal, que se deduce de los otros.':cual(w)===1?' El tercero es el de la compuesta, y conmuta en cuanto conmutan los otros dos.':''}`},
  meta:({w,k})=>cual(w)===2&&Math.round(k)===5
 });
 
@@ -212,6 +212,6 @@ export const conos=escena({
   c+=op(m,texto(414,338,n?`los demás conos llegan al ${lim}`:'todo número es un cono',C.St,16,'start','font-weight="620"'));
   return [lamina('',c,{w:660,h:370,desc:'Los divisores de 60 con un cono sobre '+(n?D.join(' y '):'el diagrama vacío')})];
  },
- lee({w,v:vi}){const D=FORM[cual(w)][1],V=D60[Math.round(vi)],cono=D.every(d=>d%V===0),lim=D.length?D.reduce(mcd):60;return !cono?`${V} no divide a ${lista(D.filter(d=>d%V!==0).map(String))}, así que le falta una flecha.`:V===lim?(D.length?`${V} divide a todos, y cualquier otro que los divida a todos divide también a ${V}. <b>Es el límite.</b>`:'Sin nada que mirar, cualquier objeto es un cono. El que gana es al que llegan todos, <b>el objeto terminal</b>.'):`${V} tiene flecha a ${D.length?'todos':'todos los que hacen falta, que son ninguno'}, así que es un cono. Pero no es el mejor.`},
+ lee({w,v:vi,s}){const D=FORM[cual(w)][1],V=D60[Math.round(vi)],cono=D.every(d=>d%V===0),lim=D.length?D.reduce(mcd):60;return s<.5&&D.length?`El dibujo está en ${lista(D.map(String))}. Falta escoger un vértice.`:!cono?`${V} no divide a ${lista(D.filter(d=>d%V!==0).map(String))}, así que le falta una flecha.`:V===lim?(D.length?`${V} divide a todos, y cualquier otro que los divida a todos divide también a ${V}. <b>Es el límite.</b>`:'Sin nada que mirar, cualquier objeto es un cono. El límite es aquel al que llegan todos, <b>el objeto terminal</b>.'):`${V} tiene flecha a ${D.length?'todos':'todos los que hacen falta, que son ninguno'}, así que es un cono. Pero no es el mejor.`},
  meta:({w,v:vi})=>cual(w)===2&&Math.round(vi)===11
 });
