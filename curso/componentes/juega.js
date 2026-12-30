@@ -1,7 +1,7 @@
 // Juega primero: adivina un número del 1 al 30 preguntando solo quién lo divide.
 // Es el capítulo 15 disfrazado: un objeto queda determinado por las flechas que le llegan.
 const N=30,divide=(d,n)=>n%d===0;
-export const marcoJuego=i=>`<div class="juego" id="juego"><div class="numeros" role="group" aria-label="Números del 1 al 30">${Array.from({length:N},(_,k)=>`<button type="button" data-n="${k+1}">${k+1}</button>`).join('')}</div><div class="platica"><h3>Pienso en un número</h3><div class="dicho" role="status"><p>Está entre 1 y 30. No voy a decirte cómo es. Pulsa cualquier número y te digo si <strong>le llega una flecha</strong>, es decir, si ese número divide al mío.</p></div><p class="llegan"><b>Le llega flecha de</b> <span></span></p><p class="nollegan"><b>No le llega de</b> <span></span></p><button type="button" class="linea-boton" data-otra>${i.otra}Piensa en otro</button></div></div>`;
+export const marcoJuego=i=>`<div class="juego" id="juego"><div class="numeros" role="group" aria-label="Números del 1 al 30">${Array.from({length:N},(_,k)=>`<button type="button" data-n="${k+1}">${k+1}</button>`).join('')}</div><div class="platica"><h3>Pienso en un número</h3><div class="dicho" role="status"><p>Está entre 1 y 30. Pulsa cualquier número y te digo si <strong>le manda una flecha</strong> al mío. Se la manda cuando lo divide. El 3, por ejemplo, le manda una flecha al 12, porque 12 entre 3 da 4 y no sobra nada.</p></div><p class="llegan"><b>Le llega flecha de</b> <span></span></p><p class="nollegan"><b>No le llega de</b> <span></span></p><button type="button" class="linea-boton" data-otra>${i.otra}Piensa en otro</button></div></div>`;
 export function jugar(){
  const el=document.getElementById('juego');if(!el)return;
  const bs=[...el.querySelectorAll('[data-n]')],dicho=el.querySelector('.dicho'),inicio=dicho.innerHTML,[si,no]=['.llegan','.nollegan'].map(q=>el.querySelector(q+' span'));
@@ -19,7 +19,7 @@ export function jugar(){
   preguntas.push(d);const q=quedan(),s=divide(d,secreto);
   if(q.length===1){
    acabo=true;pinta();
-   dicho.innerHTML=`<p>${s?'Sí le llega.':'No le llega.'} Ya solo queda el <strong>${secreto}</strong>, y te tomó ${preguntas.length===1?'una pregunta':preguntas.length+' preguntas'}.</p><p>Nunca te dije nada del número por dentro. Lo reconociste por <strong>sus flechas</strong>. Al final del curso ese truco será un teorema, el <a href="#yoneda">lema de Yoneda</a>.</p>`;
+   dicho.innerHTML=`<p>${s?'Sí le llega.':'No le llega.'} Ya solo queda el <strong>${secreto}</strong>, y te tomó ${preguntas.length===1?'una pregunta':preguntas.length+' preguntas'}.</p><p>Solo te dije cómo se relaciona con los demás números, y con eso lo reconociste. Al final del curso vas a ver que siempre alcanza con <strong>las flechas</strong>. El teorema que lo explica se llama <a href="#yoneda">lema de Yoneda</a>.</p>`;
    return;
   }
   dicho.innerHTML=`<p><strong>${d} ${s?'→':'↛'} ?</strong> &nbsp;${s?`Sí. El ${d} divide a mi número.`:`No. El ${d} no lo divide.`} Quedan ${q.length} candidatos.</p>`;

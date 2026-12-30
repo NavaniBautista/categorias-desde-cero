@@ -33,7 +33,7 @@ export const familia=escena({
   const quien=Object.keys(GENTE).map(k=>{const [x,y]=GENTE[k],o=on[k]||0;return (o>.01?op(o*.9,punto(x,y-2,26,C.Ps)):'')+persona(x,y-2,{e:.92,color:k==='sol'||o>.5?C.tinta:C.suave})+rotulo(x,y+34,NOMBRE[k],C.tinta,15)}).join('');
   return [lamina('',c+curvas+quien+arriba,{w:600,h:370,desc:'Un árbol familiar con Sol, su hermana, sus papás, sus tías y sus abuelos'})];
  },
- lee({f,g}){const i=cual(f),j=cual(g),m=PASO[REL[i]].sol,z=PASO[REL[j]][m];return `La ${DICE[i]==='papá'?'flecha':'flecha'} <b>${DICE[j]} ∘ ${DICE[i]}</b> lleva de Sol a ${NOMBRE[z]}: ${DICE[j]==='papá'?'el':'la'} ${DICE[j]} ${DICE[i]==='papá'?'del papá':'de la '+DICE[i]}. ${i===2&&j===2?'Regresa a la propia Sol.':i===2?`Es la misma flecha que ${DICE[j]}, porque son hermanas.`:`En una palabra, su ${JUNTAS[i][j]}.`}`},
+ lee({f,g}){const i=cual(f),j=cual(g),m=PASO[REL[i]].sol,z=PASO[REL[j]][m];return `La ${DICE[i]==='papá'?'flecha':'flecha'} <b>${DICE[j]} ∘ ${DICE[i]}</b> lleva de Sol a ${NOMBRE[z]}: ${DICE[j]==='papá'?'el':'la'} ${DICE[j]} ${DICE[i]==='papá'?'del papá':'de la '+DICE[i]}. ${i===2&&j===2?'Regresa a la propia Sol.':i===2?`Es la misma flecha que ${DICE[j]}, porque son hermanas.`:`O sea, su ${JUNTAS[i][j]}.`}`},
  meta:({f,g})=>cual(f)<2&&cual(g)===2
 });
 
@@ -117,7 +117,7 @@ export const cuadrilateros=escena({
   c+=TIPO.map((n,i)=>{const on=es.has(i),q=i===tipo,w=n.length*8.6+22;return rect(LUG[i][0]-w/2,LUG[i][1]-16,w,32,q?C.Ps:on?C.Xs:C.caja,q?C.P:on?C.X:C.linea,q?2.6:1.6,16)+texto(LUG[i][0],LUG[i][1]+5.5,n,q?C.Pt:on?C.Xt:C.suave,16,'middle',on?'font-weight="620"':'')}).join('');
   return [lamina('',c,{w:610,h:340,desc:'Un cuadrilátero que cambia de forma y el diagrama de sus tipos'})];
  },
- lee(S){const t=tipoDe(S);return `Es un <b>${TIPO[t]}</b>${TAMBIEN[t].length>1?`, y siguiendo flechas también es ${TAMBIEN[t].slice(1).map(i=>TIPO[i]).join(', ').replace(/, ([^,]*)$/,' y $1')}`:'. No tiene lados paralelos por parejas, así que de ahí no sale ninguna flecha'}.`},
+ lee(S){const t=tipoDe(S);return `Es un <b>${TIPO[t]}</b>${TAMBIEN[t].length>1?`, y siguiendo flechas también es ${TAMBIEN[t].slice(1).map(i=>TIPO[i]).join(', ').replace(/, ([^,]*)$/,' y $1')}`:'. Es el nombre más general, así que de ahí no sale ninguna flecha'}.`},
  meta:S=>tipoDe(S)===0
 });
 const cifraG=v=>Math.round(v)+'°';

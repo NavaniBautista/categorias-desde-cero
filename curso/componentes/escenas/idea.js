@@ -69,7 +69,7 @@ export const patron=escena({
   c+=mira(x0,2,3,ojo)+mira(x1,2,1,ojo2);
   return [lamina('',c,{w:620,h:330,desc:'Dos tablas de cuatro por cuatro coloreadas según el resultado'})];
  },
- lee({b,m}){const k=cual(m)+1;return cual(b)?`Por más nombres que pruebes, estas tablas no coinciden. Dos volteos iguales <b>siempre se cancelan</b>, y en el reloj 1 + 1 no es 0.`:k===2?`Si el giro de 90° se llama <b>2</b>, entonces 2 + 2 debería ser media vuelta. Pero en el reloj 2 + 2 = 0.`:`Si el giro de 90° se llama <b>${k}</b>, las dos tablas son la misma con otros nombres.`},
+ lee({b,m}){const k=cual(m)+1;return cual(b)?`Por más nombres que pruebes, estas tablas no coinciden. En el rectángulo, repetir un movimiento <b>siempre lo cancela</b>, y en el reloj 1 + 1 no es 0.`:k===2?`Si el giro de 90° se llama <b>2</b>, entonces 2 + 2 debería ser media vuelta, que ahora se llama 1. Pero en el reloj 2 + 2 = 0.`:`Si el giro de 90° se llama <b>${k}</b>, las dos tablas son la misma con otros nombres.`},
  meta:({b,m})=>cual(b)===0&&cual(m)===2
 });
 

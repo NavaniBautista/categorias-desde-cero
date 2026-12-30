@@ -29,7 +29,7 @@ export const distancias=escena({
   c+=op(p,texto(x,284,'arriba, directo de A a B',C.grafito,14,'start')+texto(x,302,'abajo, pasando por C',C.grafito,14,'start'));
   return [lamina('',c,{w:620,h:330,desc:'Una ciudad cuadriculada con dos maneras de medir'})];
  },
- lee({cx,cy}){const D=[Math.round(cx),Math.round(cy)],t=taxi(A,D)+taxi(D,B)-taxi(A,B),v=ave(A,D)+ave(D,B)-ave(A,B);return `Pasar por C alarga ${v<.005?'<b>0</b>':'<b>'+cifra(v,2)+'</b>'} el vuelo en línea recta y <b>${t}</b> el camino por las calles. ${v<.005?'C está sobre la recta.':t===0?'Para el taxi, C queda de paso.':'Para los dos es una desviación.'}`},
+ lee({cx,cy,p}){if(p<.5)return `De A a B hay <b>${cifra(ave(A,B),1)}</b> cuadras en línea recta y <b>${taxi(A,B)}</b> por las calles.`;const D=[Math.round(cx),Math.round(cy)],t=taxi(A,D)+taxi(D,B)-taxi(A,B),v=ave(A,D)+ave(D,B)-ave(A,B);return `Pasar por C alarga ${v<.005?'<b>0</b>':'<b>'+cifra(v,2)+'</b>'} el vuelo en línea recta y <b>${t}</b> el camino por las calles. ${v<.005?'C está en el tramo recto de A a B.':t===0?'Para el taxi, C queda de paso.':'Para los dos es una desviación.'}`},
  meta:({cx,cy})=>{const D=[Math.round(cx),Math.round(cy)];return taxi(A,D)+taxi(D,B)===taxi(A,B)&&ave(A,D)+ave(D,B)-ave(A,B)>.01}
 });
 
@@ -90,7 +90,7 @@ export const equivalencia=escena({
   c+=['Reflexiva','Simétrica','Transitiva'].map((s,i)=>juicio(392,250+i*29,P[i]?1:0,s,{t:16.5})).join('');
   return [lamina('',c,{w:640,h:340,desc:'Cuatro puntos con flechas entre ellos y la tabla de la relación'})];
  },
- lee({r}){const P=props(r),K=clases(r);return P.every(Boolean)?`Se cumplen las tres reglas. La relación parte a los cuatro en <b>${K.length===1?'una clase':K.length+' clases'}</b>: ${K.map(v=>'{'+v.map(i=>LETRAS[i]).join(', ')+'}').join(', ')}.`:`Todavía no es de equivalencia. Le falta ser ${['reflexiva','simétrica','transitiva'].filter((_,i)=>!P[i]).join(' y ')}.`},
+ lee({r}){const P=props(r),K=clases(r);return P.every(Boolean)?`Se cumplen las tres reglas. La relación parte a los cuatro en <b>${K.length===1?'una clase':K.length+' clases'}</b>: ${K.map(v=>'{'+v.map(i=>LETRAS[i]).join(', ')+'}').join(', ')}.`:`Todavía no es de equivalencia. Le falta ser ${['reflexiva','simétrica','transitiva'].filter((_,i)=>!P[i]).join(', ').replace(/, ([^,]*)$/,' y $1')}.`},
  meta:({r})=>props(r).every(Boolean)&&clases(r).length===2
 });
 

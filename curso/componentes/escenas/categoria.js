@@ -21,7 +21,7 @@ export const datos=escena({
   c+=op(h,rect(X-14,70,186,210,C.caja,C.linea,1.6,14)+mat(X+79,106,`𝒞([O:${OB[i]}], [O:${OB[j]}])`,{t:27})+(suyas.length?suyas.map((f,k)=>mat(X+79,150+k*36,`[X:${f[2]}] : [O:${OB[i]}] → [O:${OB[j]}]`,{t:23})).join(''):texto(X+79,166,'no hay ninguna',C.suave,16))+texto(X+79,264,suyas.length===1?'una flecha':suyas.length?suyas.length+' flechas':'conjunto vacío',C.grafito,15));
   return [lamina('',c,{w:620,h:350,desc:'Cuatro objetos y nueve flechas'})];
  },
- lee({x,y}){const i=cual(x),j=cual(y),n=entreDos(i,j).length,m=entreDos(j,i).length;return `De ${v(OB[i])} a ${v(OB[j])} hay <b>${n===0?'ninguna flecha':n===1?'una flecha':n+' flechas'}</b>${i===j?'. Una flecha puede salir y llegar al mismo objeto.':`. De regreso, de ${v(OB[j])} a ${v(OB[i])}, hay ${m===0?'ninguna':m===1?'una':m}.`}`},
+ lee({x,y}){const i=cual(x),j=cual(y),n=entreDos(i,j).length,m=entreDos(j,i).length;return `De ${v(OB[i])} a ${v(OB[j])} hay <b>${n===0?'ninguna flecha dibujada':n===1?'una flecha':n+' flechas'}</b>${i===j?'. Una flecha puede salir y llegar al mismo objeto.':`. De regreso, de ${v(OB[j])} a ${v(OB[i])}, hay ${m===0?'ninguna':m===1?'una':m}.`}`},
  meta:({x,y})=>{const i=cual(x),j=cual(y);return i!==j&&entreDos(i,j).length===1&&entreDos(j,i).length===1}
 });
 
@@ -100,7 +100,7 @@ export const detective=escena({
   c+=op(ver,juicio(414,290,F.length?0:1,F.length?(F.length===1?'Falta una compuesta':`Faltan ${F.length} compuestas`):'Ya es una categoría',{t:16.5}));
   return [lamina('',c,{w:620,h:340,desc:'Un cuadrado de objetos al que le faltan flechas compuestas'})];
  },
- lee({q}){const F=faltan(q);if(!F.length)return 'Cada par de flechas que embona tiene su compuesta. <b>Es una categoría</b> con cuatro objetos y diez flechas, contando identidades.';const [a,b,m]=F[0];return `Se puede ir de ${v(OB[a])} a ${v(OB[m])} y de ${v(OB[m])} a ${v(OB[b])}, pero no hay flecha <b>${v(OB[a]+' → '+OB[b])}</b>.${q[3]>.5?` Con ${v('c → a')} de regreso, harían falta muchas más.`:''}`},
+ lee({q}){const F=faltan(q);if(!F.length)return 'Cada par de flechas que embona tiene su compuesta. <b>Es una categoría</b> con cuatro objetos y diez flechas, contando identidades.';const [a,b,m]=F[0];return `Se puede ir de ${v(OB[a])} a ${v(OB[m])} y de ${v(OB[m])} a ${v(OB[b])}, pero no hay flecha <b>${v(OB[a]+' → '+OB[b])}</b>.${q[3]>.5?` Con ${v('c → a')} también hacen falta ${v('b → a')} y ${v('c → b')}, que no están en los botones.`:''}`},
  meta:({q})=>!faltan(q).length
 });
 

@@ -4,7 +4,7 @@
 export const CLASES={
  objetos:['s-obj','un objeto'],
  primera:['s-mor','un morfismo'],segunda:['s-mor2','un morfismo'],tercera:['s-mor3','un morfismo'],
- 'única':['s-una','el único morfismo que existe'],
+ 'única':['s-una','el único morfismo que cumple lo que se pide'],
  funtores:['s-fun','un funtor'],
  transformaciones:['s-nat','una transformación natural'],segundas:['s-nat2','una transformación natural'],
  'sin color':['','']

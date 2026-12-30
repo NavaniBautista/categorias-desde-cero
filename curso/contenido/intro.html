@@ -1,26 +1,26 @@
 <h2>Juega primero</h2>
-<p>Antes de cualquier definición, una adivinanza. Hazla un par de veces y fíjate en qué información usas para ganar.</p>
+<p>Empecemos con una adivinanza. Juega dos o tres veces y, cuando ganes, pregúntate qué fue lo que supiste del número para reconocerlo.</p>
 <!--juego-->
 <p>En ese juego nunca viste el número. Solo viste quién le mandaba una flecha y quién no, y con eso bastó para saber cuál era. La <strong>teoría de categorías</strong> trabaja así. Deja de preguntar de qué está hecha una cosa y pregunta <strong>cómo se relaciona con las demás</strong>.</p>
-<p>Esa idea sirve para números, para figuras, para programas y para relaciones de familia. Como solo habla de flechas, permite ver que dos asuntos que parecían distintos tienen la misma forma. Por eso le dicen las matemáticas de las matemáticas.</p>
+<p>Visto así, asuntos que no se parecen en nada resultan seguir la misma regla. En el capítulo 11, por ejemplo, una sola definición te va a dar todas las combinaciones de la comida corrida de una fonda y también el máximo común divisor de dos números. A la teoría de categorías la llaman las matemáticas de las matemáticas por eso, porque estudia en qué se parecen unas partes a otras.</p>
 <h3 class="sub">Una tabla, dieciséis cartas</h3>
 <p>El curso está dibujado como una tabla de lotería. Cada carta es un capítulo, y su nombre es una pista de lo que enseña. Cuando resuelves todos los ejercicios de un capítulo, su carta gana un frijol. <span class="cuenta-frijoles"></span></p>
-<ul class="puntos"><li><strong>Verás y oirás</strong> cada idea en una figura que se mueve, con una voz que la explica paso a paso.</li><li><strong>Moverás</strong> la figura con tus propios valores y resolverás un reto que se comprueba solo.</li><li><strong>Leerás</strong> la definición completa, con la misma notación que usan los libros.</li><li><strong>Practicarás</strong> con un ejercicio al final de cada lección.</li></ul>
+<p>Cada lección empieza con un texto corto y una figura. La figura se mueve sola, paso por paso, y una voz va explicando qué pasa. Después te toca moverla a ti, y hay un reto que te avisa cuando lo lograste. Al final vienen la definición completa, una pregunta para pensar y un ejercicio con pista y solución.</p>
 <h3 class="sub">El color dice qué es cada cosa</h3>
-<p>En las fórmulas, en los dibujos y en los controles, un color significa siempre lo mismo. Así se puede mirar una fórmula por primera vez y saber cuáles letras son objetos, cuáles son flechas y quién traduce a quién.</p>
+<p>En las fórmulas, en los dibujos y en los controles, un color significa siempre lo mismo. Por ahora bastan dos. Las flechas van en azul, y las cosas que unen, que se llaman <strong>objetos</strong>, van en gris. La lista completa está aquí para cuando la necesites. Si todavía no sabes qué es una compuesta o un funtor, no pasa nada, porque cada palabra se explica en la lección donde aparece.</p>
 <ul class="leyenda" aria-label="Qué significa cada color">
 <li>$$\C$$<span><b>Magenta</b>, las categorías. Las que tienen nombre propio van en negritas, como $$\Set$$</span></li>
 <li>$$a$$<span><b>Gris</b>, los objetos</span></li>
 <li>$$f$$<span><b>Azul fuerte</b>, las flechas. Si se siguen varias, la segunda va en $$\Y{\text{celeste}}$$ y la tercera en $$\H{\text{turquesa}}$$</span></li>
 <li>$$g\circ f$$<span><b>Del azul al celeste</b>, la compuesta. Empieza con el color de la primera y termina con el de la última</span></li>
-<li>$$\solo{k}$$<span><b>Verde</b>, la única flecha que existe</span></li>
+<li>$$\solo{k}$$<span><b>Verde</b>, la flecha que cumple lo que se pide, cuando hay una y solo una</span></li>
 <li>$$F$$<span><b>Rojo</b>, los funtores</span></li>
 <li>$$\alpha$$<span><b>Morado</b>, las transformaciones naturales. Son flechas entre funtores, y azul con rojo da morado</span></li>
 <li>$$\yo$$<span>El <b>corazón</b> es el funtor de Yoneda. Está vacío en la hoja blanca y lleno en el modo noche</span></li>
 <li>$$\hueco$$<span>La <b>estrella amarilla</b> es un lugar vacío, para un objeto cualquiera. También va en amarillo lo que tú escoges</span></li>
 <li>$$\Q{\boldsymbol{?}}$$<span><b>Naranja</b>, lo que falta o falla</span></li>
 </ul>
-<p>Si señalas un signo con el ratón, o lo tocas en el teléfono, aparece qué es. Pruébalo con esta fórmula del capítulo 13.</p>
+<p>Si señalas un signo con el ratón, o lo tocas en el teléfono, aparece qué es. Pruébalo con esta fórmula del capítulo 13. Todavía no hace falta entenderla. Dice que traducir un viaje completo da lo mismo que traducir cada tramo y después juntarlos.</p>
 <div class="ecuacion prueba"><div class="formula">$$F(g\circ f)=Fg\circ Ff$$</div></div>
 <details class="guia"><summary>La notación, en una tabla</summary>
 <p>No hace falta aprenderla ahora. Cada símbolo se explica cuando aparece, y aquí la puedes consultar después.</p>
@@ -37,13 +37,13 @@
 <tr><td>$$F\colon\C\to\D$$</td><td>un funtor</td></tr>
 <tr><td>$$\alpha\colon F\nat G$$</td><td>una transformación natural</td></tr>
 <tr><td>$$[\C,\D]$$</td><td>la categoría de los funtores de $$\C$$ a $$\D$$</td></tr>
-<tr><td>$$\hueco$$</td><td>un lugar vacío, para quien le toque</td></tr>
+<tr><td>$$\hueco$$</td><td>un lugar vacío, donde va un objeto o una flecha cualquiera</td></tr>
 <tr><td>$$\yo(x)=\C(\hueco,x)$$</td><td>corazón de <i>x</i>, todas las flechas que llegan a <i>x</i></td></tr>
 <tr><td>$$\yo_{\C}$$</td><td>la inmersión de Yoneda, que cambia cada objeto por su corazón</td></tr>
 </tbody></table></div></details>
 <details class="guia"><summary>Cómo estudiar este curso</summary>
-<p>No necesitas saber matemáticas de la universidad. Basta con sumar, multiplicar y tener paciencia para mirar un dibujo dos veces. Si ya conoces funciones o grupos, muchos ejemplos te sonarán y podrás ir más rápido.</p>
+<p>No necesitas saber matemáticas de la universidad. Casi todo se sigue con sumas, multiplicaciones y divisores, y con paciencia para mirar un dibujo dos veces. Unos cuantos ejemplos usan algo de la prepa, como una gráfica o un sistema de dos ecuaciones. Si no te acuerdas, sáltalos, porque lo que sigue no depende de ellos. Si ya conoces funciones o grupos, podrás ir más rápido.</p>
 <p>Cada figura se estudia en tres momentos. Primero pulsa ▶ para <strong>ver y oír</strong> la explicación, que también avanza paso a paso con las flechas. Después <strong>explora</strong> con los controles. Al final intenta el <strong>reto</strong>. Con <strong>Ampliar</strong> la figura ocupa toda la pantalla, y en el teléfono se ve mejor de lado.</p>
-<p>La narración es una voz sintética. Se calla y se vuelve a activar con el botón de la bocina, y el navegador lo recuerda. Empieza a <strong>1.5×</strong>, y en esa misma lista eliges ir más despacio o más rápido, hasta 3×. Todo lo que hace falta está también escrito, así que el curso se puede seguir sin sonido.</p>
+<p>La narración es una voz sintética. Se calla y se vuelve a activar con el botón de la bocina, y el navegador lo recuerda. Empieza a <strong>1.5×</strong>. Si el tema es nuevo para ti, conviene bajarla a 1×. En esa misma lista puedes subir hasta 3×. Todo lo que hace falta está también escrito, así que el curso se puede seguir sin sonido.</p>
 <p>Debajo de cada lección vienen sus palabras en inglés y en español. Los numeritos llevan a la tesis o al artículo de la UNAM del que se tomó la traducción. El <a href="#glosario">glosario</a> las reúne todas.</p>
-<p>Los ejercicios resueltos y la última lección se guardan en este navegador. No hay cuentas ni rastreo.</p></details>
+<p>Los ejercicios resueltos y la última lección se guardan en este navegador. No tienes que registrarte, y la página no te rastrea.</p></details>
