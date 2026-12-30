@@ -33,7 +33,7 @@ export const comida=escena({
   c+=bandera(cx(2)+24,cy(3)-24,C.P,q>.5?1:0);
   return [lamina('',c,{w:640,h:370,desc:'Una cuadrícula con todas las parejas de agua y guisado'})];
  },
- lee({f,g}){return `${v('f(x)')} es agua de ${AGUA[cual(f)]} y ${v('g(x)')} es ${GUISO[cual(g)]}. La única casilla con esas dos sombras es <b>(${AGUA[cual(f)]}, ${GUISO[cual(g)]})</b>, así que ${v('k(x)')} tiene que ser esa.`},
+ lee({f,g,q,k}){if(q<.5)return 'Con 3 aguas y 4 guisados hay 3 × 4 = 12 casillas, una por cada comida posible.';return `${v('f(x)')} es agua de ${AGUA[cual(f)]} y ${v('g(x)')} es ${GUISO[cual(g)]}.${k<.5?' Falta encontrar la casilla con esas dos sombras.':''} ${k<.5?'':`La única casilla con esas dos sombras es <b>(${AGUA[cual(f)]}, ${GUISO[cual(g)]})</b>, así que ${v('k(x)')} tiene que ser esa.`}`},
  meta:({f,g})=>cual(f)===2&&cual(g)===3
 });
 
@@ -104,7 +104,7 @@ export const juntar=escena({
   c+=op(k,rect(406,310,220,32,mal?C.Qs:C.Ss,'none',0,10)+texto(516,331,mal?'la uva no puede ir a dos':'hay una sola manera',mal?C.Qt:C.St,16,'middle','font-weight="650"'));
   return [lamina('',c,{w:640,h:350,desc:'Dos bolsas de fruta que se vacían en una'})];
  },
- lee({w,f,g}){const u=cual(w)===0,ig=cual(f)===cual(g);return !u?`Cada uva recuerda de qué bolsa vino. Así ${v('f')} y ${v('g')} se pueden obedecer al mismo tiempo, digan lo que digan. <b>Esto es el coproducto.</b>`:ig?`Por suerte ${v('f')} y ${v('g')} están de acuerdo con la uva. Pero la unión solo sirve cuando hay suerte.`:`En la unión las dos uvas se volvieron una. ${v('f')} la quiere en el ${cual(f)?'azul':'rojo'} y ${v('g')}, en el ${cual(g)?'azul':'rojo'}. <b>No se puede.</b>`},
+ lee({w,f,g,e}){if(e<.5)return 'En la bolsa verde hay un lugar por cada fruta de las dos bolsas. En total son 2 + 2 = 4.';const u=cual(w)===0,ig=cual(f)===cual(g);return !u?`Cada uva recuerda de qué bolsa vino. Así ${v('f')} y ${v('g')} se pueden obedecer al mismo tiempo, digan lo que digan. <b>Esto es el coproducto.</b>`:ig?`Por suerte ${v('f')} y ${v('g')} están de acuerdo con la uva. Pero la unión solo sirve cuando hay suerte.`:`En la unión las dos uvas se volvieron una. ${v('f')} la quiere en el ${cual(f)?'azul':'rojo'} y ${v('g')}, en el ${cual(g)?'azul':'rojo'}. <b>No se puede.</b>`},
  meta:({w,f,g})=>cual(w)===0&&cual(f)!==cual(g)
 });
 
@@ -167,7 +167,7 @@ export const fibrado=escena({
   c+=texto(365,336,'pulsa una prenda para cambiarla de color',C.suave,14);
   return [lamina('',c,{w:640,h:370,desc:'Parejas de playera y pantalón del mismo color'})];
  },
- lee({s,t}){const S=s.map(Math.round),B=t.map(Math.round),c=[0,1,2].map(k=>[S.filter(q=>q===k).length,B.filter(q=>q===k).length]),n=c.reduce((z,[a,b])=>z+a*b,0);return `Color por color se multiplica y luego se suma: ${c.map(([a,b])=>`${a} × ${b}`).join(' + ')} = <b>${n}</b>. ${n===0?'Nada combina y el producto fibrado es el conjunto vacío.':`De las 16 parejas posibles quedan ${n}.`}`},
+ lee({s,t,p}){if(p<.5)return 'Cualquier playera con cualquier pantalón. Son 4 × 4 = 16 parejas.';const S=s.map(Math.round),B=t.map(Math.round),c=[0,1,2].map(k=>[S.filter(q=>q===k).length,B.filter(q=>q===k).length]),n=c.reduce((z,[a,b])=>z+a*b,0);return `Color por color se multiplica y luego se suma: ${c.map(([a,b])=>`${a} × ${b}`).join(' + ')} = <b>${n}</b>. ${n===0?'Nada combina y el producto fibrado es el conjunto vacío.':`De las 16 parejas posibles quedan ${n}.`}`},
  meta:({s,t})=>{const S=s.map(Math.round),B=t.map(Math.round);return [0,1,2].reduce((z,k)=>z+S.filter(q=>q===k).length*B.filter(q=>q===k).length,0)===6}
 });
 
