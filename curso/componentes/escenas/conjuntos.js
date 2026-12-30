@@ -71,7 +71,7 @@ export const cierra=escena({
   c+=op(s,mal.map((q,i)=>q?no(A[i][0]-34,A[i][1],9):si(A[i][0]-34,A[i][1],9)).join(''));
   return [lamina('',c,{w:640,h:350,desc:'Tres conjuntos. El color de cada elemento de A dice a dónde debe llegar'})];
  },
- lee({h,g}){const H=HH[cual(h)],mal=FF.filter((j,i)=>(g[j]>.5?1:0)!==H[i]).length;return cual(h)?`${v('f')} manda a ${v('a')} y a ${v('b')} al mismo lugar, pero ${v('h')} los quiere separados. <b>No hay ninguna ${v('g')} que sirva.</b>`:mal===0?`Para todos los elementos de ${v('A')} se cumple ${v('g ∘ f = h')}. Al 3 no llega nadie, así que <b>puede ir a donde sea</b>.`:`Falla para ${mal===1?'un elemento':mal+' elementos'} de ${v('A')}. El color de cada uno dice a dónde debe llegar.`},
+ lee({h,g,s}){if(s<.5)return `Cada letra ya tiene decidido a dónde va con ${v('f')} y a dónde debe llegar con ${v('h')}. Falta decidir ${v('g')}.`;const H=HH[cual(h)],mal=FF.filter((j,i)=>(g[j]>.5?1:0)!==H[i]).length;return cual(h)?`${v('f')} manda a ${v('a')} y a ${v('b')} al mismo lugar, pero ${v('h')} los quiere separados. <b>No hay ninguna ${v('g')} que sirva.</b>`:mal===0?`Para todos los elementos de ${v('A')} se cumple ${v('g ∘ f = h')}. Al 3 no llega nadie, así que <b>puede ir a donde sea</b>.`:`Falla para ${mal===1?'un elemento':mal+' elementos'} de ${v('A')}. El color de cada uno dice a dónde debe llegar.`},
  meta:({h,g})=>FF.every((j,i)=>(g[j]>.5?1:0)===HH[cual(h)][i])&&g[2]>.5
 });
 

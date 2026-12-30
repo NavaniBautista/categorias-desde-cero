@@ -24,7 +24,7 @@ export const disfraces=escena({
   c+=op(fase(k,3.4,4),texto(x,300,'Lo particular',C.suave,15,'start')+fuerte(x+106,300,D[2],C.tinta,16,'start'));
   return [lamina('',c,{w:640,h:330,desc:D[0]+', vista como categoría'})];
  },
- lee({e}){return ['Seis flechas distintas empiezan y terminan en el mismo lugar. <b>El objeto no dice nada; todo está en las flechas.</b>','Dentro de una isla se puede ir y volver. <b>Entre dos puntos hay una flecha o ninguna</b>, nunca dos.','Se puede subir pero no regresar. Si hay flecha de ida y de vuelta, es que <b>era el mismo número</b>.'][cual(e)]},
+ lee({e}){return ['Seis flechas distintas empiezan y terminan en el mismo lugar. <b>Saber de dónde sale una flecha y a dónde llega no alcanza para saber cuál es.</b>','De un punto a otro hay <b>una flecha o ninguna</b>. Si hay una de ida, también hay una de regreso.','Se puede subir pero no regresar. Si hay flecha de ida y de vuelta, es que <b>los dos son el mismo número</b>.'][cual(e)]},
  meta:({e})=>cual(e)===0
 });
 
@@ -43,7 +43,7 @@ export const enFila=escena({
   c+=P.map((p,k)=>vuelve(p,270,{T:'I',r:12,R:16,g:2.2,cabeza:8.5,o:i})).join('')+P.map((p,k)=>bolita(p,String(k+1),{r:15.5,t:17,o:fase(t,k/n*.6,k/n*.6+.25)})).join('');
   return [lamina('',c,{w:640,h:330,desc:n+' números en orden con sus flechas'})];
  },
- lee({n}){n=Math.round(n);const c=(n-1)*(n-2)/2;return `Con ${n} objetos hay ${n} identidades, ${n-1===1?'una flecha inmediata':n-1+' flechas inmediatas'} y ${c===0?'ninguna compuesta':c===1?'una compuesta':c+' compuestas'}. En total, <b>${n*(n+1)/2} flechas</b>.`},
+ lee({n}){n=Math.round(n);const c=(n-1)*(n-2)/2;return `Con ${n} objetos hay ${n} identidades, ${n-1===1?'una flecha entre vecinos':n-1+' flechas entre vecinos'} y ${c===0?'ninguna compuesta':c===1?'una compuesta':c+' compuestas'}. En total, <b>${n*(n+1)/2} flechas</b>.`},
  meta:({n})=>Math.round(n)===6
 });
 
@@ -112,7 +112,7 @@ export const estrella=escena({
   c+=texto(x,256,'Al repetirlo vuelve al 0',C.grafito,16,'start')+romana(x,288,k===0?'de inmediato':vis===1?'en un paso':`en ${vis} pasos`,C.tinta,23,'start');
   return [lamina('',c,{w:620,h:340,desc:'Un reloj de '+n+' con la estrella que dibuja el paso '+k})];
  },
- lee({n,k}){n=Math.round(n);k=Math.round(k)%n;const g=mcd(n,k||n);return k===0?'El paso 0 es la identidad.':g===1?`Entre ${k} y ${n} no hay divisores en común, así que el paso ${k} <b>recorre todo el reloj</b>.`:`${k} y ${n} comparten el divisor ${g}. El recorrido se cierra antes y solo toca ${n/g} horas.`},
+ lee({n,k}){n=Math.round(n);k=Math.round(k)%n;const g=mcd(n,k||n);return k===0?'El paso 0 es la identidad.':g===1?`El único divisor que comparten ${k} y ${n} es el 1, así que el paso ${k} <b>recorre todo el reloj</b>.`:`${k} y ${n} comparten el divisor ${g}. El recorrido se cierra antes y solo toca ${n/g} horas.`},
  meta:({n,k})=>{n=Math.round(n);k=Math.round(k);return n===12&&k%12!==1&&k%12!==11&&k%12!==5&&k%12!==0&&mcd(12,k%12)===1}
 });
 
@@ -145,7 +145,7 @@ export const caminos=escena({
   if(z>.5)c+=rect(462,60,150,66,vuelta?C.Xs:C.Ss,'none',0,12)+texto(537,86,vuelta?'da una vuelta':'no da vueltas',vuelta?C.Xt:C.St,17,'middle','font-weight="650"')+texto(537,109,vuelta?'se atora':'se deshace',C.grafito,16);
   return [lamina('',c,{w:640,h:350,desc:'Una glorieta con una fuente en medio y caminos de A a B'})];
  },
- lee({i,r,e}){const I=i[0]>.5,Q=r[0]>.5;return I===Q?`Ir y volver por el mismo lado se puede deshacer sin levantar el hilo. <b>Es lo mismo que no moverse.</b>`:`El hilo rodea la fuente ${I?'en el sentido de las manecillas':'en contra de las manecillas'}. Por más que jales, <b>no se puede quitar</b>.`},
+ lee({i,r,z}){const I=i[0]>.5,Q=r[0]>.5;return z<.5?`Este camino va de A a B ${I?'por arriba':'por abajo'} de la fuente. Todavía no regresa.`:I===Q?`Ir y volver por el mismo lado se puede deshacer sin levantar el hilo. <b>Es lo mismo que no moverse.</b>`:`El hilo rodea la fuente ${I?'en el sentido de las manecillas':'en contra de las manecillas'}. Por más que jales, <b>no se puede quitar</b>.`},
  meta:({i,r})=>i[1]>.5&&r[0]>.5
 });
 const recorte=ps=>ps.slice(4,ps.length-4);
