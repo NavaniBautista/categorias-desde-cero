@@ -24,7 +24,7 @@ export const iso=escena({
   c+=mat(155,98,'f',{t:24,color:C.Xt})+op(s,mat(325,98,'g',{t:24,color:C.Yt}))+op(u,mat(495,98,'f',{t:24,color:C.Xt}));
   return [lamina('',c,{w:660,h:372,desc:'Ir con f, volver con g e ir otra vez con f'})];
  },
- lee({a,b,c}){const G=[a,b,c].map(cual),mal=[0,1,2].filter(i=>G[FI[i]]!==i);return mal.length?`Al ir y volver, ${lista(mal.map(i=>v(ABC[i])))} no ${mal.length>1?'regresan':'regresa'} a su lugar.`:`Todos regresan a su lugar, por los dos lados. <b>${v('f')} es un isomorfismo</b> y ${v('g')} es su inversa.`},
+ lee({a,b,c,s}){if(s<.5)return `${v('f')} manda a cada letra a un número distinto. Falta escoger un regreso.`;const G=[a,b,c].map(cual),mal=[0,1,2].filter(i=>G[FI[i]]!==i);return mal.length?`Al ir y volver, ${lista(mal.map(i=>v(ABC[i])))} no ${mal.length>1?'regresan':'regresa'} a su lugar.`:`Todos regresan a su lugar, por los dos lados. <b>${v('f')} es un isomorfismo</b> y ${v('g')} es su inversa.`},
  meta:({a,b,c})=>{const G=[a,b,c].map(cual);return [0,1,2].every(i=>G[FI[i]]===i)}
 });
 
@@ -71,7 +71,7 @@ export const mono=escena({
   c+=op(u,rect(26,244,196,72,ig&&!jun?C.Qs:C.niebla,'none',0,12)+mat(124,272,`[X:f]∘[Y:s] ${ig?'=':'≠'} [X:f]∘[H:t]`,{t:20})+mat(124,301,`[Y:s] ${jun?'=':'≠'} [H:t]`,{t:20}));
   return [lamina('',c,{w:660,h:330,desc:'Dos flechas s y t señalan elementos de a, y luego se aplica f'})];
  },
- lee({f,s,r}){const F=FM[cual(f)],S=cual(s),R=cual(r);return S===R?'Son la misma flecha, así que esto no prueba nada. Elige dos distintas.':F[S]===F[R]?`${v('s')} y ${v('t')} son distintas, pero después de ${v('f')} ya no se distinguen. <b>${v('f')} no es mono.</b>`:cual(f)?`Con esta ${v('f')}, si ${v('s')} y ${v('t')} son distintas, siguen siéndolo después. <b>Es mono.</b>`:`Estas dos se siguen distinguiendo. Para saber si ${v('f')} es mono hay que probar con todas las parejas.`},
+ lee({f,s,r,u}){if(u<.5)return `Esta ${v('f')} ${cual(f)?'no junta a nadie':'manda al 1 y al 2 al mismo lugar'}. Faltan dos flechas que lleguen a ${v('a')}.`;const F=FM[cual(f)],S=cual(s),R=cual(r);return S===R?'Son la misma flecha, así que esto no prueba nada. Elige dos distintas.':F[S]===F[R]?`${v('s')} y ${v('t')} son distintas, pero después de ${v('f')} ya no se distinguen. <b>${v('f')} no es mono.</b>`:cual(f)?`Con esta ${v('f')}, si ${v('s')} y ${v('t')} son distintas, siguen siéndolo después. <b>Es mono.</b>`:`Estas dos se siguen distinguiendo. Para saber si ${v('f')} es mono hay que probar con todas las parejas.`},
  meta:({f,s,r})=>{const F=FM[cual(f)];return cual(s)!==cual(r)&&F[cual(s)]===F[cual(r)]}
 });
 
@@ -92,7 +92,7 @@ export const epi=escena({
    +texto(395,320,'la mitad izquierda de cada casa la pinta s, y la derecha, t',C.grafito,15));
   return [lamina('',c,{w:660,h:340,desc:'Cuatro casas pintadas de dos maneras y una ventana desde la que se ven algunas'})];
  },
- lee({f,s,r}){const F=FE[cual(f)],dif=veces(4,j=>(s[j]>.5)!==(r[j]>.5)),ve=F.some(j=>dif[j]),d=dif.some(Boolean);return !d?`Las dos maneras de pintar son la misma. ${v('s = t')}.`:ve?`Desde la ventana se nota la diferencia, así que ${v('s ∘ f ≠ t ∘ f')}.`:`Son dos maneras distintas de pintar, pero desde la ventana <b>no se nota</b>. ${v('s ∘ f = t ∘ f')} con ${v('s ≠ t')}, así que ${v('f')} no es epi.`},
+ lee({f,s,r,u}){if(u<.5)return `Desde la ventana se ven ${cual(f)?'las cuatro casas':'tres de las cuatro casas'}. Falta pintarlas.`;const F=FE[cual(f)],dif=veces(4,j=>(s[j]>.5)!==(r[j]>.5)),ve=F.some(j=>dif[j]),d=dif.some(Boolean);return !d?`Las dos maneras de pintar son la misma. ${v('s = t')}.`:ve?`Desde la ventana se nota la diferencia, así que ${v('s ∘ f ≠ t ∘ f')}.`:`Son dos maneras distintas de pintar, pero desde la ventana <b>no se nota</b>. ${v('s ∘ f = t ∘ f')} con ${v('s ≠ t')}, así que ${v('f')} no es epi.`},
  meta:({f,s,r})=>{const F=FE[cual(f)],dif=veces(4,j=>(s[j]>.5)!==(r[j]>.5));return dif.some(Boolean)&&!F.some(j=>dif[j])}
 });
 
@@ -115,7 +115,7 @@ export const seccion=escena({
   c+=LET6.map((n,i)=>bolita(lugarA(i),n,{r:18,t:21,T:u>.5&&S.includes(i)?'Y':''})).join('')+XC.map((x,j)=>bolita([x,y],String(j+1),{r:18,t:20,T:u>.5?(bien[j]?'S':'Q'):''})).join('');
   return [lamina('',c,{w:620,h:340,desc:'Seis elementos apilados en tres columnas sobre una base de tres'})];
  },
- lee({a,b,c}){const S=[a,b,c].map(cual),mal=[0,1,2].filter(j=>COLU[S[j]]!==j);return mal.length?`Desde ${lista(mal.map(j=>String(j+1)))} se sube a otra columna, y al bajar no se regresa al mismo lugar. Todavía no es una sección.`:`Subir con ${v('s')} y bajar con ${v('f')} te deja donde estabas. <b>${v('f ∘ s')} = 1</b>. Hay 2 × 3 × 1 = 6 secciones como esta.`},
+ lee({a,b,c,u}){if(u<.5)return 'Cada letra baja al número de su columna. Falta decidir a dónde sube cada número.';const S=[a,b,c].map(cual),mal=[0,1,2].filter(j=>COLU[S[j]]!==j);return mal.length?`Desde ${lista(mal.map(j=>String(j+1)))} se sube a otra columna, y al bajar no se regresa al mismo lugar. Todavía no es una sección.`:`Subir con ${v('s')} y bajar con ${v('f')} te deja donde estabas. <b>${v('f ∘ s')} = 1</b>. Hay 2 × 3 × 1 = 6 secciones como esta.`},
  meta:({a,b,c})=>[a,b,c].map(cual).every((i,j)=>COLU[i]===j)
 });
 

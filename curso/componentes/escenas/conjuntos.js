@@ -147,7 +147,7 @@ export const continua=escena({
   c+=texto(274,322,s>.001?'La gráfica tiene un brinco':'La gráfica se dibuja sin levantar el lápiz',C.grafito,16);
   return [lamina('',c,{w:640,h:350,desc:'La gráfica de una función y una ventana en el eje vertical'})];
  },
- lee({s,c,r}){const lo=c-r,hi=c+r,toca=.37+s>lo+1e-9&&.37+s<hi-1e-9,antes=.37>lo+1e-9&&.37<hi-1e-9;return s<.001?'Sin brinco, cualquier ventana abierta se regresa como un tramo abierto. <b>La función es continua.</b>':toca&&!antes?'La ventana ve el punto donde aterriza el brinco, pero no a sus vecinos de la izquierda. El tramo empieza <b>de golpe</b> en ese punto.':'Hay un brinco, pero esta ventana no lo delata. Con una basta para que la función no sea continua.'},
+ lee({s,c,r}){const lo=c-r,hi=c+r,toca=.37+s>lo+1e-9&&.37+s<hi-1e-9,antes=.37>lo+1e-9&&.37<hi-1e-9;return s<.001?'Sin brinco, cualquier ventana abierta se regresa como un tramo abierto. <b>La función es continua.</b>':toca&&!antes?'La ventana ve el punto donde aterriza el brinco, pero no a sus vecinos de la izquierda. El tramo de abajo incluye ese punto, que es su orilla, así que <b>no es abierto</b>.':'Hay un brinco, pero con esta ventana no se nota. Basta con que se note en alguna para que la función no sea continua.'},
  meta:({s,c,r})=>{const lo=c-r,hi=c+r;return s>.001&&.37+s>lo+1e-9&&.37+s<hi-1e-9&&!(.37>lo+1e-9&&.37<hi-1e-9)}
 });
 
