@@ -34,7 +34,7 @@ Los números se pueden formar de menor a mayor. Si se pone una flecha $a\to b$ c
 - antisimétrica | si $a\le b$ y $b\le a$, entonces $a=b$.
 - total | para cualesquiera $a$ y $b$, se cumple $a\le b$ o $b\le a$.
 @/
-Las dos primeras reglas ya venían con la categoría. La tercera prohíbe las vueltas. La cuarta dice que **siempre se puede comparar**, y es la que hace que todo quepa en una fila.
+Las dos primeras reglas ya venían con la categoría. La tercera dice que entre dos objetos distintos no se puede ir y regresar. La cuarta dice que **siempre se puede comparar**, y es la que hace que todo quepa en una fila.
 !! Con «menor que» no sale | Si se usa $<$ en lugar de $\le$, no hay identidades, porque ningún número es menor que sí mismo. La relación es transitiva, pero no forma una categoría.
 ?? ¿Las letras del abecedario forman un conjunto totalmente ordenado? ¿Y las palabras del diccionario? | Las dos cosas sí. Entre dos palabras distintas siempre se puede decir cuál va primero. Por eso el diccionario cabe en una sola lista, aunque las palabras no sean números.
 ? Una fila tiene 10 objetos. ¿Cuántas flechas salen del **último**? | Ninguna | Una | Diez | 1 | Solo la identidad. No hay nadie después de él, pero él sí se relaciona consigo mismo. | ¿El último es menor o igual que alguien?

@@ -11,8 +11,8 @@ Piensa en alguien que escribe sin borrar. Cada palabra que agrega es una flecha,
 - La que no agrega nada | Al juntar «ja» con la palabra vacía queda «ja», en los dos órdenes. La palabra vacía es la identidad. | Si una de las dos es la palabra vacía, el resultado es la otra palabra, en cualquier orden. La palabra vacía es la identidad.
 + Encuentra dos palabras distintas, ninguna vacía, que se puedan juntar en cualquier orden. | «Ja» y «jaja». Las dos son repeticiones de la misma sílaba, así que no se nota cuál fue primero.
 @ Monoide. | Un monoide $(M,\circ,1)$ es un conjunto $M$ con
-- Estructura | una operación $\circ$ que combina dos elementos en otro, y un elemento especial $1$.
-- Propiedades | $1\circ m=m=m\circ 1$, y $(a\circ b)\circ c=a\circ(b\circ c)$.
+- Estructura | una operación $\circ$ que a cada dos elementos de $M$ les asigna un elemento de $M$, y un elemento especial $1$ de $M$.
+- Propiedades | $1\circ m=m=m\circ 1$, y $(a\circ b)\circ c=a\circ(b\circ c)$, para cualesquiera $m$, $a$, $b$ y $c$ de $M$.
 @/
 Compara esta definición con la de categoría. Es la misma, pero con un solo objeto, así que ya no hay que preguntar si dos flechas embonan. Hay entonces dos maneras de decir lo mismo.
 = \text{un monoide}\quad\longleftrightarrow\quad\text{una categoría con un solo objeto}
