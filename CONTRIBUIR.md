@@ -21,8 +21,11 @@ El glosario está en `curso/contenido/glosario.tsv` y las fuentes en `curso/cont
 
 ## Cómo escribimos
 
-* Español de México, en frases cortas. Primero la idea y después su nombre.
+* Español de México, de tú, como lo diría alguien frente a un pizarrón. Frases completas, que se enlacen unas con otras. Primero un caso y después el nombre de la idea.
+* Se dice lo que pasa, sin anunciar que es importante o bonito y sin cerrar cada párrafo con una frase célebre.
+* Cuando una condición parece de sobra, se muestra qué se rompe sin ella. Cuando un teorema se puede malentender, se dice también lo que no afirma.
 * Un término técnico se explica la primera vez que aparece.
 * Los ejemplos son de la vida diaria siempre que la idea sea exactamente la misma. Si solo se parece, se dice que es una comparación.
+* Un ejercicio se contesta usando lo que enseñó su lección. Las opciones equivocadas son errores que de verdad se cometen, y la solución dice en qué falla cada una.
 * Lo que está en el libro de Eugenia Cheng no se copia ni se traduce. Se explica con ejemplos propios y se dice en qué capítulo leer más.
 * El color dice qué clase de cosa es cada signo, y significa siempre lo mismo. La lista está en la [guía](curso/LEEME.md#los-colores).

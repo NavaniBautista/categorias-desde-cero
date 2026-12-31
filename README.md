@@ -38,7 +38,7 @@ Son 64 lecciones en 16 capítulos. Cada lección trae
 | Propiedades que se dicen con flechas | El espejo, El faro, La cuadrícula, La esquina | Isomorfismos, mono y epi, objetos terminales, productos, pullbacks y pushouts |
 | De un mundo a otro | El puente, El cuadrado, El ojo, El globo | Funtores, transformaciones naturales, límites, el lema de Yoneda y las dimensiones que siguen |
 
-Quien no quiera leerlo completo puede escoger una de las cinco rutas del [mapa](https://navanibautista.github.io/categorias-desde-cero/#mapa). La más corta tiene 13 lecciones.
+Quien no quiera leerlo completo puede escoger una de las cinco rutas del [mapa](https://navanibautista.github.io/categorias-desde-cero/#mapa). La más corta tiene 14 lecciones.
 
 La página se adapta al teléfono, tiene modo noche, se maneja con el teclado y se puede imprimir. Lo que cada quien avanza se guarda en su navegador. No hay cuentas ni rastreo.
 
@@ -73,13 +73,13 @@ La voz es sintética. Se escogió entre dieciséis en español midiendo qué tan
 
 ## De dónde salen las palabras
 
-El [glosario](https://navanibautista.github.io/categorias-desde-cero/#glosario) tiene 99 términos en inglés y en español. Las traducciones se buscaron en 17 tesis, notas y artículos de la UNAM, y cada una lleva el número de las fuentes donde se encontró. Por eso aquí se dice *flecha*, *funtor que olvida*, *pregavilla* o *categoría monoidal severa*. Las que no llevan número son palabras de uso común que no se atribuyen a nadie.
+El [glosario](https://navanibautista.github.io/categorias-desde-cero/#glosario) tiene 102 términos en inglés y en español. Las traducciones se buscaron en 17 tesis, notas y artículos de la UNAM, y cada una lleva el número de las fuentes donde se encontró. Por eso aquí se dice *flecha*, *funtor que olvida*, *pregavilla* o *categoría monoidal severa*. Las que no llevan número son palabras de uso común que no se atribuyen a nadie.
 
 ## Qué es propio y qué no
 
 El orden de los temas y la notación siguen [*The Joy of Abstraction. An Exploration of Math, Category Theory, and Life*](https://www.cambridge.org/core/books/joy-of-abstraction/00D9AFD3046A406CB85D1AFF5450E657) (Cambridge University Press, 2022). Cada lección dice qué capítulo conviene leer.
 
-Las explicaciones, los ejemplos, las figuras, las cartas y los ejercicios se hicieron para este curso. No es una traducción del libro ni lo sustituye.
+Las explicaciones, las figuras, las cartas y los ejercicios se hicieron para este curso. Algunos temas de ejemplo están también en el libro, como los divisores de 30, los cuadriláteros, la distancia en taxi y la ropa que combina por color. No es una traducción del libro ni lo sustituye.
 
 ## Correrlo en tu computadora
 
