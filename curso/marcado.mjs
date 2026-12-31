@@ -19,12 +19,11 @@ const llano=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(
  .replace(/\{\{(\w+)\}\}/g,(_,T)=>`<i class="muestra" style="--c:var(--${T})"></i>`);
 // Las fórmulas y el código se apartan mientras se da formato al texto, para que unas negritas puedan abarcarlos.
 // Una fórmula que no se puede partir se queda en el mismo renglón que el signo que la acompaña.
-// A las que sí se parten se les pega el signo con U+2060, para que no empiece solo el renglón siguiente.
 const parte=/=|<|>|\+|-|\\(?:to|cong|le|ge|in|neq|equiv|circ|times|otimes|colon|mid|cap|cup|sqcup|subseteq|Rightarrow|longrightarrow|mapsto|nat|solo|va)(?![a-z])/;
 export const fmt=s=>{
  const v=[],hueco=s.replace(/\$[^$]+\$|`[^`]+`/g,p=>'\u0001'+(v.push(p)-1)+'\u0002');
  const pone=i=>{const p=v[i];return p[0]==='$'?mates(p.slice(1,-1)):`<code>${esc(p.slice(1,-1))}</code>`};
- return llano(hueco).replace(/([(«¿¡]?)\u0001(\d+)\u0002([.,;:?!)»]*)/g,(_,a,i,b)=>(a||b)&&(!parte.test(v[i])||/^\$(?:\\\w+|\W)\$$/.test(v[i]))?`<span class="junto">${a}${pone(i)}${b}</span>`:a+pone(i)+(b&&'\u2060')+b);
+ return llano(hueco).replace(/([(«¿¡]?)\u0001(\d+)\u0002([.,;:?!)»]*)/g,(_,a,i,b)=>(a||b)&&(!parte.test(v[i])||/^\$(?:\\\w+|\W)\$$/.test(v[i]))?`<span class="junto">${a}${pone(i)}${b}</span>`:a+pone(i)+b);
 };
 // Una ecuación larga se corta antes de cada signo de igual, y dos unidas por «y» se ponen una debajo de otra si no caben.
 const tiras=s=>{
