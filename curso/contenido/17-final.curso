@@ -1,36 +1,37 @@
-# final |  | Para seguir | Final | N | Las costumbres que vale la pena conservar, qué leer después, el glosario completo y las fuentes de la terminología.
+# final |  | Para seguir | Final | N | Seis maneras de trabajar que salieron del curso, qué leer después, el glosario completo y las fuentes de la terminología.
 
 ## sigue | Lo que te llevas | Lo que te llevas
-Nadie recuerda todas las definiciones de un curso. Estas costumbres sí conviene conservarlas, porque sirven aunque ese día no haya ninguna categoría a la vista.
-* **Pregunta en dónde.** Antes de decir que dos cosas son iguales, que una es la mayor o que otra es única, di en qué mundo.
-* **Pregunta qué papel juega.** Una cosa se puede describir por dentro o por sus flechas. La segunda descripción se puede llevar a otros mundos.
-* **Busca el cuadrado.** Si dos operaciones dan lo mismo en cualquier orden, hay un cuadrado que conmuta. Dibújalo.
-* **Aprovecha lo que es único.** Donde solo cabe una flecha hay una propiedad universal, y con ella ya sabes casi todo de ese objeto.
-* **Voltea las flechas.** Por cada idea hay otra que sale gratis.
-* **Escoge cuánto exigir.** Igualdad, isomorfismo o equivalencia. La mejor es la más relajada que todavía contesta tu pregunta.
+Nadie recuerda todas las definiciones de un curso. Estas seis maneras de trabajar sí conviene conservarlas, y cada una salió de un ejemplo que ya viste.
+* **Pregunta en dónde.** Los divisores de 6 y los de 8 son lo mismo si solo los cuentas, y no lo son si importa quién divide a quién (lección 9.2). Antes de decir que dos cosas son iguales, di en qué categoría.
+* **Pregunta qué papel juega.** La comida corrida y el máximo común divisor cumplen la misma definición, la de producto (lecciones 11.1 y 11.3). Eso se puede ver porque la definición habla de flechas, y no de cómo está hecha cada cosa por dentro.
+* **Busca el cuadrado.** Juntar dos palabras y contar las letras da lo mismo que contar las de cada una y sumar (lección 8.1). Cuando dos operaciones se puedan hacer en los dos órdenes, dibuja el cuadrado y revisa si conmuta siempre, como en la lección 4.5.
+* **Aprovecha lo que es único.** Si a un objeto le llega exactamente una flecha desde cada candidato, tiene una propiedad universal, y con eso queda decidido salvo isomorfismo. Un solo argumento sirvió para el objeto terminal, para el producto y para todos los límites (lecciones 10.2, 11.2 y 14.4).
+* **Voltea las flechas.** Del mono salió el epi, y del producto, el coproducto (lección 10.4). Antes de demostrar algo por segunda vez, revisa si es lo primero visto al revés.
+* **Escoge cuánto exigir.** Entre números usamos la igualdad, entre objetos el isomorfismo (lección 9.1) y entre categorías la equivalencia (lección 13.5). La mejor es la más relajada que todavía contesta tu pregunta.
 ### Temas que ya puedes empezar
-Todas estas tesis son de la UNAM, están en español y se consultan gratis.
+Todas estas tesis son de la UNAM, están en español y se consultan gratis. Son de licenciatura, menos la de López Alvarado, que es de maestría. Si no sabes por cuál entrar, la de Hernández Barajas empieza repasando casi todo lo que viste aquí.
 | Tema | De qué trata | Por dónde empezar |
-| Funtores adjuntos | Las parejas como liberar y olvidar. Aparecen en todas partes | Hernández Barajas[@2] |
-| Mónadas | Lo que se ve de una adjunción desde uno solo de sus lados. En programación se usan a diario | Ramírez Sartillo[@6] |
-| Gavillas | Pregavillas en las que los pedazos que coinciden se pueden pegar | Rosas Mendoza[@12] |
-| Lógica con categorías | Categorías que se portan casi como $\Set$ y tienen su propia noción de verdad | Meza Alcántara[@3] |
-| Categorías monoidales | Trenzas, coherencia y severidad | López Alvarado[@9] |
-| Grupoides y homotopía | Caminos, deformaciones y lo que se detecta con ellos | Álvarez Sánchez[@13] |
+| Funtores adjuntos | Las parejas de funtores como liberar y olvidar (lección 13.2). Aparecen en todas partes | Hernández Barajas[@2], capítulo 3 |
+| Mónadas | Lo que queda al liberar y luego olvidar. Con un conjunto de letras da el conjunto de todas sus palabras (lección 13.2). En programación se usan a diario | Hernández Barajas[@2], capítulo 5, donde se llaman triples, y después Ramírez Sartillo[@6] |
+| Gavillas | Pregavillas (lección 13.3) en las que los pedazos que coinciden se pueden pegar, y de una sola manera | Rosas Mendoza[@12], capítulo 1 |
+| Lógica con categorías | Categorías en las que se puede trabajar casi como en $\Set$ y que tienen su propia noción de verdad. Se llaman **topos** | Meza Alcántara[@3], capítulos 2 y 3 |
+| Categorías monoidales | Más sobre las lecciones 16.2 y 16.4, con la demostración de que toda categoría monoidal es equivalente a una estricta | López Alvarado[@9], capítulo 1 |
+| Grupoides y homotopía | Caminos, deformaciones y lo que se detecta con ellos, como el hoyo de la plaza (lección 6.3) | Álvarez Sánchez[@13], capítulo 1 |
 ### Libros
+Los cuatro están en inglés. Si apenas empiezas la carrera, entra por el de Cheng, que lleva el mismo orden que este curso.
 * [*The Joy of Abstraction*](https://www.cambridge.org/core/books/joy-of-abstraction/00D9AFD3046A406CB85D1AFF5450E657), de Eugenia Cheng. Es el libro que sigue este curso. Trae muchas más explicaciones, ejemplos sobre la vida y la sociedad, y ejercicios resueltos.
-* [*Basic Category Theory*](https://arxiv.org/abs/1612.09375v1), de Tom Leinster. Corto, claro y gratuito. Llega a los funtores adjuntos por tres caminos.
-* [*Category Theory in Context*](https://math.jhu.edu/~eriehl/context), de Emily Riehl. Con ejemplos de toda la matemática. La autora lo comparte en su página.
+* [*Basic Category Theory*](https://arxiv.org/abs/1612.09375v1), de Tom Leinster. Corto y gratuito. Después de este curso puedes entrar directo al capítulo 2, que presenta los funtores adjuntos de tres maneras. El 4 y el 5 tratan lo que viste en los capítulos 15 y 14, con más ejemplos.
+* [*Category Theory in Context*](https://emilyriehl.github.io/files/context.pdf), de Emily Riehl. Los tres primeros capítulos tratan casi todo lo que viste aquí, con ejemplos de toda la matemática y muchos ejercicios. El 4 es sobre los funtores adjuntos. La autora lo comparte en su página.
 * [*Seven Sketches in Compositionality*](https://arxiv.org/pdf/1803.05316), de Brendan Fong y David Spivak. Categorías para circuitos, bases de datos y recetas. También es gratuito.
 ### Otros cursos de NeoCats
 * [Topos desde cero](https://navanibautista.github.io/topos-desde-cero/). Sitios y topos de Grothendieck, con el libro de Olivia Caramello y Laurent Lafforgue. Las pregavillas de la lección 13.3 son su punto de partida.
-* [Juegos abiertos desde cero](https://navanibautista.github.io/juegos-abiertos-desde-cero/). Teoría de juegos hecha con cajas y cables. Son los dibujos de la lección 16.2 puestos a trabajar.
+* [Juegos abiertos desde cero](https://navanibautista.github.io/juegos-abiertos-desde-cero/). Teoría de juegos hecha con cajas y cables, con dibujos como los de la lección 16.2.
 * [Topología de la información](https://navanibautista.github.io/Topologia-de-la-informacion/). La entropía de Shannon estudiada con las herramientas de la topología y de las categorías.
 
 ## glosario | Glosario | Glosario
-Cada palabra en inglés y en español. Los números llevan a la tesis o al artículo mexicano donde se usa la traducción. Donde no hay número se usa la palabra común, y no se la atribuimos a ninguna fuente.
+Cada palabra en inglés y en español. La palabra en español es un enlace a la lección donde se explica. Los números de la última columna llevan a la tesis o al artículo mexicano donde se usa esa traducción. Donde no hay número se usa la palabra común, y no se la atribuimos a ninguna fuente.
 <glosario>
 
 ## fuentes | Fuentes | Fuentes
-La primera es el libro que marca la ruta y la notación. Las demás son tesis, notas y artículos de la UNAM. De ellas se tomaron las **palabras** en español. Los textos, los ejemplos, los dibujos y los ejercicios de este curso son propios.
+La primera es el libro que marca la ruta y la notación. Las demás son tesis, notas y artículos de la UNAM. De ellas se tomaron las **palabras** en español. Los textos, los dibujos y los ejercicios de este curso son propios. Algunos temas de ejemplo también están en el libro, como los divisores de 30, 42, 60 y 210, los cuadriláteros, la distancia en taxi, el reloj de $n$ horas y la ropa que combina por color.
 <fuentes>
