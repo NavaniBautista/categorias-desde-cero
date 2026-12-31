@@ -10,7 +10,7 @@ Contemos funciones entre conjuntos chicos. De 2 elementos a 3 hay nueve, y de 3 
 - Un solo destino | Si $B$ tiene un solo elemento, no hay nada que decidir. Sale exactamente una función, vengas de donde vengas. | Si el destino tiene un solo elemento, no hay nada que decidir. Todos van ahí. Hay exactamente una función, sin importar de dónde salgas.
 - Nadie que elija | Si $A$ está vacío, nadie tiene que escoger. También hay exactamente una, vayas a donde vayas. | Si el conjunto de salida está vacío, nadie tiene que escoger. También hay exactamente una función, sin importar a dónde vayas.
 - A dónde no se puede ir | Si $B$ está vacío y en $A$ hay alguien, ese alguien no tiene a dónde ir. No hay ninguna función. | ¿Y hacia el conjunto vacío? Si hay alguien que tiene que escoger, no tiene a dónde ir. No hay ninguna función.
-+ Encuentra un tamaño de $B$ con el que haya exactamente una función desde un conjunto con dos o más elementos. | Un solo elemento. Desde cualquier conjunto se llega a él de una sola manera.
++ Deja $B$ vacío y consigue que haya exactamente una función. | $A$ también tiene que estar vacío. Nadie tiene que escoger, así que hay una sola función, la que va del vacío al vacío. Es la identidad del conjunto vacío.
 @ Terminal e inicial. | En una categoría $\C$,
 - Terminal | un objeto $T$ es **terminal** si para cada objeto $x$ existe **una única** flecha $x\solo{}T$.
 - Inicial | un objeto $I$ es **inicial** si para cada objeto $x$ existe **una única** flecha $I\solo{}x$.

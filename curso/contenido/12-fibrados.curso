@@ -20,7 +20,7 @@ Se le dice «fibrado» porque las parejas quedan repartidas por color, y a cada 
 En $\Set$ es el conjunto de parejas que cumplen la condición. Si $\N{m}$ es una playera y $\N{n}$ es un pantalón, son las parejas $(\N{m},\N{n})$ del mismo color.
 = a\times_c b=\{\,(\N{m},\N{n})\in a\times b\ \mid\ s(\N{m})=t(\N{n})\,\}
 La raya vertical se lee «tales que». La única flecha $k$ manda cada elemento $\N{z}$ de $x$ a la pareja $(f(\N{z}),g(\N{z}))$. Esa pareja sí está en el conjunto, porque a $x$ se le pidió que $s(f(\N{z}))=t(g(\N{z}))$.
-En los dibujos se pone una **esquina** junto a $v$ para avisar que el cuadrado, además de conmutar, es un pullback.
+En los dibujos se pone una **esquina** junto a $v$ para avisar que el cuadrado, además de conmutar, es un pullback. A un cuadrado así se le llama **cuadrado cartesiano**.
 ! El producto es un caso | Si solo hubiera un color, $c$ tendría un elemento, todo combinaría con todo y la condición no quitaría nada. El pullback sobre un objeto terminal es el producto de siempre.
 ?? En una base de datos hay una tabla de alumnos con su grupo y otra de maestros con su grupo. ¿Qué es la lista de parejas alumno y maestro del mismo grupo? | Un pullback sobre el conjunto de los grupos. Los grupos hacen el papel de los colores. En bases de datos se llama *join*, y se usa cada vez que se cruzan dos tablas.
 ? Hay 3 playeras azules y 1 roja, y también 3 pantalones azules y 1 rojo. ¿Cuántas parejas combinan? | 16 | 10 | 8 | 1 | Azul, 3 × 3 = 9. Rojo, 1 × 1 = 1. En total 10. El 16 cuenta todas las parejas, combinen o no. El 8 cuenta las prendas, y aquí se cuentan parejas. | Cuenta por color y luego suma.
@@ -43,19 +43,20 @@ La **imagen inversa** de la lección 8.3 también es un pullback. Si $f\colon X\
 ? En los divisores de 60, $c=60$. ¿Cuál es el pullback de las flechas $12\to 60$ y $20\to 60$? | 60 | 4 | 240 | 1 | Todos los cuadrados conmutan, así que la condición no agrega nada y el pullback es el producto, el máximo común divisor de 12 y 20. El 60 es el mínimo común múltiplo, que sale al buscar hacia arriba. El 240 es 12 × 20, y ni siquiera divide a 60. | En un copo, ¿la condición $s\circ p=t\circ q$ puede fallar?
 
 ## pushout | Pegar por la orilla | Pushout | 19
-Volteemos el cuadrado. Ahora $c$ tiene flechas **hacia** $a$ y **hacia** $b$. Cada elemento de $c$ señala un lugar en $a$ y otro en $b$, y da una orden: «estos dos ahora son el mismo». Si se obedecen todas las órdenes y no se pega nada más, el resultado es el **pushout**, o **suma amalgamada**[@7]. Lo de no pegar nada más importa. Si todo se aplastara en un punto, las órdenes también estarían cumplidas, pero se habrían pegado lugares que nadie mandó pegar.
+Volteemos el cuadrado. Ahora $c$ tiene flechas **hacia** $a$ y **hacia** $b$. Cada elemento de $c$ señala un lugar en $a$ y otro en $b$, y da una orden: «estos dos ahora son el mismo». Si se obedecen todas las órdenes y no se pega nada más, el resultado es el **pushout**, o **suma amalgamada**[@7], y al cuadrado que se forma se le llama **cuadrado cocartesiano**. Lo de no pegar nada más importa. Si todo se aplastara en un punto, las órdenes también estarían cumplidas, pero se habrían pegado lugares que nadie mandó pegar.
 % pegar | Papel y pegamento | Lo verde es el pegamento. Escoge las piezas, cuánto se pega y acércalas. | ¿Qué se forma al pegar dos piezas por la orilla?
 - Dos arcos | Cada uno tiene dos extremos. Todavía son dos piezas sueltas. | Dos arcos, uno azul y otro amarillo. Cada uno tiene dos extremos. Todavía son piezas sueltas.
 - El pegamento | $c$ son dos puntos, los verdes. Cada uno ordena pegar un extremo del arco azul con uno del amarillo. | Lo verde es el pegamento. Son dos puntos, y cada uno da una orden. Este extremo del arco azul y este del amarillo ahora son el mismo.
 - Un círculo | Al pegar los dos pares de extremos, la figura se cierra. | Al obedecer las dos órdenes, la figura se cierra y queda un círculo. Es la suma amalgamada de los dos arcos.
 - Con un solo punto | Si $c$ tiene un solo punto, los arcos se unen por un lado y forman uno más largo. | Con un solo punto de pegamento, los arcos se unen nada más por un lado, y forman un arco más largo.
 - Dos discos por la orilla | El pegamento es un círculo completo. Los discos se abomban, se cierran y sale una **esfera**. | Ahora son dos discos, y el pegamento es todo el círculo de la orilla. Los discos se abomban, se cierran y sale una esfera.
-+ Pega dos discos hasta formar una esfera. | Cada disco por sí solo se puede encoger hasta un punto. La esfera ya no, porque encierra un hueco que ninguna de las dos piezas tenía.
++ Escoge el pegamento de modo que el pushout sea el coproducto de las dos piezas. | Sin pegamento no hay ninguna orden que obedecer, y las piezas quedan sueltas, cada una con su etiqueta. El pushout sobre un objeto inicial es el coproducto de siempre, igual que el pullback sobre un terminal es el producto.
 @ Pushout. | Dadas $s\colon c\to a$ y $t\colon c\to b$, un pushout es un objeto $v$ con flechas $p\colon a\to v$ y $q\colon b\to v$ tales que $p\circ s=q\circ t$, y con esta propiedad.
 - Para cada | $x$ con $f\colon a\to x$ y $g\colon b\to x$ tales que $f\circ s=g\circ t$,
 - existe una única | $k\colon v\to x$ con $k\circ p=f$ y $k\circ q=g$.
 ^ Un cuadrado con v en la última esquina. De c salen s hacia a y t hacia b, y de ahí p y q llegan a v. De v sale una única flecha k hacia cualquier otro x | c 0 0, a 1.1 0, b 0 1, v 1.1 1, x 1.9 1.75 | c>a s, c>b t o, a>v p, b>v q o, v>x k -, a>x f c28, b>x g c-28 o, esquina v -1 -1
 @/
+Al pegar puede aparecer algo que las piezas no tenían. Cada disco por sí solo se puede encoger hasta un punto. La esfera ya no, porque encierra un hueco.
 Dicho con pegamento, para definir una función que salga de la figura pegada basta con definirla en cada pieza, siempre que las dos digan lo mismo en los puntos que se pegaron.
 En $\Set$ se hace en dos pasos. Primero se juntan con etiquetas, $a\sqcup b$. Luego se declaran iguales los puntos que ordena el pegamento, $s(z)\sim t(z)$ para cada $z$ de $c$, y todo lo que se siga de ahí con las tres reglas de la lección 3.3. Cada isla de esa relación se convierte en un solo punto del pushout. La diagonal que se usa para escribirlo no es una división. Dice que se juntan los que están relacionados.
 = a\sqcup_c b=(a\sqcup b)\,/\!\sim

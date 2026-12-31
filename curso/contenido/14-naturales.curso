@@ -75,7 +75,7 @@ Por cada $z$ de $\D$ se escogen un objeto $Gz$ de $\C$ y un isomorfismo $e_z\col
 + A dónde van las flechas
 Sea $w\colon z\to z'$. La flecha $e_{z'}^{-1}\circ w\circ e_z$ va de $F(Gz)$ a $F(Gz')$. Como $F$ es pleno y fiel, viene de una sola flecha de $Gz$ a $Gz'$. Esa es $Gw$.
 + Se respetan las compuestas
-Al componer $F(Gw)$ con $F(Gw')$, en medio quedan $e_{z'}$ y su inversa, y se cancelan. Así que $F(Gw'\circ Gw)=F(G(w'\circ w))$. Como $F$ es fiel, $Gw'\circ Gw=G(w'\circ w)$. Con las identidades pasa lo mismo, así que $G$ es un funtor.
+Toma otra flecha $w'\colon z'\to z''$, que empieza donde termina $w$. Al componer $F(Gw)$ con $F(Gw')$, en medio quedan $e_{z'}$ y su inversa, y se cancelan. Así que $F(Gw'\circ Gw)=F(G(w'\circ w))$. Como $F$ es fiel, $Gw'\circ Gw=G(w'\circ w)$. Con las identidades pasa lo mismo, así que $G$ es un funtor.
 + El viaje que empieza en $\D$
 Por la manera en que se escogió $Gw$, se cumple $w\circ e_z=e_{z'}\circ F(Gw)$. Ese es el cuadrado de naturalidad de $e$, así que $FG\cong 1_{\D}$.
 + El viaje que empieza en $\C$
@@ -105,8 +105,9 @@ Los dos dan lo mismo por la naturalidad de $\gamma$, aplicada a la flecha $\alph
 + La horizontal también es natural
 El cuadrado de $\gamma*\alpha$ para una flecha $f\colon x\to y$ se arma pegando dos, el de $\gamma$ para la flecha $Ff$ y el que sale al aplicarle $K$ al de $\alpha$. Así que $\gamma*\alpha$ es una transformación natural.
 + Los dos lados, en un objeto
-Digamos que $\beta$ va de $G$ a $\Z{H}$ y que $\delta$ va de $K$ a $\Z{L}$. En un objeto $x$, cada lado de la ley es una fila de cuatro flechas.
+Digamos que $\beta$ va de $G$ a $\Z{H}$ y que $\delta$ va de $K$ a $\Z{L}$. De las dos maneras de calcular la horizontal usaremos la segunda, $\gamma_{Gx}\circ J(\alpha_x)$. En el lado izquierdo de la ley, el lugar de $\gamma$ lo ocupa $\delta\circ\gamma$ y el de $\alpha$ lo ocupa $\beta\circ\alpha$. Como $J$ respeta las compuestas, salen cuatro flechas.
 = \bigl((\delta\circ\gamma)*(\beta\circ\alpha)\bigr)_{x}=\delta_{\Z{H}x}\circ\gamma_{\Z{H}x}\circ J(\beta_x)\circ J(\alpha_x)
+En el lado derecho, cada renglón de la figura da dos flechas, y también son cuatro.
 = \bigl((\delta*\beta)\circ(\gamma*\alpha)\bigr)_{x}=\delta_{\Z{H}x}\circ K(\beta_x)\circ\gamma_{Gx}\circ J(\alpha_x)
 + Lo único que cambia
 Las filas empiezan igual y terminan igual. Solo son distintas las dos flechas de en medio, y el cuadrado de naturalidad de $\gamma$ para la flecha $\beta_x$ dice que dan lo mismo.

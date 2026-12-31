@@ -138,7 +138,7 @@ export const faro=escena({
   return [lamina('',c,{w:660,h:360,desc:`Todas las funciones de ${m} elementos a ${n}`})];
  },
  lee({m,n}){m=Math.round(m);n=Math.round(n);const tot=n===0?(m===0?1:0):n**m;return n===1?`Si ${v('B')} tiene un solo elemento, todos van a él. <b>Hay exactamente una función</b>, sin importar cuántos sean en ${v('A')}.`:m===0?`Si ${v('A')} está vacío, <b>hay exactamente una función</b>, sin importar cómo sea ${v('B')}.`:n===0?'Si hay alguien que tiene que elegir y no hay de dónde, no hay ninguna función.':`Cada uno de los ${m} elige entre ${n}, así que hay ${Array(m).fill(n).join(' × ')}${m>1?' = '+tot:''} funciones.`},
- meta:({m,n})=>Math.round(n)===1&&Math.round(m)>1
+ meta:({m,n})=>Math.round(n)===0&&Math.round(m)===0
 });
 
 // ---------- 10.2 Único salvo isomorfismo único ----------

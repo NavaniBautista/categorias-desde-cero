@@ -142,7 +142,7 @@ export const espacios=escena({
   return [lamina('',c,{w:660,h:360,desc:'El producto de dos espacios es '+FORMA[cA?1:0][cB?1:0]})];
  },
  lee({A,B}){const a=A[1]>.5,b=B[1]>.5;return `Un punto de ${v('A × B')} es una pareja: un punto de ${v('A')} y uno de ${v('B')}. ${a&&b?'Por cada punto de un círculo hay otro círculo completo. <b>Es una dona</b>, o toro.':a||b?'Por cada punto del círculo hay un segmento. <b>Es un cilindro.</b>':'Por cada punto de un segmento hay otro segmento. <b>Es un cuadrado</b>, el plano de coordenadas de siempre.'}`},
- meta:({A,B})=>A[1]>.5&&B[1]>.5
+ meta:({A,B})=>A[0]>.5&&B[1]>.5
 });
 
 // ---------- 12.1 Producto fibrado ----------
@@ -238,6 +238,6 @@ export const pegar=escena({
   return [lamina('',c,{w:640,h:350,desc:'Dos piezas que se pegan por la orilla y forman '+RESU[W][K]})];
  },
  lee({w,k}){const W=cual(w),K=cual(k);return `${K===0?'Si no se pega nada, la suma amalgamada es el coproducto':`Cada punto de ${v('c')} dice «este lugar de ${v('a')} y este de ${v('b')} ahora son el mismo»`}. Resulta <b>${RESU[W][K]}</b>.`},
- meta:({w,k,u})=>cual(w)===1&&cual(k)===2&&u>.98
+ meta:({k})=>cual(k)===0
 });
 const suaveU=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
