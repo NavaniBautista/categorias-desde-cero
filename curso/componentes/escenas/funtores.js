@@ -118,7 +118,7 @@ export const esqueleto=escena({
   return [lamina('',c,{w:620,h:330,desc:'Seis objetos en tres islas de isomorfos'})];
  },
  lee({k,u}){const den=GR.map(g=>g.some(i=>k[i]>.5)),n=k.filter(q=>q>.5).length;return !den.every(Boolean)?'Hay una isla sin nadie que la represente. Lo que quedó ya no es equivalente a la categoría original.':u>.6?'Cada isla se volvió un punto. Quedan tres objetos y ya no hay dos distintos que sean isomorfos.':n===3?'Uno por isla. Ya no hay dos objetos isomorfos distintos. A esto se le llama <b>esqueleto</b> y es equivalente a la categoría completa.':`Cada isla tiene quien la represente, así que la parte elegida es equivalente al total. ${n>3?'Todavía hay objetos de más.':''}`},
- meta:({k})=>GR.every(g=>g.filter(i=>k[i]>.5).length===1)
+ meta:({k})=>GR.every(g=>g.filter(i=>k[i]>.5).length===1)&&!(k[1]>.5&&k[3]>.5)
 });
 
 // ---------- 14.1 Naturalidad ----------

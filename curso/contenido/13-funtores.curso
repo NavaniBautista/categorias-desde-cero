@@ -31,7 +31,7 @@ Con mono y epi este argumento no sirve, porque sus definiciones hablan de **toda
 >/
 Los funtores se componen uno tras otro, y lo que sale vuelve a ser un funtor, porque $G(F(g\circ f))=G(Fg\circ Ff)=GFg\circ GFf$. También hay uno que no mueve nada. O sea que las categorías pequeñas (lección 4.4), con los funtores como flechas, **forman una categoría**. Se llama $\Cat$. En ella cada categoría completa es un solo punto, como en $\Pst$ cada copo completo era un punto.
 ?? ¿Cuál es el objeto terminal de $\Cat$? ¿Y el inicial? ¿Cómo será el producto de dos categorías? | El terminal es la categoría con un solo objeto y su pura identidad. Desde cualquier otra hay un solo funtor hacia ella, el que manda todo ahí. La inicial es la categoría vacía. El producto de dos categorías se arma con parejas, de objetos y de flechas, y se compone lugar por lugar.
-? $\C$ es una sola flecha, $x\to y$, y $\D$ es un copo. ¿Qué es un funtor de $\C$ a $\D$? | Un elemento de $\D$ | Dos elementos cualesquiera de $\D$ | Una pareja de elementos con $a\le b$ | 2 | Hay que escoger $Fx$ y $Fy$, y la flecha obliga a que $Fx\le Fy$. Con dos elementos que no se comparan, la flecha se queda sin lugar a donde ir. Se permite que sean el mismo. Así que los funtores que salen de esa categoría son las flechas de $\D$. | La flecha $x\to y$ tiene que caer en alguna flecha de $\D$. ¿Qué dice eso de los extremos?
+? $\C$ es una sola flecha, $x\to y$, y $\D$ es un copo. ¿Qué es un funtor de $\C$ a $\D$? | Un elemento de $\D$ | Dos elementos cualesquiera de $\D$ | Una pareja de elementos con $a\le b$ | 2 | Hay que escoger $Fx$ y $Fy$, y la flecha obliga a que $Fx\le Fy$. Con un solo elemento faltaría decir a dónde va el otro objeto. Con dos que no se comparan, la flecha se queda sin lugar a donde ir. Sí se permite que los dos sean el mismo. Así que los funtores que salen de esa categoría son las flechas de $\D$. | La flecha $x\to y$ tiene que caer en alguna flecha de $\D$. ¿Qué dice eso de los extremos?
 
 ## olvidar-liberar | Olvidar y liberar | Olvidar y liberar | 20
 $ sin color a b
@@ -58,7 +58,7 @@ Formar palabras también es un funtor, ahora de $\Set$ a $\Mnd$. A una función 
 ## contravariante | Traducir al revés | Al revés | 20
 $ sin color U
 A veces, al traducir, todas las flechas quedan al revés. Ya usaste una traducción así dos veces, la **imagen inversa**. Apareció con las funciones continuas (lección 8.3) y otra vez con los pullbacks (lección 12.2).
-A cada conjunto $A$ le asociamos $\Pow A$, el conjunto de todas sus partes. Con una función $f\colon A\to B$ se puede tomar una parte de $B$ y preguntar quiénes de $A$ cayeron ahí. El resultado es una parte de $A$.
+A cada conjunto $A$ le asociamos $\Pow A$, el conjunto de todas sus partes. Se le llama **conjunto potencia**. Con una función $f\colon A\to B$ se puede tomar una parte de $B$ y preguntar quiénes de $A$ cayeron ahí. El resultado es una parte de $A$.
 % alreves | Las partes viajan en contra | Toca los elementos de $B$ para elegir una parte. En $A$ se encienden los que caen en ella. | ¿En qué dirección viajan las partes?
 - Una función | $f$ va de $A$ hacia $B$, como siempre. | Una función manda cada número a una letra. Va de izquierda a derecha, como siempre.
 - Una parte de $B$ | Se elige la $p$. En $A$ se encienden el 1 y el 2, los que llegan a ella. La información viajó de $B$ hacia $A$. | Ahora elige una parte del conjunto de la derecha, la letra pe. En el de la izquierda se encienden los que llegan a ella, el uno y el dos. La información viajó en sentido contrario, de derecha a izquierda.
@@ -112,8 +112,7 @@ Este resultado se va a usar dos veces, al final de la lección 14.2 y en la 15.5
 - Quedarse con tres | Basta un representante por isla. Lo que hacía cada objeto que se fue lo puede hacer el que se quedó. | ¿Hacen falta los seis? No. Basta con un representante de cada isla. Lo que hacían los que se fueron, lo puede hacer el que se quedó.
 - Encoger | Si cada isla se aprieta hasta volverse un punto, sale el mismo dibujo de tres. | Otra manera de verlo es encoger cada isla hasta que se vuelva un punto. Sale el mismo dibujo, con tres objetos y sus flechas.
 - Falta una isla | A la morada no la representa nadie. Esa información ya no se puede recuperar, y no hay equivalencia. | Pero si una isla se queda sin representante, como la morada, esa información se pierde. Lo que queda ya no es equivalente a la categoría completa.
-+ Deja exactamente un representante en cada isla. | Hay 3 × 2 × 1 = 6 maneras de escoger, y todas dan categorías isomorfas entre sí.
-En la definición que sigue aparece $\cong$ entre dos funtores. Su significado exacto es el tema del capítulo 14. Por ahora puedes leerlo así. Un objeto que va con $F$ y regresa con $G$ puede no volver al mismo lugar, pero cae en su misma isla.
++ En el paso 2 se quedaron $\N{b}$, $\N{d}$ y $\N{f}$. Encuentra otra manera de dejar uno solo en cada isla. | Hay 3 × 2 × 1 = 6 maneras de escoger, y todas dan categorías isomorfas entre sí. El único que se queda siempre es $\N{f}$, porque está solo en su isla.
 @ Equivalencia de categorías. | Dos funtores $F\colon\C\to\D$ y $G\colon\D\to\C$ tales que
 = GF\cong 1_{\C}\qquad\text{y}\qquad FG\cong 1_{\D}
 ^ Un funtor de ida, F, y uno de regreso, G | A:𝒞 0 0, B:𝒟 1.4 0 | A>B F c20, B>A G c20

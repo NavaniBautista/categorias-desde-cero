@@ -156,7 +156,7 @@ export const unico=escena({
   c+=op(d,mat(536,130,"[S:v]∘[S:u] = [X:1]_[O:T']",{t:20,halo:true}))+obj(T1,'T',{r:23,t:28,T:'O'})+obj(T2,"T'",{r:23,t:28,T:'O'});
   return [lamina('',c,{w:620,h:330,desc:'Dos objetos terminales y las flechas únicas entre ellos'})];
  },
- lee({p,q}){const a=cual(p),b=cual(q);return a===b?`Las dos ${a?'salen de '+v('T'):'salen de '+v("T'")}, así que no embonan. Elige otra pareja.`:a===1?`Primero ${v('v')} y luego ${v('u')} es una flecha de ${v('T')} a ${v('T')}. Pero ahí solo hay una, y ya conocemos otra, la identidad. <b>Tienen que ser la misma.</b>`:`Primero ${v('u')} y luego ${v('v')} va de ${v("T'")} a ${v("T'")}. Por la misma razón, es la identidad de ${v("T'")}.`},
+ lee({p,q}){const a=cual(p),b=cual(q);return a===b?`Las dos ${a?'salen de '+v('T'):'salen de '+v("T'")}, así que no embonan. Elige otra pareja.`:a===1?`Primero ${v('v')} y luego ${v('u')} es una flecha de ${v('T')} a ${v('T')}. Ahí solo puede haber una, y ya la conocemos. <b>Es la identidad.</b>`:`Primero ${v('u')} y luego ${v('v')} va de ${v("T'")} a ${v("T'")}. Por la misma razón, es la identidad de ${v("T'")}.`},
  meta:({p,q})=>cual(p)===1&&cual(q)===0
 });
 
