@@ -50,7 +50,7 @@ export const isomundo=escena({
   return [lamina('',c,{w:660,h:350,desc:`Los divisores de ${n} y los de ${m}`})];
  },
  lee({i,j}){const n=LISTA[Math.round(i)],m=LISTA[Math.round(j)],a=divisores(n).length,b=divisores(m).length,ig=perfil(n)===perfil(m);return n===m?'Es el mismo número.':ig?`Hay una traducción de ida y vuelta que respeta quién divide a quién. <b>Son isomorfos en $Pst$ y también en $Set$.</b>`.replace('$Pst$','<strong>Pst</strong>').replace('$Set$','<strong>Set</strong>'):a===b?`Como conjuntos son isomorfos, porque los dos tienen ${a} elementos. <b>Como copos no</b>, porque uno ${primos(n).length<primos(m).length?'es una torre y el otro no':'tiene ramas donde el otro no'}.`:'Ni siquiera tienen el mismo número de divisores. No son isomorfos en ninguno de los dos mundos.'},
- meta:({i,j})=>{const n=LISTA[Math.round(i)],m=LISTA[Math.round(j)];return divisores(n).length===divisores(m).length&&perfil(n)!==perfil(m)}
+ meta:({i,j})=>{const n=LISTA[Math.round(i)],m=LISTA[Math.round(j)];return divisores(n).length===divisores(m).length&&perfil(n)!==perfil(m)&&!(n+m===14&&n*m===48)}
 });
 
 // ---------- 9.3 Monos ----------
@@ -116,7 +116,7 @@ export const seccion=escena({
   return [lamina('',c,{w:620,h:340,desc:'Seis elementos apilados en tres columnas sobre una base de tres'})];
  },
  lee({a,b,c,u}){if(u<.5)return 'Cada letra baja al número de su columna. Falta decidir a dónde sube cada número.';const S=[a,b,c].map(cual),mal=[0,1,2].filter(j=>COLU[S[j]]!==j);return mal.length?`Desde ${lista(mal.map(j=>String(j+1)))} se sube a otra columna, y al bajar no se regresa al mismo lugar. Todavía no es una sección.`:`Subir con ${v('s')} y bajar con ${v('f')} te deja donde estabas. <b>${v('f ∘ s')} = 1</b>. Hay 2 × 3 × 1 = 6 secciones como esta.`},
- meta:({a,b,c})=>[a,b,c].map(cual).every((i,j)=>COLU[i]===j)
+ meta:({a,b,c})=>{const S=[a,b,c].map(cual);return S.every((i,j)=>COLU[i]===j)&&!['1,3,5','0,4,5'].includes(S.join())}
 });
 
 // ---------- 10.1 Contar funciones ----------

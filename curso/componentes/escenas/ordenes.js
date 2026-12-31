@@ -66,7 +66,7 @@ export const tamales=escena({
   return [lamina('',c,{w:620,h:330,desc:'Las tareas para hacer tamales, con una flecha de la que va antes a la que va después'})];
  },
  lee({a,b}){const A=cual(a),B=cual(b);return A===B?'Una tarea comparada consigo misma da la identidad.':llega(A,B)||llega(B,A)?'Hay un camino de flechas de una a la otra, así que <b>una tiene que esperar</b>.':'No hay camino en ningún sentido. <b>Dos personas pueden hacerlas al mismo tiempo.</b>'},
- meta:({a,b})=>{const A=cual(a),B=cual(b);return A!==B&&!llega(A,B)&&!llega(B,A)}
+ meta:({a,b})=>{const A=cual(a),B=cual(b);return (A===3||B===3)&&!llega(A,B)&&!llega(B,A)}
 });
 
 // ---------- 6.1 Un monoide de palabras ----------

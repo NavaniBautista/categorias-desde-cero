@@ -18,7 +18,7 @@ Con ordenar hay un problema desde el principio. En un conjunto de sabores no hay
 - Propiedad | por cada flecha $f\colon x\to y$ de $\C$ conmuta el **cuadrado de naturalidad**. // = Gf\circ\alpha_x=\alpha_y\circ Ff
 ^ El cuadrado de naturalidad. Hacia la derecha van las componentes de alfa y hacia abajo, las imágenes de f | A:Fx 0 0, B:Gx 1.3 0, D:Fy 0 1, E:Gy 1.3 1 | A>B α_x, D>E α_y o, A>D Ff o, B>E Gf
 @/
-En la figura, $F$ y $G$ son el mismo funtor, el de las listas. El objeto $x$ es ahí el conjunto $A$, de donde salen los números, y el objeto $y$ es el conjunto $\O{B}$, a donde los manda $f$. Por eso las componentes dicen $\alpha_A$ y $\alpha_{\O{B}}$. Cada una es el método, aplicado a las listas de su conjunto. El cuadrado de naturalidad es el que recorriste por arriba y por abajo.
+En la figura, $F$ y $G$ son el mismo funtor, el de las listas. El objeto $x$ es ahí el conjunto $A$, de donde salen los números, y el objeto $y$ es el conjunto $\O{B}$, a donde los manda $f$. El cuadrado de naturalidad es el que recorriste por arriba y por abajo.
 ! Azul con rojo da morado | Una transformación natural es una flecha, y las flechas son azules. Va de un funtor a otro, y los funtores son rojos. Por eso $\alpha$ y $\nat$ van en morado. En la lección 8.3 la flecha doble se leía «entonces». Entre dos funtores quiere decir que hay una transformación natural.
 Lo que pide la ecuación es que, para cada flecha $f$, dé lo mismo transformar y luego aplicar $Gf$ que aplicar $Ff$ y luego transformar. En la figura eso era voltear y luego duplicar, o duplicar y luego voltear. Tiene que pasar **con todas las flechas**, así que basta una que falle para descartar un método.
 | Método | ¿Es natural? | Motivo |
@@ -50,7 +50,7 @@ Con esto, muchas cosas conocidas resultan ser funtores.
 | un punto | un objeto de $\D$ |
 | una flecha | una flecha de $\D$, y una transformación entre dos de ellas es un cuadrado que conmuta |
 | un cuadrado que conmuta | un cuadrado que conmuta en $\D$ |
-| dos flechas que salen del mismo punto y llegan al mismo punto, con $\D=\Set$ | una gráfica de puntos y flechas. Un conjunto tiene las flechas, el otro tiene los puntos, y las dos funciones dicen dónde empieza y dónde termina cada flecha |
+| dos puntos y dos flechas que van del primero al segundo, con $\D=\Set$ | una gráfica de puntos y flechas. Un conjunto tiene las flechas, el otro tiene los puntos, y las dos funciones dicen dónde empieza y dónde termina cada flecha |
 | un grupo, con $\D=\Set$ | un conjunto en el que el grupo mueve los elementos, como las simetrías del triángulo mueven sus tres esquinas |
 @ Isomorfismo natural. | Es un isomorfismo en $[\C,\D]$, y se escribe $F\cong G$. Equivale a una transformación natural en la que **todas las componentes son isomorfismos**.
 @/
@@ -131,14 +131,14 @@ Terminal, producto y pullback se definieron con frases muy parecidas. En las tre
 - Límite | un cono con vértice $v$ tal que, para cualquier otro cono, con vértice $x$ y flechas $\beta_i\colon x\to Di$, existe **una única** $k\colon x\to v$ con $\alpha_i\circ k=\beta_i$ para cada $i$.
 ^ Desde v se mira el dibujo completo con una flecha hacia cada Di. Cualquier otro cono x llega a v con una única flecha | x 1.1 -.85, v 1.1 0, i:Di 0 1, j:Dj 2.2 1 | x>v . - S, v>i α_i o, v>j α_j, i>j . , x>i . V c-34, x>j . V c34
 @/
-Un cono también es una transformación natural $\alpha\colon\Delta_v\nat D$. Aquí $\Delta_v\colon\I\to\C$ es el funtor constante, el que manda todos los objetos a $v$ y todas las flechas a $1_v$. Por eso, en el cuadrado de naturalidad de $f$, uno de los lados no se mueve, y queda el triángulo con esquinas en $v$, $Di$ y $Dj$.
 Si se voltean todas las flechas, los conos salen del dibujo en lugar de llegar a él, y el que cumple la condición volteada se llama **colímite**[@5,7]. Así, cambiando solo la forma, aparecen las seis construcciones de la tercera parte.
 | La forma $\I$ | Límite | Con las flechas al revés, colímite |
 | nada | objeto terminal | objeto inicial |
 | dos puntos sueltos | producto | coproducto |
 | dos flechas que llegan al mismo punto | pullback | pushout |
 En el último renglón hay dos detalles. Para el pushout también se voltea la forma, así que es el colímite de dos flechas que **salen** del mismo punto, como en la lección 12.3. El otro detalle es del pullback. Un cono sobre dos flechas que llegan al mismo punto tiene tres flechas, y el pullback de la lección 12.1 tenía dos, $p$ y $q$. La tercera, la que va a $c$, no hace falta decirla, porque los triángulos la obligan a ser $s\circ p$, que es lo mismo que $t\circ q$.
-Con una sola definición basta una sola demostración. Un límite es un objeto terminal en la categoría de los conos, así que es único salvo isomorfismo único, y eso vale para todas las formas a la vez.
+: Un cono también es una transformación natural | El **funtor constante** $\Delta_v\colon\I\to\C$ manda todos los objetos a $v$ y todas las flechas a $1_v$. Un cono con vértice $v$ es una transformación natural $\alpha\colon\Delta_v\nat D$. En el cuadrado de naturalidad de una flecha $f\colon i\to j$, el lado que va de $v$ a $v$ es $1_v$, y lo que queda es el triángulo con esquinas en $v$, $Di$ y $Dj$.
+Con una sola definición basta una sola demostración. Los conos sobre un mismo dibujo también forman una categoría. Una flecha del cono con vértice $x$ al cono con vértice $v$ es una $k\colon x\to v$ como la de la definición, con $\alpha_i\circ k=\beta_i$ para cada $i$. El límite es el objeto terminal de esa categoría, así que es único salvo isomorfismo único (lección 10.2), y eso vale para todas las formas a la vez.
 : Los límites de cálculo | En los números reales con $\le$, la lista 0.3, 0.33, 0.333, … es un dibujo, con una flecha de cada número al siguiente. Su **colímite** es el menor de los números que quedan por encima de todos, 1/3, que en la clase de cálculo se llama límite. Eso pasa con las listas que crecen. Con una que sube y baja, como 1, −1/2, 1/3, −1/4, …, el límite de cálculo es 0 y el menor de los que quedan por encima es 1.
 ?? ¿Qué es un límite en un copo? | El **ínfimo** de los objetos del dibujo. Entre todos los que quedan por debajo de ellos, el más grande. Las flechas del dibujo no agregan condiciones, porque en un copo todo conmuta.
 ? En los divisores de 60, la forma son **tres** puntos sueltos y el dibujo los pone en 12, 20 y 30. ¿Cuál es el límite? | 2 | 4 | 60 | 0 | Solo el 1 y el 2 dividen a los tres, y del 1 hay flecha al 2. El 4 era el límite de 12 y 20, pero no divide a 30. El 60 es el colímite. | ¿Qué números tienen flecha hacia los tres?

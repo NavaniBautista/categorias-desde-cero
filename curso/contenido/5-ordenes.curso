@@ -37,7 +37,7 @@ Los números se pueden formar de menor a mayor. Si se pone una flecha $a\to b$ c
 Las dos primeras reglas ya venían con la categoría. La tercera dice que entre dos objetos distintos no se puede ir y regresar. La cuarta dice que **siempre se puede comparar**, y es la que hace que todo quepa en una fila.
 !! Con «menor que» no sale | Si se usa $<$ en lugar de $\le$, no hay identidades, porque ningún número es menor que sí mismo. La relación es transitiva, pero no forma una categoría.
 ?? ¿Las letras del abecedario forman un conjunto totalmente ordenado? ¿Y las palabras del diccionario? | Las dos cosas sí. Entre dos palabras distintas siempre se puede decir cuál va primero. Por eso el diccionario cabe en una sola lista, aunque las palabras no sean números.
-? Una fila tiene 10 objetos. ¿Cuántas flechas salen del **último**? | Ninguna | Una | Diez | 1 | Solo la identidad. No hay nadie después de él, pero él sí se relaciona consigo mismo. | ¿El último es menor o igual que alguien?
+? Una fila tiene 10 objetos. ¿Cuántas flechas salen del **último**? | Ninguna | Una | Diez | 1 | Solo la identidad. No hay nadie después de él, pero él sí se relaciona consigo mismo. Diez son las flechas que le llegan, una desde cada objeto de la fila. | ¿El último es menor o igual que alguien?
 
 ## parcial | Cuando no todo se compara | Parciales | 10
 Para hacer tamales hay que remojar las hojas antes de untarlas. También hay que batir la masa antes de untar. ¿Y qué va primero, las hojas o la masa? Da igual. **No se comparan**, y saberlo es útil, porque dos personas pueden hacer las dos cosas al mismo tiempo.
@@ -46,7 +46,7 @@ Para hacer tamales hay que remojar las hojas antes de untarlas. También hay que
 - Un camino completo | De remojar las hojas a cocer hay cuatro flechas seguidas. La compuesta dice que lo primero va antes que lo último. | Desde remojar las hojas hasta cocer hay un camino de cuatro flechas. Al componerlas queda una sola, que dice que lo primero va antes que lo último.
 - Sin camino | Entre batir la masa y hacer el guiso no hay camino en ningún sentido. No se comparan, y se pueden hacer a la vez. | Entre batir la masa y hacer el guiso no hay camino, ni de ida ni de regreso. No se comparan. Por eso dos personas pueden hacerlos al mismo tiempo.
 - En el otro sentido | Entre doblar y untar sí hay camino, pero va de untar a doblar. Hay que revisar los dos sentidos. | ¿Y doblar y untar? Sí hay camino, pero va de untar hacia doblar. Para decir que dos tareas no se comparan, hay que revisar los dos sentidos.
-+ Encuentra dos tareas que dos personas puedan hacer al mismo tiempo. | Las hojas, la masa y el guiso no se comparan entre sí. El guiso tampoco se compara con untar.
++ Una persona está untando. Encuentra qué puede hacer otra al mismo tiempo. | El guiso. Para untar hacen falta las hojas y la masa, pero el guiso se usa hasta rellenar. Puede seguir en la lumbre mientras alguien unta.
 @ Conjunto parcialmente ordenado. | También se le dice **copo**, por **co**njunto **p**arcialmente **o**rdenado. Es un conjunto con una relación $\le$ reflexiva, transitiva y antisimétrica. No se pide que cualesquiera dos elementos se puedan comparar.
 @/
 Los divisores de un número, los tipos de cuadriláteros y los tamales son copos. Con los tamales hay que leer la relación como «es la misma tarea o va antes», así como $\le$ quiere decir «es igual o es menor». Con «va antes» a secas no habría identidades, y pasaría lo mismo que con «menor que». Vistos como categorías, los tres comparten dos rasgos.

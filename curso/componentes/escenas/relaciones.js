@@ -71,7 +71,7 @@ export const simetrias=escena({
   return [lamina('',c,{w:640,h:320,desc:'Un triángulo con las esquinas numeradas se mueve dos veces'})];
  },
  lee({f,g}){const i=cual(f),j=cual(g),k=cualPerm(comp(PERM[j],PERM[i])),r=cualPerm(comp(PERM[i],PERM[j]));return `${SIM[i][0].toUpperCase()+SIM[i].slice(1)} y luego ${SIM[j]} es lo mismo que <b>${SIM[k]}</b>. ${k===r?'En el otro orden sale igual.':`En el otro orden sale ${SIM[r]}.`}`},
- meta:({f,g})=>{const i=cual(f),j=cual(g);return i>2&&j>2&&i!==j&&cualPerm(comp(PERM[j],PERM[i]))<3}
+ meta:({f,g})=>{const i=cual(f),j=cual(g);return i!==j&&cualPerm(comp(PERM[j],PERM[i]))===0}
 });
 
 // ---------- 2.3 Divisores ----------

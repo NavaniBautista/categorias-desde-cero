@@ -26,7 +26,7 @@ export const paletas=escena({
   return [lamina('',c,{w:640,h:340,desc:'Cuatro niños y tres sabores de paleta'})];
  },
  lee({m}){const cu=[0,1,2,3].map(i=>elec(m,i)),nada=cu.flatMap((q,i)=>q.length?[]:[NINOS[i]]),dos=cu.flatMap((q,i)=>q.length>1?[NINOS[i]]:[]),sin=SABOR.filter((_,j)=>!cu.some(q=>q.includes(j)));return nada.length||dos.length?`Todavía no es función.${nada.length?` ${lista(nada)} no ${nada.length>1?'eligen':'elige'}.`:''}${dos.length?` ${lista(dos)} ${dos.length>1?'eligen':'elige'} más de una.`:''}`:`<b>Es una función</b> de ${v('A')} hacia ${v('B')}.${sin.length?` Nadie pidió la de ${lista(sin)}, y eso está permitido.`:' Además salieron todos los sabores.'}`},
- meta:({m})=>{const cu=[0,1,2,3].map(i=>elec(m,i));return cu.every(q=>q.length===1)&&!cu.some(q=>q[0]===2)&&new Set(cu.map(q=>q[0])).size===2}
+ meta:({m})=>{const cu=[0,1,2,3].map(i=>elec(m,i));return cu.every(q=>q.length===1)&&new Set(cu.map(q=>q[0])).size===1}
 });
 
 // ---------- 7.2 Inyectiva, suprayectiva, biyectiva ----------
@@ -49,7 +49,7 @@ export const tipos=escena({
   return [lamina('',c,{w:620,h:330,desc:'Una función de tres elementos hacia '+N})];
  },
  lee({n,a,b,c}){const N=Math.round(n),I=[a,b,c].map(w=>Math.min(cual(w),N-1)),g=veces(N,j=>I.filter(q=>q===j).length),iny=g.every(q=>q<2),sup=g.every(Boolean);return `De 3 elementos a ${N} hay ${N**3} funciones. ${N===3?'De esas, 6 son biyectivas.':N<3?'Ninguna es inyectiva, porque no caben tres sin repetir.':'Ninguna es suprayectiva, porque tres no alcanzan para cubrir cuatro.'} ${iny&&sup?'<b>Esta es una de ellas.</b>':''}`},
- meta:({n,a,b,c})=>{const N=Math.round(n),I=[a,b,c].map(w=>Math.min(cual(w),N-1)),g=veces(N,j=>I.filter(q=>q===j).length);return g.every(Boolean)&&!g.every(q=>q<2)}
+ meta:({n,a,b,c})=>{const N=Math.round(n),I=[a,b,c].map(w=>Math.min(cual(w),N-1)),g=veces(N,j=>I.filter(q=>q===j).length);return N===3&&!g.every(Boolean)}
 });
 
 // ---------- 7.3 La función que cierra el triángulo ----------
@@ -119,7 +119,7 @@ export const monotona=escena({
   return [lamina('',c,{w:620,h:340,desc:'Un orden con dos caminos hacia arriba y otro en fila'})];
  },
  lee({a,b,c}){const I=[a,b,c].map(cual),ok=I[0]<=I[2]&&I[1]<=I[2],biy=new Set(I).size===3;return !ok?`Una flecha de ${v('A')} tendría que bajar en ${v('B')}, y ahí no hay flechas hacia abajo. <b>No respeta el orden.</b>`:biy?`Respeta el orden y es biyectiva. Pero de regreso 1 ≤ 2, y ${v(I[0]===0?'a':'b')} y ${v(I[0]===0?'b':'a')} no se comparan. <b>El regreso no respeta el orden.</b>`:`Cada flecha de ${v('A')} va a dar a una flecha de ${v('B')}, o a una identidad si los dos extremos coinciden. <b>Respeta el orden.</b>`},
- meta:({a,b,c})=>{const I=[a,b,c].map(cual);return I[0]<=I[2]&&I[1]<=I[2]&&new Set(I).size===3}
+ meta:({a,b,c})=>{const I=[a,b,c].map(cual);return I.join()==='1,0,2'}
 });
 
 // ---------- 8.3 Continuidad ----------
@@ -148,7 +148,7 @@ export const continua=escena({
   return [lamina('',c,{w:640,h:350,desc:'La gráfica de una función y una ventana en el eje vertical'})];
  },
  lee({s,c,r,w}){const lo=c-r,hi=c+r,toca=.37+s>lo+1e-9&&.37+s<hi-1e-9,antes=.37>lo+1e-9&&.37<hi-1e-9;return w<.5?'Todavía no hay ninguna ventana. La gráfica no tiene brincos.':s<.001?'Sin brinco, cualquier ventana abierta se regresa como un tramo abierto. <b>La función es continua.</b>':toca&&!antes?'La ventana ve el punto donde aterriza el brinco, pero no a sus vecinos de la izquierda. El tramo de abajo incluye ese punto, que es su orilla, así que <b>no es abierto</b>.':'Hay un brinco, pero con esta ventana no se nota. Basta con que se note en alguna para que la función no sea continua.'},
- meta:({s,c,r})=>{const lo=c-r,hi=c+r;return s>.001&&.37+s>lo+1e-9&&.37+s<hi-1e-9&&!(.37>lo+1e-9&&.37<hi-1e-9)}
+ meta:({s,c,r})=>{const lo=c-r,hi=c+r;return s>.001&&s<.06&&.37+s>lo+1e-9&&.37+s<hi-1e-9&&!(.37>lo+1e-9&&.37<hi-1e-9)}
 });
 
 // ---------- 8.4 Matrices como redes de caminos ----------

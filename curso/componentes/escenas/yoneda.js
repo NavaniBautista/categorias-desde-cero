@@ -32,7 +32,7 @@ export const miradas=escena({
   return [lamina('',c,{w:660,h:350,desc:'Cuatro objetos y las flechas que llegan a '+OY[X]})];
  },
  lee({x,s}){const X=cual(x),n=HOM.map(r=>r[X].length);return s<.5?'Falta escoger un objeto para ver qué flechas le llegan.':`El perfil de ${v(OY[X])} es <b>${n.join(', ')}</b>. ${['Solo le llega su identidad.','Le llega una flecha de fuera, además de su identidad.','Las dos que vienen de '+v('a')+' pasan por '+v('b')+'.','Le llegan flechas de todos. Son las que llegaban a '+v('c')+', con '+v('k')+' al final, y además su identidad.'][X]}`},
- meta:({x})=>HOM.map(r=>r[cual(x)].length).join()==='2,2,1,0'
+ meta:({x})=>HOM.map(r=>r[cual(x)].length).join()==='1,0,0,0'
 });
 
 // ---------- 15.2 El encaje ----------
@@ -218,7 +218,7 @@ export const reloj=escena({
   return [lamina('',c,{w:640,h:350,desc:'Dos celdas que giran una alrededor de la otra'})];
  },
  lee({g}){const k=((Math.round(g/90)%4)+4)%4,c=Math.abs(g-Math.round(g/90)*90)<8;return !c?'Mientras gira, lo que rodea a las dos celdas son identidades, así que nada cambia.':g>355?'Una vuelta completa. Todo regresó a su lugar, pero el viaje de ida y el de vuelta fueron por lados distintos.':[`${v('α')} está arriba. Es la composición vertical ${v('β ∘ α')}.`,`Quedaron una junto a la otra. Es la composición horizontal ${v('α ∗ β')}. <b>Las dos composiciones coinciden.</b>`,`Ahora ${v('β')} está arriba. Es ${v('α ∘ β')}, y en todo el camino el resultado fue el mismo. <b>El orden no importa.</b>`,`Otra vez lado a lado, con los lugares cambiados. Es ${v('β ∗ α')}.`][k]},
- meta:({g})=>Math.abs(g-180)<3
+ meta:({g})=>Math.abs(g-270)<3
 });
 
 // ---------- 16.4 El pentágono y lo que sigue ----------
@@ -260,5 +260,5 @@ export const asociaedro=escena({
   return [lamina('',c,{w:660,h:370,desc:cual(n)?'Un poliedro con seis pentágonos y tres cuadrados':'Un pentágono con las cinco maneras de poner paréntesis a cuatro letras'})];
  },
  lee({n,w,s,u}){return cual(n)?'Cada pentágono es el de cuatro letras visto en otro lugar. Cada cuadrado sale de tres letras que van juntas, y conmuta por la naturalidad. <b>No hace falta pedir nada nuevo.</b>':s<.5?'Son las cinco maneras de agrupar cuatro letras. En amarillo están las dos puntas del viaje.':cual(w)?'Por el camino largo son tres pasos. <b>El pentágono pide que den la misma flecha que el corto.</b>':u<.02?'Cada flecha mueve un solo par de paréntesis. De una punta a la otra hay dos caminos.':'Por el camino corto bastan dos pasos. <b>El pentágono pide que den la misma flecha que el largo.</b>'},
- meta:({n,w})=>cual(n)===0&&cual(w)===1
+ meta:({n,g})=>{const a=g*Math.PI/180,z=V3.map(([x,y,h])=>h*Math.sin(.5)+(x*Math.sin(a)+y*Math.cos(a))*Math.cos(.5));return cual(n)===1&&ARB[z.indexOf(Math.min(...z))].s==='(ab)((cd)e)'}
 });

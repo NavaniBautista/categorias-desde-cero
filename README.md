@@ -27,7 +27,7 @@ Son 64 lecciones en 16 capítulos. Cada lección trae
 
 * una figura que se explica por pasos, con voz, y que se puede tocar,
 * un reto que se comprueba solo,
-* la definición completa, y la demostración cuando hace falta,
+* casi siempre la definición completa, y la demostración cuando hace falta,
 * una pregunta para pensar y un ejercicio con pista y solución,
 * las palabras nuevas en inglés y en español.
 
