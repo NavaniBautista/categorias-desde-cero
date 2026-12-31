@@ -1,5 +1,5 @@
 === Tercera parte. Propiedades que se dicen con flechas | Hasta aquí las flechas unían cosas. Ahora van a servir para describirlas, sin mirar qué tiene cada objeto por dentro.
-# especiales | 9 | Iso, mono y epi | Iso, mono, epi | P | Qué flechas tienen regreso, cuáles no juntan nada y cuáles no dejan nada sin cubrir. Todo dicho sin mencionar elementos.
+# especiales | 9 | Iso, mono y epi | Iso, mono, epi | P | Qué flechas se pueden deshacer, cuáles no juntan nada y cuáles no dejan nada sin cubrir. Todo dicho sin mencionar elementos.
 $ objetos a b c m A B | primera f | segunda g s k | tercera h t
 ~ En el capítulo 7 definimos función biyectiva, inyectiva y suprayectiva mirando los elementos. Pero en una categoría los objetos pueden no tener elementos, así que hay que decir lo mismo **desde afuera**, hablando solo de flechas.
 
@@ -25,8 +25,8 @@ Digamos que $g$ y $h$ son inversas de $f$. Hay que ver que son la misma.
 Se usaron la unidad y la asociatividad, las dos propiedades de la definición de categoría. Por eso el resultado vale en todas partes.
 >/
 Si $a\cong b$, todo lo que se pueda decir de $a$ **con flechas de esa categoría** se puede decir también de $b$. Por eso, para muchas preguntas da lo mismo cuál conjunto de tres elementos se use, aunque haya muchísimos.
-?? Si $f$ y $k$ son isomorfismos y embonan, ¿$k\circ f$ también lo es? | Sí, y su inversa es $f^{-1}\circ k^{-1}$, en orden contrario. Es como con los calcetines y los zapatos. Lo último que te pones es lo primero que te quitas.
-? En los divisores de 12, ¿hay algún isomorfismo entre objetos distintos? | Sí, entre 2 y 3, porque los dos son primos | No, ninguno | Sí, entre 1 y 12 | 1 | Para que hubiera ida y vuelta entre $a$ y $b$, cada uno tendría que dividir al otro. Eso solo pasa cuando son el mismo número. | ¿Puede haber una flecha de ida y otra de regreso?
+?? Si $f$ y $k$ son isomorfismos y embonan, ¿$k\circ f$ también lo es? | Sí, y su inversa es $f^{-1}\circ k^{-1}$. Va en orden contrario porque primero se deshace lo último que se hizo. La cuenta es $(f^{-1}\circ k^{-1})\circ(k\circ f)=f^{-1}\circ(k^{-1}\circ k)\circ f=f^{-1}\circ f=1$, y del otro lado sale igual.
+? En los divisores de 12, ¿hay algún isomorfismo entre objetos distintos? | Sí, entre 2 y 3, porque los dos son primos | No, ninguno | Sí, entre 1 y 12 | 1 | Para que hubiera ida y vuelta entre $a$ y $b$, cada uno tendría que dividir al otro. Eso solo pasa cuando son el mismo número. Entre 2 y 3 ni siquiera hay flecha, y de 1 a 12 hay ida pero no regreso. | ¿Puede haber una flecha de ida y otra de regreso?
 
 ## iso-mundo | Isomorfos, ¿en dónde? | Depende | 14
 El 6 y el 8 tienen cuatro divisores cada uno. ¿Son «lo mismo» sus divisores? Si solo se cuentan, sí. Si además importa quién divide a quién, no. La respuesta depende de **la categoría en la que se pregunta**.
@@ -35,17 +35,17 @@ El 6 y el 8 tienen cuatro divisores cada uno. ¿Son «lo mismo» sus divisores? 
 - La traducción | Cada divisor de 6 tiene su pareja del otro lado, con el mismo color. Las flechas también se corresponden. Es un isomorfismo de copos. | Esta es la traducción. Cada divisor de seis tiene su pareja del otro lado, con el mismo color. El tres, por ejemplo, va con el cinco. Las flechas también se corresponden. Es un isomorfismo de copos.
 - Seis y ocho | También son cuatro y cuatro. Pero un dibujo tiene dos ramas y el otro es una torre. Como conjuntos son isomorfos y como copos no. | Seis y ocho también tienen cuatro divisores cada uno. Pero un dibujo se abre en dos ramas, y el otro es una torre. Como conjuntos son isomorfos. Como copos, no.
 - Treinta y cuarenta y dos | Dos cubos con la misma forma. El 5 hace en uno el papel que el 7 hace en el otro. | Los divisores de treinta y los de cuarenta y dos forman dos cubos iguales. El papel que hace el cinco en uno, lo hace el siete en el otro.
-+ Encuentra dos números con la misma cantidad de divisores y dibujos de forma distinta. | El 6 y el 8, por ejemplo. En $\Set$ son isomorfos, porque los dos tienen cuatro divisores. En $\Pst$ no, porque uno se abre en dos ramas y el otro es una torre.
++ Encuentra otra pareja como la del 6 y el 8, con la misma cantidad de divisores y dibujos de forma distinta. | Uno de los dos es una torre, como el 8, el 27 o el 32, y el otro tiene ramas. En $\Set$ son isomorfos, porque tienen la misma cantidad de divisores. En $\Pst$ no, porque la forma es distinta.
 Así son los isomorfismos en las categorías de los capítulos 7 y 8.
 | Categoría | Un isomorfismo es |
 | $\Set$ | una función biyectiva |
 | $\Mnd$ y $\Grp$ | un homomorfismo biyectivo |
 | $\Pst$ | una biyección que respeta el orden **de ida y de regreso** |
 | $\Top$ | una función continua con inversa continua, o **homeomorfismo** |
-En los dos primeros renglones basta con que sea biyectiva, porque entonces el regreso también respeta la operación. En los otros dos no basta. Ya viste el ejemplo de $\Pst$ en la lección 8.2. En $\Top$, toma un segmento al que le falta uno de sus extremos y enróllalo hasta cerrar un círculo. Esa función es continua y biyectiva, pero para regresar hay que cortar el círculo, y puntos que estaban juntos quedan en orillas opuestas.
+En los dos primeros renglones basta con que sea biyectiva, porque entonces el regreso también respeta la operación. Si la ida manda $\N{p}$ a $\N{x}$ y $\N{q}$ a $\N{y}$, también manda $\N{p\circ q}$ a $\N{x\circ y}$. Entonces el regreso manda $\N{x\circ y}$ a $\N{p\circ q}$, que es lo que se pedía. En los otros dos renglones no basta. Ya viste el ejemplo de $\Pst$ en la lección 8.2. En $\Top$, toma un segmento al que le falta uno de sus extremos y enróllalo hasta cerrar un círculo. Esa función es continua y biyectiva, pero para regresar hay que cortar el círculo, y puntos que estaban juntos quedan en orillas opuestas.
 ! Escoger categoría es escoger qué cuenta | Decir en qué categoría estás es decir qué diferencias te importan. Si importan las medidas y los ángulos, la letra C y la letra L son distintas. En $\Top$ no importan, y ahí son iguales, como viste en la lección 8.3. Las dos respuestas están bien, cada una en su categoría.
 ?? Los enteros con la suma y los enteros pares con la suma, ¿son isomorfos como grupos? | Sí. Duplicar es un homomorfismo biyectivo. Los pares están contenidos en los enteros y aun así son isomorfos a ellos. Con conjuntos infinitos eso no es contradicción.
-? ¿Cuál pareja es isomorfa en $\Set$ pero **no** en $\Pst$? | Los divisores de 10 y los de 15 | Los divisores de 12 y los de 32 | Los divisores de 16 y los de 81 | 1 | 12 = 2²·3 forma una cuadrícula de 3 por 2 y 32 = 2⁵ forma una torre de 6 pisos. Los dos tienen seis divisores. En las otras parejas coinciden las formas. | Escribe cada número como producto de primos y dibuja su forma.
+? ¿Cuál pareja es isomorfa en $\Set$ pero **no** en $\Pst$? | Los divisores de 10 y los de 15 | Los divisores de 12 y los de 30 | Los divisores de 24 y los de 30 | 2 | 24 = 2³·3 y 30 = 2·3·5 tienen ocho divisores cada uno, así que en $\Set$ son isomorfos. Pero el dibujo del 24 es una cuadrícula de 4 por 2 y el del 30 es un cubo. Los de 10 y 15 tienen la misma forma y son isomorfos en las dos categorías. El 12 tiene seis divisores y el 30, ocho, así que no son isomorfos en ninguna. | Primero cuenta los divisores. Luego escribe cada número como producto de primos y piensa qué forma tiene su dibujo.
 
 ## mono | Flechas que no juntan nada | Mono | 15
 Una función es inyectiva si no manda a dos elementos al mismo lugar. Para decirlo con flechas se usa un truco. En lugar de elementos, se usan **dos flechas que llegan** a $a$, y se pregunta si $f$ las confunde.
@@ -65,9 +65,9 @@ Otra manera de decirlo es que $f$ **se puede cancelar por la izquierda**, como c
 + Si es inyectiva, es mono
 Supón que $f\circ s=f\circ t$. Para cada $z$ se tiene $f(s(z))=f(t(z))$. Como $f$ es inyectiva, $s(z)=t(z)$. Eso pasa con todos, así que $s=t$.
 + Si es mono, es inyectiva
-Supón que $f(\N{a})=f(\N{a'})$. Toma un conjunto de un solo elemento y dos funciones, una que señale a $\N{a}$ y otra a $\N{a'}$. Después de $f$ son iguales. Como $f$ es mono, ya lo eran, y entonces $\N{a}=\N{a'}$.
+Supón que $f(\N{x})=f(\N{x'})$. Toma un conjunto de un solo elemento y dos funciones de ahí hacia $a$. Una, $s$, señala a $\N{x}$. La otra, $t$, señala a $\N{x'}$. Después de $f$ son iguales, o sea que $f\circ s=f\circ t$. Como $f$ es mono, $s=t$, y eso quiere decir que $\N{x}=\N{x'}$.
 >/
-En la segunda parte, un elemento de $A$ se cambió por **una flecha desde un conjunto de un solo elemento**. Con esa idea se puede hablar de elementos sin abrir la bolsa.
+En la segunda parte, un elemento de $a$ se cambió por **una flecha hacia $a$ desde un conjunto de un solo elemento**. Con esa idea se puede hablar de elementos sin abrir la bolsa.
 ?? En un copo visto como categoría, ¿cuáles flechas son mono? | Todas. Si $s$ y $t$ tienen los mismos extremos, ya son la misma, porque solo cabe una. No hay nada que confundir. Así que mono no siempre se parece a «inyectiva».
 ? Si $g\circ f$ es mono, ¿qué se puede asegurar? | Que $f$ es mono | Que $g$ es mono | Que las dos lo son | 0 | Si $f\circ s=f\circ t$, al aplicar $g$ siguen siendo iguales, y como $g\circ f$ es mono, $s=t$. De $g$ no se sabe nada, porque puede confundir cosas a las que $f$ nunca llega. | ¿Quién actúa primero, $f$ o $g$? Si $f$ juntara a dos, ¿$g$ podría separarlos?
 
@@ -75,7 +75,7 @@ En la segunda parte, un elemento de $A$ se cambió por **una flecha desde un con
 Ahora la otra idea. Una función es suprayectiva si cubre todo $b$. Con flechas se dice usando **dos que salen** de $b$, y preguntando si $f$ alcanza a notar la diferencia entre ellas.
 Imagina una calle con cuatro casas y dos maneras de pintarla. Desde tu ventana no siempre se ve toda la calle.
 % epi | La calle desde la ventana | Cada casa está pintada a la mitad por $s$ y a la mitad por $t$, para compararlas. Pulsa los puntos para cambiar los colores. | ¿Puedes notar desde la ventana que son dos maneras distintas de pintar?
-- Lo que se ve | $f$ dice a qué casas alcanza la ventana. La casa 3 no se ve. | Desde la ventana se ven tres casas. Las flechas azules dicen cuáles. La tercera está escondida.
+- Lo que se ve | La ventana es el conjunto $a$. Tiene un elemento por cada casa que se alcanza a ver, y $f$ dice cuál es esa casa. Son tres, porque la casa 3 no se ve. | La ventana es un conjunto. Tiene un elemento por cada casa que se alcanza a ver, y las flechas azules dicen cuál es. Son tres, porque la casa tres está escondida.
 - Dos maneras de pintar | $s$ pinta la mitad izquierda de cada casa y $t$, la derecha. Las casas 1 y 4 quedan de dos colores, y desde la ventana se nota. | Hay dos maneras de pintar la calle. Para compararlas, una pinta la mitad izquierda de cada casa, y la otra, la derecha. La uno y la cuatro quedan de dos colores. Desde la ventana se nota que no son iguales.
 - Iguales en todo | Si coinciden en las cuatro casas, son la misma manera de pintar. | Si las dos coinciden en las cuatro casas, son la misma manera de pintar.
 - Distintas sin que se note | Ahora solo difieren en la casa 3, la escondida. Desde la ventana parecen iguales y no lo son. Esta $f$ **no es epi**. | Ahora solo son distintas en la casa tres, la escondida. Desde la ventana parecen iguales, y no lo son. Por eso esta efe no es epi.
@@ -85,11 +85,11 @@ Imagina una calle con cuatro casas y dos maneras de pintarla. Desde tu ventana n
 ^ Primero va f de a hacia b, y de b salen dos flechas hacia c, s y t | a 0 0, b 1.15 0, c 2.3 0 | a>b f, b>c s c14, b>c t c-14 o
 = s\circ f=t\circ f\quad\Rightarrow\quad s=t
 @/
-Es la definición de mono con las flechas volteadas. En $\Set$, ser epi es lo mismo que ser suprayectiva. Pero no en todos lados.
+Es la definición de mono con las flechas volteadas. En $\Set$, ser epi es lo mismo que ser suprayectiva. Si $f$ cubre todo $b$, dos funciones que coinciden después de $f$ coinciden en cada elemento. Si $f$ deja a alguno sin cubrir, como la casa escondida, hay dos funciones distintas que solo difieren en ese. En otras categorías, epi y suprayectiva pueden ser cosas distintas.
 !! Una sorpresa en $\mathbf{Mnd}$ | Los naturales con la suma están dentro de los enteros con la suma. La flecha que manda a cada natural a sí mismo se llama **inclusión**. No es suprayectiva, porque no toca a los negativos, y sin embargo **es epi**. Supón que dos homomorfismos $s$ y $t$ salen de los enteros y coinciden en los naturales. Entonces $s(-1)$ y $t(-1)$ son inversos del mismo elemento, $s(1)=t(1)$. En la lección 9.1 se demostró que la inversa es única, así que también coinciden en −1 y, con eso, en todos los negativos.
 Con flechas, entonces, la pregunta es un poco distinta. Una flecha es epi cuando lo que cubre **basta para saber lo demás**, aunque no lo cubra todo.
 ?? En la figura, $c$ es el conjunto de los dos colores. ¿Bastarían dos colores para probar cualquier función? | Sí. Si hay un elemento que no se cubre, se pinta todo de un color y en la otra manera se cambia solo ese. Con dos colores basta para delatarlo.
-? ¿Cuál de estas funciones de los reales en los reales es epi en $\Set$? | $f(x)=x^2$ | $f(x)=x+1$ | $f(x)=|x|$ | 1 | Cubre todos los reales, porque para llegar a $y$ se parte de $y-1$. Las otras dos no llegan a ningún negativo. | ¿Cuál de las tres alcanza el número −5?
+? ¿Cuál de estas funciones de los enteros en los enteros **no** es epi en $\Set$? | $f(n)=2n$ | $f(n)=n+5$ | $f(n)=-n$ | 0 | Duplicar no llega a ningún impar. Pinta todos los enteros de amarillo, y en la otra manera cambia los impares a morado. Son distintas, y después de duplicar no se nota. Las otras dos sí llegan a todos los enteros. En la lección 9.2, duplicar cubría todo porque ahí el contradominio eran los pares. | Imagina que pintas los enteros de dos maneras que solo difieran donde $f$ no llega.
 
 ## escindidas | Regresos a medias | Escindidos | 15
 Un isomorfismo se deshace por los dos lados. ¿Y si solo se puede por uno? Piensa en una escuela donde $f$ manda a cada estudiante a su grupo. Eso no se puede deshacer por completo, porque en un grupo hay varios. Pero cada grupo puede elegir un jefe, y esa elección, $s$, va de los grupos a los estudiantes. Si cada grupo elige a alguien de los suyos, ir del grupo a su jefe y del jefe a su grupo te deja donde empezaste.
@@ -99,13 +99,13 @@ En la figura, las letras son estudiantes y los números son grupos.
 - Subir mal | $s$ escoge una letra para cada número. El 2 sube a la columna del 1, como un grupo que elige de jefe a alguien de otro grupo. Al bajar se llega al 1, no al 2. | La flecha celeste sube. Escoge una letra para cada número. Pero mira el dos. Sube a la columna del uno, y al bajar no regresa al dos. Así no funciona.
 - Subir bien | Si cada número sube a su propia columna, al bajar regresa a donde estaba. Eso es una **sección**. | Si cada número sube a su propia columna, al bajar regresa a donde estaba. Subir y luego bajar equivale a no moverse. Eso es una sección.
 - Otra también sirve | En cada columna se puede escoger cualquier letra. Hay 2 × 3 × 1 = 6 secciones. | Dentro de cada columna puedes escoger la letra que quieras. Por eso hay varias secciones. Con dos, tres y una letras, son seis.
-+ Elige a dónde sube cada número para que $f\circ s$ sea la identidad. | Cada número a su columna. En cambio, bajar y luego subir no siempre te deja donde estabas.
++ Arma una sección distinta de las dos que ya viste. | En las seis, cada número sube a su propia columna. En cambio, bajar y luego subir no siempre te deja donde estabas.
 @ Secciones y retracciones. | Si $s\colon b\to a$ y $f\colon a\to b$ cumplen
 ^ Se sube de b hacia a con s y se baja de a hacia b con f. El viaje completo es la identidad de b | b 0 0, a 1.15 0, B:b 2.3 0 | b>a s, a>B f, b>B 1_b c-38 o
 = f\circ s=1_b
 entonces $s$ es una **sección** de $f$, y $f$ es una **retracción** de $s$. En la escuela, la sección es la elección de jefes y la retracción manda a cada quien a su grupo. En los libros también se lee que $s$ es un mono **escindido** y $f$ un epi **escindido**[@11], o sea, que se deshacen por un lado.
 @/
-Ser escindido es más fuerte que ser mono o epi. Si $s$ juntara a dos, $f$ ya no podría separarlos y el viaje completo no sería la identidad. Y $f$ no puede dejar nada sin cubrir, porque a cada elemento de $b$ se llega pasando por $s$. En una categoría sin elementos se ve con una cuenta. Si $s\circ x=s\circ y$, se aplica $f$ de los dos lados y queda $x=y$.
+Ser escindido es más fuerte que ser mono o epi. Supón que $f\circ s=1_b$. Si $s$ juntara a dos, $f$ ya no podría separarlos, y el viaje completo no sería la identidad. Y $f$ no puede dejar nada sin cubrir, porque a cada elemento de $b$ se llega pasando por $s$. Con flechas, la cuenta vale en cualquier categoría. Si $s\circ g=s\circ h$, se pone $f$ al final de los dos lados y queda $g=h$, así que $s$ es mono. Si $g\circ f=h\circ f$, se pone $s$ al principio de los dos lados y también queda $g=h$, así que $f$ es epi.
 | Si $f$ es | entonces es |
 | isomorfismo | mono escindido y epi escindido |
 | mono escindido | mono |

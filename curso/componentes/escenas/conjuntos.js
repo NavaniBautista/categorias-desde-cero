@@ -95,7 +95,7 @@ export const homomorfismo=escena({
   c+=op(Math.min(fase(s,.9,1),t),ok?si(327,163,17):no(327,163,17));
   return [lamina('',c,{w:640,h:330,desc:'Un cuadrado: juntar y contar, o contar y sumar'})];
  },
- lee({q,u,w}){const R=REGLA[cual(q)],U=VOC[cual(u)],W=VOC[cual(w)],a=R[1](U),b=R[1](W),d=R[1](U+W);return a+b===d?`${a} + ${b} = ${d}. Con estas dos palabras coincide. ${cual(q)===2?'Pero hay que probar con <b>todas</b>.':'Y con cualquier otra pareja también, así que <b>es un homomorfismo</b>.'}`:`${a} + ${b} = ${a+b}, pero en «${U+W}» hay ${d}. Se contó dos veces una letra repetida. <b>No es un homomorfismo.</b>`},
+ lee({q,u,w,s}){const R=REGLA[cual(q)],U=VOC[cual(u)],W=VOC[cual(w)],a=R[1](U),b=R[1](W),d=R[1](U+W);if(s<.5)return `Por arriba se junta primero y se cuenta después. Con «${U+W}» sale <b>${d}</b>.`;return a+b===d?`${a} + ${b} = ${d}. Con estas dos palabras coincide. ${cual(q)===2?'Pero hay que probar con <b>todas</b>.':'Y con cualquier otra pareja también, así que <b>es un homomorfismo</b>.'}`:`${a} + ${b} = ${a+b}, pero en «${U+W}» hay ${d}. Se contó dos veces una letra repetida. <b>No es un homomorfismo.</b>`},
  meta:({q,u,w})=>{const f=REGLA[cual(q)][1],U=VOC[cual(u)],W=VOC[cual(w)];return f(U)+f(W)!==f(U+W)}
 });
 
@@ -147,7 +147,7 @@ export const continua=escena({
   c+=texto(274,322,s>.001?'La gráfica tiene un brinco':'La gráfica se dibuja sin levantar el lápiz',C.grafito,16);
   return [lamina('',c,{w:640,h:350,desc:'La gráfica de una función y una ventana en el eje vertical'})];
  },
- lee({s,c,r}){const lo=c-r,hi=c+r,toca=.37+s>lo+1e-9&&.37+s<hi-1e-9,antes=.37>lo+1e-9&&.37<hi-1e-9;return s<.001?'Sin brinco, cualquier ventana abierta se regresa como un tramo abierto. <b>La función es continua.</b>':toca&&!antes?'La ventana ve el punto donde aterriza el brinco, pero no a sus vecinos de la izquierda. El tramo de abajo incluye ese punto, que es su orilla, así que <b>no es abierto</b>.':'Hay un brinco, pero con esta ventana no se nota. Basta con que se note en alguna para que la función no sea continua.'},
+ lee({s,c,r,w}){const lo=c-r,hi=c+r,toca=.37+s>lo+1e-9&&.37+s<hi-1e-9,antes=.37>lo+1e-9&&.37<hi-1e-9;return w<.5?'Todavía no hay ninguna ventana. La gráfica no tiene brincos.':s<.001?'Sin brinco, cualquier ventana abierta se regresa como un tramo abierto. <b>La función es continua.</b>':toca&&!antes?'La ventana ve el punto donde aterriza el brinco, pero no a sus vecinos de la izquierda. El tramo de abajo incluye ese punto, que es su orilla, así que <b>no es abierto</b>.':'Hay un brinco, pero con esta ventana no se nota. Basta con que se note en alguna para que la función no sea continua.'},
  meta:({s,c,r})=>{const lo=c-r,hi=c+r;return s>.001&&.37+s>lo+1e-9&&.37+s<hi-1e-9&&!(.37>lo+1e-9&&.37<hi-1e-9)}
 });
 
@@ -172,6 +172,6 @@ export const matrices=escena({
   c+=op(m,mat(X+50,226,'[Y:G]∘[X:F] =',{t:23})+tabla(X+104,186,M,'R',(a,b)=>a===K&&b===I)+mat(X+116,292,G[K].map((n,j)=>`[Y:${n}]·[X:${F[j][I]}]`).join(' + ')+` = [R:${M[K][I]}]`,{t:20}));
   return [lamina('',c,{w:660,h:350,desc:'Una red de caminos en dos tramos y sus matrices'})];
  },
- lee({p,q,i,k}){const [F,G]=redes({p,q}),I=cual(i),K=cual(k),s=G[K].reduce((z,n,j)=>z+n*F[j][I],0);return `De la salida ${I+1} a la llegada ${K+1} hay <b>${s===1?'una ruta':s+' rutas'}</b>. Por cada escala se multiplican los caminos de los dos tramos, y luego se suman las tres escalas.`},
+ lee({p,q,i,k,s:tablas,m}){if(tablas<.5)return 'En esta red hay 2 salidas, 3 escalas y 2 llegadas.';if(m<.5)return `De la salida 1 a la escala 2 hay <b>2 caminos</b>. Por eso en ${v('F')} hay un 2 en la primera columna y el segundo renglón.`;const [F,G]=redes({p,q}),I=cual(i),K=cual(k),s=G[K].reduce((z,n,j)=>z+n*F[j][I],0);return `De la salida ${I+1} a la llegada ${K+1} hay <b>${s===1?'una ruta':s+' rutas'}</b>. Por cada escala se multiplican los caminos de los dos tramos, y luego se suman las tres escalas.`},
  meta:({p,q,i,k})=>{const [F,G]=redes({p,q}),I=cual(i),K=cual(k);return G[K].reduce((z,n,j)=>z+n*F[j][I],0)===7}
 });
