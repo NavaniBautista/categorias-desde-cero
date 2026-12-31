@@ -1,5 +1,16 @@
 # Cambios
 
+## 1.4.0 · 31 de diciembre de 2026
+
+* **Explicaciones.** Se reescribieron dos de cada tres párrafos. Cada idea empieza con un caso y después recibe su nombre, las fórmulas se leen también con palabras y están escritos los pasos que antes se daban por sabidos. Los dibujos y los colores son los mismos.
+* **Ejercicios.** En la mitad de los 64 cambió la pregunta. Las soluciones explican también las opciones equivocadas.
+* **Retos.** Veinte piden algo distinto, porque varios ya estaban resueltos en alguno de los pasos de la figura.
+* **Correcciones.** Un rombo sí puede tener ángulos rectos (2.4). «Va antes que» no es reflexiva, y en los tamales se lee ahora «es la misma tarea o va antes» (5.3). Lo que una función junta, otra ya no lo separa (9.5). Tener flecha de ida y flecha de vuelta no basta para ser isomorfos (13.5). El límite de una lista, el de cálculo, es un colímite cuando la lista crece, y si sube y baja puede no serlo (14.4). En el espacio da lo mismo rodear una cuenta por delante o por detrás, así que las trenzas se explican con dos agujetas (16.3). Los cuadrados del cuerpo de los paréntesis conmutan por la naturalidad y no por la ley de intercambio (16.4).
+* **Definiciones y demostraciones.** El pullback, el pushout, el límite y la categoría monoidal llevan escrita su condición completa. Hay tres demostraciones nuevas, la del funtor de regreso de una equivalencia (14.2), la de la ley de intercambio (14.3) y la de que el encaje de Yoneda es pleno y fiel (15.3).
+* **Glosario.** Tiene tres términos más, 102 en total, y la lección a la que lleva cada uno lo explica. Se arreglaron los enlaces de dos tesis de la UNAM.
+* **Rutas.** La más corta termina en la lección 15.5, que explica el juego del principio. La de Yoneda pasa también por la 10.4 y la 14.2.
+* **Narración.** Se grabaron otra vez los 46 pasos cuyo guion cambió.
+
 ## 1.3.0 · 25 de diciembre de 2026
 
 * **El color dice qué es cada cosa.** Las categorías van en magenta, los objetos en gris, las flechas en azul, los funtores en rojo y las transformaciones naturales en morado. Antes el color decía qué papel jugaba cada flecha. Cambiaron las fórmulas, los diagramas, las 64 figuras y las cartas.

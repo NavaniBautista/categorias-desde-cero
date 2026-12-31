@@ -8,8 +8,8 @@ abstract: >-
   tesis y artículos de la UNAM. Va de las relaciones de todos los días al lema de Yoneda.
 authors:
   - name: NeoCats
-version: 1.3.0
-date-released: "2026-12-25"
+version: 1.4.0
+date-released: "2026-12-31"
 url: https://navanibautista.github.io/categorias-desde-cero/
 repository-code: https://github.com/NavaniBautista/categorias-desde-cero
 keywords:
