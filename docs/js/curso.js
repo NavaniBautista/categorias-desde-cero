@@ -555,7 +555,7 @@ const comp=(g,f)=>f.map(i=>g[i]),cualPerm=p=>PERM.findIndex(q=>q.every((x,i)=>x=
 const EJE=[0,0,0,90,-30,210];
 // Matriz de la simetría k avanzada una fracción u.
 function matriz(k,u){
- if(k<3){const a=-120*k*u*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return [c,s,-s,c]}
+ if(k<3){const a=120*k*u*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return [c,s,-s,c]}
  const a=EJE[k]*Math.PI/180,q=1-2*u,c=Math.cos(a),s=Math.sin(a);return [c*c+q*s*s,(1-q)*c*s,(1-q)*c*s,s*s+q*c*c];
 }
 const COL=['T','Q','S'];
@@ -1292,7 +1292,7 @@ const mono=escena({
   const fs=F[S],fr=F[R];
   c+=F.map((j,i)=>{const es=u>.5&&(i===S||i===R);return hilo(A[i],B[j],{T:'X',ra:20,rb:22,g:es?4:2.6,u:fase(t,i/7,i/7+.55),o:u>.5&&!es?.4:1})}).join('');
   c+=va(x,A[S],{T:'Y',ra:14,rb:23,c:12,g:4,u,n:'s',t:24,pos:.45})+va(x,A[R],{T:'H',ra:14,rb:23,c:-12,g:4,u,n:'t',t:24,lado:-1,pos:R===3?.44:.62});
-  c+=punto(...x,9,C.tinta)+A.map((p,i)=>bolita(p,N4[i],{r:17,t:19,T:u>.5&&i===S&&i===R?'N':u>.5&&i===S?'Y':u>.5&&i===R?'H':''})).join('')+B.slice(0,N).map((p,j)=>bolita(p,'pqrs'[j],{r:17,t:21,T:u<=.5?'':j===fs&&j===fr?(S===R?'N':'Q'):j===fs?'Y':j===fr?'H':''})).join('')+mat(412,52,'f',{t:25,color:C.Xt});
+  c+=punto(...x,9,C.tinta)+A.map((p,i)=>bolita(p,N4[i],{r:17,t:19,T:u>.5&&i===S&&i===R?'N':u>.5&&i===S?'Y':u>.5&&i===R?'H':''})).join('')+B.slice(0,N).map((p,j)=>bolita(p,'pqrz'[j],{r:17,t:21,T:u<=.5?'':j===fs&&j===fr?(S===R?'N':'Q'):j===fs?'Y':j===fr?'H':''})).join('')+mat(412,52,'f',{t:25,color:C.Xt});
   const ig=fs===fr,jun=S===R;
   c+=op(u,rect(26,244,196,72,ig&&!jun?C.Qs:C.niebla,'none',0,12)+mat(124,272,`[X:f]∘[Y:s] ${ig?'=':'≠'} [X:f]∘[H:t]`,{t:20})+mat(124,301,`[Y:s] ${jun?'=':'≠'} [H:t]`,{t:20}));
   return [lamina('',c,{w:660,h:330,desc:'Dos flechas s y t señalan elementos de a, y luego se aplica f'})];

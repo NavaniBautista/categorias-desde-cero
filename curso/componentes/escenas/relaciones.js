@@ -45,7 +45,7 @@ const comp=(g,f)=>f.map(i=>g[i]),cualPerm=p=>PERM.findIndex(q=>q.every((x,i)=>x=
 const EJE=[0,0,0,90,-30,210];
 // Matriz de la simetría k avanzada una fracción u.
 function matriz(k,u){
- if(k<3){const a=-120*k*u*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return [c,s,-s,c]}
+ if(k<3){const a=120*k*u*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return [c,s,-s,c]}
  const a=EJE[k]*Math.PI/180,q=1-2*u,c=Math.cos(a),s=Math.sin(a);return [c*c+q*s*s,(1-q)*c*s,(1-q)*c*s,s*s+q*c*c];
 }
 const COL=['T','Q','S'];

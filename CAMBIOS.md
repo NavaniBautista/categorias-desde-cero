@@ -2,7 +2,8 @@
 
 ## 1.4.0 · 31 de diciembre de 2026
 
-* **Explicaciones.** Se reescribieron dos de cada tres párrafos. Cada idea empieza con un caso y después recibe su nombre, las fórmulas se leen también con palabras y están escritos los pasos que antes se daban por sabidos. Los dibujos y los colores son los mismos.
+* **Explicaciones.** Se reescribieron dos de cada tres párrafos. Cada idea empieza con un caso y después recibe su nombre, las fórmulas se leen también con palabras y están escritos los pasos que antes se daban por sabidos. Los colores son los mismos, y los dibujos también, salvo los dos arreglos que siguen.
+* **Dibujos.** En la lección 2.2 los números del triángulo giran hacia el mismo lado que la flecha. Antes giraban al revés, y el paso 4 terminaba en el volteo derecho en lugar del izquierdo. En la 9.3 el cuarto elemento del conjunto *b* se llama *z*, porque *s* ya es el nombre de una flecha.
 * **Ejercicios.** En la mitad de los 64 cambió la pregunta. Las soluciones explican también las opciones equivocadas.
 * **Retos.** Veinte piden algo distinto, porque varios ya estaban resueltos en alguno de los pasos de la figura.
 * **Correcciones.** Un rombo sí puede tener ángulos rectos (2.4). «Va antes que» no es reflexiva, y en los tamales se lee ahora «es la misma tarea o va antes» (5.3). Lo que una función junta, otra ya no lo separa (9.5). Tener flecha de ida y flecha de vuelta no basta para ser isomorfos (13.5). El límite de una lista, el de cálculo, es un colímite cuando la lista crece, y si sube y baja puede no serlo (14.4). En el espacio da lo mismo rodear una cuenta por delante o por detrás, así que las trenzas se explican con dos agujetas (16.3). Los cuadrados del cuerpo de los paréntesis conmutan por la naturalidad y no por la ley de intercambio (16.4).

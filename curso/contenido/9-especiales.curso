@@ -63,7 +63,7 @@ En la figura $m$ tenía un solo punto, y en $\Set$ con eso alcanza. En otra cate
 Otra manera de decirlo es que $f$ **se puede cancelar por la izquierda**, como cuando de $3x=3y$ se concluye que $x=y$. No hace falta que $f$ tenga inversa. Entre los enteros el 3 no la tiene, y aun así se cancela.
 > En $\mathbf{Set}$, mono es lo mismo que inyectiva
 + Si es inyectiva, es mono
-Supón que $f\circ s=f\circ t$. Para cada elemento $z$ de $m$ se tiene $f(s(z))=f(t(z))$. Como $f$ es inyectiva, $s(z)=t(z)$. Eso pasa con todos los elementos de $m$, así que $s=t$.
+Supón que $f\circ s=f\circ t$. Para cada elemento $w$ de $m$ se tiene $f(s(w))=f(t(w))$. Como $f$ es inyectiva, $s(w)=t(w)$. Eso pasa con todos los elementos de $m$, así que $s=t$.
 + Si es mono, es inyectiva
 Supón que $f(\N{x})=f(\N{x'})$. Toma un conjunto de un solo elemento y dos funciones de ahí hacia $a$. Una, $s$, señala a $\N{x}$. La otra, $t$, señala a $\N{x'}$. Después de $f$ son iguales, o sea que $f\circ s=f\circ t$. Como $f$ es mono, $s=t$, y eso quiere decir que $\N{x}=\N{x'}$.
 >/
