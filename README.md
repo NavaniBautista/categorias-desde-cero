@@ -44,7 +44,7 @@ La página se adapta al teléfono, tiene modo noche, se maneja con el teclado y 
 
 ## El color dice qué es cada cosa
 
-En una fórmula, en un dibujo o en un control, un color significa siempre lo mismo. Si señalas un signo con el ratón, o lo tocas en el teléfono, aparece qué es. Así se ve el lema de Yoneda en la lección 15.4.
+En una fórmula o en un diagrama de flechas, un color significa siempre lo mismo. Si señalas un signo con el ratón, o lo tocas en el teléfono, aparece qué es. Así se ve el lema de Yoneda en la lección 15.4.
 
 <a href="https://navanibautista.github.io/categorias-desde-cero/#signos"><picture><source media="(prefers-color-scheme: dark)" srcset="imagenes/lamina-noche.webp"><img src="imagenes/lamina-dia.webp" width="100%" alt="Lección 15.4. Una lámina con el lema de Yoneda. Las categorías van en magenta, los objetos en gris, las flechas en azul y los funtores en rojo. El funtor de Yoneda es un corazón y el lugar vacío es una estrella amarilla. A un lado, un dibujo de Olivia Caramello con bata blanca."></picture></a>
 
