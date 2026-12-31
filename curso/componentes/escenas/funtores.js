@@ -92,7 +92,7 @@ export const plenofiel=escena({
   return [lamina('',c,{w:660,h:340,desc:'Dos flechas paralelas que un funtor manda a otra categoría'})];
  },
  lee({n,a,b}){const N=Math.round(n),I=[Math.min(cual(a),N-1),Math.min(cual(b),N-1)],f=I[0]!==I[1],p=new Set(I).size===N;return f&&p?`Entre ${v('x')} y ${v('y')} hay tantas flechas como entre ${v('Fx')} y ${v('Fy')}, y se corresponden una a una. <b>Pleno y fiel.</b>`:f?'Dos flechas distintas siguen siendo distintas, pero hay alguna que no viene de ningún lado. <b>Fiel, no pleno.</b>':p?'No se escapa ninguna, pero dos se volvieron la misma. <b>Pleno, no fiel.</b>':'Junta dos y además deja otras sin alcanzar. <b>Ni pleno ni fiel.</b>'},
- meta:({n,a,b})=>{const N=Math.round(n),I=[Math.min(cual(a),N-1),Math.min(cual(b),N-1)];return N===2&&I[0]!==I[1]}
+ meta:({n,a,b})=>{const N=Math.round(n),I=[Math.min(cual(a),N-1),Math.min(cual(b),N-1)];return N===2&&I[0]===1&&I[1]===0}
 });
 
 // ---------- 13.5 Quedarse con uno de cada clase ----------
