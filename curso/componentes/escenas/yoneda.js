@@ -174,7 +174,7 @@ export const globo=escena({
   c+=veces(4,i=>{const y=62+i*66,on=i<=k,hoy=i===k;return op(on?1:.35,rect(x,y-26,218,54,hoy?C[T[i]+'s']:C.niebla,hoy?C[T[i]]:'none',2.2,12)+romana(x+22,y+8,String(i),C[T[i]+'t'],23)+texto(x+44,y-2,DIMS[0][i],W?C.grafito:C[T[i]+'t'],W?14:16.5,'start',W?'':'font-weight="650"')+(W?texto(x+44,y+17,DIMS[W][i],C[T[i]+'t'],16,'start','font-weight="650"'):texto(x+44,y+17,['objetos','flechas','flechas entre flechas','y así sucesivamente'][i],C.grafito,14,'start')))}).join('');
   return [lamina('',c,{w:660,h:350,desc:'Un punto, una línea, una superficie y un volumen'})];
  },
- lee({n,w}){const k=Math.round(n),W=cual(w);return [`${W===2?'En <strong>Cat</strong>, cada punto es una categoría completa.':'Una 0-celda es un punto. Todavía no hay hacia dónde ir.'}`,`Una 1-celda va de una 0-celda a otra.${W===2?' En <strong>Cat</strong> es un <b>funtor</b>.':W===1?' En un espacio es un camino.':''}`,`Una 2-celda va de una 1-celda a otra con los mismos extremos.${W===2?' En <strong>Cat</strong> es una <b>transformación natural</b>.':W===1?' En un espacio es la película de un camino que se deforma en otro.':''}`,W===2?'<strong>Cat</strong> llega hasta la dimensión 2. Más arriba ya no hay nada nuevo.':W===1?'En un espacio siempre se puede seguir. Las deformaciones también se deforman.':'Una 3-celda va de una 2-celda a otra. Nada obliga a detenerse.'][k]},
+ lee({n,w}){const k=Math.round(n),W=cual(w);return [`${W===2?'En <strong>Cat</strong>, cada punto es una categoría completa.':'Una 0-celda es un punto. Aquí hay dos, todavía sin flechas.'}`,`Una 1-celda va de una 0-celda a otra.${W===2?' En <strong>Cat</strong> es un <b>funtor</b>.':W===1?' En un espacio es un camino.':''}`,`Una 2-celda va de una 1-celda a otra con los mismos extremos.${W===2?' En <strong>Cat</strong> es una <b>transformación natural</b>.':W===1?' En un espacio es la película de un camino que se deforma en otro.':''}`,W===2?'<strong>Cat</strong> llega hasta la dimensión 2. Más arriba solo habría identidades.':W===1?'En un espacio siempre se puede seguir. Las deformaciones también se deforman.':'Una 3-celda va de una 2-celda a otra con los mismos extremos. Después pueden venir las 4-celdas, y así.'][k]},
  meta:({n,w})=>cual(w)===1&&Math.round(n)===3
 });
 
@@ -195,7 +195,7 @@ export const cuerdas=escena({
   c+=op(s,rect(X-110,96,248,60,orden===0?C.Ps:C.niebla,'none',0,13)+mat(X+14,134,'(1⊗[Y:g]) ∘ ([X:f]⊗1)',{t:23,color:orden===0?C.tinta:C.grafito})+rect(X-110,176,248,60,orden===2?C.Ps:C.niebla,'none',0,13)+mat(X+14,214,'[X:f] ⊗ [Y:g]',{t:23,color:orden===2?C.tinta:C.grafito})+rect(X-110,256,248,60,orden===1?C.Ps:C.niebla,'none',0,13)+mat(X+14,294,'([X:f]⊗1) ∘ (1⊗[Y:g])',{t:23,color:orden===1?C.tinta:C.grafito})+mat(X+14,172,'=',{t:20,color:C.St})+mat(X+14,252,'=',{t:20,color:C.St}));
   return [lamina('',c,{w:640,h:370,desc:'Dos cuerdas verticales, cada una con una caja que sube y baja'})];
  },
- lee({p,q}){const d=q-p;return `${d>.12?`Primero actúa ${v('f')} y después ${v('g')}.`:d<-.12?`Primero actúa ${v('g')} y después ${v('f')}.`:'Las dos actúan al mismo tiempo.'} Como están en cuerdas distintas, <b>da lo mismo</b>.`},
+ lee({p,q,s}){const d=q-p;if(s<.5)return `La caja ${v('f')} recibe ${v('a')} y entrega ${v('b')}.`;return `${d>.12?`Primero actúa ${v('f')} y después ${v('g')}.`:d<-.12?`Primero actúa ${v('g')} y después ${v('f')}.`:'Las dos actúan al mismo tiempo.'} Como están en cuerdas distintas, <b>el orden no importa</b>.`},
  meta:({p,q})=>q-p<-.12
 });
 
@@ -217,7 +217,7 @@ export const reloj=escena({
   c+=texto(490,326,cerca?HO[k][2]:'en el camino',cerca?C.tinta:C.suave,16.5,'middle','font-weight="600"');
   return [lamina('',c,{w:640,h:350,desc:'Dos celdas que giran una alrededor de la otra'})];
  },
- lee({g}){const k=((Math.round(g/90)%4)+4)%4,c=Math.abs(g-Math.round(g/90)*90)<8;return !c?'Mientras gira, lo que rodea a las dos celdas son identidades, así que nada cambia.':g>355?'Una vuelta completa. Todo regresó a su lugar, pero el viaje de ida y el de vuelta fueron por lados distintos.':[`${v('α')} está arriba. Es la composición vertical ${v('β ∘ α')}.`,`Quedaron una junto a la otra. Es la composición horizontal ${v('α ∗ β')}. <b>Las dos composiciones coinciden.</b>`,`Ahora ${v('β')} está arriba. Es ${v('α ∘ β')}, y para llegar aquí nada se rompió. <b>El orden dejó de importar.</b>`,`Otra vez lado a lado, con los lugares cambiados. Es ${v('β ∗ α')}.`][k]},
+ lee({g}){const k=((Math.round(g/90)%4)+4)%4,c=Math.abs(g-Math.round(g/90)*90)<8;return !c?'Mientras gira, lo que rodea a las dos celdas son identidades, así que nada cambia.':g>355?'Una vuelta completa. Todo regresó a su lugar, pero el viaje de ida y el de vuelta fueron por lados distintos.':[`${v('α')} está arriba. Es la composición vertical ${v('β ∘ α')}.`,`Quedaron una junto a la otra. Es la composición horizontal ${v('α ∗ β')}. <b>Las dos composiciones coinciden.</b>`,`Ahora ${v('β')} está arriba. Es ${v('α ∘ β')}, y en todo el camino el resultado fue el mismo. <b>El orden no importa.</b>`,`Otra vez lado a lado, con los lugares cambiados. Es ${v('β ∗ α')}.`][k]},
  meta:({g})=>Math.abs(g-180)<3
 });
 
@@ -259,6 +259,6 @@ export const asociaedro=escena({
   }
   return [lamina('',c,{w:660,h:370,desc:cual(n)?'Un poliedro con seis pentágonos y tres cuadrados':'Un pentágono con las cinco maneras de poner paréntesis a cuatro letras'})];
  },
- lee({n,w}){return cual(n)?'Cada pentágono es el de cuatro letras visto en otro lugar. Cada cuadrado dice que dos cambios que no se estorban se pueden hacer en cualquier orden. <b>Con esas dos clases de cara queda cerrado.</b>':cual(w)?'Por el camino largo se mueve un par de paréntesis a la vez, en tres pasos.':'Por el camino corto bastan dos pasos. <b>El pentágono dice que llegar por un lado o por el otro es la misma flecha.</b>'},
+ lee({n,w,s,u}){return cual(n)?'Cada pentágono es el de cuatro letras visto en otro lugar. Cada cuadrado sale de tres letras que van juntas, y conmuta por la naturalidad. <b>No hace falta pedir nada nuevo.</b>':s<.5?'Son las cinco maneras de agrupar cuatro letras. En amarillo están las dos puntas del viaje.':cual(w)?'Por el camino largo son tres pasos. <b>El pentágono pide que den la misma flecha que el corto.</b>':u<.02?'Cada flecha mueve un solo par de paréntesis. De una punta a la otra hay dos caminos.':'Por el camino corto bastan dos pasos. <b>El pentágono pide que den la misma flecha que el largo.</b>'},
  meta:({n,w})=>cual(n)===0&&cual(w)===1
 });
