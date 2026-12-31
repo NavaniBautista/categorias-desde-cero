@@ -31,7 +31,7 @@ export const miradas=escena({
    +mat(SITIO[0]-10,322,`♡([O:${OY[X]}]) = 𝒞(`,{t:25,ancla:'end'})+mat(SITIO[0]+10,322,`, [O:${OY[X]}])`,{t:25,ancla:'start'})+(fuera?estrella(...SITIO,9.5,{hueca:true}):'')+estrella(px,py,fuera?mezcla(9.5,14,entre(Math.min(e-.35,5-e)*3)):9.5));
   return [lamina('',c,{w:660,h:350,desc:'Cuatro objetos y las flechas que llegan a '+OY[X]})];
  },
- lee({x}){const X=cual(x),n=HOM.map(r=>r[X].length);return `El perfil de ${v(OY[X])} es <b>${n.join(', ')}</b>. ${['Solo lo mira él mismo.','Le llega una flecha de fuera, además de su identidad.','A cada camino se le agrega una letra más. Los de '+v('a')+' pasan por '+v('b')+'.','Todos lo miran, y se ve lo mismo que desde '+v('c')+', con '+v('k')+' al final.'][X]}`},
+ lee({x,s}){const X=cual(x),n=HOM.map(r=>r[X].length);return s<.5?'Falta escoger un objeto para ver qué flechas le llegan.':`El perfil de ${v(OY[X])} es <b>${n.join(', ')}</b>. ${['Solo le llega su identidad.','Le llega una flecha de fuera, además de su identidad.','Las dos que vienen de '+v('a')+' pasan por '+v('b')+'.','Le llegan flechas de todos. Son las que llegaban a '+v('c')+', con '+v('k')+' al final, y además su identidad.'][X]}`},
  meta:({x})=>HOM.map(r=>r[cual(x)].length).join()==='2,2,1,0'
 });
 
@@ -57,7 +57,7 @@ export const encaje=escena({
   c+=op(s,rect(450,84,198,128,C.niebla,'none',0,16)+obj(p,String(X),{T:'X',r:21,t:22,color:C.Xt})+obj(q,String(Y),{T:'P',r:21,t:22,color:C.Pt})+(X===Y?'':hay?va(p,q,{T:'X',ra:26,rb:27,g:4.4}):reg?va(q,p,{T:'X',ra:26,rb:27,g:4.4}):no(551,150,13))+texto(549,244,X===Y?'el mismo número':hay?`${X} divide a ${Y}`:reg?`${Y} divide a ${X}`:'no se comparan',hay||reg?C.Xt:C.grafito,17,'middle','font-weight="650"')+texto(549,270,X===Y?'el mismo conjunto':hay||reg?'una burbuja cabe en la otra':'las burbujas se cruzan',C.grafito,15));
   return [lamina('',c,{w:660,h:340,desc:`Los divisores de ${X} y los de ${Y} como dos burbujas`})];
  },
- lee({x,y}){const X=Math.round(x),Y=Math.round(y),D=mcd(X,Y);return X===Y?'Si las dos burbujas son iguales, <b>el número es el mismo</b>, porque el más grande de cada burbuja es el propio número.':Y%X===0?`Todo lo que divide a ${X} divide también a ${Y}. La flecha ${X} → ${Y} se convirtió en <b>una contención</b>.`:X%Y===0?`Todo lo que divide a ${Y} divide también a ${X}. La flecha va de ${Y} a ${X}.`:`Comparten los divisores de ${D}, que es su producto en esta categoría.`},
+ lee({x,y,s}){const X=Math.round(x),Y=Math.round(y),D=mcd(X,Y);return s<.5?`El perfil del ${X} son sus divisores.`:X===Y?'Si las dos burbujas son iguales, <b>el número es el mismo</b>, porque el más grande de cada burbuja es el propio número.':Y%X===0?`Todo lo que divide a ${X} divide también a ${Y}. La flecha ${X} → ${Y} se convirtió en <b>una contención</b>.`:X%Y===0?`Todo lo que divide a ${Y} divide también a ${X}. La flecha va de ${Y} a ${X}.`:`Comparten los divisores de ${D}. Ese número es su máximo común divisor, el producto de esta categoría.`},
  meta:({x,y})=>{const X=Math.round(x),Y=Math.round(y);return X>10&&Y>10&&mcd(X,Y)===1}
 });
 
@@ -84,7 +84,7 @@ export const lema=escena({
   c+=mat(81,336,fl?'♡([O:E])':'♡([O:V])',{t:25})+op(t,mat(235,336,fl?`[X:1]_[O:E] ↦ ${n}`:`[X:1]_[O:V] ↦ ${GN[V]}`,{t:23}));
   return [lamina('',c,{w:660,h:350,desc:'Una gráfica con cuatro puntos y seis flechas, y una flecha suelta que se manda a ella'})];
  },
- lee({w,e,p}){const fl=cual(w)===0,[n,a,b]=GE[cual(e)];return fl?`Al decidir que <b>1</b><sub>E</sub> va a ${v(n)}, los extremos ya no se escogen: van a ${v(GN[a])} y a ${v(GN[b])}. <b>Hay 6 maneras, una por cada flecha de la gráfica.</b>`:`Con un punto no hay nada más que decidir. <b>Hay 4 maneras, una por cada punto de la gráfica.</b>`},
+ lee({w,e,p,t,s}){const fl=cual(w)===0,[n,a,b]=GE[cual(e)];return t<.5?'Falta decidir a dónde va la flecha suelta.':fl&&s<.5?`<b>1</b><sub>E</sub> va a ${v(n)}. Falta ver a dónde van sus extremos.`:fl?`Al decidir que <b>1</b><sub>E</sub> va a ${v(n)}, los extremos ya no se escogen. Van a ${v(GN[a])} y a ${v(GN[b])}. <b>Hay 6 maneras, una por cada flecha de la gráfica.</b>`:`Con un punto solo se decide a dónde va. <b>Hay 4 maneras, una por cada punto de la gráfica.</b>`},
  meta:({w,e})=>cual(w)===0&&GE[cual(e)][1]===GE[cual(e)][2]
 });
 
@@ -132,7 +132,7 @@ export const signos=escena({
   c+=op(n,va(de(0),[F3[U],REN[0]],{T:'T',g:3.6,ra:3,rb:18,u:n,c:[0,36,46][U]})+forzada(1,.3)+forzada(2,.5));
   return [lamina('',c,{w:720,h:420,desc:'La fórmula del lema de Yoneda y, abajo, una categoría de tres objetos, el corazón de uno de ellos y otro funtor'})];
  },
- lee({s,u}){const U=cual(u);return [`${v('c')} es un objeto de ${v('𝒞')}, el que tú quieras. Todo lo demás se mira desde él.`,`${v('♡')} junta las flechas que llegan a ${v('c')}: la identidad, ${v('g')} y ${v('g ∘ f')}. La estrella ${v('★')} dice desde dónde salen.`,`${v('F')} es otro funtor. También da un conjunto por cada objeto, y puede ser cualquiera.`,`<strong>Hom</strong> son las maneras de pasar de ${v('♡')} a ${v('F')} sin romper ninguna flecha. Son transformaciones naturales, y van en morado.`,`Si la identidad va al ${U+1}, lo demás ya no se escoge. <b>Hay tres maneras, una por cada elemento de ${v('F(c)')}.</b>`][cual(s)]},
+ lee({s,u}){const U=cual(u);return [`${v('c')} es un objeto de ${v('𝒞')}, el que tú quieras. En lo que sigue se queda fijo.`,`${v('♡')} junta las flechas que llegan a ${v('c')}. Son la identidad, ${v('g')} y ${v('g ∘ f')}. La estrella ${v('★')} dice desde dónde salen.`,`${v('F')} es otro funtor. También da un conjunto por cada objeto, y puede ser cualquiera.`,`<strong>Hom</strong> son las maneras de pasar de ${v('♡')} a ${v('F')} respetando las flechas. Son transformaciones naturales, y van en morado.`,`Si la identidad va al ${U+1}, lo demás ya no se escoge. <b>Hay tres maneras, una por cada elemento de ${v('F(c)')}.</b>`][cual(s)]},
  meta:({u})=>BAJA[cual(u)]===1
 });
 
@@ -151,7 +151,7 @@ export const codigo=escena({
   c+=op(m,texto(330,314,dif?`${dif===1?'una diferencia':dif+' diferencias'}, así que no son el mismo`:'el mismo código, el mismo número',dif?C.Qt:C.St,17,'middle','font-weight="650"'));
   return [lamina('',c,{w:660,h:330,desc:`Los divisores de ${X} y de ${Y} como códigos de barras`})];
  },
- lee({x,y}){const X=Math.round(x),Y=Math.round(y),a=divisores(X).length,b=divisores(Y).length;return X===Y?'Los dos códigos coinciden barra por barra. <b>Y eso solo pasa cuando los números son iguales.</b>':a===b?`Los dos tienen ${a} barras gruesas, pero en lugares distintos. <b>Contar flechas no basta. Hay que saber de quién vienen.</b>`:`${X} tiene ${a} barras gruesas y ${Y} tiene ${b}. Cada diferencia es un número que divide a uno y al otro no.`},
+ lee({x,y,s}){const X=Math.round(x),Y=Math.round(y),a=divisores(X).length,b=divisores(Y).length;return s<.5?`El ${X} tiene ${a} barras gruesas, una por cada divisor.`:X===Y?'Los dos códigos coinciden barra por barra. <b>Y eso solo pasa cuando los números son iguales.</b>':a===b?`Los dos tienen ${a} barras gruesas, pero en lugares distintos. <b>Contar flechas no basta. Hay que saber de quién vienen.</b>`:`El ${X} tiene ${a} ${a===1?'barra gruesa':'barras gruesas'} y el ${Y} tiene ${b}. Cada diferencia es un número que divide a uno y al otro no.`},
  meta:({x,y})=>{const X=Math.round(x),Y=Math.round(y);return X!==Y&&divisores(X).length===divisores(Y).length&&X>5&&Y>5}
 });
 
